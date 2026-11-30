@@ -8,6 +8,14 @@ TPMP_generic_standard_artillery_organization = {
 		always = no # Archetype only: countries get their own copy, see <TAG>_organization.txt
 	}
 
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
+	}
+
 	equipment_type = { TPMP_cat_eq_all_AA TPMP_cat_eq_all_AT TPMP_cat_eq_all_arty TPMP_cat_eq_all_rocket_arty }
 	research_categories = { cat_artillery_tech cat_shells_tech }
 
@@ -26,15 +34,12 @@ TPMP_generic_standard_artillery_organization = {
 
 		position = { x=4 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_artillery_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -54,10 +59,6 @@ TPMP_generic_standard_artillery_organization = {
 		position = { x=3 y=1 }
 		any_parent = { generic_mio_trait_standard_artillery_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			breakthrough = 0.15
 			defense = 0.15
@@ -71,10 +72,6 @@ TPMP_generic_standard_artillery_organization = {
 		position = { x=5 y=1 }
 		any_parent = { generic_mio_trait_standard_artillery_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			maximum_speed = 0.05
 		}
@@ -86,10 +83,6 @@ TPMP_generic_standard_artillery_organization = {
 
 		position = { x=3 y=2 }
 		any_parent = { generic_mio_trait_standard_artillery_2a }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			breakthrough = 0.15
@@ -104,10 +97,6 @@ TPMP_generic_standard_artillery_organization = {
 		position = { x=5 y=2 }
 		any_parent = { generic_mio_trait_standard_artillery_2b }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			ap_attack = 0.05
 		}
@@ -119,10 +108,6 @@ TPMP_generic_standard_artillery_organization = {
 
 		position = { x=4 y=3 }
 		any_parent = { generic_mio_trait_standard_artillery_3a generic_mio_trait_standard_artillery_3b }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			hard_attack = 0.03
@@ -136,10 +121,6 @@ TPMP_generic_standard_artillery_organization = {
 		position = { x=5 y=3 }
 		any_parent = { generic_mio_trait_standard_artillery_3a generic_mio_trait_standard_artillery_3b }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			air_attack = 0.1
 		}
@@ -151,10 +132,6 @@ TPMP_generic_standard_artillery_organization = {
 
 		position = { x=4 y=4 }
 		any_parent = { generic_mio_trait_standard_artillery_4a }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			ap_attack = 0.05
@@ -168,15 +145,12 @@ TPMP_generic_standard_artillery_organization = {
 
 		position = { x=8 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_artillery_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -199,10 +173,6 @@ TPMP_generic_standard_artillery_organization = {
 		position = { x=9 y=1 }
 		any_parent = { generic_mio_trait_shared_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		organization_modifier = {
 			military_industrial_organization_research_bonus = 0.1
 			military_industrial_organization_task_capacity = 1
@@ -216,10 +186,6 @@ TPMP_generic_standard_artillery_organization = {
 		position = { x=8 y=2 }
 		any_parent = { generic_mio_trait_shared_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		production_bonus = {
 			production_capacity_factor = 0.05
 		}
@@ -231,6 +197,14 @@ TPMP_generic_firepower_artillery_organization = {
 
 	allowed = {
 		always = no # Archetype only: countries get their own copy, see <TAG>_organization.txt
+	}
+
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
 	}
 
 	equipment_type = { TPMP_cat_eq_all_AA TPMP_cat_eq_all_AT TPMP_cat_eq_all_arty TPMP_cat_eq_all_rocket_arty }
@@ -251,15 +225,12 @@ TPMP_generic_firepower_artillery_organization = {
 
 		position = { x=4 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_artillery_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -280,10 +251,6 @@ TPMP_generic_firepower_artillery_organization = {
 		position = { x=3 y=1 }
 		any_parent = { generic_mio_trait_firepower_artillery_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		limit_to_equipment_type = { heavy_artillery_equipment }
 		equipment_bonus = {
 			build_cost_ic = -0.05
@@ -297,10 +264,6 @@ TPMP_generic_firepower_artillery_organization = {
 
 		position = { x=4 y=1 }
 		any_parent = { generic_mio_trait_firepower_artillery_1a }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		limit_to_equipment_type = { heavy_anti_air_equipment }
 		equipment_bonus = {
@@ -317,10 +280,6 @@ TPMP_generic_firepower_artillery_organization = {
 		position = { x=5 y=1 }
 		any_parent = { generic_mio_trait_firepower_artillery_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		limit_to_equipment_type = { heavy_anti_tank_equipment }
 		equipment_bonus = {
 			build_cost_ic = -0.05
@@ -335,10 +294,6 @@ TPMP_generic_firepower_artillery_organization = {
 		position = { x=3 y=2 }
 		any_parent = { generic_mio_trait_firepower_artillery_2a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		limit_to_equipment_type = { heavy_artillery_equipment }
 		equipment_bonus = {
 			soft_attack = 0.05
@@ -351,10 +306,6 @@ TPMP_generic_firepower_artillery_organization = {
 
 		position = { x=5 y=2 }
 		any_parent = { generic_mio_trait_firepower_artillery_2c }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		limit_to_equipment_type = { heavy_anti_tank_equipment }
 		equipment_bonus = {
@@ -370,10 +321,6 @@ TPMP_generic_firepower_artillery_organization = {
 		position = { x=4 y=3 }
 		any_parent = { generic_mio_trait_firepower_artillery_3a generic_mio_trait_firepower_artillery_3b }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			ap_attack = 0.1
 			maximum_speed = 0.05
@@ -387,10 +334,6 @@ TPMP_generic_firepower_artillery_organization = {
 		position = { x=4 y=4 }
 		any_parent = { generic_mio_trait_firepower_artillery_4a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			hard_attack = 0.03
 		}
@@ -403,15 +346,12 @@ TPMP_generic_firepower_artillery_organization = {
 
 		position = { x=8 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_artillery_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -434,10 +374,6 @@ TPMP_generic_firepower_artillery_organization = {
 		position = { x=9 y=1 }
 		any_parent = { generic_mio_trait_shared_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		organization_modifier = {
 			military_industrial_organization_research_bonus = 0.1
 			military_industrial_organization_task_capacity = 1
@@ -451,10 +387,6 @@ TPMP_generic_firepower_artillery_organization = {
 		position = { x=8 y=2 }
 		any_parent = { generic_mio_trait_shared_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		production_bonus = {
 			production_capacity_factor = 0.05
 		}
@@ -466,6 +398,14 @@ TPMP_generic_production_artillery_organization = {
 
 	allowed = {
 		always = no # Archetype only: countries get their own copy, see <TAG>_organization.txt
+	}
+
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
 	}
 
 	equipment_type = { TPMP_cat_eq_all_AA TPMP_cat_eq_all_AT TPMP_cat_eq_all_arty TPMP_cat_eq_all_rocket_arty }
@@ -485,15 +425,12 @@ TPMP_generic_production_artillery_organization = {
 
 		position = { x=4 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_artillery_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -514,10 +451,6 @@ TPMP_generic_production_artillery_organization = {
 		position = { x=4 y=1 }
 		any_parent = { generic_mio_trait_production_artillery_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			build_cost_ic = -0.05
 			maximum_speed = 0.1
@@ -530,10 +463,6 @@ TPMP_generic_production_artillery_organization = {
 
 		position = { x=4 y=2 }
 		any_parent = { generic_mio_trait_production_artillery_2a }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			hard_attack = 0.03
@@ -548,10 +477,6 @@ TPMP_generic_production_artillery_organization = {
 		position = { x=4 y=3 }
 		any_parent = { generic_mio_trait_production_artillery_3a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			soft_attack = 0.03
 			air_attack = 0.05
@@ -565,10 +490,6 @@ TPMP_generic_production_artillery_organization = {
 		position = { x=3 y=4 }
 		any_parent = { generic_mio_trait_production_artillery_4a }
 		mutually_exclusive = { generic_mio_trait_production_artillery_5b generic_mio_trait_production_artillery_5c }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		on_complete = {
 			FROM = {
@@ -591,10 +512,6 @@ TPMP_generic_production_artillery_organization = {
 		any_parent = { generic_mio_trait_production_artillery_4a }
 		mutually_exclusive = { generic_mio_trait_production_artillery_5a generic_mio_trait_production_artillery_5c }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			FROM = {
 				add_equipment_to_stockpile = {
@@ -616,10 +533,6 @@ TPMP_generic_production_artillery_organization = {
 		any_parent = { generic_mio_trait_production_artillery_4a }
 		mutually_exclusive = { generic_mio_trait_production_artillery_5a generic_mio_trait_production_artillery_5b }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			FROM = {
 				add_equipment_to_stockpile = {
@@ -640,15 +553,12 @@ TPMP_generic_production_artillery_organization = {
 
 		position = { x=8 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_artillery_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -671,10 +581,6 @@ TPMP_generic_production_artillery_organization = {
 		position = { x=9 y=1 }
 		any_parent = { generic_mio_trait_shared_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		organization_modifier = {
 			military_industrial_organization_research_bonus = 0.1
 			military_industrial_organization_task_capacity = 1
@@ -687,10 +593,6 @@ TPMP_generic_production_artillery_organization = {
 
 		position = { x=8 y=2 }
 		any_parent = { generic_mio_trait_shared_1a }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		production_bonus = {
 			production_capacity_factor = 0.05

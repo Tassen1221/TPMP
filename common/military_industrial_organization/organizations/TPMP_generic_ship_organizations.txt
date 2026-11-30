@@ -8,6 +8,14 @@ TPMP_generic_battlefleet_ship_organization = {
 		always = no # Archetype only: countries get their own copy, see <TAG>_organization.txt
 	}
 
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
+	}
+
 	equipment_type = { submarine screen_ship capital_ship carrier }
 	research_categories = { naval_equipment }
 
@@ -27,15 +35,12 @@ TPMP_generic_battlefleet_ship_organization = {
 		position = { x=3 y=0 }
 		mutually_exclusive = { generic_mio_trait_battlefleet_ship_1b }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_ship_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -55,15 +60,12 @@ TPMP_generic_battlefleet_ship_organization = {
 		position = { x=5 y=0 }
 		mutually_exclusive = { generic_mio_trait_battlefleet_ship_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_ship_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -84,10 +86,6 @@ TPMP_generic_battlefleet_ship_organization = {
 		position = { x=4 y=1 }
 		any_parent = { generic_mio_trait_battlefleet_ship_1a generic_mio_trait_battlefleet_ship_1b }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			max_strength = 0.25
 		}
@@ -99,10 +97,6 @@ TPMP_generic_battlefleet_ship_organization = {
 
 		position = { x=3 y=2 }
 		any_parent = { generic_mio_trait_battlefleet_ship_2a }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			max_strength = 0.1
@@ -116,10 +110,6 @@ TPMP_generic_battlefleet_ship_organization = {
 		position = { x=5 y=2 }
 		any_parent = { generic_mio_trait_battlefleet_ship_2a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			lg_attack = 0.1
 		}
@@ -131,10 +121,6 @@ TPMP_generic_battlefleet_ship_organization = {
 
 		position = { x=3 y=3 }
 		any_parent = { generic_mio_trait_battlefleet_ship_3a }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			hg_attack = 0.1
@@ -148,10 +134,6 @@ TPMP_generic_battlefleet_ship_organization = {
 		position = { x=5 y=3 }
 		any_parent = { generic_mio_trait_battlefleet_ship_3b }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			armor_value = 0.15
 		}
@@ -163,10 +145,6 @@ TPMP_generic_battlefleet_ship_organization = {
 
 		position = { x=3 y=4 }
 		any_parent = { generic_mio_trait_battlefleet_ship_4a }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			naval_heavy_gun_hit_chance_factor = 0.1
@@ -180,10 +158,6 @@ TPMP_generic_battlefleet_ship_organization = {
 		position = { x=5 y=4 }
 		any_parent = { generic_mio_trait_battlefleet_ship_4b }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			naval_range = 0.1
 		}
@@ -196,15 +170,12 @@ TPMP_generic_battlefleet_ship_organization = {
 
 		position = { x=8 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_ship_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -227,10 +198,6 @@ TPMP_generic_battlefleet_ship_organization = {
 		position = { x=9 y=1 }
 		any_parent = { generic_mio_trait_shared_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		organization_modifier = {
 			military_industrial_organization_research_bonus = 0.1
 			military_industrial_organization_task_capacity = 1
@@ -244,10 +211,6 @@ TPMP_generic_battlefleet_ship_organization = {
 		position = { x=8 y=2 }
 		any_parent = { generic_mio_trait_shared_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		production_bonus = {
 			production_capacity_factor = 0.05
 		}
@@ -259,6 +222,14 @@ TPMP_generic_carrier_ship_organization = {
 
 	allowed = {
 		always = no # Archetype only: countries get their own copy, see <TAG>_organization.txt
+	}
+
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
 	}
 
 	equipment_type = { submarine screen_ship capital_ship carrier }
@@ -279,15 +250,12 @@ TPMP_generic_carrier_ship_organization = {
 
 		position = { x=4 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_ship_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -307,10 +275,6 @@ TPMP_generic_carrier_ship_organization = {
 		position = { x=3 y=1 }
 		any_parent = { generic_mio_trait_carrier_ship_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			carrier_size = 1
 		}
@@ -322,10 +286,6 @@ TPMP_generic_carrier_ship_organization = {
 
 		position = { x=4 y=1 }
 		any_parent = { generic_mio_trait_carrier_ship_1a }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			surface_visibility = -0.05
@@ -339,10 +299,6 @@ TPMP_generic_carrier_ship_organization = {
 		position = { x=5 y=1 }
 		any_parent = { generic_mio_trait_carrier_ship_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			lg_attack = 0.1
 		}
@@ -354,10 +310,6 @@ TPMP_generic_carrier_ship_organization = {
 
 		position = { x=3 y=2 }
 		any_parent = { generic_mio_trait_carrier_ship_2a }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			anti_air_attack = 0.25
@@ -371,10 +323,6 @@ TPMP_generic_carrier_ship_organization = {
 		position = { x=5 y=2 }
 		any_parent = { generic_mio_trait_carrier_ship_2c }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			hg_attack = 0.1
 		}
@@ -386,10 +334,6 @@ TPMP_generic_carrier_ship_organization = {
 
 		position = { x=4 y=3 }
 		any_parent = { generic_mio_trait_carrier_ship_3a generic_mio_trait_carrier_ship_3b }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			max_strength = 0.25
@@ -403,10 +347,6 @@ TPMP_generic_carrier_ship_organization = {
 		position = { x=4 y=4 }
 		any_parent = { generic_mio_trait_carrier_ship_4a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			surface_visibility = -0.05
 		}
@@ -419,15 +359,12 @@ TPMP_generic_carrier_ship_organization = {
 
 		position = { x=8 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_ship_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -450,10 +387,6 @@ TPMP_generic_carrier_ship_organization = {
 		position = { x=9 y=1 }
 		any_parent = { generic_mio_trait_shared_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		organization_modifier = {
 			military_industrial_organization_research_bonus = 0.1
 			military_industrial_organization_task_capacity = 1
@@ -467,10 +400,6 @@ TPMP_generic_carrier_ship_organization = {
 		position = { x=8 y=2 }
 		any_parent = { generic_mio_trait_shared_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		production_bonus = {
 			production_capacity_factor = 0.05
 		}
@@ -482,6 +411,14 @@ TPMP_generic_raiding_ship_organization = {
 
 	allowed = {
 		always = no # Archetype only: countries get their own copy, see <TAG>_organization.txt
+	}
+
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
 	}
 
 	equipment_type = { submarine screen_ship capital_ship carrier }
@@ -502,15 +439,12 @@ TPMP_generic_raiding_ship_organization = {
 
 		position = { x=3 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_ship_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -530,15 +464,12 @@ TPMP_generic_raiding_ship_organization = {
 
 		position = { x=4 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_ship_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -558,15 +489,12 @@ TPMP_generic_raiding_ship_organization = {
 
 		position = { x=5 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_ship_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -586,10 +514,6 @@ TPMP_generic_raiding_ship_organization = {
 		position = { x=4 y=2 }
 		any_parent = { generic_mio_trait_raiding_ship_1a generic_mio_trait_raiding_ship_1b generic_mio_trait_raiding_ship_1c }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			max_strength = 0.25
 		}
@@ -601,10 +525,6 @@ TPMP_generic_raiding_ship_organization = {
 
 		position = { x=4 y=4 }
 		any_parent = { generic_mio_trait_raiding_ship_3a }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			lg_attack = 0.1
@@ -619,15 +539,12 @@ TPMP_generic_raiding_ship_organization = {
 
 		position = { x=8 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_ship_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -650,10 +567,6 @@ TPMP_generic_raiding_ship_organization = {
 		position = { x=9 y=1 }
 		any_parent = { generic_mio_trait_shared_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		organization_modifier = {
 			military_industrial_organization_research_bonus = 0.1
 			military_industrial_organization_task_capacity = 1
@@ -667,10 +580,6 @@ TPMP_generic_raiding_ship_organization = {
 		position = { x=8 y=2 }
 		any_parent = { generic_mio_trait_shared_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		production_bonus = {
 			production_capacity_factor = 0.05
 		}
@@ -682,6 +591,14 @@ TPMP_generic_escort_ship_organization = {
 
 	allowed = {
 		always = no # Archetype only: countries get their own copy, see <TAG>_organization.txt
+	}
+
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
 	}
 
 	equipment_type = { submarine screen_ship capital_ship carrier }
@@ -703,15 +620,12 @@ TPMP_generic_escort_ship_organization = {
 
 		position = { x=4 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_ship_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -732,10 +646,6 @@ TPMP_generic_escort_ship_organization = {
 		any_parent = { generic_mio_trait_escort_ship_1a }
 		mutually_exclusive = { generic_mio_trait_escort_ship_2b }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			build_cost_ic = -0.05
 			naval_range = -0.05
@@ -750,10 +660,6 @@ TPMP_generic_escort_ship_organization = {
 		any_parent = { generic_mio_trait_escort_ship_1a }
 		mutually_exclusive = { generic_mio_trait_escort_ship_2a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			sub_detection = 0.2
 			naval_range = 0.1
@@ -766,10 +672,6 @@ TPMP_generic_escort_ship_organization = {
 
 		position = { x=3 y=2 }
 		any_parent = { generic_mio_trait_escort_ship_2a generic_mio_trait_escort_ship_2b }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			build_cost_ic = -0.05
@@ -784,10 +686,6 @@ TPMP_generic_escort_ship_organization = {
 		position = { x=4 y=2 }
 		any_parent = { generic_mio_trait_escort_ship_2a generic_mio_trait_escort_ship_2b }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			max_strength = 0.25
 		}
@@ -799,10 +697,6 @@ TPMP_generic_escort_ship_organization = {
 
 		position = { x=5 y=2 }
 		any_parent = { generic_mio_trait_escort_ship_2a generic_mio_trait_escort_ship_2b }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			sub_attack = 0.2
@@ -817,10 +711,6 @@ TPMP_generic_escort_ship_organization = {
 		position = { x=4 y=3 }
 		any_parent = { generic_mio_trait_escort_ship_3a generic_mio_trait_escort_ship_3c }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			lg_attack = 0.1
 		}
@@ -832,10 +722,6 @@ TPMP_generic_escort_ship_organization = {
 
 		position = { x=3 y=4 }
 		any_parent = { generic_mio_trait_escort_ship_4a }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			naval_light_gun_hit_chance_factor = 0.1
@@ -849,10 +735,6 @@ TPMP_generic_escort_ship_organization = {
 		position = { x=4 y=4 }
 		any_parent = { generic_mio_trait_escort_ship_4a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		equipment_bonus = {
 			lg_attack = 0.1
 		}
@@ -864,10 +746,6 @@ TPMP_generic_escort_ship_organization = {
 
 		position = { x=5 y=4 }
 		any_parent = { generic_mio_trait_escort_ship_4a }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		equipment_bonus = {
 			hg_attack = 0.1
@@ -881,15 +759,12 @@ TPMP_generic_escort_ship_organization = {
 
 		position = { x=8 y=0 }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		on_complete = {
 			custom_effect_tooltip = TPMP_MIO_selected_tt
 			hidden_effect = {
 				FROM = {
 					every_military_industrial_organization = {
+						include_invisible = yes
 						limit = { TPMP_MIO_is_ship_category = yes }
 						set_mio_flag = TPMP_MIO_selected_flag
 					}
@@ -912,10 +787,6 @@ TPMP_generic_escort_ship_organization = {
 		position = { x=9 y=1 }
 		any_parent = { generic_mio_trait_shared_1a }
 
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
-
 		organization_modifier = {
 			military_industrial_organization_research_bonus = 0.1
 			military_industrial_organization_task_capacity = 1
@@ -928,10 +799,6 @@ TPMP_generic_escort_ship_organization = {
 
 		position = { x=8 y=2 }
 		any_parent = { generic_mio_trait_shared_1a }
-
-		available = {
-			hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
-		}
 
 		production_bonus = {
 			production_capacity_factor = 0.05

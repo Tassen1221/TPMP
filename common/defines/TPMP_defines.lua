@@ -250,7 +250,7 @@ NDefines.NCharacter.SPECIALIST_ADVISOR_MIN_RANK = 3
 NDefines.NCharacter.EXPERT_ADVISOR_MIN_RANK = 5
 NDefines.NCharacter.GENIUS_ADVISOR_MIN_RANK = 7
 
-NDefines.NProduction.MAX_MIL_FACTORIES_PER_LINE = 50
+NDefines.NProduction.MAX_MIL_FACTORIES_PER_LINE = 150
 
 NDefines.NProduction.RESOURCE_TO_ENERGY_COEFFICIENT = 1.0	-- How much energy per coal produces
 
