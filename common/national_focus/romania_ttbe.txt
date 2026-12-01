@@ -8140,20 +8140,11 @@ focus_tree = {
 		id = ROM_pressure_czechoslovakia
 
 		icon = {
-			GFX_focus_generic_attack_slovakia = {
-				country_exists = SLO
-				# NOT = {
-				# 	CZE = {
-				# 		has_subject = SLO
-				# 	}
-				# }
-			}
 			GFX_focus_generic_attack_czechoslovakia = yes
 		}
 
 		dynamic = yes
 		
-		will_lead_to_war_with = SLO
 		will_lead_to_war_with = CZE
 
 		cost = 10
@@ -8184,24 +8175,6 @@ focus_tree = {
 				CZE = {
 					exists = yes
 					is_subject = no
-					NOT = {
-						is_in_faction_with = ROOT
-						has_war_with = ROOT
-					}
-					owns_state = 70
-				}
-				SLO = {
-					exists = yes
-					if = {
-						limit = {
-							is_subject = yes
-						}
-						overlord = {
-							NOT = {
-								has_war_with = ROOT
-							}
-						}
-					}
 					NOT = {
 						is_in_faction_with = ROOT
 						has_war_with = ROOT
@@ -8241,104 +8214,8 @@ focus_tree = {
 					}
 				}
 			}
-			if = {
-				limit = {
-					RUT = {
-						exists = yes
-						owns_state = 73
-						controls_state = 73
-						NOT = {
-							has_war_with = ROOT
-							AND = {
-								is_subject = yes
-								overlord = {
-									has_war_with = ROOT
-								}
-							}
-						}
-					}
-				}
-				RUT = {
-					if = {
-						limit = {
-							is_subject = yes
-							overlord = {
-								NOT = {
-									check_variable = {
-										CZE_received_event_already = 1
-									}
-								}
-							}
-						}
-						overlord = {
-							country_event = BA_romania.31
-							set_temp_variable = {
-								CZE_received_event_already = 1
-							}
-						}
-					}
-					else_if = {
-						limit = {
-							is_subject = no
-						}
-						country_event = BA_romania.31
-						set_temp_variable = {
-							CZE_received_event_already = 1
-						}
-					}
-				}
-			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = if_they_accept_tt
-			effect_tooltip = {
-				puppet = SLO
-				if = {
-					limit = {
-						RUT = {
-							exists = yes
-							check_variable = {
-								CZE_received_event_already = 1
-							}
-						}
-					}
-					annex_country = {
-						target = RUT
-						transfer_troops = no
-					}
-				}
-				if = {
-					limit = {
-						is_ally_with = POL
-						72 = {
-							owner = {
-								check_variable = {
-									CZE_received_event_already = 1
-								}
-							}
-						}
-					}
-					POL = {
-						transfer_state = 72
-					}
-				}
-				if = {
-					limit = {
-						is_ally_with = HUN
-						664 = {
-							owner = {
-								check_variable = {
-									CZE_received_event_already = 1
-								}
-							}
-						}
-					}
-					HUN = {
-						transfer_state = 664
-					}
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				custom_effect_tooltip = ROM_pressure_czechoslovakia_tt
-			}
 		}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 	}
@@ -9956,7 +9833,6 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 50
 			custom_effect_tooltip = generic_skip_one_line_tt
-			unlock_decision_tooltip = ROM_creation_of_an_anti_russian_cossak_state
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ROM_DON_cores_tip_tt
 		}
@@ -10078,10 +9954,6 @@ focus_tree = {
 		}
 
 		bypass_effect = {
-			add_relation_modifier = {
-				target = GEO
-				modifier = ROM_protector_of_the_orthodox
-			}
 		}
 
 		completion_reward = {
@@ -10129,10 +10001,6 @@ focus_tree = {
 					add_claim_by = ROOT
 				}
 			}
-			add_relation_modifier = {
-				target = GEO
-				modifier = ROM_protector_of_the_orthodox
-			}
 		}
 		search_filters = { }
 	}
@@ -10164,22 +10032,14 @@ focus_tree = {
 			custom_effect_tooltip = ROM_unite_the_caucasus_decision_tt
 			effect_tooltip = {
 				229 = {
-					set_state_controller_to = GEO
 				}
 				230 = {
-					set_state_controller_to = GEO
 				}
 				231 = {
-					set_state_controller_to = GEO
 				}
 				826 = {
-					set_state_controller_to = GEO
 				}
 				custom_effect_tooltip = generic_skip_one_line_tt
-				set_autonomy = {
-					target = GEO
-					autonomy_state = autonomy_integrated_puppet
-				}
 				custom_effect_tooltip = generic_skip_one_line_tt
 				if = {
 					limit = {
@@ -10191,35 +10051,20 @@ focus_tree = {
 								has_government = fascism
 							}
 						}
-						GEO = {
-							set_cosmetic_tag = transcaucasia_unified_fascism
-							give_resource_rights = { receiver = ROM state = 229 }
-						}
 					}
 					else = {
-						GEO = {
-							set_cosmetic_tag = transcaucasia_unified
-							give_resource_rights = { receiver = ROM state = 229 }
-						}
 					}
 				}
 				else = {
 					229 = {
-						add_core_of = GEO
 					}
 					230 = {
-						add_core_of = GEO
 					}
 					231 = {
-						add_core_of = GEO
 					}
 					826 = {
-						add_core_of = GEO
 					}	
 					custom_effect_tooltip = generic_skip_one_line_tt
-					GEO = {
-						give_resource_rights = { receiver = ROM state = 229 }
-					}
 				}
 			}
 		}

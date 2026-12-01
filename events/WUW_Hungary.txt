@@ -555,10 +555,6 @@ country_event = {
 		ai_chance = {
 			factor = 60
 			modifier = {
-				factor = 0.3
-				original_tag = SLO
-			}
-			modifier = {
 				strength_ratio = { tag = HUN ratio < 1 }
 				factor = 2
 			}
@@ -580,10 +576,6 @@ country_event = {
 		name = WW_hungary.11.b
 		ai_chance = {
 			factor = 40
-			modifier = {
-				factor = 1.5
-				original_tag = SLO
-			}
 			modifier = {
 				strength_ratio = { tag = HUN ratio > 1 }
 				factor = 2
@@ -1470,9 +1462,6 @@ country_event = {
 					original_tag = ROM
 					original_tag = YUG
 					original_tag = CZE
-					original_tag = SLO
-					original_tag = TRA
-					original_tag = SER
 				}
 			}
 			create_wargoal = {
@@ -3260,51 +3249,11 @@ country_event = {
 					state = 104
 					state = 804
 				}
-				NOT = {
-					is_core_of = CRO
-				}
 			}
-			add_core_of = CRO
 		}
 
-		every_state = {
-			limit = {
-				controller = {
-					OR = {
-						tag = ROOT
-						is_subject_of = ROOT
-					}
-				}
-				NOT = {
-					is_core_of = ROOT
-				}
-				is_core_of = CRO
-				NOT = {
-					is_owned_and_controlled_by = CRO
-				}
-			}
-			transfer_state_to = CRO
-		} 
 
-		CRO = {
-			drop_cosmetic_tag = yes
-			set_cosmetic_tag = CRO_croatia_slavonia_kingdom
-			country_event = {
-				id = WW_hungary.65
-				hours = 0
-			}	
-		}
 
-		IF = {
-			limit = {
-				CRO = {
-					NOT = {
-						is_subject_of = ROOT
-					}
-				}
-			}
-			puppet = CRO 
-		}
 
 		hidden_effect = {
 			set_country_flag = HUN_created_croatian_habsburg_monarchy 
@@ -3336,7 +3285,6 @@ country_event = {
 			target = FROM
 		}
 
-		unlock_decision_tooltip = HUN_place_a_habsburg_on_the_croatian_throne 
 
 	}
 }
@@ -3432,40 +3380,8 @@ country_event = {
 			factor = 100
 		}
 
-		LBV = {
-			every_core_state = {
-				limit = {
-					controller = {
-						OR = {
-							tag = ROOT
-							is_subject_of = ROOT
-						}
-					}
-					NOT = {
-						is_core_of = ROOT
-					}
-					NOT = {
-						is_owned_and_controlled_by = LBV
-					}
-				}
-				transfer_state_to = LBV
-			}
-		}
 
-		LBV = {
-			drop_cosmetic_tag = yes	
-		}
 
-		IF = {
-			limit = {
-				LBV = {
-					NOT = {
-						is_subject_of = ROOT
-					}
-				}
-			}
-			puppet = LBV 
-		}
 
 		hidden_effect = {
 			set_country_flag = HUN_created_lombardo_venetian_habsburg_monarchy 
@@ -3497,7 +3413,6 @@ country_event = {
 			target = FROM
 		}
 
-		unlock_decision_tooltip = HUN_place_a_habsburg_on_the_lombardo_venetian_throne 
 
 	}
 }
@@ -3518,10 +3433,6 @@ country_event = {
 		name = WW_hungary.72.a
 		ai_chance = {
 			factor = 60
-			modifier = {
-				factor = 0.3
-				original_tag = SIL
-			}
 			modifier = {
 				factor = 0.2
 				original_tag = GER
@@ -3548,10 +3459,6 @@ country_event = {
 		name = WW_hungary.72.b
 		ai_chance = {
 			factor = 40
-			modifier = {
-				factor = 1.5
-				original_tag = SIL
-			}
 			modifier = {
 				strength_ratio = { tag = HUN ratio > 1 }
 				factor = 2
@@ -3597,21 +3504,7 @@ country_event = {
 					is_subject_of = ROOT
 				}
 			}
-			every_state = {
-				limit = {
-					is_core_of = SIL
-					is_owned_and_controlled_by = FROM
-				}
-				transfer_state_to = CZE
-			}
 			ELSE = {
-				every_state = {
-					limit = {
-						is_core_of = SIL
-						is_owned_and_controlled_by = FROM
-					}
-					transfer_state_to = ROOT
-				}
 			}
 		}
 
@@ -3677,14 +3570,6 @@ country_event = {
 		ai_chance = {
 			factor = 60
 			modifier = {
-				factor = 0.3
-				original_tag = PAL
-			}
-			modifier = {
-				factor = 0.2
-				original_tag = ISR
-			}
-			modifier = {
 				strength_ratio = { tag = HUN ratio < 1 }
 				factor = 2
 			}
@@ -3706,14 +3591,6 @@ country_event = {
 		name = WW_hungary.75.b
 		ai_chance = {
 			factor = 40
-			modifier = {
-				factor = 1.5
-				original_tag = PAL
-			}
-			modifier = {
-				factor = 1.5
-				original_tag = ISR
-			}
 			modifier = {
 				strength_ratio = { tag = HUN ratio > 1 }
 				factor = 2
@@ -5082,10 +4959,6 @@ country_event = {
 		ai_chance = {
 			factor = 60
 			modifier = {
-				factor = 0.3
-				original_tag = SLO
-			}
-			modifier = {
 				strength_ratio = { tag = HUN ratio < 1 }
 				factor = 2
 			}
@@ -5284,43 +5157,15 @@ country_event = {
 				province = 9672
 				value = 8
 			}	
-			transfer_state_to = TRA
 		}
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
-		puppet = TRA
 
 		custom_effect_tooltip = generic_skip_one_line_tt	
 
-		TRA = {
-			set_cosmetic_tag = TRA_szekely_land
-		}
 
 		hidden_effect = {
-			IF = {
-				limit = {
-					TRA = {
-						capital_scope = {
-							NOT = {
-								is_in_array = {
-									array = AUS.expansion_targets
-									value = THIS
-								}
-							}
-						}
-					}
-				}
-
-				TRA = {
-					capital_scope = {
-						add_to_array = {
-							array = AUS.expansion_targets
-							value = TRA
-						}
-					}
-				}
-			}
 		}
 
 	}
@@ -5528,10 +5373,6 @@ country_event = {
 		ai_chance = {
 			factor = 60
 			modifier = {
-				factor = 0.5
-				original_tag = CRO
-			}
-			modifier = {
 				strength_ratio = { tag = HUN ratio < 1 }
 				factor = 2
 			}
@@ -5557,10 +5398,6 @@ country_event = {
 		name = WW_hungary.104.b
 		ai_chance = {
 			factor = 40
-			modifier = {
-				factor = 1.5
-				original_tag = CRO
-			}
 			modifier = {
 				strength_ratio = { tag = HUN ratio > 1 }
 				factor = 2
@@ -5619,14 +5456,6 @@ country_event = {
 
 		IF = {
 			limit = {
-				OR = {
-					FROM = {
-						original_tag = CRO
-					}
-					CRO = {
-						exists = no
-					}
-				}
 			}
 
 			every_possible_country = {

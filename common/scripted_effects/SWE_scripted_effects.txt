@@ -751,7 +751,6 @@ SWE_calc_refugee_from_war = {
 				is_major = yes
 				NOT = {
 					original_tag = NOR
-					original_tag = ICE
 					original_tag = DEN
 					original_tag = FIN
 				}
@@ -764,7 +763,6 @@ SWE_calc_refugee_from_war = {
 				is_major = no
 				NOT = {
 					original_tag = NOR
-					original_tag = ICE
 					original_tag = DEN
 					original_tag = FIN
 				}
@@ -776,7 +774,6 @@ SWE_calc_refugee_from_war = {
 			limit = {
 				OR = {
 					original_tag = NOR
-					original_tag = ICE
 					original_tag = DEN
 					original_tag = FIN
 				}
@@ -1146,58 +1143,6 @@ SWE_is_denmark_mostly_occupied = {
 }
 
 SWE_is_ice_mostly_occupied = {
-	if = {
-		limit = {
-			ICE = { NOT = { has_country_flag = SWE_already_capped_once }}
-		}
-		set_temp_variable = { occupation_counter = 0 }
-		if = {
-			limit = {
-				100 = {    #Iceland
-					controller = {
-								
-						OR = {
-							AND = {
-								is_subject_of = DEN 
-								DEN = {
-									OR = {
-										has_government = communism
-										has_government = fascism
-										AND = {
-											DEN = {
-												is_subject = yes
-												OVERLORD = {
-													OR = {
-														has_government = fascism
-														has_government = communism
-													}
-												}
-											}
-										}
-									}
-								}
-							}
-
-							has_government = fascism
-							has_government = communism
-						}
-					}
-				}
-			}
-
-			add_to_temp_variable = { occupation_counter = 1 }
-		}		
-
-		if = {
-			limit = {
-				check_variable = {
-					occupation_counter > 0
-				}
-			}
-
-			ICE = { SWE_increase_the_cross_we_bear = yes }
-		}
-	}
 }
 #Change name of States and VPs when appropriate. Expected to be used inside on_state_control_changed. FROM.FROM is state / ROOT is new controller / FROM is former controller
 #SWE_change_name_of_state_or_vp = {

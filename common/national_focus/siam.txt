@@ -3474,21 +3474,7 @@
 			factor = 50
 			modifier = {
 				OR = {
-					PRC = { is_ai = no }
 					CHI = { is_ai = no }
-					GXC = { is_ai = no }
-					GDC = { is_ai = no  }
-					YUN = { is_ai = no  }
-					SIC = { is_ai = no  }
-					XIC = { is_ai = no  }
-					SND = { is_ai = no  }
-					HBC = { is_ai = no  }
-					SHX = { is_ai = no  }
-					NXM = { is_ai = no  }
-					GSM = { is_ai = no  }
-					XSM = { is_ai = no  }
-					KHM = { is_ai = no  }
-					SIK = { is_ai = no  }
 				}
 
 				factor = 2.5
@@ -3496,7 +3482,6 @@
 		}
 		bypass = {
 			OR = {
-				is_in_faction_with = PRC
 				is_in_faction_with = CHI
 			}
 		}
@@ -3550,11 +3535,6 @@
 				event_target:WTT_communist_china = {
 					country_event = SEA_PRC_faction_events.60
 				}
-				add_ai_strategy = {
-					type = alliance
-					id = PRC
-					value = 200
-				}
 			}
 		}
 	}
@@ -3599,34 +3579,6 @@
 				add_unit_leader_trait = adaptable
 			}
 
-			if = {
-				limit = {
-					PRC = {
-						exists = yes
-						NOT = { has_war_with = ROOT }
-					}
-				}
-
-				PRC = {
-					random_core_state = {
-						limit = {
-							is_fully_controlled_by = PRC
-							free_building_slots = {
-								building = arms_factory
-								size > 0
-								include_locked = yes
-							}
-						}
-
-						add_extra_state_shared_building_slots = 1
-						add_building_construction = {
-							type = arms_factory
-							level = 1
-							instant_build = yes
-						}
-					}
-				}
-			}
 
 			if = {
 				limit = {
@@ -4948,8 +4900,6 @@
 		}
 
 		will_lead_to_war_with = ENG
-		will_lead_to_war_with = BRM
-		will_lead_to_war_with = MAL
 		#allow_branch = {
 		#}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
@@ -6440,23 +6390,9 @@
 				#Change #SIA_chemical_imports_opinion_threshold for tooltip if changing this. Seems like value does take variables directly
 
 				if = { 
-					limit = { 
-						country_exists = MAL
-						MAL = { has_opinion = { target = ROOT value > 75 } } 
-						NOT = { 
-							has_war_with = MAL 
-							is_embargoed_by = MAL
-						}
-					}
-					add_offsite_building = { type = industrial_complex level = 1 }
+					limit = { always = no }
 				}
 				else = {
-					if = {
-						limit = { MAL = { exists = yes } }
-						MAL = {
-							custom_effect_tooltip = SIA_chemical_imports_tt
-						}
-					}
 				}
 
 				if = { 
@@ -6482,24 +6418,9 @@
 
 
 				if = { 
-					limit = { 
-						country_exists = INS
-						INS = { has_opinion = { target = ROOT value > 75 } } 
-						
-						NOT = { 
-							has_war_with = INS 
-							is_embargoed_by = INS
-						}
-					}
-					add_offsite_building = { type = industrial_complex level = 1 }
+					limit = { always = no }
 				}
 				else = {
-					if = {
-						limit = { INS = { exists = yes } }
-						INS = {
-							custom_effect_tooltip = SIA_chemical_imports_tt
-						}
-					}
 
 				}
 
@@ -9608,10 +9529,6 @@
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-			create_wargoal = {
-				type = puppet_wargoal_focus
-				target = MAL
-			}
 			add_tech_bonus = {
 				bonus = 0.25
 				uses = 2

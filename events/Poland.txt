@@ -1605,9 +1605,7 @@ country_event = {
 		has_government = fascism
 		has_completed_focus = GER_remilitarize_the_rhineland
 		is_subject = no
-		DNZ = {
-			has_war_with = POL
-		}
+		always = no
 	}
 
 	mean_time_to_happen = {
@@ -1622,34 +1620,6 @@ country_event = {
 			factor = 50 #TODO
 		}
 		hidden_effect = {
-			DNZ = {
-				country_event = poland.2101
-			}
-		}
-		effect_tooltip = {
-			if = {
-				limit = {
-					has_dlc = "Death or Dishonor"
-				}
-				set_autonomy = {
-					target = DNZ
-					autonomy_state = autonomy_reichskommissariat
-					end_wars = no
-				}
-			}
-			else = {
-				set_autonomy = {
-					target = DNZ
-					autonomy_state = autonomy_integrated_puppet
-					end_wars = no
-				}
-			}
-			add_to_faction = DNZ
-			add_to_war = { 
-				targeted_alliance = DNZ
-				enemy = POL
-				hostility_reason = asked_to_join
-			}
 		}
 	}
 
@@ -1661,9 +1631,6 @@ country_event = {
 		hidden_effect = {
 			news_event = {
 				id = NSB_news.2
-			}
-			DNZ = {
-				set_country_flag = rejected_germany_flag
 			}
 		}
 	}
@@ -1694,24 +1661,8 @@ country_event = { #fallback event just in case Danzig is somehow a player
 				limit = {
 					has_dlc = "Death or Dishonor"
 				}
-				set_autonomy = {
-					target = DNZ
-					autonomy_state = autonomy_reichskommissariat
-					end_wars = no
-				}
 			}
 			else = {
-				set_autonomy = {
-					target = DNZ
-					autonomy_state = autonomy_integrated_puppet
-					end_wars = no
-				}
-			}
-			add_to_faction = DNZ
-			add_to_war = { 
-				targeted_alliance = DNZ
-				enemy = POL
-				hostility_reason = asked_to_join
 			}
 		}
 	}
@@ -1738,7 +1689,7 @@ country_event = { #Germany annexes Danzig
 	
 	trigger = {
 		tag = GER
-		DNZ = { is_subject_of = GER }
+		always = no
 	}
 
 	mean_time_to_happen = {
@@ -1751,21 +1702,6 @@ country_event = { #Germany annexes Danzig
 		name = poland.2102.a
 		ai_chance = {
 			factor = 50
-			modifier = {
-				factor = 0
-				DNZ = { is_ai = no }
-			}
-		}
-		annex_country = {
-			target = DNZ
-			transfer_troops = yes
-		}
-		every_owned_state = {
-			limit = {
-				is_core_of = DNZ
-			}
-			add_core_of = GER
-			remove_core_of = DNZ
 		}
 	}
 
@@ -1773,16 +1709,11 @@ country_event = { #Germany annexes Danzig
 		name = poland.2102.b
 		ai_chance = {
 			factor = 100
-			modifier = {
-				factor = 0
-				DNZ = { is_ai = yes }
-			}
 		}
 		trigger = {
-			DNZ = { is_ai = no }
+			always = no
 		}
 		807 = {
-			add_core_of = DNZ
 		}
 	}
 }
@@ -1795,13 +1726,8 @@ country_event = { #Event for independent Danzig winning the war
 	
 	trigger = {
 		tag = POL
-		DNZ = {
-			is_subject = no
-			has_war_with = POL
-			controls_state = 807
-		}
+		always = no
 		OR = {
-			DNZ = { has_country_flag = rejected_germany_flag }
 			GER = { has_completed_focus = GER_oppose_hitler }
 			GER = { has_completed_focus = GER_oppose_hitler_ww}
 		}
@@ -1818,8 +1744,6 @@ country_event = { #Event for independent Danzig winning the war
 		ai_chance = {
 			factor = 50 #TODO
 		}
-		DNZ = { transfer_state = 807 }
-		white_peace = DNZ
 		GER = { country_event = { id = poland.2102 days = 7 } }
 	}
 

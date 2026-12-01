@@ -146,7 +146,7 @@ JAP_create_patrick_heenan_operative = {
 		traits = { operative_tough }
 		bypass_recruitment = no
 		available_to_spy_master = yes
-		nationalities = { ENG NZL MAL RAJ }
+		nationalities = { ENG RAJ }
 	}
 }
 
@@ -170,7 +170,7 @@ JAP_create_ignatius_lincoln_operative = {
 		traits = { operative_seducer operative_well_groomed operative_natural_orator }
 		bypass_recruitment = no
 		available_to_spy_master = yes
-		nationalities = { HUN AUS TIB CHI ISR }
+		nationalities = { HUN AUS CHI }
 	}
 }
 
@@ -843,72 +843,8 @@ JAP_trigger_democratic_civil_war = {
 				add_ideas = MAN_militarism 
 			}
 		}
-		IF = {
-			limit = {
-				MEN = { is_subject_of = ROOT }
-			}
-			MAN = { puppet = MEN }
-		}
 	}
 	
-	IF = {
-		limit = {
-			KOR = { is_subject_of = ROOT }
-		}
-		set_autonomy = { target = KOR autonomy_state = autonomy_free }
-		KOR = {
-			country_event = {
-				id = SEA_japan_popup_events.27
-				hours = 4
-			}	
-			drop_cosmetic_tag = yes
-			retire_character = KOR_jiro_minami
-			add_popularity = {
-				ideology = communism
-				popularity = 0.15
-			}	
-			add_popularity = {
-				ideology = democratic
-				popularity = 0.15
-			}	
-		}
-	}
-	IF = {
-		limit = {
-			any_controlled_state = {
-				is_core_of = KOR
-			}
-		}
-		release = KOR # Korea
-	}
-	IF = {
-		limit = {
-			PLU = { is_subject_of = ROOT }
-		}
-		set_autonomy = { target = PLU autonomy_state = autonomy_free }
-	}
-	IF = {
-		limit = {
-			any_controlled_state = {
-				is_core_of = PLU
-			}
-		}
-		release = PLU # Palau
-	}
-	IF = {
-		limit = {
-			FOR = { is_subject_of = ROOT }
-		}
-		set_autonomy = { target = FOR autonomy_state = autonomy_free }
-	}
-	IF = {
-		limit = {
-			any_controlled_state = {
-				is_core_of = FOR
-			}
-		}
-		release = FOR # Formosa/Taiwan
-	}
 
 	custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -1065,36 +1001,6 @@ JAP_trigger_democratic_civil_war = {
 	
 	hidden_effect = {
 		MAN = {
-			every_owned_state = {
-				teleport_armies = {
-					limit = {
-						original_tag = JAP
-					}
-					to_state_array = JAP.owned_controlled_states
-				}
-			}
-		}
-		KOR = {
-			every_owned_state = {
-				teleport_armies = {
-					limit = {
-						original_tag = JAP
-					}
-					to_state_array = JAP.owned_controlled_states
-				}
-			}
-		}
-		FOR = {
-			every_owned_state = {
-				teleport_armies = {
-					limit = {
-						original_tag = JAP
-					}
-					to_state_array = JAP.owned_controlled_states
-				}
-			}
-		}
-		PLU = {
 			every_owned_state = {
 				teleport_armies = {
 					limit = {
@@ -1624,68 +1530,8 @@ JAP_trigger_communist_civil_war = {
 				add_ideas = MAN_militarism 
 			}
 		}
-		IF = {
-			limit = {
-				MEN = { is_subject_of = ROOT }
-			}
-			MAN = { puppet = MEN }
-		}
 	}
 	
-	IF = {
-		limit = {
-			KOR = { is_subject_of = ROOT }
-		}
-		set_autonomy = { target = KOR autonomy_state = autonomy_free }
-		KOR = {
-			country_event = {
-				id = SEA_japan_popup_events.27
-				hours = 4
-			}	
-			drop_cosmetic_tag = yes
-			retire_character = KOR_jiro_minami
-			add_popularity = {
-				ideology = communism
-				popularity = 0.3
-			}	
-		}
-	}
-	IF = {
-		limit = {
-			any_controlled_state = {
-				is_core_of = KOR
-			}
-		}
-		release = KOR # Korea
-	}
-	IF = {
-		limit = {
-			PLU = { is_subject_of = ROOT }
-		}
-		set_autonomy = { target = PLU autonomy_state = autonomy_free }
-	}
-	IF = {
-		limit = {
-			any_controlled_state = {
-				is_core_of = PLU
-			}
-		}
-		release = PLU # Palau
-	}
-	IF = {
-		limit = {
-			FOR = { is_subject_of = ROOT }
-		}
-		set_autonomy = { target = FOR autonomy_state = autonomy_free }
-	}
-	IF = {
-		limit = {
-			any_controlled_state = {
-				is_core_of = FOR
-			}
-		}
-		release = FOR # Formosa/Taiwan
-	}
 
 	custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -1842,36 +1688,6 @@ JAP_trigger_communist_civil_war = {
 
 	hidden_effect = {
 		MAN = {
-			every_owned_state = {
-				teleport_armies = {
-					limit = {
-						original_tag = JAP
-					}
-					to_state_array = JAP.owned_controlled_states
-				}
-			}
-		}
-		KOR = {
-			every_owned_state = {
-				teleport_armies = {
-					limit = {
-						original_tag = JAP
-					}
-					to_state_array = JAP.owned_controlled_states
-				}
-			}
-		}
-		FOR = {
-			every_owned_state = {
-				teleport_armies = {
-					limit = {
-						original_tag = JAP
-					}
-					to_state_array = JAP.owned_controlled_states
-				}
-			}
-		}
-		PLU = {
 			every_owned_state = {
 				teleport_armies = {
 					limit = {

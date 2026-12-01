@@ -588,10 +588,6 @@ KOR_resistance_against_colonial_rule_dm = { #STATE MODIFIER
 
 	remove_trigger = {
 		NOT = { 
-			OWNER = { 
-				original_tag = KOR 
-				is_subject_of = JAP
-			} 
 			OWNER = { original_tag = JAP } 
 		}
 	}
@@ -1317,7 +1313,6 @@ PRC_guerilla_cells_active_1 = {
 		OR = {
 			controller = {
 				NOT = { 
-					has_war_with = PRC 
 					has_war_with = CHI 
 				}
 			}
@@ -1345,7 +1340,6 @@ PRC_guerilla_cells_active_2 = {
 		OR = {
 			controller = {
 				NOT = { 
-					has_war_with = PRC 
 					has_war_with = CHI 
 				}
 			}
@@ -1371,20 +1365,6 @@ PRC_anti_japanese_base = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-			controller = {
-				NOT = { has_war_with = PRC }
-			}
-			AND = {
-				NOT = {
-					is_core_of = controller
-				}
-				compliance > 60
-			}
-			PRC = {
-				exists = no
-			}
-		}
 	}
 	repair_speed_rail_way_factor = -0.10
 	repair_speed_infrastructure_factor = -0.1
@@ -1399,18 +1379,6 @@ PRC_infiltrated_state_1 = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}
-				
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	out_of_supply_factor = -0.1
@@ -1423,18 +1391,6 @@ PRC_infiltrated_state_2 = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}
-				
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	custom_modifier_tooltip = PRC_infiltrated_state_2_tt
@@ -1450,18 +1406,6 @@ PRC_infiltrated_state_3 = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}
-				
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	breakthrough_factor = 0.05
@@ -1501,16 +1445,6 @@ PRC_probed_border_defenses = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}	
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	breakthrough_factor = 0.05
@@ -1523,16 +1457,6 @@ PRC_probed_border_defenses_victim = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}	
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	army_defence_factor = -0.15
@@ -1545,16 +1469,6 @@ PRC_probed_border_defenses_victim_massive = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}	
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	army_defence_factor = -0.25
@@ -1566,16 +1480,6 @@ PRC_infiltrated_border_defenses = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}	
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	breakthrough_factor = 0.1
@@ -1587,16 +1491,6 @@ PRC_sabotaged_border_defenses = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}	
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	breakthrough_factor = 0.1
@@ -1913,7 +1807,6 @@ PHI_strong_guerrilla_presence = { #STATE MODIFIER
 
 	remove_trigger = {
 		controller = {
-			NOT = { has_war_with = PHI }
 		}
 	}
 }
@@ -1958,7 +1851,6 @@ PRC_the_yulin_garrison = {
 	local_supplies = -0.2
 	local_resources_factor = -0.2
 	remove_trigger = {
-		NOT = { controller = { original_tag = PRC } }
 	}
 }
 

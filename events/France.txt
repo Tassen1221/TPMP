@@ -265,18 +265,6 @@ country_event = {
 	immediate = {
 		set_global_flag = achievement_france_surrender
 		hidden_effect = {
-			every_subject_country = {
-				limit = {
-					OR = {
-						original_tag = SYR
-						original_tag = LEB
-					}
-				}
-				country_event = {
-					id = GOE_generic_events.1
-					days = 7
-				}
-			}
 		}
 	}
 	
@@ -1228,20 +1216,6 @@ country_event = {
 							state = 1069
 						}
 						# Keep French Indochina out of Vichy while Siam's limited war over it is ongoing
-						NOT = {
-							AND = {
-								OR = {
-									is_core_of = VIN
-									is_core_of = CAM
-									is_core_of = LAO
-								}
-								SIA = {
-									has_active_mission = SIA_limited_war_indochina
-									has_variable = limited_war_target
-									var:limited_war_target = { original_tag = FRA }
-								}
-							}
-						}
 						NOT = {
 							AND = {
 								OR = {

@@ -386,21 +386,6 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			if = {
-				limit = {
-					INS = {
-						is_subject_of = HOL
-						has_full_control_of_state = 335
-						has_full_control_of_state = 672
-					}
-				}
-				INS = {
-					add_autonomy_ratio = {
-						value = -0.025
-						localization = HOL_the_crown_jewel_colony
-					}
-				}
-			}
 		}
 	}
 
@@ -447,20 +432,6 @@ focus_tree = {
 						type = industrial_complex
 						level = 2
 						instant_build = yes
-					}
-				}
-			}
-			if = {
-				limit = {
-					INS = {
-						is_subject_of = HOL
-						has_full_control_of_state = 335
-					}
-				}
-				INS = {
-					add_autonomy_ratio = {
-						value = -0.05
-						localization = HOL_java
 					}
 				}
 			}
@@ -518,20 +489,6 @@ focus_tree = {
 					type = anti_air_building
 					level = 2
 					instant_build = yes
-				}
-			}
-			if = {
-				limit = {
-					INS = {
-						is_subject_of = HOL
-						has_full_control_of_state = 335
-					}
-				}
-				INS = {
-					add_autonomy_ratio = {
-						value = -0.025
-						localization = HOL_reinforce_java
-					}
 				}
 			}
 		}
@@ -641,20 +598,6 @@ focus_tree = {
 					}
 				}
 			}
-			if = {
-				limit = {
-					INS = {
-						is_subject_of = HOL
-						has_full_control_of_state = 672
-					}
-				}
-				INS = {
-					add_autonomy_ratio = {
-						value = -0.05
-						localization = HOL_sumatra
-					}
-				}
-			}
 		}
 	}
 
@@ -733,23 +676,6 @@ focus_tree = {
 					}
 				}
 			}
-			if = {
-				limit = {
-					INS = {
-						is_subject_of = HOL
-						has_full_control_of_state = 667
-						has_full_control_of_state = 334
-						has_full_control_of_state = 668
-						has_full_control_of_state = 673
-					}
-				}
-				INS = {
-					add_autonomy_ratio = {
-						value = -0.05
-						localization = HOL_borneo_and_the_grote_oost
-					}
-				}
-			}
 		}
 	}
 
@@ -762,12 +688,11 @@ focus_tree = {
  	focus = {
 		id = HOL_curtail_colonial_autonomy
 		available = {
-			country_exists = INS
+			always = no
 			NOT = { has_completed_focus = HOL_oranje_boven }
-			INS = { is_subject_of = HOL }
+			always = no
 		}
 		bypass = {
-			INS = { exists = no }
 			owns_state = 335
 		}
 		prerequisite = { focus = HOL_the_crown_jewel_colony }
@@ -786,15 +711,6 @@ focus_tree = {
 				idea = HOL_curtail_colonial_autonomy_overlord
 				days = 545
 			}
-			INS = {
-				add_timed_idea = {
-					idea = HOL_curtail_colonial_autonomy_subject
-					days = 545
-				}
-				hidden_effect = {
-					country_event = { id = mtg_netherlands.21 hours = 6 }
-				}
-			}
 		}
 	}
 
@@ -807,12 +723,6 @@ focus_tree = {
 			has_capitulated = yes
 			NOT = { has_completed_focus = HOL_oranje_boven }
 			OR = {
-				INS = {
-					is_subject_of = HOL
-					has_autonomy_state = autonomy_integrated_puppet
-					compare_autonomy_progress_ratio < 0.6
-					has_full_control_of_state = 1058
-				}
 				has_full_control_of_state = 1058
 			}
 		}
@@ -830,21 +740,6 @@ focus_tree = {
 			custom_effect_tooltip = HOL_continue_the_war_in_batavia_tt
 			effect_tooltip = {
 				remove_ideas = HOL_curtail_colonial_autonomy_overlord
-				INS = {
-					every_unit_leader = {
-						set_nationality = HOL
-					}
-				}
-				annex_country = {
-				    target = INS
-				    transfer_troops = yes
-				}
-				every_state = {
-					limit = {
-						is_core_of = INS
-					}
-					add_compliance = 70
-				}
 				set_capital = { state = 1058 }
 			}
 		}
@@ -907,16 +802,6 @@ focus_tree = {
 		completion_reward = {
 			
 			add_ideas = HOL_expand_the_colonial_army
-			every_state = {
-				limit = {
-					is_core_of = INS
-				}
-				add_state_modifier = {
-					modifier = {
-						local_non_core_manpower = 0.25
-					}
-				}
-			}
 		}
 	}
 
@@ -1248,9 +1133,7 @@ focus_tree = {
 			x = -4
 			y = 0
 			trigger = {
-				INS = {
-					has_completed_focus = INS_underground_revolution
-				}
+				always = no
 			}
 		}
 
@@ -1270,9 +1153,7 @@ focus_tree = {
 
 		allow_branch = {
 			has_dlc = "Thunder at Our Gates"
-			INS = {
-				is_ai = yes
-			}
+			always = no
 		}
 
 		available = {
@@ -1297,34 +1178,22 @@ focus_tree = {
 			add_political_power = -100
 			custom_effect_tooltip = HOL_taog_guarantee_colonial_loyalty_tt
 			custom_effect_tooltip = newline_tt
-			INS = {
-				add_autonomy_score = { 
-					value = 500 
-					localization = HOL_taog_guarantee_colonial_loyalty
-				}
-				add_political_power = 250
-			}
 		}
 	}
 
  	focus = {
 		id = HOL_curtail_colonial_autonomy_taog #TAOG
 		available = {
-			country_exists = INS
+			always = no
 			NOT = { has_completed_focus = HOL_oranje_boven }
-			INS = { is_subject_of = HOL }
-			INS = {
-				NOT = {
-					has_autonomy_state = autonomy_dominion
-				}
-			}
+			always = no
+			always = no
 			NOT = {
 				has_completed_focus = INSHOL_volksraad_compromises
 				has_completed_focus = INSHOL_nationalist_coallition
 			}
 		}
 		bypass = {
-			INS = { exists = no }
 			owns_state = 335
 			owns_state = 1058
 			owns_state = 1051
@@ -1340,9 +1209,7 @@ focus_tree = {
 			x = 0
 			y = -1
 			trigger = {
-				INS = {
-					has_completed_focus = INS_underground_revolution
-				}
+				always = no
 			}
 		}
 
@@ -1371,15 +1238,6 @@ focus_tree = {
 			add_timed_idea = {
 				idea = HOL_curtail_colonial_autonomy_overlord
 				days = 545
-			}
-			INS = {
-				add_timed_idea = {
-					idea = HOL_curtail_colonial_autonomy_subject
-					days = 545
-				}
-				hidden_effect = {
-					country_event = { id = mtg_netherlands.21 hours = 6 }
-				}
 			}
 		}
 	}
@@ -1453,25 +1311,6 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
-			modifier = {
-				factor = 0.6
-				INS = {
-					is_ai = no
-				}
-			}
-			modifier = {
-				factor = 1.1
-				INS = {
-					is_ai = yes
-				}
-			}
-			modifier = {
-				factor = 1.7
-				INS = {
-					is_ai = yes
-				}
-				date > 1938.1.1
-			}
 		}
 
 		available_if_capitulated = yes
@@ -1550,25 +1389,6 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1
-			modifier = {
-				factor = 0.5
-				INS = {
-					is_ai = no
-				}
-			}
-			modifier = {
-				factor = 1.1
-				INS = {
-					is_ai = yes
-				}
-			}
-			modifier = {
-				factor = 1.7
-				INS = {
-					is_ai = yes
-				}
-				date > 1938.1.1
-			}
 		}
 
 		available_if_capitulated = yes
@@ -1688,12 +1508,6 @@ focus_tree = {
 			has_capitulated = yes
 			NOT = { has_completed_focus = HOL_oranje_boven }
 			OR = {
-				INS = {
-					is_subject_of = HOL
-					has_autonomy_state = autonomy_integrated_puppet
-					compare_autonomy_progress_ratio < 0.6
-					has_full_control_of_state = 1058
-				}
 				has_full_control_of_state = 1058
 			}
 		}
@@ -1707,9 +1521,7 @@ focus_tree = {
 			x = 0
 			y = -2
 			trigger = {
-				INS = {
-					has_completed_focus = INS_underground_revolution
-				}
+				always = no
 			}
 		}
 
@@ -1723,19 +1535,6 @@ focus_tree = {
 				factor = 0
 				is_historical_focus_on = yes
 			}
-			modifier = {
-				factor = 2
-				has_war_with_major = yes
-				INS = {
-					surrender_progress < 0.2
-				}
-			}
-			modifier = {
-				factor = 0.1 #dont be mean
-				INS = {
-					is_ai = no
-				}
-			}
 		}
 
 		available_if_capitulated = yes
@@ -1746,21 +1545,6 @@ focus_tree = {
 			custom_effect_tooltip = HOL_continue_the_war_in_batavia_tt
 			effect_tooltip = {
 				remove_ideas = HOL_curtail_colonial_autonomy_overlord
-				INS = {
-					every_unit_leader = {
-						set_nationality = HOL
-					}
-				}
-				annex_country = {
-				    target = INS
-				    transfer_troops = yes
-				}
-				every_state = {
-					limit = {
-						is_core_of = INS
-					}
-					add_compliance = 70
-				}
 				set_capital = { state = 1058 }
 			}
 		}
@@ -1823,16 +1607,6 @@ focus_tree = {
 		completion_reward = {
 			
 			add_ideas = HOL_expand_the_colonial_army
-			every_state = {
-				limit = {
-					is_core_of = INS
-				}
-				add_state_modifier = {
-					modifier = {
-						local_non_core_manpower = 0.25
-					}
-				}
-			}
 		}
 	}
 
@@ -2378,19 +2152,7 @@ focus_tree = {
 				date < 1939.1.1
 			}
 
-			modifier = {
-				factor = 0.1
-				INS = {
-					has_autonomy_state = autonomy_integrated_puppet
-				}
-			}
 
-			modifier = {
-				factor = 0.3
-				INS = {
-					has_autonomy_state = autonomy_puppet
-				}
-			}
 		}
 
 		relative_position_id = HOL_expand_the_artillerieinrichtingen
@@ -2407,9 +2169,7 @@ focus_tree = {
 			x = 0
 			y = -1
 			trigger = {
-				INS = {
-					has_completed_focus = INS_underground_revolution
-				}
+				always = no
 			}
 		}
 
@@ -4665,12 +4425,6 @@ focus_tree = {
 			GER = {
 				add_opinion_modifier = { target = HOL modifier = HOL_caved_to_the_germans_ger }
 				add_opinion_modifier = { target = HOL modifier = HOL_caved_to_the_germans_ger_trade }
-				if = {
-					limit = {
-						INS = { is_subject_of = HOL }
-					}
-					add_opinion_modifier = { target = INS modifier = HOL_caved_to_the_germans_ger_trade }
-				}
 			}	
 			ENG = {
 				add_opinion_modifier = { target = HOL modifier = HOL_caved_to_the_germans_eng }
@@ -4845,12 +4599,6 @@ focus_tree = {
 			GER = {
 				add_opinion_modifier = { target = HOL modifier = HOL_caved_to_the_british_ger }
 				add_opinion_modifier = { target = HOL modifier = HOL_caved_to_the_british_ger_trade }
-				if = {
-					limit = {
-						INS = { is_subject_of = HOL }
-					}
-					add_opinion_modifier = { target = INS modifier = HOL_caved_to_the_british_ger_trade }
-				}
 			}	
 			ENG = {
 				add_opinion_modifier = { target = HOL modifier = HOL_caved_to_the_british_eng }
@@ -5914,9 +5662,7 @@ focus_tree = {
 		available = {
 			has_government = communism
 			OR = {
-				CRC = { is_subject_of = HOL }
 				695 = { is_fully_controlled_by = HOL }
-				SUR = { is_subject_of = HOL }
 				309 = { is_fully_controlled_by = HOL }
 				custom_trigger_tooltip = {
 					tooltip = HOL_decolonization_tt2
@@ -5929,20 +5675,6 @@ focus_tree = {
 						668 = { is_fully_controlled_by = HOL }
 						738 = { is_fully_controlled_by = HOL }
 						669 = { is_fully_controlled_by = HOL }
-					}
-				}
-				AND = {
-					INS = { is_subject_of = HOL }
-					custom_trigger_tooltip = {
-						tooltip = HOL_decolonization_tt1
-						672 = { is_fully_controlled_by = INS }
-						335 = { is_fully_controlled_by = INS }
-						334 = { is_fully_controlled_by = INS }
-						667 = { is_fully_controlled_by = INS }
-						673 = { is_fully_controlled_by = INS }
-						668 = { is_fully_controlled_by = INS }
-						738 = { is_fully_controlled_by = INS }
-						669 = { is_fully_controlled_by = INS }
 					}
 				}
 			}
@@ -5961,13 +5693,6 @@ focus_tree = {
 					669 = { is_owned_by = HOL }
 					695 = { is_owned_by = HOL }
 					309 = { is_owned_by = HOL }
-				}
-			}
-			NOT = {
-				OR = {
-					CRC = { is_subject_of = HOL }
-					SUR = { is_subject_of = HOL }
-					INS = { is_subject_of = HOL }
 				}
 			}
 		}
@@ -5997,53 +5722,8 @@ focus_tree = {
 					738 = { is_fully_controlled_by = HOL }
 					669 = { is_fully_controlled_by = HOL }
 				}
-				INS = {
-					every_unit_leader = {
-						set_nationality = HOL
-					}
-				}
-				release = INS
 				custom_effect_tooltip = generic_skip_one_line_tt
 				hidden_effect = {
-					INS = {
-						drop_cosmetic_tag = yes
-						retire_country_leader = yes
-					}
-				}
-			}
-			if = {
-				limit = {
-					INS = { is_subject_of = HOL }
-					672 = { is_fully_controlled_by = INS }
-					335 = { is_fully_controlled_by = INS }
-					334 = { is_fully_controlled_by = INS }
-					667 = { is_fully_controlled_by = INS }
-					673 = { is_fully_controlled_by = INS }
-					668 = { is_fully_controlled_by = INS }
-					738 = { is_fully_controlled_by = INS }
-					669 = { is_fully_controlled_by = INS }
-				}
-				hidden_effect = {
-					INS = {
-						drop_cosmetic_tag = yes
-						retire_country_leader = yes
-					}
-				}
-				set_autonomy = {
-				    target = INS
-				    autonomy_state = autonomy_free
-				}
-
-				if = {
-					limit = {
-						has_dlc = "Thunder at Our Gates"
-						INS = {
-							has_completed_focus = INS_the_jewel_in_the_crown
-						}
-					}
-					INS = {
-						complete_national_focus = INSHOL_nationalize_dutch_companies
-					}
 				}
 			}
 			#set_province_name = { id = 7381 name = "Jakarta" }
@@ -6052,20 +5732,16 @@ focus_tree = {
 			if = {
 				limit = {
 					OR = {
-						CRC = { is_subject_of = HOL }
 						695 = { is_fully_controlled_by = HOL }
 					}
 				}
-				release = CRC
 			}
 			if = {
 				limit = {
 					OR = {
-						SUR = { is_subject_of = HOL }
 						309 = { is_fully_controlled_by = HOL }
 					}
 				}
-				release = SUR
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_stability = -0.1
@@ -7540,10 +7216,9 @@ focus_tree = {
 			has_government = democratic
 			is_in_faction_with = ENG
 			is_in_faction_with = AST
-			is_in_faction_with = MAL
+			always = no
 			NOT = { has_war_with = USA }
 			OR = {
-				MAL = { has_full_control_of_state = 336 }
 				ENG = { has_full_control_of_state = 336 }
 			}
 		}

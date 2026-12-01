@@ -10387,7 +10387,6 @@ focus_tree = {
 		will_lead_to_war_with = LAT
 		will_lead_to_war_with = LIT
 		will_lead_to_war_with = POL
-		will_lead_to_war_with = BLR
 
 		available = {
 			is_subject = no
@@ -11228,10 +11227,6 @@ focus_tree = {
 		available = {
 			is_subject = no
 			OR = {
-				SLO = {
-					exists = yes
-					is_in_faction_with = GER
-				}
 				owns_state = 70
 			}
 			NOT = { owns_state = 85 }
@@ -11774,50 +11769,11 @@ focus_tree = {
 		will_lead_to_war_with = LUX
 		will_lead_to_war_with = FRA
 
-		bypass = {
-			HOL = {
-				OR = {
-					exists = no
-					is_in_faction_with = GER
-					has_war_with = ROOT
-				}
-			}
-			INS = {
-				OR = {
-					exists = no
-					NOT = {
-						has_cosmetic_tag = INS_UNION
-					}
-				}
-			}
-			BEL = {
-				OR = {
-					exists = no
-					is_in_faction_with = GER
-					has_war_with = ROOT
-				}
-			}
-			LUX = {
-				OR = {
-					exists = no
-					is_in_faction_with = GER
-					has_war_with = ROOT
-				}
-			}
-		}
 
 		available = {
 			is_subject = no
 			OR = {
 				NOT = { HOL = { is_in_faction_with = GER } }
-				if = {
-					limit = {
-						INS = {
-							has_cosmetic_tag = INS_UNION
-						}
-					}
-					NOT = { INS = { is_in_faction_with = GER } }
-				}
 				NOT = { BEL = { is_in_faction_with = GER } }
 				NOT = { LUX = { is_in_faction_with = GER } }
 			}
@@ -11899,22 +11855,6 @@ focus_tree = {
 				}
 				HOL = {
 					country_event = { id = mtg_germany.1 hours = 6 }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = INS
-					INS = {
-						has_cosmetic_tag = INS_UNION
-					}
-					NOT = { has_war_with = INS }
-					NOT = { INS = { is_in_faction_with = GER } }
-				}
-				create_wargoal = {
-					type = take_state_focus
-					target = INS
-					expire = 0
-					generator = { 7 }
 				}
 			}
 			if = {
@@ -12638,31 +12578,14 @@ focus_tree = {
 		allow_branch = {
 			always = no
 		}
-		will_lead_to_war_with = IRE
 		
 		available = {
 			is_subject = no
-			OR = {
-				IRE = {
-					exists = yes
-					NOT = { has_war_with = ROOT }
-					NOT = { is_ally_with = ROOT }
-					NOT = { is_guaranteed_by = ROOT }
-					NOT = { has_non_aggression_pact_with = ROOT }
-				}
-				NIR = {
-					exists = yes
-					NOT = { has_war_with = ROOT }
-					NOT = { is_ally_with = ROOT }
-					NOT = { is_guaranteed_by = ROOT }
-					NOT = { has_non_aggression_pact_with = ROOT }
-				}
-			}
+			always = no
 			OR = {
 				has_war_with = ENG
 				NOT = { country_exists = ENG }
 				is_ally_with = ENG
-				has_subject = RGB
 			}
 
 		}
@@ -12671,38 +12594,6 @@ focus_tree = {
 
 		completion_reward = {
 
-			if = {
-				limit = {
-					IRE = {
-						exists = yes
-						NOT = { has_war_with = ROOT }
-						NOT = { is_ally_with = ROOT }
-						NOT = { is_guaranteed_by = ROOT }
-						NOT = { has_non_aggression_pact_with = ROOT }
-					}
-				}
-				create_wargoal = {
-					type = puppet_wargoal_focus
-					target = IRE
-					expire = 0
-				}
-			}
-			if = {
-				limit = {
-					NIR = {
-						exists = yes
-						NOT = { has_war_with = ROOT }
-						NOT = { is_ally_with = ROOT }
-						NOT = { is_guaranteed_by = ROOT }
-						NOT = { has_non_aggression_pact_with = ROOT }
-					}
-				}
-				create_wargoal = {
-					type = puppet_wargoal_focus
-					target = NIR
-					expire = 0
-				}
-			}
 		}
 	}
 	
@@ -14478,12 +14369,6 @@ focus_tree = {
 
 			IF = {
 				limit = {
-					KUB = {
-						exists = no
-					}
-					DON = {
-						exists = no
-					}
 					SOV = {
 						NOT = {
 							has_completed_focus = SOV_beaten_but_not_defeated
@@ -14829,9 +14714,6 @@ focus_tree = {
 		}
 
 		will_lead_to_war_with = SOV
-		will_lead_to_war_with = MON
-		will_lead_to_war_with = TAN
-		will_lead_to_war_with = SIK
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
@@ -24513,14 +24395,7 @@ focus_tree = {
 		cost = 5
 		available = {
 			NOT = { has_idea = GER_legion_condor_ns }
-			PRC = { 
-				exists = yes
-				is_subject = no
-				has_volunteers_amount_from = {
-					tag = ROOT
-					count > 1
-				}
-			}
+			always = no
 		}
 
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
@@ -24532,11 +24407,6 @@ focus_tree = {
 				days = 545
 			}
 
-			add_ai_strategy = {
-				type = befriend
-				id = PRC
-				value = 100
-			}
 
 		}
 	}
@@ -25623,112 +25493,14 @@ focus_tree = {
 		relative_position_id = GER_re_ratify_the_locarno_treaty
 		cost = 5
 		available = {
-			OR = {
-				AND = {
-					NOT = {	has_wargoal_against = HOL }
-					NOT = {	has_war_with = HOL }
-					HOL = { has_subject = INS }
-				}
-				AND = {
-					NOT = {	has_wargoal_against = BEL }
-					NOT = {	has_war_with = BEL }
-					BEL = { has_subject = COG }		
-				}
-			}
+			always = no
 		}
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
 
 		completion_reward = {
 
-			IF = {
-				limit = {
-					NOT = {	has_wargoal_against = HOL }
-					NOT = {	has_war_with = HOL }
-					INS = {
-						is_subject_of = HOL
-					}
-				}
 
-				HOL = {
-					country_event = { id = wuw_GER_diplomacy.1 days = 2 }
-					set_country_flag = GER_trading_proposal_flag
-					add_ai_strategy = {
-						type = befriend
-						id = GER		
-						value = 100
-					}
-					add_ai_strategy = {
-						type = alliance
-						id = GER		
-						value = 50
-					}	
-				}
-
-				custom_effect_tooltip = if_they_accept_tt
-				effect_tooltip = {
-					HOL = {
-						add_ideas = GER_german_trade_ns
-						add_opinion_modifier = {
-							target = ROOT
-							modifier = GER_trading_partners
-						}
-					}
-					INS = {
-						add_ideas = GER_german_trade_subject_ns
-						add_opinion_modifier = {
-							target = ROOT
-							modifier = GER_trading_partners
-						}
-					}
-					custom_effect_tooltip = war_will_cancel_deal_tt
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-
-			IF = {
-				limit = {
-					NOT = {	has_wargoal_against = BEL }
-					NOT = {	has_war_with = BEL }
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-				BEL = {
-					country_event = { id = wuw_GER_diplomacy.1 days = 2 }
-					set_country_flag = GER_trading_proposal_flag
-					add_ai_strategy = {
-						type = befriend
-						id = GER		
-						value = 100
-					}
-					add_ai_strategy = {
-						type = alliance
-						id = GER		
-						value = 50
-					}					
-				}
-
-				custom_effect_tooltip = if_they_accept_tt
-				effect_tooltip = {
-					BEL = {
-						add_ideas = GER_german_trade_ns
-						add_opinion_modifier = {
-							target = ROOT
-							modifier = GER_trading_partners
-						}
-					}
-					COG = {
-						add_ideas = GER_german_trade_subject_ns
-						add_opinion_modifier = {
-							target = ROOT
-							modifier = GER_trading_partners
-						}
-					}
-					custom_effect_tooltip = war_will_cancel_deal_tt
-				}
-			}
 			
 		}
 	}
@@ -26244,18 +26016,9 @@ focus_tree = {
 			
 			IF = {
 				limit = {
-					BAY = {
-						exists = no
-					}
 				}
 				custom_effect_tooltip = GER_fan_prussian_militarism_tt
 				hidden_effect = {
-					BAY = {
-						set_nationality = {
-						    target_country = ROOT
-						    character = BAY_rupprecht_of_bavaria
-						}
-					}
 				}
 				
 			}
@@ -26422,18 +26185,9 @@ focus_tree = {
 			
 			IF = {
 				limit = {
-					PRE = {
-						exists = no
-					}
 				}
 				custom_effect_tooltip = GER_glory_to_the_imperial_army_tt
 				hidden_effect = {
-					PRE = {
-						set_nationality = {
-						    target_country = ROOT
-						    character = PRE_eitel_friedrich
-						}
-					}
 				}	
 			}
 		}
@@ -29128,8 +28882,6 @@ focus_tree = {
 						original_tag = EST
 						original_tag = LAT
 						original_tag = LIT
-						original_tag = UBD
-						original_tag = BLR
 					}
 				}
 				add_opinion_modifier = {
@@ -29163,7 +28915,6 @@ focus_tree = {
 							original_tag = FRA
 							original_tag = SWI
 							original_tag = ITA
-							original_tag = IRE
 							original_tag = TUR
 							original_tag = ALB
 							original_tag = SPR
@@ -29836,53 +29587,25 @@ focus_tree = {
 				limit = {
 					AND = {
 						218 = {
-							NOT = {
-								is_core_of = DON
-							}
 						}
 						245 = {
-							NOT = {
-								is_core_of = DON
-							}
 						}
 						238 = {
-							NOT = {
-								is_core_of = DON
-							}
 						}
 					}
 				}
 				custom_effect_tooltip = GER_liberate_oppressed_people_cossacks_tt
-				DON = {
-					add_state_core = 218
-					add_state_core = 245
-					add_state_core = 238
-				}
 			}
 			IF = {
 				limit = {
 					AND = {
 						234 = {
-							NOT = {
-								is_core_of = KUB
-							}
 						}
 						233 = {
-							NOT = {
-								is_core_of = KUB
-							}
 						}
 						235 = {
-							NOT = {
-								is_core_of = KUB
-							}
 						}
 					}
-				}
-				KUB = {
-					add_state_core = 234
-					add_state_core = 233
-					add_state_core = 235
 				}
 			}
 
@@ -29902,7 +29625,7 @@ focus_tree = {
 		available = {
 			any_country_with_original_tag_of = {
 				exists = yes
-				target = {LIT LAT POL EST UBD BLR KSH SIL UKR}
+				target = {LIT LAT POL EST UKR}
 				OR = {
 					is_guaranteed_by = ROOT
 					is_in_faction_with = ROOT
@@ -29926,7 +29649,7 @@ focus_tree = {
 					NOT = {
 						any_country_with_original_tag_of = {
 							exists = yes
-							target = {LIT LAT POL EST UBD BLR KSH SIL UKR}
+							target = {LIT LAT POL EST UKR}
 							OR = {
 								is_guaranteed_by = ROOT
 								is_in_faction_with = ROOT
@@ -29945,10 +29668,6 @@ focus_tree = {
 						original_tag = LAT
 						original_tag = POL
 						original_tag = EST
-						original_tag = UBD
-						original_tag = BLR
-						original_tag = KSH
-						original_tag = SIL
 						original_tag = UKR
 					}
 					exists = yes
@@ -29994,12 +29713,6 @@ focus_tree = {
 					SOV = {
 						has_government = communism
 						has_civil_war = no
-					}
-					DON = {
-						exists = no
-					}
-					KUB = {
-						exists = no
 					}
 				}
 				custom_effect_tooltip = GER_andrey_shckuro_and_pyotr_krasnov_join_tt
@@ -30174,40 +29887,13 @@ focus_tree = {
 						original_tag = LIT
 						original_tag = LAT
 						original_tag = EST
-						original_tag = BLR
 						original_tag = UKR
 						original_tag = CZE
-						original_tag = SLO
-						original_tag = MOL
 						original_tag = ROM
 						original_tag = HUN
-						original_tag = TRA
-						original_tag = CRI
-						original_tag = GEO
-						original_tag = ARM
-						original_tag = AZR
-						original_tag = VGE
-						original_tag = KAL
-						original_tag = DAG
-						original_tag = CIN
-						original_tag = NOA
-						original_tag = KBK
-						original_tag = ABK
 						original_tag = BUL
-						original_tag = SIL
-						original_tag = KSH
-						original_tag = KAR
 						original_tag = FIN
 						original_tag = TUR
-						original_tag = CHU
-						original_tag = MEL
-						original_tag = TAT
-						original_tag = UDM
-						original_tag = BSK
-						original_tag = UBD
-						original_tag = NEN
-						original_tag = KOM
-						original_tag = SMI
 						tag = ROOT
 					}
 				}
@@ -30252,7 +29938,7 @@ focus_tree = {
 		available = {
 			any_country_with_original_tag_of = {
 				exists = yes
-				target = {FIN LIT LAT POL EST UBD BLR KSH SIL UKR KAR}
+				target = {FIN LIT LAT POL EST UKR }
 				is_guaranteed_by = ROOT
 				is_in_faction = no
 			}
@@ -30271,12 +29957,7 @@ focus_tree = {
 						original_tag = LAT
 						original_tag = POL
 						original_tag = EST
-						original_tag = UBD
-						original_tag = BLR
-						original_tag = KSH
-						original_tag = SIL
 						original_tag = UKR
-						original_tag = KAR
 					}
 					is_guaranteed_by = ROOT
 					is_in_faction = no
@@ -31071,9 +30752,6 @@ focus_tree = {
 
 			IF = {
 				limit = {
-					GEO = {
-						exists = no
-					}
 				}
 				country_event = {
 					id = wuw_GER_legions.1
@@ -31082,10 +30760,7 @@ focus_tree = {
 				custom_effect_tooltip = generic_skip_one_line_tt
 			}
 
-			unlock_decision_tooltip = GER_found_a_baltic_german_state_decision
 			unlock_decision_tooltip = GER_restore_the_ukrainian_state_decision
-			unlock_decision_tooltip = GER_establish_a_belarusian_state_decision
-			unlock_decision_tooltip = GER_found_a_transcacuasian_satellite_state_decision
 		}
 	}
 	
@@ -31939,9 +31614,6 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt 
 			
 			unlock_decision_tooltip = GER_establish_greater_flanders_decision
-			unlock_decision_tooltip = GER_establish_greater_brittany_decision
-			unlock_decision_tooltip = GER_establish_wales_decision
-			unlock_decision_tooltip = GER_establish_scotland_decision
 
 		}
 	}
@@ -32265,18 +31937,10 @@ focus_tree = {
 				has_war_with = ENG
 			}
 			ENG = { is_subject = no }
-			NOT = {
-				COG = {
-					has_idea = GER_german_trade_ns
-				}
-				has_war_with = COG
-			}
 		}
 
 		bypass = {
 			OR = {
-				COG = {	has_idea = GER_german_trade_ns }
-				has_war_with = COG
 				AND = {
 					295 = { state_is_fully_controlled_by_ROOT_subject_or_faction_member = yes }
 					538 = { state_is_fully_controlled_by_ROOT_subject_or_faction_member = yes }
@@ -32290,7 +31954,6 @@ focus_tree = {
 			}
 		}
 
-		will_lead_to_war_with = COG
 		will_lead_to_war_with = BEL
 
 		continue_if_invalid = yes
@@ -32298,7 +31961,6 @@ focus_tree = {
 		cancel = {
 			OR = {
 				has_war_with = ENG
-				has_war_with = COG
 			}
 		}
 
@@ -32326,7 +31988,6 @@ focus_tree = {
 						}
 						OR = {
 							is_fully_controlled_by = BEL
-							is_fully_controlled_by = COG
 						}
 					}
 					transfer_state_to = ENG
@@ -32343,7 +32004,6 @@ focus_tree = {
 						}
 						OR = {
 							is_fully_controlled_by = BEL
-							is_fully_controlled_by = COG
 						}
 					}
 					transfer_state_to = GER
@@ -32633,7 +32293,6 @@ focus_tree = {
 						OR = {
 							is_owned_and_controlled_by = ENG
 							is_owned_and_controlled_by = SAF
-							is_owned_and_controlled_by = NZL
 							is_owned_and_controlled_by = AST
 						}
 						OR = {
@@ -32697,7 +32356,6 @@ focus_tree = {
 		}
 
 		will_lead_to_war_with = POR
-		will_lead_to_war_with = ANG
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
@@ -32809,14 +32467,6 @@ focus_tree = {
 				limit = {
 					OR = {
 						original_tag = SIA
-						original_tag = VIN
-						original_tag = LAO
-						original_tag = CAM
-						original_tag = YUN
-						original_tag = GXC
-						original_tag = INS
-						original_tag = TAH
-						original_tag = PNG
 					}
 					NOT = {
 						is_subject_of = ENG
@@ -33546,14 +33196,7 @@ focus_tree = {
 		will_lead_to_war_with = ENG
 		will_lead_to_war_with = FRA
 		will_lead_to_war_with = BEL
-		will_lead_to_war_with = COG
-		will_lead_to_war_with = CMR
-		will_lead_to_war_with = TOG
-		will_lead_to_war_with = NMB
 		will_lead_to_war_with = SAF
-		will_lead_to_war_with = TZN
-		will_lead_to_war_with = RWA
-		will_lead_to_war_with = BRD
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
@@ -33659,32 +33302,8 @@ focus_tree = {
 					OR = {
 						# East and Central Asian countries that Germany doesn't lay claim to
 						original_tag = SIA
-						original_tag = VIN
-						original_tag = CAM
-						original_tag = LAO
-						original_tag = BRM
 						original_tag = RAJ
-						original_tag = PAK
-						original_tag = BHU
-						original_tag = NEP
-						original_tag = TIB
-						original_tag = BAN
-						original_tag = AFG
 						original_tag = PER
-						original_tag = TMS
-						original_tag = TAJ
-						original_tag = BUK
-						original_tag = KHI
-						original_tag = UZB
-						original_tag = KKP
-						original_tag = KYR
-						original_tag = KAZ
-						original_tag = ALT
-						original_tag = SIK
-						original_tag = MON
-						original_tag = TAN
-						original_tag = BYA
-						original_tag = KOR
 					}
 					exists = yes
 					is_subject = no
@@ -33813,30 +33432,9 @@ focus_tree = {
 				limit = {
 					OR = {
 						# Claimed Nations and Regions
-						is_core_of = INS
-						is_core_of = MAL
 						is_core_of = RAJ
-						is_core_of = PAK
-						is_core_of = BAN
-						is_core_of = BRM
-						is_core_of = TAH
 						is_core_of = AST
-						is_core_of = NZL
-						is_core_of = SAM
-						is_core_of = PNG
 						is_core_of = SIA
-						is_core_of = VIN
-						is_core_of = LAO
-						is_core_of = CAM
-						is_core_of = PHI
-						is_core_of = GUM
-						is_core_of = FSM
-						is_core_of = HAW
-						is_core_of = SOL
-						is_core_of = FIJ
-						is_core_of = RAP
-						is_core_of = SRL
-						is_core_of = MLD
 
 						#Islands
 						state = 712 # Cocos
@@ -33870,23 +33468,8 @@ focus_tree = {
 				limit = {
 					OR = {
 						original_tag = RAJ
-						original_tag = PAK
-						original_tag = BRM
 						original_tag = SIA
 						original_tag = AST
-						original_tag = NZL
-						original_tag = MAL
-						original_tag = INS
-						original_tag = PNG
-						original_tag = SOL
-						original_tag = SRL
-						original_tag = MLD
-						original_tag = SAM
-						original_tag = FIJ
-						original_tag = GUM
-						original_tag = PHI
-						original_tag = HAW
-						original_tag = RAP
 					}
 					exists = yes
 					NOT = { #But don't bully our friends!
@@ -34530,7 +34113,6 @@ focus_tree = {
 		will_lead_to_war_with = ENG
 		will_lead_to_war_with = SPR
 		will_lead_to_war_with = POR
-		will_lead_to_war_with = COG
 		will_lead_to_war_with = BEL
 		will_lead_to_war_with = SAF
 		will_lead_to_war_with = ETH
@@ -35346,72 +34928,6 @@ focus_tree = {
 					target = SAF
 					expire = 0
 					generator = { 541 }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = NMB
-				}
-				create_wargoal = {
-					type = take_state_focus
-					target = NMB
-					expire = 0
-					generator = { 541 }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = CMR
-				}
-				create_wargoal = {
-					type = take_state_focus
-					target = CMR
-					expire = 0
-					generator = { 773 }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = TOG
-				}
-				create_wargoal = {
-					type = take_state_focus
-					target = TOG
-					expire = 0
-					generator = { 777 }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = TZN
-				}
-				create_wargoal = {
-					type = take_state_focus
-					target = TZN
-					expire = 0
-					generator = { 549 }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = RWA
-				}
-				create_wargoal = {
-					type = take_state_focus
-					target = RWA
-					expire = 0
-					generator = { 768 }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = BRD
-				}
-				create_wargoal = {
-					type = take_state_focus
-					target = BRD
-					expire = 0
-					generator = { 769 }
 				}
 			}
 			add_state_claim = 523
@@ -36631,7 +36147,6 @@ focus_tree = {
 						tag = FRA
 						tag = SWI
 						tag = ITA
-						tag = IRE
 						tag = TUR
 						tag = ALB
 						original_tag = SPR

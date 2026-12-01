@@ -1301,10 +1301,7 @@ country_event = {
 		name = BBA_ethiopia_exile_events.10.a
 		# Do we own any Somali state? 
 		trigger = {
-			any_state = {
-				is_core_of = SOM 
-				is_owned_by = ROOT 
-			}
+			always = no
 		}
 		ai_chance = {
 			base = 4
@@ -1317,22 +1314,6 @@ country_event = {
 			}
 		}
 		effect_tooltip = {
-			every_owned_state = {
-				limit = {
-					is_core_of = SOM 
-				}
-				set_state_owner_to = FROM 
-			}
-			every_state = {
-				limit = {
-					is_core_of = SOM
-					OWNER = { has_war_with = ROOT }
-				}
-				add_dynamic_modifier = {
-					modifier = ETH_arranged_expansion_modifier
-				}
-				FROM = { add_state_claim = PREV }
-			}
 		}
 		
 	}
@@ -1341,13 +1322,7 @@ country_event = {
 		name = BBA_ethiopia_exile_events.10.b
 		trigger = {
 			# Is Ethiopia at war with anyone owning Somali states 
-			SOM = {
-				any_core_state = {
-					owner = {
-						has_war_with = ETH
-					}
-				}
-			}
+			always = no
 		}
 		ai_chance = {
 			base = 10
@@ -1360,16 +1335,6 @@ country_event = {
 			}
 		}
 		effect_tooltip = {
-			every_state = {
-				limit = {
-					is_core_of = SOM
-					OWNER = { has_war_with = ROOT }
-				}
-				add_dynamic_modifier = {
-					modifier = ETH_arranged_expansion_modifier
-				}
-				FROM = { add_state_claim = PREV }
-			}
 		}
 
 	}
@@ -1402,42 +1367,6 @@ country_event = {
 		ai_chance = {
 			base = 10
 		}
-		every_state = {
-			limit = {
-				is_owned_by = FROM 
-				is_core_of = SOM 
-			}
-			# set_state_owner_to = ROOT 
-			IF = {
-				limit = {
-					is_fully_controlled_by = FROM
-					ROOT = { is_government_in_exile = no }
-				}
-				ROOT = { transfer_state = PREV }
-			}
-			ELSE = {
-				add_dynamic_modifier = {
-					modifier = ETH_arranged_expansion_modifier
-				}
-				ROOT = { 
-					add_state_claim = PREV 
-					add_to_array = { ETH_promised_states_array = PREV }
-				}
-			}
-		}
-		every_state = {
-			limit = {
-				is_core_of = SOM
-				OWNER = { has_war_with = ROOT }
-			}
-			add_dynamic_modifier = {
-				modifier = ETH_arranged_expansion_modifier
-			}
-			ROOT = { 
-				add_state_claim = PREV 
-				add_to_array = { ETH_promised_states_array = PREV }
-			}
-		}
 	}
 }  
 
@@ -1453,19 +1382,6 @@ country_event = {
 		name = BBA_ethiopia_exile_events.12.a
 		ai_chance = {
 			base = 10
-		}
-		every_state = {
-			limit = {
-				is_core_of = SOM
-				OWNER = { has_war_with = ROOT }
-			}
-			add_dynamic_modifier = {
-				modifier = ETH_arranged_expansion_modifier
-			}
-			ROOT = { 
-				add_state_claim = PREV 
-				add_to_array = { ETH_promised_states_array = PREV }
-			}
 		}
 	}
 }
@@ -6867,20 +6783,7 @@ country_event = {
 		ai_chance = {
 			base = 10
 		}
-		release = ERI
 		hidden_effect = {
-			ERI = {
-				set_popularities = {
-					democratic = 20
-					fascism = 5
-					neutrality = 15
-					communism = 60
-				}
-				set_politics = {
-					ruling_party = communism
-					elections_allowed = no
-				}
-			}
 		}		
 	}
 	#Refuse to release
@@ -6911,66 +6814,9 @@ country_event = {
 		#release = SOM
 		hidden_effect = {
 			IF = {
-				limit = {
-					SOM = {
-						exists = yes
-					}
-				}
-				create_dynamic_country = {
-					original_tag = SOM
-					set_variable = { ETH.new_somalia = THIS }
-					log = "Dynamic tag: [THIS.GetName]"
-					PREV = {
-						log = "Prev tag: [THIS.GetName]"
-						every_owned_state = {
-							log = "State: [THIS.GetName]"
-							limit = {
-								is_core_of = SOM
-								NOT = {state = 835}
-								NOT = {state = 836}
-							}
-							#event_target:released_nation_target = {
-							var:ETH.new_somalia = {
-								log = "Prev Prev tag: [THIS.GetName]"
-								transfer_state = PREV
-							}
-						}
-					}
-					set_popularities = {
-						democratic = ETH.party_popularity_100@democratic
-						neutrality = ETH.party_popularity_100@neutrality
-						fascism = ETH.party_popularity_100@fascism
-						communism = ETH.party_popularity_100@communism
-					}
-					set_politics = {
-						ruling_party = ROOT
-					}
-				}
-				clear_variable = ETH.new_somalia
+				limit = { always = no }
 			}
 			ELSE = {
-				release = SOM
-				SOM = {
-					835 = {
-						ETH = {	transfer_state = PREV }
-						add_core_of = ETH
-						clr_state_flag = eth_core_flag_som
-					}
-					836 = {
-						ETH = {	transfer_state = PREV }
-						add_core_of = ETH
-						clr_state_flag = eth_core_flag_som
-					}
-					set_popularities = {
-						democratic = ETH.party_popularity_100@democratic
-						neutrality = ETH.party_popularity_100@neutrality
-						fascism = ETH.party_popularity_100@fascism
-						communism = ETH.party_popularity_100@communism
-					}
-					set_politics = {
-						ruling_party = ROOT
-					}
-				}
 			}
 		}		
 	}
@@ -7039,7 +6885,6 @@ country_event = {
 			base = 10
 		}
 		SPC = {
-			release = RIF
 		}
 	}
 }
@@ -7111,7 +6956,6 @@ country_event = {
 		}
 		white_peace = SPC
 		SPC = {
-			release = RIF
 		}
 	}
 	option = {
@@ -7295,13 +7139,6 @@ country_event = {
 		ai_chance = {
 			base = 0
 			modifier = {
-				add = 30
-				any_owned_state = {
-					is_core_of = SUD
-					is_owned_by = ETH
-				}
-			}
-			modifier = {
 				add = -15
 				any_controlled_state = {
 					is_core_of = ETH
@@ -7309,7 +7146,6 @@ country_event = {
 			}
 		}
 		ETH = {
-			release_puppet_on_controlled = SUD
 		}
 		white_peace = ETH
 	}
@@ -7349,13 +7185,6 @@ country_event = {
 		ai_chance = {
 			base = 0
 			modifier = {
-				add = 30
-				any_owned_state = {
-					is_core_of = DJI
-					is_controlled_by = ETH
-				}
-			}
-			modifier = {
 				add = -15
 				any_controlled_state = {
 					is_core_of = ETH
@@ -7363,7 +7192,6 @@ country_event = {
 			}
 		}
 		ETH = {
-			release_puppet_on_controlled = DJI
 		}
 		white_peace = ETH
 	}
@@ -7403,13 +7231,6 @@ country_event = {
 		ai_chance = {
 			base = 0
 			modifier = {
-				add = 30
-				any_owned_state = {
-					is_core_of = ERI
-					is_owned_by = ETH
-				}
-			}
-			modifier = {
 				add = -15
 				any_controlled_state = {
 					is_core_of = ETH
@@ -7417,7 +7238,6 @@ country_event = {
 			}
 		}
 		ETH = {
-			release_puppet_on_controlled = ERI
 		}
 		white_peace = ETH
 	}
@@ -7457,13 +7277,6 @@ country_event = {
 		ai_chance = {
 			base = 0
 			modifier = {
-				add = 30
-				any_owned_state = {
-					is_core_of = KEN
-					is_owned_by = ETH
-				}
-			}
-			modifier = {
 				add = -15
 				any_controlled_state = {
 					is_core_of = ETH
@@ -7471,7 +7284,6 @@ country_event = {
 			}
 		}
 		ETH = {
-			release_puppet_on_controlled = KEN
 		}
 		white_peace = ETH
 	}
@@ -7510,13 +7322,6 @@ country_event = {
 		ai_chance = {
 			base = 0
 			modifier = {
-				add = 30
-				any_owned_state = {
-					is_core_of = SOM
-					is_owned_by = ETH
-				}
-			}
-			modifier = {
 				add = -15
 				any_controlled_state = {
 					is_core_of = ETH
@@ -7524,7 +7329,6 @@ country_event = {
 			}
 		}
 		ETH = {
-			release_puppet_on_controlled = SOM
 		}
 		white_peace = ETH
 	}
@@ -7563,13 +7367,6 @@ country_event = {
 		ai_chance = {
 			base = 0
 			modifier = {
-				add = 30
-				any_owned_state = {
-					is_core_of = UGA
-					is_owned_by = ETH
-				}
-			}
-			modifier = {
 				add = -15
 				any_controlled_state = {
 					is_core_of = ETH
@@ -7577,7 +7374,6 @@ country_event = {
 			}
 		}
 		ETH = {
-			release_puppet_on_controlled = UGA
 		}
 		white_peace = ETH
 	}

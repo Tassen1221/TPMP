@@ -96,7 +96,7 @@ news_event = {
 	option = { #Liberia, I for one welcome our Polish overlords.
 		name = nsb_news.2.b
 		trigger = {
-			original_tag = LIB
+			always = no
 		}
 	}
 
@@ -112,7 +112,6 @@ news_event = {
 		trigger = {
 			NOT = {
 				original_tag = POL
-				original_tag = LIB
 				original_tag = USA
 				has_government = communism
 			}
@@ -134,7 +133,6 @@ news_event = {
 			has_government = communism
 			POL = { has_government = communism }
 			NOT = { tag = POL }
-			NOT = { tag = LIB }
 		}
 	}
 }
@@ -529,42 +527,11 @@ news_event = {
 			random_list = {
 				15 = {
 					IF = {
-						limit = {
-							GEO = {
-								exists = yes
-							}
-						}
+						limit = { always = no }
 
-						GEO = {
-							country_event = {
-								id = WW_hungary.124 # Stalin Arrives
-								days = 30
-							}
-						}
 					}
 					ELSE_IF = {
 						limit = {
-							GEO = {
-								exists = no
-							}
-						}
-						GEO = {
-							set_politics = {
-								ruling_party = communism
-								elections_allowed = no
-								long_name = SOV_communism_party_russian_long
-								name = SOV_communism_party
-							}	
-							GEO_ioseb_jughashvili = {
-								add_country_leader_role = {
-									promote_leader = yes
-									country_leader = {
-										ideology = stalinism
-										expire = "1965.1.1.1"
-										traits = { GEO_vengeful_stalinist } 
-									}
-								}	
-							}
 						}
 					}
 				}

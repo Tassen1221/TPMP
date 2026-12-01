@@ -293,18 +293,6 @@ country_event = {
 		name = mtg_britain.4.a
 		add_stability = -0.15
 		add_political_power = -100
-		if = {
-			limit = {
-				CAN = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-				SAF = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-				RAJ = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-				AST = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-				NZL = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-				BRM = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-			}
-			dismantle_faction = yes
-			remove_from_tech_sharing_group = commonwealth_research
-		}
 		effect_tooltip = {
 			if = {
 				limit = {
@@ -369,12 +357,6 @@ country_event = {
 			}
 			if = {
 				limit = {
-					NZL = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-				}
-				set_autonomy = { target = NZL autonomy_state = autonomy_free }
-			}
-			if = {
-				limit = {
 					CAN = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
 				}
 				CAN = {
@@ -395,12 +377,6 @@ country_event = {
 						}
 						add_to_faction = AST
 					}
-					if = {
-						limit = {
-							NZL = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-						}
-						add_to_faction = NZL
-					}
 				}
 			}
 			else_if = {
@@ -419,12 +395,6 @@ country_event = {
 						}
 						add_to_faction = SAF
 					}
-					if = {
-						limit = {
-							NZL = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-						}
-						add_to_faction = NZL
-					}
 				}
 			}
 			else_if = {
@@ -436,12 +406,6 @@ country_event = {
 						template = faction_template_allies
 						name = ENG_commonwealth_of_nations
 						icon = GFX_faction_logo_generic_2
-					}
-					if = {
-						limit = {
-							NZL = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-						}
-						add_to_faction = NZL
 					}
 				}
 			}
@@ -504,33 +468,7 @@ country_event = {
 					}
 				}
 			}
-			if = {
-				limit = {
-					NZL = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-				}
-				NZL = {
-					country_event = { id = mtg_britain.16 }
-					add_ai_strategy = {
-						type = alliance
-						id = ENG
-						value = -200
-					}
-				}
-			}
 
-			if = {
-				limit = {
-					BRM = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-				}
-				BRM = {
-					country_event = { id = mtg_britain.16 }
-					add_ai_strategy = {
-						type = alliance
-						id = ENG
-						value = -200
-					}
-				}
-			}
 		}
 		hidden_effect = { news_event = { id = mtg_news.62 days = 1 } }
 	}
@@ -1076,19 +1014,7 @@ country_event = {
 				}
 				AST_enforce_loyalty = yes
 			}
-			if = {
-				limit = {
-					tag = NZL
-				}
-				NZL_enforce_loyalty = yes
-			}
 
-			if = {
-				limit = {
-					tag = BRM
-				}
-				set_country_flag = britain_enforced_our_loyalty
-			}
 		}
 	}
 }
@@ -1128,18 +1054,11 @@ country_event = {
 				}
 				add_to_faction = AST
 			}
-			if = {
-				limit = {
-					NZL = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-				}
-				add_to_faction = NZL
-			}
 			hidden_effect = {
 				every_other_country = {
 					limit = {
 						NOT = { tag = SAF }
 						NOT = { tag = AST }
-						NOT = { tag = NZL }
 					}
 					ROOT = {
 						add_ai_strategy = {
@@ -1167,16 +1086,9 @@ country_event = {
 					name = ENG_commonwealth_of_nations
 					icon = GFX_faction_logo_generic_2
 				}
-				if = {
-					limit = {
-						NZL = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-					}
-					add_to_faction = NZL
-				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
-							NOT = { tag = NZL }
 						}
 						ROOT = {
 							add_ai_strategy = {
@@ -1190,44 +1102,6 @@ country_event = {
 			}
 		}
 
-		if = {
-			limit = {
-				tag = BRM
-			}
-			FROM = { set_autonomy = { target = BRM autonomy_state = autonomy_free } }
-			drop_cosmetic_tag = yes
-			if = {
-				limit = {
-					CAN = { NOT = { has_country_flag = ENG_abdication_crisis_dominion_will_leave } }
-					AST = { NOT = { has_country_flag = ENG_abdication_crisis_dominion_will_leave } }
-				}
-				create_faction_from_template = {
-					template = faction_template_allies
-					name = ENG_commonwealth_of_nations
-					icon = GFX_faction_logo_generic_2
-				}
-				if = {
-					limit = {
-						NZL = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-					}
-					add_to_faction = NZL
-				}
-				hidden_effect = {
-					every_other_country = {
-						limit = {
-							NOT = { tag = NZL }
-						}
-						ROOT = {
-							add_ai_strategy = {
-								type = alliance
-								id = PREV
-								value = -200
-							}
-						}
-					}
-				}
-			}
-		}
 		if = {
 			limit = {
 				tag = RAJ
@@ -1277,17 +1151,10 @@ country_event = {
 					}
 					add_to_faction = SAF
 				}
-				if = {
-					limit = {
-						NZL = { has_country_flag = ENG_abdication_crisis_dominion_will_leave }
-					}
-					add_to_faction = NZL
-				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							NOT = { tag = SAF }
-							NOT = { tag = NZL }
 						}
 						ROOT = {
 							add_ai_strategy = {
@@ -1299,12 +1166,6 @@ country_event = {
 					}
 				}
 			}
-		}
-		if = {
-			limit = {
-				tag = NZL
-			}
-			FROM = { set_autonomy = { target = NZL autonomy_state = autonomy_free } }
 		}
 	}
 }
@@ -1336,16 +1197,6 @@ country_event = {
 		if = {
 			limit = {
 				tag = AST
-			}
-			effect_tooltip = {
-				add_stability = 0.05
-				add_opinion_modifier = { target = ENG modifier = ENG_guiding_the_colonies }
-				add_ideas = ENG_guided_by_britain_1
-			}
-		}
-		if = {
-			limit = {
-				tag = NZL
 			}
 			effect_tooltip = {
 				add_stability = 0.05
@@ -1402,17 +1253,6 @@ country_event = {
 		}
 		if = {
 			limit = {
-				tag = NZL
-			}
-			effect_tooltip = {
-				swap_ideas = {
-					remove_idea = ENG_guided_by_britain_1
-					add_idea = ENG_guided_by_britain_2
-				}
-			}
-		}
-		if = {
-			limit = {
 				tag = SAF
 			}
 			effect_tooltip = {
@@ -1458,16 +1298,8 @@ country_event = {
 	option = {
 		name = mtg_britain.20.a
 		add_opinion_modifier = { target = ENG modifier = ENG_three_nation_solution }
-		release = BAN
-		ENG = { set_autonomy = { target = BAN autonomy_state = autonomy_colony } }
-		BAN = {
-			add_ideas = ENG_guided_by_britain_raj_1
-		}
-		release = PAK
-		ENG = { set_autonomy = { target = PAK autonomy_state = autonomy_colony } }
-		PAK = {
-			add_ideas = ENG_guided_by_britain_raj_1
-		}
+		ENG = { }
+		ENG = { }
 		if = {
 			limit = {
 				has_idea = RAJ_marginalized_muslim_community_angry
@@ -1526,28 +1358,6 @@ country_event = {
 					}
 				}
 			}	
-			if = {
-				limit = {
-					tag = PAK
-					NOT = { is_subject = no }
-					NOT = { has_autonomy_state = autonomy_dominion }
-					has_dlc = "Together for Victory"
-				}
-				ENG = {
-					set_autonomy = { target = PAK autonomy_state = autonomy_dominion }
-				}
-			}
-			if = {
-				limit = {
-					tag = BAN
-					NOT = { is_subject = no }
-					NOT = { has_autonomy_state = autonomy_dominion }
-					has_dlc = "Together for Victory"
-				}
-				ENG = {
-					set_autonomy = { target = BAN autonomy_state = autonomy_dominion }
-				}
-			}
 			if = {
 				limit = {
 					NOT = { has_dlc = "Graveyard of Empires" }
@@ -2215,10 +2025,6 @@ country_event = {
 				}
 			}
 			
-			MAL = {
-				drop_cosmetic_tag = yes
-				retire_country_leader = yes
-			}
 			CAN = {
 				if = {
 					limit = {
@@ -2229,7 +2035,6 @@ country_event = {
 						limit = {
 							NOT = { tag = SAF }
 							NOT = { tag = AST }
-							NOT = { tag = NZL }
 						}
 						CAN = {
 							add_ai_strategy = {
@@ -2714,92 +2519,36 @@ country_event = {
 		}
 		if = {
 			limit = {
-				NOT = { original_tag = PUE }
 				owns_state = 686
 				has_full_control_of_state = 686
 			}
-			release = PUE
 		}
 		if = {
 			limit = {
-				PUE = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = PUE autonomy_state = autonomy_free }
-			PUE = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = "PAN" }
 				owns_state = 685
 				has_full_control_of_state = 685
 			}
-			"PAN" = { transfer_state = 685 }
 		}
 		if = {
 			limit = {
-				"PHI" = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = PHI autonomy_state = autonomy_free }
-			"PHI" = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = CRC }
 				owns_state = 695
 				has_full_control_of_state = 695
 			}
-			release = CRC
 		}
 		if = {
 			limit = {
-				CRC = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = CRC autonomy_state = autonomy_free }
-			CRC = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = SUR }
 				owns_state = 309
 				has_full_control_of_state = 309
 			}
-			release = SUR
 		}
 		if = {
 			limit = {
-				SUR = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = SUR autonomy_state = autonomy_free }
-			SUR = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = SUR }
 				owns_state = 309
 				has_full_control_of_state = 309
 			}
-			release = SUR
 		}
 		if = {
 			limit = {
-				INS = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = INS autonomy_state = autonomy_free }
-			INS = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = INS }
 				owns_state = 335
 				has_full_control_of_state = 335
 				owns_state = 672
@@ -2819,11 +2568,9 @@ country_event = {
 				owns_state = 669
 				has_full_control_of_state = 669
 			}
-			release = INS
 		}
 		if = {
 			limit = {
-				NOT = { original_tag = COG }
 				owns_state = 295
 				has_full_control_of_state = 295
 				owns_state = 538
@@ -2837,88 +2584,33 @@ country_event = {
 				owns_state = 890
 				has_full_control_of_state = 890
 			}
-			release = COG
 		}
 		if = {
 			limit = {
-				COG = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = COG autonomy_state = autonomy_free }
-			COG = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = RWA }
 				owns_state = 768
 				has_full_control_of_state = 768
 			}
-			release = RWA
 		}
 		if = {
 			limit = {
-				RWA = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = RWA autonomy_state = autonomy_free }
-			RWA = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = BRD }
 				owns_state = 769
 				has_full_control_of_state = 769
 			}
-			release = BRD
 		}
 		if = {
 			limit = {
-				BRD = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = BRD autonomy_state = autonomy_free }
-			BRD = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = GDL }
 				owns_state = 694
 				has_full_control_of_state = 694
 			}
-			release = GDL
 		}
 		if = {
 			limit = {
-				GDL = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = GDL autonomy_state = autonomy_free }
-			GDL = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = CAY }
 				owns_state = 310
 				has_full_control_of_state = 310
 			}
-			release = CAY
 		}
 		if = {
 			limit = {
-				CAY = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = CAY autonomy_state = autonomy_free }
-			CAY = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = SYR }
 				owns_state = 677
 				has_full_control_of_state = 677
 				owns_state = 680
@@ -2926,73 +2618,29 @@ country_event = {
 				owns_state = 554
 				has_full_control_of_state = 554
 			}
-			release = SYR
 		}
 		if = {
 			limit = {
-				SYR = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = SYR autonomy_state = autonomy_free }
-			SYR = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = LEB }
 				owns_state = 553
 				has_full_control_of_state = 553
 			}
-			release = LEB
 		}
 		if = {
 			limit = {
-				LEB = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = LEB autonomy_state = autonomy_free }
-			LEB = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = MAD }
 				owns_state = 543
 				has_full_control_of_state = 543
 			}
-			release = MAD
 		}
 		if = {
 			limit = {
-				MAD = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = MAD autonomy_state = autonomy_free }
-			MAD = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = MOR }
 				owns_state = 461
 				has_full_control_of_state = 461
 				owns_state = 462
 				has_full_control_of_state = 462
 			}
-			release = MOR
 		}
 		if = {
 			limit = {
-				MOR = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = MOR autonomy_state = autonomy_free }
-			MOR = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = ALG }
 				owns_state = 459
 				has_full_control_of_state = 459
 				owns_state = 513
@@ -3002,300 +2650,113 @@ country_event = {
 				owns_state = 514
 				has_full_control_of_state = 514
 			}
-			release = ALG
 		}
 		if = {
 			limit = {
-				ALG = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = ALG autonomy_state = autonomy_free }
-			ALG = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = TUN }
 				owns_state = 458
 				has_full_control_of_state = 458
 				owns_state = 665
 				has_full_control_of_state = 665
 			}
-			release = TUN
 		}
 		if = {
 			limit = {
-				TUN = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = TUN autonomy_state = autonomy_free }
-			TUN = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = DJI }
 				owns_state = 268
 				has_full_control_of_state = 268
 			}
-			release = DJI
 		}
 		if = {
 			limit = {
-				DJI = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = DJI autonomy_state = autonomy_free }
-			DJI = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = RCG }
 				owns_state = 772
 				has_full_control_of_state = 772
 			}
-			release = RCG
 		}
 		if = {
 			limit = {
-				RCG = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = RCG autonomy_state = autonomy_free }
-			RCG = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = GAB }
 				owns_state = 539
 				has_full_control_of_state = 539
 			}
-			release = GAB
 		}
 		if = {
 			limit = {
-				GAB = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = GAB autonomy_state = autonomy_free }
-			GAB = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = CMR }
 				owns_state = 773
 				has_full_control_of_state = 773
 			}
-			release = CMR
 		}
 		if = {
 			limit = {
-				CMR = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = CMR autonomy_state = autonomy_free }
-			CMR = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = CAR }
 				owns_state = 660
 				has_full_control_of_state = 660
 			}
-			release = CAR
 		}
 		if = {
 			limit = {
-				CAR = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = CAR autonomy_state = autonomy_free }
-			CAR = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = CHA }
 				owns_state = 774
 				has_full_control_of_state = 774
 				owns_state = 775
 				has_full_control_of_state = 775
 			}
-			release = CHA
 		}
 		if = {
 			limit = {
-				CHA = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = CHA autonomy_state = autonomy_free }
-			CHA = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = NGR }
 				owns_state = 515
 				has_full_control_of_state = 515
 				owns_state = 781
 				has_full_control_of_state = 781
 			}
-			release = NGR
 		}
 		if = {
 			limit = {
-				NGR = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = NGR autonomy_state = autonomy_free }
-			NGR = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = DAH }
 				owns_state = 776
 				has_full_control_of_state = 776
 			}
-			release = DAH
 		}
 		if = {
 			limit = {
-				DAH = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = DAH autonomy_state = autonomy_free }
-			DAH = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = TOG }
 				owns_state = 777
 				has_full_control_of_state = 777
 			}
-			release = TOG
 		}
 		if = {
 			limit = {
-				TOG = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = TOG autonomy_state = autonomy_free }
-			TOG = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = VOL }
 				owns_state = 778
 				has_full_control_of_state = 778
 			}
-			release = VOL
 		}
 		if = {
 			limit = {
-				VOL = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = VOL autonomy_state = autonomy_free }
-			VOL = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = IVO }
 				owns_state = 779
 				has_full_control_of_state = 779
 			}
-			release = IVO
 		}
 		if = {
 			limit = {
-				IVO = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = IVO autonomy_state = autonomy_free }
-			IVO = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = MLI }
 				owns_state = 556
 				has_full_control_of_state = 556
 				owns_state = 782
 				has_full_control_of_state = 782
 			}
-			release = MLI
 		}
 		if = {
 			limit = {
-				MLI = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = MLI autonomy_state = autonomy_free }
-			MLI = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = SEN }
 				owns_state = 272
 				has_full_control_of_state = 272
 			}
-			release = SEN
 		}
 		if = {
 			limit = {
-				SEN = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = SEN autonomy_state = autonomy_free }
-			SEN = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = CAY }
 				owns_state = 310
 				has_full_control_of_state = 310
 			}
-			release = CAY
 		}
 		if = {
 			limit = {
-				CAY = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = CAY autonomy_state = autonomy_free }
-			CAY = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = GNA }
 				owns_state = 780
 				has_full_control_of_state = 780
 			}
-			release = GNA
 		}
 		if = {
 			limit = {
-				GNA = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = GNA autonomy_state = autonomy_free }
-			GNA = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = LAO }
 				owns_state = 670
 				has_full_control_of_state = 670
 				owns_state = 1069
@@ -3303,39 +2764,17 @@ country_event = {
 				owns_state = 1068
 				has_full_control_of_state = 1068
 			}
-			release = LAO
 		}
 		if = {
 			limit = {
-				LAO = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = LAO autonomy_state = autonomy_free }
-			LAO = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = CAM }
 				owns_state = 741
 				has_full_control_of_state = 741
 				owns_state = 1067
 				has_full_control_of_state = 1067
 			}
-			release = CAM
 		}
 		if = {
 			limit = {
-				CAM = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = CAM autonomy_state = autonomy_free }
-			CAM = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = VIN }
 				owns_state = 671
 				has_full_control_of_state = 671
 				owns_state = 286
@@ -3345,16 +2784,6 @@ country_event = {
 				owns_state = 1066
 				has_full_control_of_state = 1066
 			}
-			release = VIN
-		}
-		if = {
-			limit = {
-				VIN = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = VIN autonomy_state = autonomy_free }
-			VIN = { leave_faction = yes }
 		}
 		if = {
 			limit = {
@@ -3366,7 +2795,6 @@ country_event = {
 		}
 		if = {
 			limit = {
-				NOT = { original_tag = ANG }
 				owns_state = 540
 				has_full_control_of_state = 540
 				owns_state = 891
@@ -3374,37 +2802,15 @@ country_event = {
 				owns_state = 892
 				has_full_control_of_state = 892
 			}
-			release = ANG
 		}
 		if = {
 			limit = {
-				ANG = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = ANG autonomy_state = autonomy_free }
-			ANG = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = GNB }
 				owns_state = 296
 				has_full_control_of_state = 296
 			}
-			release = GNB
 		}
 		if = {
 			limit = {
-				GNB = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = GNB autonomy_state = autonomy_free }
-			GNB = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = MZB }
 				owns_state = 544
 				has_full_control_of_state = 544
 				owns_state = 896
@@ -3412,16 +2818,6 @@ country_event = {
 				owns_state = 897
 				has_full_control_of_state = 897
 			}
-			release = MZB
-		}
-		if = {
-			limit = {
-				MZB = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = MZB autonomy_state = autonomy_free }
-			MZB = { leave_faction = yes }
 		}
 		if = {
 			limit = {
@@ -3433,65 +2829,36 @@ country_event = {
 		}
 		if = {
 			limit = {
-				NOT = { original_tag = INS }
 				owns_state = 721
 				has_full_control_of_state = 721
 			}
-			INS = { transfer_state = 721 }
 		}
 		if = {
 			limit = {
-				NOT = { original_tag = EQG }
 				owns_state = 297
 				has_full_control_of_state = 297
 			}
-			release = EQG
 		}
 		if = {
 			limit = {
-				EQG = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = EQG autonomy_state = autonomy_free }
-			EQG = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = WES }
 				owns_state = 699
 				has_full_control_of_state = 699
 			}
-			release = WES
 		}
 		if = {
 			limit = {
-				WES = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = WES autonomy_state = autonomy_free }
-			WES = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = MOR }
 				owns_state = 290
 				has_full_control_of_state = 290
 			}
-			MOR = { transfer_state = 290 }
 		}
 		if = {
 			limit = {
-				NOT = { original_tag = MOR }
 				owns_state = 783
 				has_full_control_of_state = 783
 			}
-			MOR = { transfer_state = 783 }
 		}
 		if = {
 			limit = {
-				NOT = { original_tag = LBA }
 				owns_state = 448
 				has_full_control_of_state = 448
 				owns_state = 661
@@ -3509,50 +2876,18 @@ country_event = {
 				owns_state = 273
 				has_full_control_of_state = 273
 			}
-			release = LBA
 		}
 		if = {
 			limit = {
-				LBA = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = LBA autonomy_state = autonomy_free }
-			LBA = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = ERI }
 				owns_state = 550
 				has_full_control_of_state = 550
 			}
-			release = ERI
 		}
 		if = {
 			limit = {
-				ERI = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = ERI autonomy_state = autonomy_free }
-			ERI = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				NOT = { original_tag = SOM }
 				owns_state = 559
 				has_full_control_of_state = 559
 			}
-			release = SOM
-		}
-		if = {
-			limit = {
-				SOM = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = SOM autonomy_state = autonomy_free }
-			SOM = { leave_faction = yes }
 		}
 		if = {
 			limit = {
@@ -3573,22 +2908,11 @@ country_event = {
 		}
 		if = {
 			limit = {
-				NOT = { original_tag = KOR }
 				owns_state = 527
 				has_full_control_of_state = 527
 				owns_state = 525
 				has_full_control_of_state = 525
 			}
-			release = KOR
-		}
-		if = {
-			limit = {
-				KOR = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = KOR autonomy_state = autonomy_free }
-			KOR = { leave_faction = yes }
 		}
 		if = {
 			limit = {
@@ -3598,15 +2922,6 @@ country_event = {
 			}
 			set_autonomy = { target = MAN autonomy_state = autonomy_free }
 			MAN = { leave_faction = yes }
-		}
-		if = {
-			limit = {
-				MEN = {
-					is_subject_of = ROOT
-				}
-			}
-			set_autonomy = { target = MEN autonomy_state = autonomy_free }
-			MEN = { leave_faction = yes }
 		}
 		if = {
 			limit = {
@@ -4760,7 +4075,6 @@ country_event = {
 			tag = SAF
 			tag = RAJ
 			tag = AST
-			tag = NZL
 		}
 		NOT = {
 			has_government = ENG ## Make sure you're not communist / fascist too
@@ -4817,21 +4131,6 @@ country_event = {
 						}
 						AND = {
 							has_completed_focus = AST_against_war_and_fascism
-							ENG = { has_government = communism }
-						}
-					}
-				}
-			}
-			NOT = {
-				AND = {
-					original_tag = NZL
-					OR = {
-						AND = {
-							has_completed_focus = NZL_in_the_darkness
-							ENG = { has_government = fascism }
-						}
-						AND = {
-							has_completed_focus = NZL_the_lee_affair
 							ENG = { has_government = communism }
 						}
 					}
@@ -4934,21 +4233,6 @@ country_event = {
 						}
 						AND = {
 							has_completed_focus = AST_against_war_and_fascism
-							ENG = { has_government = communism }
-						}
-					}
-				}
-			}
-			NOT = {
-				AND = {
-					original_tag = NZL
-					OR = {
-						AND = {
-							has_completed_focus = NZL_in_the_darkness
-							ENG = { has_government = fascism }
-						}
-						AND = {
-							has_completed_focus = NZL_the_lee_affair
 							ENG = { has_government = communism }
 						}
 					}
@@ -5084,19 +4368,6 @@ country_event = {
 						}
 						AND = {
 							has_completed_focus = AST_against_war_and_fascism
-							ENG = { has_government = communism }
-						}
-					}
-				}
-				AND = {
-					original_tag = NZL
-					OR = {
-						AND = {
-							has_completed_focus = NZL_in_the_darkness
-							ENG = { has_government = fascism }
-						}
-						AND = {
-							has_completed_focus = NZL_the_lee_affair
 							ENG = { has_government = communism }
 						}
 					}
@@ -5427,7 +4698,6 @@ country_event = {
 
 	trigger = {
 		tag = RAJ
-		NOT = { country_exists = PAK }
 		NOT = { has_country_flag = RAJ_civil_war }
 		NOT = {
 			OR = {
@@ -5467,192 +4737,7 @@ country_event = {
 	# We won't back down!
 	option = {
 		name = mtg_britain.73.a
-		release = PAK
-		PAK = {
-			declare_war_on = {
-				target = ROOT
-				type = annex_everything
-			}
-		}
 		hidden_effect = {
-			PAK = {
-				add_equipment_to_stockpile = {
-				    type = infantry_equipment
-				    amount = 15000
-				    producer = RAJ
-				}
-				division_template = {
-					name = "Pakistani Liberation Army"
-					priority = 1
-					division_names_group = RAJ_INF_01
-					
-					regiments = {
-						infantry = { x = 0 y = 0 }
-						infantry = { x = 0 y = 1 }
-						infantry = { x = 0 y = 2 }
-						infantry = { x = 1 y = 0 }
-						infantry = { x = 1 y = 1 }
-						infantry = { x = 1 y = 2 }
-					}
-				}
-				# Sind
-				443 = {
-					create_unit = {
-						division = "name = \"1. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"2. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"3. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-				}
-				# Punjab
-				440 = {
-					create_unit = {
-						division = "name = \"4. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"5. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"6. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-				}
-				# Northern Kashmir
-				787 = {
-					create_unit = {
-						division = "name = \"7. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"8. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"9. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-				}
-				# Peshawar
-				442 = {
-					create_unit = {
-						division = "name = \"10. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"11. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-				}
-				# Baluchistan
-				444 = {
-					create_unit = {
-						division = "name = \"12. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"13. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-				}
-				# Quetta
-				445 = {
-					create_unit = {
-						division = "name = \"14. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"15. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"16. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"17. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"18. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"19. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-				}
-				# East Bengal (Bangladesh)
-				430 = {
-					create_unit = {
-						division = "name = \"20. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"21. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"22. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"23. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"24. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"25. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"26. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"27. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"28. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"29. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"30. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"31. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"32. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"33. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-					create_unit = {
-						division = "name = \"34. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-						owner = PAK
-					}
-				}
-			}
 			hidden_effect = {
 				division_template = {
 					name = "Hindu Militia"
@@ -5776,206 +4861,6 @@ country_event = {
 					}
 				}
 			}
-			PAK = {
-				if = {
-					limit = {
-						strength_ratio = {
-						    tag = RAJ
-						    ratio < 0.9
-						}
-					}
-					# East Bengal (Bangladesh)
-					430 = {
-						create_unit = {
-							division = "name = \"35. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-						create_unit = {
-							division = "name = \"36. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-					}
-					# Punjab
-					440 = {
-						create_unit = {
-							division = "name = \"37. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-						create_unit = {
-							division = "name = \"38. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-					}
-				}
-				if = {
-					limit = {
-						strength_ratio = {
-						    tag = RAJ
-						    ratio < 0.9
-						}
-					}
-					# East Bengal (Bangladesh)
-					430 = {
-						create_unit = {
-							division = "name = \"39. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-						create_unit = {
-							division = "name = \"40. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-					}
-					# Punjab
-					440 = {
-						create_unit = {
-							division = "name = \"41. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-						create_unit = {
-							division = "name = \"42. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-					}
-				}
-				if = {
-					limit = {
-						strength_ratio = {
-						    tag = RAJ
-						    ratio < 0.9
-						}
-					}
-					# East Bengal (Bangladesh)
-					430 = {
-						create_unit = {
-							division = "name = \"43. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-						create_unit = {
-							division = "name = \"44. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-					}
-					# Punjab
-					440 = {
-						create_unit = {
-							division = "name = \"45. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-						create_unit = {
-							division = "name = \"46. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-					}
-				}
-				if = {
-					limit = {
-						strength_ratio = {
-						    tag = RAJ
-						    ratio < 0.9
-						}
-					}
-					# East Bengal (Bangladesh)
-					430 = {
-						create_unit = {
-							division = "name = \"47. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-						create_unit = {
-							division = "name = \"48. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-					}
-					# Punjab
-					440 = {
-						create_unit = {
-							division = "name = \"49. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-						create_unit = {
-							division = "name = \"50. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-					}
-				}
-				if = {
-					limit = {
-						strength_ratio = {
-						    tag = RAJ
-						    ratio < 0.9
-						}
-					}
-					# East Bengal (Bangladesh)
-					430 = {
-						create_unit = {
-							division = "name = \"51. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-					}
-					# Punjab
-					440 = {
-						create_unit = {
-							division = "name = \"52. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-						create_unit = {
-							division = "name = \"53. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-					}
-				}
-				if = {
-					limit = {
-						strength_ratio = {
-						    tag = RAJ
-						    ratio < 0.9
-						}
-					}
-					# East Bengal (Bangladesh)
-					430 = {
-						create_unit = {
-							division = "name = \"54. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-					}
-					# Punjab
-					440 = {
-						create_unit = {
-							division = "name = \"55. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-						create_unit = {
-							division = "name = \"56. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-					}
-				}
-				if = {
-					limit = {
-						strength_ratio = {
-						    tag = RAJ
-						    ratio < 0.9
-						}
-					}
-					# East Bengal (Bangladesh)
-					430 = {
-						create_unit = {
-							division = "name = \"57. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-					}
-					# Punjab
-					440 = {
-						create_unit = {
-							division = "name = \"58. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-						create_unit = {
-							division = "name = \"59. Pakistani Liberation Army\" division_template = \"Pakistani Liberation Army\" start_experience_factor = 0.5" 
-							owner = PAK
-						}
-					}
-				}
-			}
 			if = {
 				limit = {
 					has_idea = RAJ_marginalized_muslim_community_angry
@@ -6004,7 +4889,6 @@ country_event = {
 		ai_chance = {
 			factor = 0
 		}
-		release = PAK
 		hidden_effect = { country_event = { id = mtg_britain.109 days = 5 random_days = 5 } }
 	}
 }
@@ -6017,12 +4901,12 @@ country_event = {
 	picture = GFX_report_event_generic_sign_treaty2
 
 	trigger = {
-		has_war_with = PAK
+		always = no
 	}
 
 	trigger = {
 		tag = RAJ
-		has_war_with = PAK
+		always = no
 		has_country_flag = RAJ_pakistani_civil_war_flag
 	}
 	
@@ -6051,15 +4935,6 @@ country_event = {
 	# Let's make peace
 	option = {
 		name = mtg_britain.74.a
-		every_country = {
-			limit = {
-				is_in_faction_with = RAJ
-				has_war_with = PAK
-			}
-			white_peace = PAK
-		}
-		white_peace = PAK
-		PAK = { country_event = { id = mtg_britain.75 } }
 		effect_tooltip = {
 			delete_unit_template_and_units = {
    				division_template = "Hindu Militia"
@@ -6091,14 +4966,7 @@ country_event = {
 	option = {
 		name = mtg_britain.75.a
 		effect_tooltip = {
-			every_country = {
-				limit = {
-					is_in_faction_with = RAJ
-					has_war_with = PAK
-				}
-				white_peace = PAK
-			}
-			RAJ = { white_peace = PAK }
+			RAJ = { }
 		}
 		delete_unit_template_and_units = {
    			division_template = "Pakistani Liberation Army"
@@ -6121,8 +4989,7 @@ country_event = {
 	picture = GFX_report_event_ger_civil_war
 
 	trigger = {
-		tag = PAK
-		NOT = { country_exists = BAN }
+		always = no
 		NOT = { has_country_flag = PAK_civil_war }
 		NOT = { ENG = { has_completed_focus = ENG_the_three_nation_solution } }
 		is_subject = no
@@ -6139,91 +5006,7 @@ country_event = {
 	option = {
 		name = mtg_britain.76.a
 		set_country_flag = PAK_civil_war
-		release = BAN
 		hidden_effect = {
-			BAN = {
-				division_template = {
-					name = "Bangladeshi Liberation Army"
-					priority = 1
-					division_names_group = RAJ_INF_01
-					
-					regiments = {
-						infantry = { x = 0 y = 0 }
-						infantry = { x = 0 y = 1 }
-						infantry = { x = 0 y = 2 }
-						infantry = { x = 1 y = 0 }
-						infantry = { x = 1 y = 1 }
-						infantry = { x = 1 y = 2 }
-					}
-				}
-				# East Bengal (Bangladesh)
-				430 = {
-					create_unit = {
-						division = "name = \"1. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-					create_unit = {
-						division = "name = \"2. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-					create_unit = {
-						division = "name = \"3. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-					create_unit = {
-						division = "name = \"4. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-					create_unit = {
-						division = "name = \"5. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-					create_unit = {
-						division = "name = \"6. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-					create_unit = {
-						division = "name = \"7. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-					create_unit = {
-						division = "name = \"8. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-					create_unit = {
-						division = "name = \"9. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-					create_unit = {
-						division = "name = \"10. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-					create_unit = {
-						division = "name = \"11. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-					create_unit = {
-						division = "name = \"12. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-					create_unit = {
-						division = "name = \"13. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-					create_unit = {
-						division = "name = \"14. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-					create_unit = {
-						division = "name = \"15. Bangladeshi Liberation Army\" division_template = \"Bangladeshi Liberation Army\" start_experience_factor = 0.5" 
-						owner = BAN
-					}
-				}
-				declare_war_on = {
-					target = ROOT
-					type = annex_everything
-				}
-			}
 			hidden_effect = { country_event = { id = mtg_britain.77 days = 270 random_days = 95 } }
 		}
 	}
@@ -6233,7 +5016,6 @@ country_event = {
 		ai_chance = {
 			factor = 0
 		}
-		release = BAN
 		set_country_flag = PAK_civil_war
 	}
 }
@@ -6246,7 +5028,7 @@ country_event = {
 	picture = GFX_report_event_generic_sign_treaty2
 
 	trigger = {
-		has_war_with = BAN
+		always = no
 	}
 
 	is_triggered_only = yes
@@ -6254,8 +5036,6 @@ country_event = {
 	# Let's make peace
 	option = {
 		name = mtg_britain.77.a
-		white_peace = BAN
-		BAN = { country_event = { id = mtg_britain.78 } }
 	}
 
 	# All or nothing - no peace!
@@ -6280,7 +5060,7 @@ country_event = {
 	# Ok
 	option = {
 		name = mtg_britain.75.a
-		effect_tooltip = { BAN = { white_peace = PAK } }
+		effect_tooltip = { }
 		delete_unit_template_and_units = {
    			division_template = "Bangladeshi Liberation Army"
 		}
@@ -6365,15 +5145,6 @@ country_event = {
 					target = PER
 				}
 			}
-			if = {
-				limit = {
-					tag = AFG
-				}
-				create_wargoal = {
-					type = puppet_wargoal_focus
-					target = AFG
-				}
-			}
 		}
 		FROM = { country_event = { id = mtg_britain.81 hours = 6 } }
 		hidden_effect = { news_event = { id = mtg_news.29 hours = 30 } }
@@ -6454,10 +5225,6 @@ country_event = {
 						is_subject_of = ENG
 						tag = AST
 					}
-					AND = {
-						is_subject_of = ENG
-						tag = NZL
-					}
 				}
 			}
 			add_opinion_modifier = { target = ROOT modifier = ENG_imperial_conference_opinion }
@@ -6511,10 +5278,6 @@ country_event = {
 					AND = {
 						is_subject_of = ENG
 						tag = AST
-					}
-					AND = {
-						is_subject_of = ENG
-						tag = NZL
 					}
 				}
 			}
@@ -6790,10 +5553,6 @@ country_event = {
 						is_subject_of = ENG
 						tag = AST
 					}
-					AND = {
-						is_subject_of = ENG
-						tag = NZL
-					}
 				}
 			}
 			country_event = { id = mtg_britain.88 hours = 48 random_hours = 24 }
@@ -7045,10 +5804,6 @@ country_event = {
 					AND = {
 						is_subject_of = ENG
 						tag = AST
-					}
-					AND = {
-						is_subject_of = ENG
-						tag = NZL
 					}
 				}
 			}
@@ -7323,10 +6078,6 @@ country_event = {
 						is_subject_of = ENG
 						tag = AST
 					}
-					AND = {
-						is_subject_of = ENG
-						tag = NZL
-					}
 				}
 			}
 			country_event = { id = mtg_britain.96 hours = 48 random_hours = 24 }
@@ -7581,10 +6332,6 @@ country_event = {
 						is_subject_of = ENG
 						tag = AST
 					}
-					AND = {
-						is_subject_of = ENG
-						tag = NZL
-					}
 				}
 			}
 			country_event = { id = mtg_britain.100 hours = 48 random_hours = 24 }
@@ -7616,10 +6363,6 @@ country_event = {
 						is_subject_of = ENG
 						tag = AST
 					}
-					AND = {
-						is_subject_of = ENG
-						tag = NZL
-					}
 				}
 			}
 			country_event = { id = mtg_britain.100 hours = 48 random_hours = 24 }
@@ -7649,10 +6392,6 @@ country_event = {
 					AND = {
 						is_subject_of = ENG
 						tag = AST
-					}
-					AND = {
-						is_subject_of = ENG
-						tag = NZL
 					}
 				}
 			}
@@ -7822,7 +6561,6 @@ country_event = {
 							tag = SAF
 							tag = RAJ
 							tag = AST
-							tag = NZL
 						}
 						has_country_flag = ENG_rejected_federation
 					}
@@ -7843,7 +6581,6 @@ country_event = {
 							tag = CAN
 							tag = SAF
 							tag = AST
-							tag = NZL
 						}
 						has_country_flag = ENG_rejected_federation
 					}
@@ -7859,7 +6596,6 @@ country_event = {
 						tag = CAN
 						tag = SAF
 						tag = AST
-						tag = NZL
 					}
 					has_country_flag = ENG_rejected_federation
 				}
@@ -7914,7 +6650,6 @@ country_event = {
 							tag = CAN
 							tag = SAF
 							tag = AST
-							tag = NZL
 						}
 						has_country_flag = ENG_rejected_federation
 					}
@@ -7930,7 +6665,6 @@ country_event = {
 						tag = CAN
 						tag = SAF
 						tag = AST
-						tag = NZL
 					}
 					has_country_flag = ENG_rejected_federation
 				}
@@ -7981,14 +6715,6 @@ country_event = {
 							is_subject_of = ENG
 							tag = AST
 						}
-						AND = {
-							is_subject_of = ENG
-							tag = NZL
-						}
-						AND = {
-							is_subject_of = ENG
-							tag = MAL
-						}
 					}
 				}
 				add_ideas = ENG_federal_integration
@@ -8013,14 +6739,6 @@ country_event = {
 						AND = {
 							is_subject_of = ENG
 							tag = AST
-						}
-						AND = {
-							is_subject_of = ENG
-							tag = NZL
-						}
-						AND = {
-							is_subject_of = ENG
-							tag = MAL
 						}
 					}
 				}
@@ -8068,14 +6786,6 @@ country_event = {
 							is_subject_of = ENG
 							tag = AST
 						}
-						AND = {
-							is_subject_of = ENG
-							tag = NZL
-						}
-						AND = {
-							is_subject_of = ENG
-							tag = MAL
-						}
 					}
 				}
 				add_ideas = ENG_federal_integration
@@ -8096,14 +6806,6 @@ country_event = {
 						AND = {
 							is_subject_of = ENG
 							tag = AST
-						}
-						AND = {
-							is_subject_of = ENG
-							tag = NZL
-						}
-						AND = {
-							is_subject_of = ENG
-							tag = MAL
 						}
 					}
 				}
@@ -8206,7 +6908,6 @@ country_event = {
 	# Ok I guess
 	option = {
 		name = mtg_britain.109.a
-		release = BRM
 	}
 }
 
@@ -8216,9 +6917,9 @@ country_event = {
 	
 	trigger = {
 		tag = ENG
-		country_exists = NIR
-		country_exists = WLS
-		country_exists = SCO
+		always = no
+		always = no
+		always = no
 		NOT = { has_global_flag = ENG_became_england }
 	}
 
@@ -8238,9 +6939,6 @@ country_event = {
 	
 	trigger = {
 		tag = ENG
-		NOT = { country_exists = NIR }
-		NOT = { country_exists = WLS }
-		NOT = { country_exists = SCO }
 		owns_state = 120
 		owns_state = 119
 		owns_state = 136
@@ -8314,15 +7012,6 @@ country_event = {
 				FROM = {
 					load_focus_tree = { tree = australian_focus keep_completed = yes }
 					AST_enforce_loyalty = yes
-				}
-			}
-			if = {
-				limit = {
-					FROM = { original_tag = NZL }
-				}
-				FROM = {
-					load_focus_tree = { tree = new_zealander_focus keep_completed = yes }
-					NZL_enforce_loyalty = yes
 				}
 			}
 		}
@@ -8459,12 +7148,6 @@ country_event = {
 			}
 			else_if = {
 				limit = {
-					original_tag = NZL
-				}
-				NZL_enforce_loyalty = yes
-			}
-			else_if = {
-				limit = {
 					original_tag = CAN
 				}
 				CAN_enforce_loyalty = yes
@@ -8496,12 +7179,6 @@ country_event = {
 					original_tag = AST
 				}
 				AST_enforce_loyalty = yes 
-			}
-			else_if = {
-				limit = {
-					original_tag = NZL
-				}
-				NZL_enforce_loyalty = yes
 			}
 			else_if = {
 				limit = {

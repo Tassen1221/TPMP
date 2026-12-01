@@ -18,7 +18,7 @@ clamp_variable = {
 	max = MAN_levy_cap_max
 }
 
-oob = "MAN_1936"
+oob = "TPMP_MAN_1936"
 
 set_technology = {
 	infantrygun1_tech = 1
@@ -83,19 +83,11 @@ recruit_character = MAN_kawashima_naniwa
 #recruit_character = MAN_hung_zhehuang
 #recruit_character = MAN_nakajima_kesago
 
-IF = {
-	limit = { has_dlc = "No Step Back" }
-	recruit_character = SOV_grigory_semyonov
-	SOV_grigory_semyonov = { 
-		set_character_flag = SOV_exiled_army_leader
-	}
+recruit_character = SOV_grigory_semyonov
+SOV_grigory_semyonov = { 
+	set_character_flag = SOV_exiled_army_leader
 }
-IF = {
-	limit = {
-		has_dlc = "No Compromise, No Surrender"
-	}
-	add_ideas = { MAN_aisin_gioro_puyi }
-}
+add_ideas = { MAN_aisin_gioro_puyi }
 
 starting_train_buffer = 2
 set_convoys = 30
@@ -116,119 +108,6 @@ set_convoys = 30
 	add_dynamic_modifier = { modifier = dense_rural_infrastructure }
 }
 
-1939.1.1 = {
-
-	add_to_war = {
-		targeted_alliance = JAP
-		enemy = CHI
-		hostility_reason = puppet
-	}
-
-	remove_ideas = {
-		MAN_aisin_gioro_puyi
-	}	
-	
-	add_political_power = 1198
-	add_command_power = 100
-	
-	#generic focuses
-	complete_national_focus = army_effort
-	complete_national_focus = equipment_effort
-	complete_national_focus = motorization_effort
-	complete_national_focus = aviation_effort
-	complete_national_focus = naval_effort
-	complete_national_focus = flexible_navy
-	complete_national_focus = industrial_effort
-	complete_national_focus = construction_effort
-	complete_national_focus = production_effort
-
-
-	if = {
-		limit = {
-			has_dlc = "Waking the Tiger"
-			NOT = {
-				has_dlc = "No Compromise, No Surrender"
-			}
-		}
-
-		
-		#No bandits
-		unlock_national_focus = MAN_pacify_the_countryside
-		remove_ideas = MAN_banditry
-
-		complete_national_focus = MAN_army_modernization
-		complete_national_focus = MAN_mukden_military_academy
-		complete_national_focus = MAN_law_university
-		complete_national_focus = MAN_obedience
-
-		#Five year plan
-		unlock_national_focus = MAN_first_five_year_plan
-		add_timed_idea = { days = 1275 idea = MAN_five_year_plan_industry }
-
-		complete_national_focus = MAN_trade_delegation
-		complete_national_focus = MAN_expand_the_textile_industry
-		complete_national_focus = MAN_hoankyoku
-		complete_national_focus = MAN_invite_japanese_investors
-		complete_national_focus = MAN_expand_the_railways
-		complete_national_focus = MAN_develop_aluminum_sources
-		complete_national_focus = MAN_social_research_unit
-	}
-
-	if = {
-		limit = { has_dlc = "No Compromise, No Surrender" }
-
-		
-		#No bandits
-		unlock_national_focus = MAN_tsr_pacify_the_countryside
-		remove_ideas = MAN_banditry
-
-		complete_national_focus = MAN_tsr_army_modernization
-		complete_national_focus = MAN_tsr_mukden_military_academy
-		complete_national_focus = MAN_tsr_law_university
-		complete_national_focus = MAN_tsr_obedience
-
-		#Five year plan
-		unlock_national_focus = MAN_tsr_first_five_year_plan
-		add_timed_idea = { days = 1275 idea = MAN_five_year_plan_industry }
-
-		complete_national_focus = MAN_tsr_trade_delegation
-		complete_national_focus = MAN_tsr_expand_the_textile_industry
-		complete_national_focus = MAN_tsr_hoankyoku
-		complete_national_focus = MAN_tsr_invite_japanese_investors
-		complete_national_focus = MAN_tsr_expand_the_railways
-		complete_national_focus = MAN_tsr_expand_showa_steel_works
-		complete_national_focus = MAN_tsr_develop_aluminum_sources
-		complete_national_focus = MAN_tsr_strengthen_ties_with_nissan
-		complete_national_focus = MAN_tsr_social_research_unit
-	}
-	
-	oob = "MAN_1939"
-	set_technology = {
-
-		#electronics
-		electronic_mechanical_engineering = 1
-		radio = 1
-		mechanical_computing = 1
-
-		#industry
-		basic_machine_tools = 1
-		improved_machine_tools = 1
-		advanced_machine_tools = 1
-		fuel_silos = 1
-		construction1 = 1
-		construction2 = 1
-		dispersed_industry = 1
-		dispersed_industry2 = 1
-	}
-
-set_grand_doctrine = grand_battleplan
-set_grand_doctrine = new_fleet_in_being
-
-	complete_special_project = {
-		project = sp:sp_air_radar
-	}
-}
-
 set_politics = {
 	ruling_party = fascism
 	last_election = "1936.1.1"
@@ -238,9 +117,6 @@ set_politics = {
 set_popularities = {
 	fascism = 80
 	neutrality = 20
-}
-
-1939.1.1 = {
 }
 
 create_equipment_variant = {

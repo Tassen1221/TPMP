@@ -2,34 +2,13 @@
 
 ETH_set_up_lon_arms_resolution_effect = yes 
 
-if = {
-	limit = {
-		NOT = {
-			has_dlc = "No Step Back"
-		}
-	}
-	set_oob = "ITA_1936"
-}
-if = {
-	limit = {
-		has_dlc = "No Step Back"
-	}
-	set_oob = "ITA_1936_nsb"
-}
+set_oob = "TPMP_ITA_1936"
 
 starting_train_buffer = 1.5
 
 set_research_slots = 5
 set_stability = 0.6
-IF = {
-	limit = {
-		has_dlc = "Gotterdammerung"
-	}
-	set_war_support = 0.65 # Was 0.7, but now get +5% from the Collosseum
-	ELSE = {
-		set_war_support = 0.8
-	}
-}
+set_war_support = 0.65 # Was 0.7, but now get +5% from the Collosseum
 
 add_ideas = {
 	vittorio_emanuele
@@ -64,16 +43,6 @@ add_ideas = {
 	set_garrison_strength = 1.0
 }
 
-every_owned_state = { #LIBYAN STATES
-	limit = {
-		is_core_of = LBA
-		NOT = { state = 273 } #Don't add resistance in the middle of the impassable desert thanks
-	}
-	start_resistance = yes
-	set_compliance = 35
-	set_resistance = 0
-	set_garrison_strength = 1.0
-}
 
 
 #######################################
@@ -110,12 +79,7 @@ set_variable = { ITA_militias_cap = 12 } #WARNING THIS VALUE NEEDS TOP MATCH THE
 
 
 ############ ATOMIC RESEARCH ############
-if = {
-	limit = {
-		has_dlc = "By Blood Alone"
-	}
-	set_variable = { global.atomic_research_race = 0 }
-}
+set_variable = { global.atomic_research_race = 0 }
 
 
 #######################################
@@ -378,355 +342,63 @@ set_technology = {
 set_grand_doctrine = grand_battleplan
 set_grand_doctrine = new_fleet_in_being
 
-if = {
-	limit = {
-		has_dlc = "La Resistance"
-	}
-	set_technology = {
-		armored_car1 = 1 #Fiat AB611 entered service in 1933
-	}
+set_technology = {
+	armored_car1 = 1 #Fiat AB611 entered service in 1933
 }
-if = {
-	limit = {
-		NOT = { has_dlc = "No Step Back" }
-	}
-	set_technology = {
-		gwtank = 1
-		basic_light_tank = 1
-	}
+set_technology = {
+	tank0_tech = 1
+	lighttank1_tech = 1
 }
-if = {
-	limit = {
-		has_dlc = "No Step Back"
-	}
-	set_technology = {
-		tank0_tech = 1
-		lighttank1_tech = 1
-	}
+set_technology = {
+	basic_naval_mines = 1
+	submarine_mine_laying = 1
+	basic_depth_charges = 1
+	basic_torpedo = 1
+	basic_battery = 1
+	basic_cruiser_armor_scheme = 1
+	basic_heavy_battery = 1
+	basic_light_battery = 1
+	basic_heavy_armor_scheme = 1
+	early_ship_hull_submarine = 1
+	basic_ship_hull_submarine = 1
+	early_ship_hull_light = 1
+	basic_ship_hull_light = 1
+	early_ship_hull_cruiser = 1
+	basic_ship_hull_cruiser = 1
+	early_ship_hull_heavy = 1
+	basic_ship_hull_heavy = 1
+	mtg_transport = 1
 }
-if = {
-	limit = { not = { has_dlc = "Man the Guns" } }
-		set_technology = {
-		early_submarine = 1
-		early_destroyer = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-		basic_battleship = 1
-		transport = 1
-	}
-	set_naval_oob = "ITA_1936_naval_legacy"
-}
-if = {
-	limit = { has_dlc = "Man the Guns" }
-	set_technology = {
-		basic_naval_mines = 1
-		submarine_mine_laying = 1
-		basic_depth_charges = 1
-		basic_torpedo = 1
-		basic_battery = 1
-		basic_cruiser_armor_scheme = 1
-		basic_heavy_battery = 1
-		basic_light_battery = 1
-		basic_heavy_armor_scheme = 1
-		early_ship_hull_submarine = 1
-		basic_ship_hull_submarine = 1
-		early_ship_hull_light = 1
-		basic_ship_hull_light = 1
-		early_ship_hull_cruiser = 1
-		basic_ship_hull_cruiser = 1
-		early_ship_hull_heavy = 1
-		basic_ship_hull_heavy = 1
-		mtg_transport = 1
-	}
-	set_naval_oob = "TPMP_ITA_1936_naval"
+set_naval_oob = "TPMP_ITA_1936_naval"
+
+set_air_oob = "TPMP_ITA_1936_air"
+set_technology = {
+	aa_lmg = 1
+	early_bombs = 1
+	aircraft_construction = 1
+	engines_1 = 1
+	engines_2 = 1
+	iw_small_airframe = 1
+	iw_medium_airframe = 1
+	basic_small_airframe = 1
+	basic_medium_airframe = 1
+	air_torpedoe_1 = 1
+	bba_early_transport_plane = 1
 }
 
-if = {
-	limit = { has_dlc = "By Blood Alone" }
-		set_air_oob = "ITA_1936_air_bba"
-		set_technology = {
-			aa_lmg = 1
-			early_bombs = 1
-			aircraft_construction = 1
-			engines_1 = 1
-			engines_2 = 1
-			iw_small_airframe = 1
-			iw_medium_airframe = 1
-			basic_small_airframe = 1
-			basic_medium_airframe = 1
-			air_torpedoe_1 = 1
-			bba_early_transport_plane = 1
-		}
-	else = {
-		set_air_oob = "ITA_1936_air_legacy"
-		set_technology = {
-			early_fighter = 1
-			early_bomber = 1
-			naval_bomber1 = 1
-			CAS1 = 1
-			early_transport_plane = 1
-		}
-	}
-}
-
-if = {
-	limit = {
-		has_dlc = "Man the Guns"
-	}
-	add_ideas = MTG_naval_treaty_cheating
-}
+add_ideas = MTG_naval_treaty_cheating
 
 # DIPLOMACY / WAR 36
-if = {
-	limit = {
-		has_start_date < 1936.01.02
-	}
-
-	# TPMP: Ethiopia starts conquered (states owned by ITA, ETH keeps cores) - the war is skipped
-	# Mirror the outcome of a won war: victory flag, Solid Progress, Missiolinis system active
-	set_country_flag = ITA_victory_in_ethiopia_flag
-	complete_national_focus = ITA_solid_progress
-	ITA_missiolinis_initialize_missiolinis_system = yes
-	give_guarantee = ALB
-}
+# TPMP: Ethiopia starts conquered (states owned by ITA, ETH keeps cores) - the war is skipped
+# Mirror the outcome of a won war: victory flag, Solid Progress, Missiolinis system active
+set_country_flag = ITA_victory_in_ethiopia_flag
+complete_national_focus = ITA_solid_progress
+ITA_missiolinis_initialize_missiolinis_system = yes
+give_guarantee = ALB
 
 add_ideas = {
 	ITA_iri_fake_ns
 	ITA_re_fake_ns
-}
-
-1939.1.1 = {
-	remove_ideas = {
-		ITA_iri_fake_ns
-		ITA_re_fake_ns
-	}
-
-	add_political_power = 1198
-	add_command_power = 100
-	
-	#white_peace = ETH
-	if = {
-		limit = {
-			has_dlc = "Man the Guns"
-		}
-		remove_ideas = MTG_naval_treaty_adherent
-		remove_naval_treaty_effect = yes
-	}
-
-	#adding ministers
-	add_ideas = {
-		ITA_giovanni_marinelli
-		ITA_giacomo_acerbo
-		emilio_de_bono
-		vittorio_ambrosio
-		fiat
-		beretta
-
-		#laws
-		partial_economic_mobilisation
-		extensive_conscription
-	}
-
-	### FOCUS TREE ###
-	unlock_national_focus = ITA_solid_progress
-	#1936
-	complete_national_focus = ITA_ethiopian_war_logistics_bba #35
-	complete_national_focus = ITA_italian_highways_bba #35
-	complete_national_focus = ITA_servizio_informazione_militare
-	complete_national_focus = ITA_triumph_in_africa_bba
-	complete_national_focus = ITA_ministry_of_italian_africa #35
-	complete_national_focus = ITA_foreign_affairs #35
-	unlock_national_focus = ITA_the_new_emperor_of_ethiopia #35
-	unlock_national_focus = ITA_devaluate_the_lire #35
-	unlock_national_focus = ITA_topple_amhara_rulers #35
-	
-	#1937
-	unlock_national_focus = ITA_corpo_di_truppe_volontarie #35
-	complete_national_focus = ITA_army_primacy_bba #35
-	complete_national_focus = ITA_culto_del_duce
-	complete_national_focus = ITA_fiocchi_munizioni #35
-	complete_national_focus = ITA_naval_power_projection #35
-	complete_national_focus = ITA_air_innovations_bba #35
-	complete_national_focus = ITA_expand_rome_flying_school #35
-	complete_national_focus = ITA_oto_naval_guns #35
-	complete_national_focus = ITA_develop_libya #35
-
-	#1938
-	complete_national_focus = ITA_steel_industry_in_terni
-	complete_national_focus = ITA_citta_dell_aria
-	complete_national_focus = ITA_the_man_of_providence #35
-	complete_national_focus = ITA_security_militias #35
-	complete_national_focus = ITA_railway_innovations
-	unlock_national_focus = ITA_expand_foggia_farm_fields
-
-	#1939
-	unlock_national_focus = ITA_potential_allies_in_the_balkans #35
-	complete_national_focus = ITA_develop_eritrea #35
-	complete_national_focus = ITA_industria_della_gomma_sintetica #35
-	unlock_national_focus = ITA_albanian_occupation #35 #Apr 1939
-	complete_national_focus = ITA_pact_of_steel #35 #May 39
-	complete_national_focus = ITA_expand_naval_facilities #35
-	complete_national_focus = ITA_stockpile_fuel #35
-
-
-	# Effects from The New Emperor of Ethiopia
-
-	ITA_vittorio_emanuele_iii = { 
-		add_country_leader_trait = emperor_of_ethiopia
-	}
-
-	add_popularity = {
-		ideology = neutrality
-		popularity = 0.05
-	}
-
-	# Effects from Corpo di Truppe Volontarie
-	SPR = { add_opinion_modifier = { target = ITA modifier = ita_supported_spain_civil_war } }
-	oob = "ITA_aviazione_legionaria"
-
-	# Effects from Potential Allies in the Balkans
-	YUG = {
-		add_opinion_modifier = { target = ITA modifier = ita_diplomacy_focus }
-		add_popularity = {
-			ideology = fascism
-			popularity = 0.07
-		}
-	}
-	ROM = {
-		add_opinion_modifier = { target = ITA modifier = ita_diplomacy_focus }
-	}
-	BUL = {
-		add_opinion_modifier = { target = ITA modifier = ita_diplomacy_focus }
-		add_popularity = {
-			ideology = fascism
-			popularity = 0.07
-		}
-	}
-	activate_targeted_decision = { target = YUG decision = ITA_pressure_country_government_balkan }
-	activate_targeted_decision = { target = ROM decision = ITA_pressure_country_government_balkan }
-	activate_targeted_decision = { target = BUL decision = ITA_pressure_country_government_balkan }
-	activate_targeted_decision = { target = YUG decision = ITA_promote_ideology_rallies_balkan }
-	activate_targeted_decision = { target = ROM decision = ITA_promote_ideology_rallies_balkan }
-	activate_targeted_decision = { target = BUL decision = ITA_promote_ideology_rallies_balkan }
-
-	# Effects from Albanian Occupation
-	add_named_threat = { threat = 2 name = ITA_albania_war_goal }
-	add_ideas = vittorio_emanuele_albania_ethiopia
-	ITA_vittorio_emanuele_iii = { add_country_leader_trait = king_of_albania }
-
-	oob = "ITA_1939"
-
-	set_technology = {
-		artillery1_tech = 1
-		antitank0_tech = 1
-		infantrygun3_tech = 1
-		infantrysupport1_tech = 1
-		infantrysupport2_tech = 1
-		tech_recon = 1
-
-		#Air
-		#force_rotation = 1
-		#fighter_baiting = 1
-		#low_echelon_support = 1
-		#dispersed_fighting = 1
-
-		#electronics
-		electronic_mechanical_engineering = 1
-		radio = 1
-		mechanical_computing = 1
-		computing_machine = 1
-		basic_encryption = 1
-		basic_decryption = 1
-
-		#industry
-		basic_machine_tools = 1
-		improved_machine_tools = 1
-		advanced_machine_tools = 1
-		synth_oil_experiments = 1
-		fuel_refining2 = 1
-		construction1 = 1
-		construction2 = 1
-		construction3 = 1
-		concentrated_industry = 1
-		concentrated_industry2 = 1
-		concentrated_industry3 = 1
-	}
-
-set_grand_doctrine = grand_battleplan
-set_grand_doctrine = new_fleet_in_being
-set_grand_doctrine = new_operational_integrity	
-	
-	complete_special_project = {
-		project = sp:sp_air_radar
-		scientist = ITA_giovanni_giorgi
-		state = 2
-	}
-
-	if = {
-		limit = {
-			NOT = {
-				has_dlc = "No Step Back"
-			}
-		}
-		set_technology = {
-	
-			improved_light_tank = 1
-	
-		}
-		set_oob = "ITA_1939"
-	}
-	if = {
-		limit = {
-			
-			has_dlc = "No Step Back"
-			
-		}
-		set_technology = {
-	
-			lighttank2_tech = 1
-			lighttankturret1_tech = 1
-	
-		}
-		set_oob = "ITA_1939_nsb"
-	}
-	if = {
-		limit = { has_dlc = "By Blood Alone" }
-			set_air_oob = "ITA_1939_air_bba"
-			set_technology = {
-				aa_hmg = 1
-				improved_small_airframe = 1
-			}
-		else = {
-			set_air_oob = "ITA_1939_air_legacy"
-			set_technology = {
-				fighter1 = 1
-				fighter2 = 1
-				tactical_bomber1 = 1
-				tactical_bomber2 = 1
-			}
-		}
-	}
-	if = {
-		limit = { not = { has_dlc = "Man the Guns" } }
-		set_technology = {
-			basic_submarine = 1
-			basic_destroyer = 1
-			improved_destroyer = 1
-			basic_heavy_cruiser = 1
-			basic_battleship = 1
-			improved_battleship = 1
-		}
-		set_naval_oob = "ITA_1939_naval_legacy"
-	}
-	if = {
-		limit = {
-			has_dlc = "Man the Guns"
-		}
-		set_naval_oob = "ITA_1939_naval_mtg"
-	}
-	
-	set_stability = 0.8
-	GER = { add_to_faction = ITA }
 }
 
 
@@ -874,12 +546,6 @@ recruit_character = ITA_curio_bernardis
 ########################################
 
 ### IF NOT BBA, trigger the first Missiolini from here
-if = {
-	limit = {
-		NOT = { has_dlc = "By Blood Alone" }
-	}
-	ITA_benito_mussolini = { unit_leader_event = { id = BBA_italo_ethiopian_war_events.01 days = 14 } }  # JAN 36 - Conquer Ethiopia  - APR/JUNE 36 - (120-170 days)
-}
 
 #ITA_benito_mussolini = { unit_leader_event = { id = BBA_italy_missiolinis.11 days = 185 random_days = 5 } } # JUN 36 - Conquer Ethiopia  - DEC 36 - (170 days) #TPMP: disabled, Ethiopia is conquered at start
 #ITA_benito_mussolini = { unit_leader_event = { id = BBA_italy_missiolinis.21 days = 370 random_days = 5 } } # JAN 37 - Pacify Ethiopia - DEC 39 - (720 days) #MM: This is now triggered after war with MTTH
@@ -915,13 +581,8 @@ ITA_emilio_de_bono = { set_character_flag = ITA_character_can_be_purged }
 
 
 
-if = {
-	limit = {
-		has_dlc = "La Resistance"
-	}
-	ITA_create_francesco_de_martini_operative = yes
-	ITA_create_paolo_caccia_dominioni_operative = yes
-}
+ITA_create_francesco_de_martini_operative = yes
+ITA_create_paolo_caccia_dominioni_operative = yes
 
 
 ### STOCKPILE ###
@@ -942,808 +603,490 @@ add_equipment_to_stockpile = {
 ### VARIANTS ###
 # 1936 Start #
 #plane variants
-if = {
-	limit = { NOT = { has_dlc = "By Blood Alone" } }
-	create_equipment_variant = {
-		name = "CR.42"
-		type = fighter_equipment_0
-		upgrades = {
-			plane_gun_upgrade = 1
-			plane_range_upgrade = 0  
-			plane_engine_upgrade = 2
-			plane_reliability_upgrade = 1
-		}
+create_equipment_variant = {
+	name = "CR.32" #
+	type = small_plane_airframe_0
+	modules = {
+		fixed_main_weapon_slot = light_mg_2x
+		engine_type_slot = engine_1_1x
+		special_type_slot_1 = empty
 	}
 }
-if = {
-	limit = { has_dlc = "By Blood Alone" }
-	create_equipment_variant = {
-		name = "CR.32" #
-		type = small_plane_airframe_0
-		modules = {
-			fixed_main_weapon_slot = light_mg_2x
-			engine_type_slot = engine_1_1x
-			special_type_slot_1 = empty
-		}
+create_equipment_variant = {
+	name = "Ca.111" #
+	type = small_plane_cas_airframe_0
+	modules = {
+		fixed_main_weapon_slot = small_bomb_bay
+		engine_type_slot = engine_1_1x
+		special_type_slot_1 = empty
 	}
-	create_equipment_variant = {
-		name = "Ca.111" #
-		type = small_plane_cas_airframe_0
-		modules = {
-			fixed_main_weapon_slot = small_bomb_bay
-			engine_type_slot = engine_1_1x
-			special_type_slot_1 = empty
-		}
-		obsolete = yes
-		icon = "GFX_ITA_CAS1_medium"
+	obsolete = yes
+	icon = "GFX_ITA_CAS1_medium"
+}
+create_equipment_variant = {
+	name = "Ca.101" #
+	type = medium_plane_airframe_0
+	modules = {
+		fixed_main_weapon_slot = medium_bomb_bay
+		engine_type_slot = engine_1_3x
+		special_type_slot_1 = lmg_defense_turret
 	}
-	create_equipment_variant = {
-		name = "Ca.101" #
-		type = medium_plane_airframe_0
-		modules = {
-			fixed_main_weapon_slot = medium_bomb_bay
-			engine_type_slot = engine_1_3x
-			special_type_slot_1 = lmg_defense_turret
-		}
-		obsolete = yes
-		icon = "GFX_ITA_early_bomber_old_medium"
+	obsolete = yes
+	icon = "GFX_ITA_early_bomber_old_medium"
+}
+create_equipment_variant = {
+	name = "Ca.133" #
+	type = medium_plane_airframe_0
+	modules = {
+		fixed_main_weapon_slot = medium_bomb_bay
+		fixed_auxiliary_weapon_slot_1 = bomb_locks
+		engine_type_slot = engine_1_3x
+		special_type_slot_1 = lmg_defense_turret_2x
 	}
-	create_equipment_variant = {
-		name = "Ca.133" #
-		type = medium_plane_airframe_0
-		modules = {
-			fixed_main_weapon_slot = medium_bomb_bay
-			fixed_auxiliary_weapon_slot_1 = bomb_locks
-			engine_type_slot = engine_1_3x
-			special_type_slot_1 = lmg_defense_turret_2x
-		}
-		obsolete = yes
-		icon = "GFX_ITA_early_bomber_old_medium"
+	obsolete = yes
+	icon = "GFX_ITA_early_bomber_old_medium"
+}
+create_equipment_variant = {
+	name = "S.72" # Savoia-Marchetti S.72, used by CHI
+	type = medium_plane_airframe_0
+	modules = {
+		fixed_main_weapon_slot = medium_bomb_bay
+		fixed_auxiliary_weapon_slot_1 = medium_bomb_bay
+		engine_type_slot = engine_1_3x
+		special_type_slot_1 = lmg_defense_turret_2x
 	}
-	create_equipment_variant = {
-		name = "S.72" # Savoia-Marchetti S.72, used by CHI
-		type = medium_plane_airframe_0
-		modules = {
-			fixed_main_weapon_slot = medium_bomb_bay
-			fixed_auxiliary_weapon_slot_1 = medium_bomb_bay
-			engine_type_slot = engine_1_3x
-			special_type_slot_1 = lmg_defense_turret_2x
-		}
-		obsolete = yes
-		icon = "GFX_ITA_early_bomber_medium"
+	obsolete = yes
+	icon = "GFX_ITA_early_bomber_medium"
+}
+create_equipment_variant = {
+	name = "SM.81" #
+	type = medium_plane_airframe_1
+	modules = {
+		fixed_main_weapon_slot = medium_bomb_bay
+		fixed_auxiliary_weapon_slot_1 = medium_bomb_bay
+		engine_type_slot = engine_1_3x
+		special_type_slot_1 = lmg_defense_turret_2x
 	}
-	create_equipment_variant = {
-		name = "SM.81" #
-		type = medium_plane_airframe_1
-		modules = {
-			fixed_main_weapon_slot = medium_bomb_bay
-			fixed_auxiliary_weapon_slot_1 = medium_bomb_bay
-			engine_type_slot = engine_1_3x
-			special_type_slot_1 = lmg_defense_turret_2x
-		}
-		icon = "GFX_ITA_early_bomber_medium"
+	icon = "GFX_ITA_early_bomber_medium"
+}
+create_equipment_variant = {
+	name = "SM.79" #
+	type = medium_plane_airframe_1
+	modules = {
+		fixed_main_weapon_slot = medium_bomb_bay
+		fixed_auxiliary_weapon_slot_1 = torpedo_mounting
+		engine_type_slot = engine_2_3x
+		special_type_slot_1 = lmg_defense_turret_2x
 	}
-	create_equipment_variant = {
-		name = "SM.79" #
-		type = medium_plane_airframe_1
-		modules = {
-			fixed_main_weapon_slot = medium_bomb_bay
-			fixed_auxiliary_weapon_slot_1 = torpedo_mounting
-			engine_type_slot = engine_2_3x
-			special_type_slot_1 = lmg_defense_turret_2x
-		}
-		icon = "GFX_ITA_naval_bomber1_medium"
+	icon = "GFX_ITA_naval_bomber1_medium"
+}
+create_equipment_variant = {
+	name = "Ba.65" #
+	type = small_plane_cas_airframe_1
+	modules = {
+		fixed_main_weapon_slot = small_bomb_bay
+		fixed_auxiliary_weapon_slot_1 = light_mg_2x
+		engine_type_slot = engine_2_1x
+		special_type_slot_1 = empty
 	}
-	create_equipment_variant = {
-		name = "Ba.65" #
-		type = small_plane_cas_airframe_1
-		modules = {
-			fixed_main_weapon_slot = small_bomb_bay
-			fixed_auxiliary_weapon_slot_1 = light_mg_2x
-			engine_type_slot = engine_2_1x
-			special_type_slot_1 = empty
-		}
-		icon = "GFX_ITA_CAS1_medium"
-	}
-
+	icon = "GFX_ITA_CAS1_medium"
 }
 
 #TANKS
-if = {
-	limit = {
-		has_dlc = "No Step Back"
+create_equipment_variant = {
+	name = "Fiat 3000"
+	type = light_tank_chassis_1936
+	parent_version = 0
+	obsolete = yes
+	modules = {
+		main_armament_slot = tank_light_cannon_1
+		turret_type_slot = tank_light_turret_1
+		suspension_type_slot = tank_bogie_suspension
+		armor_type_slot = tank_riveted_armor
+		engine_type_slot = tank_gasoline_engine_1
 	}
-	create_equipment_variant = {
-		name = "Fiat 3000"
-		type = light_tank_chassis_1936
-		parent_version = 0
-		obsolete = yes
-		modules = {
-			main_armament_slot = tank_light_cannon_1
-			turret_type_slot = tank_light_turret_1
-			suspension_type_slot = tank_bogie_suspension
-			armor_type_slot = tank_riveted_armor
-			engine_type_slot = tank_gasoline_engine_1
-		}
-		upgrades = {
-			tank_nsb_engine_upgrade = 0
-			tank_nsb_armor_upgrade = 0
-		}
-		icon = "GFX_gwtank_medium"
+	upgrades = {
+		tank_nsb_engine_upgrade = 0
+		tank_nsb_armor_upgrade = 0
 	}
+	icon = "GFX_gwtank_medium"
+}
 
-	add_equipment_to_stockpile = {
-		type = light_tank_chassis_1936
-		amount = 150
-		variant_name = "Fiat 3000"
-	}
+add_equipment_to_stockpile = {
+	type = light_tank_chassis_1936
+	amount = 150
+	variant_name = "Fiat 3000"
+}
 
-	create_equipment_variant = {
-		name = "Fiat 3000B"
-		type = light_tank_chassis_1936
-		parent_version = 1
-		obsolete = yes
-		modules = {
-			main_armament_slot = tank_light_cannon_1
-			turret_type_slot = tank_light_turret_1
-			suspension_type_slot = tank_bogie_suspension
-			armor_type_slot = tank_riveted_armor
-			engine_type_slot = tank_gasoline_engine_1
-		}
-		upgrades = {
-			tank_nsb_engine_upgrade = 0
-			tank_nsb_armor_upgrade = 0
-		}
-		icon = "GFX_gwtank_medium"
+create_equipment_variant = {
+	name = "Fiat 3000B"
+	type = light_tank_chassis_1936
+	parent_version = 1
+	obsolete = yes
+	modules = {
+		main_armament_slot = tank_light_cannon_1
+		turret_type_slot = tank_light_turret_1
+		suspension_type_slot = tank_bogie_suspension
+		armor_type_slot = tank_riveted_armor
+		engine_type_slot = tank_gasoline_engine_1
 	}
-
-	add_equipment_to_stockpile = {
-		type = light_tank_chassis_1936
-		amount = 40
-		variant_name = "Fiat 3000B"
+	upgrades = {
+		tank_nsb_engine_upgrade = 0
+		tank_nsb_armor_upgrade = 0
 	}
+	icon = "GFX_gwtank_medium"
+}
 
-	create_equipment_variant = {  #Note: There is a copy of this variant in Finnish National Focus file (FIN_bring_foreign_armor_experts). Any changes here should also be applied there
-		name = "L3/35"
-		type = light_tank_chassis_1936
-		parent_version = 0
-		modules = {
-			main_armament_slot = tank_light_cannon_1
-			turret_type_slot = tank_light_superstructure_1
-			suspension_type_slot = tank_bogie_suspension
-			armor_type_slot = tank_riveted_armor
-			engine_type_slot = tank_gasoline_engine_1
-		}
-		upgrades = {
-			tank_nsb_engine_upgrade = 0
-			tank_nsb_armor_upgrade = 0
-		}
-		icon = "GFX_ITA_basic_light_tank_medium"
+add_equipment_to_stockpile = {
+	type = light_tank_chassis_1936
+	amount = 40
+	variant_name = "Fiat 3000B"
+}
+
+create_equipment_variant = {  #Note: There is a copy of this variant in Finnish National Focus file (FIN_bring_foreign_armor_experts). Any changes here should also be applied there
+	name = "L3/35"
+	type = light_tank_chassis_1936
+	parent_version = 0
+	modules = {
+		main_armament_slot = tank_light_cannon_1
+		turret_type_slot = tank_light_superstructure_1
+		suspension_type_slot = tank_bogie_suspension
+		armor_type_slot = tank_riveted_armor
+		engine_type_slot = tank_gasoline_engine_1
+	}
+	upgrades = {
+		tank_nsb_engine_upgrade = 0
+		tank_nsb_armor_upgrade = 0
+	}
+	icon = "GFX_ITA_basic_light_tank_medium"
+}
+
+### Battleship Variants	
+create_equipment_variant = {			# original configuration of class pre-refit (refit in 1937-40)
+	name = "Andrea Doria Class"
+	type = ship_hull_heavy_1
+	name_group = ITA_BB_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_heavy_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = heavy_ship_engine_1
+		fixed_ship_secondaries_slot = ship_secondaries_1
+		fixed_ship_armor_slot = ship_armor_bb_1
+		front_1_custom_slot = ship_anti_air_1
+		mid_1_custom_slot = ship_secondaries_1
+		mid_2_custom_slot = empty
+		rear_1_custom_slot = ship_heavy_battery_1
+	}
+	obsolete = yes
+}
+create_equipment_variant = {
+	name = "Conte Di Cavour Class"
+	type = ship_hull_heavy_1
+	name_group = ITA_BB_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_heavy_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = heavy_ship_engine_2
+		fixed_ship_secondaries_slot = ship_secondaries_1
+		fixed_ship_armor_slot = ship_armor_bb_1
+		front_1_custom_slot = empty
+		mid_1_custom_slot = ship_secondaries_1
+		mid_2_custom_slot = ship_airplane_launcher_1
+		rear_1_custom_slot = ship_heavy_battery_1
+	}
+}
+### Heavy Cruiser Variants	
+create_equipment_variant = {
+	name = "San Giorgio Class"
+	type = ship_hull_cruiser_1
+	name_group = ITA_CA_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_medium_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_1
+		fixed_ship_armor_slot = ship_armor_cruiser_2
+		fixed_ship_secondaries_slot = ship_secondaries_1
+		mid_1_custom_slot = ship_secondaries_1
+		mid_2_custom_slot = empty
+	}
+	obsolete = yes
+}
+create_equipment_variant = {
+	name = "Trento Class"
+	type = ship_hull_cruiser_1
+	name_group = ITA_CA_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_medium_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_2
+		fixed_ship_armor_slot = ship_armor_cruiser_1
+		fixed_ship_secondaries_slot = empty
+		mid_1_custom_slot = ship_medium_battery_1
+		mid_2_custom_slot = ship_airplane_launcher_1
+		rear_1_custom_slot = ship_anti_air_1
+	}
+	obsolete = yes
+}
+create_equipment_variant = {
+	name = "Zara Class"
+	type = ship_hull_cruiser_1
+	name_group = ITA_CA_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_medium_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_2
+		fixed_ship_armor_slot = ship_armor_cruiser_2
+		fixed_ship_secondaries_slot = empty
+		mid_1_custom_slot = ship_medium_battery_1
+		mid_2_custom_slot = ship_airplane_launcher_1
+		rear_1_custom_slot = ship_anti_air_1
+	}
+	obsolete = yes
+}
+create_equipment_variant = {
+	name = "Bolzano Class"
+	type = ship_hull_cruiser_2
+	name_group = ITA_CA_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_medium_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_2
+		fixed_ship_armor_slot = ship_armor_cruiser_1
+		fixed_ship_secondaries_slot = empty
+		mid_1_custom_slot = ship_medium_battery_1
+		mid_2_custom_slot = ship_airplane_launcher_1
+		rear_1_custom_slot = ship_anti_air_1
+	}
+}
+### Light Cruiser Variants	
+create_equipment_variant = {
+	name = "Taranto Class"
+	type = ship_hull_cruiser_1
+	name_group = ITA_CL_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_medium_battery_1
+		fixed_ship_anti_air_slot = empty
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_1
+		fixed_ship_armor_slot = ship_armor_cruiser_1
+		mid_1_custom_slot = ship_torpedo_1
+		mid_2_custom_slot = empty
+		rear_1_custom_slot = ship_mine_layer_1
+	}
+	obsolete = yes
+}
+create_equipment_variant = {
+	name = "Giussano Class"
+	type = ship_hull_cruiser_1
+	name_group = ITA_CL_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_medium_battery_2
+		fixed_ship_anti_air_slot = ship_anti_air_2
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_2
+		fixed_ship_armor_slot = empty
+		mid_1_custom_slot = ship_torpedo_1
+		mid_2_custom_slot = ship_airplane_launcher_1
+		rear_1_custom_slot = ship_light_medium_battery_2
+	}
+	obsolete = yes
+}
+create_equipment_variant = {
+	name = "Montecuccoli Class"
+	type = ship_hull_cruiser_2
+	name_group = ITA_CL_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_medium_battery_2
+		fixed_ship_anti_air_slot = ship_anti_air_2
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_2
+		fixed_ship_armor_slot = empty
+		front_1_custom_slot = ship_anti_air_1
+		mid_1_custom_slot = ship_torpedo_1
+		mid_2_custom_slot = ship_airplane_launcher_1
+		rear_1_custom_slot = ship_light_medium_battery_2
 	}
 }
 
-if = {
-	limit = {
-		NOT = { has_dlc = "No Step Back" }
+### Light Cruiser Variants	
+create_equipment_variant = {
+	name = "Duca degli Abruzzi Class"
+	type = ship_hull_cruiser_2
+	name_group = ITA_CL_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_medium_battery_2
+		fixed_ship_anti_air_slot = ship_anti_air_2
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_2
+		fixed_ship_armor_slot = ship_armor_cruiser_1
+		front_1_custom_slot = ship_anti_air_2
+		mid_1_custom_slot = ship_torpedo_1
+		mid_2_custom_slot = ship_airplane_launcher_2
+		rear_1_custom_slot = ship_light_medium_battery_2
 	}
-	add_equipment_to_stockpile = {
-		type = gw_tank_equipment
-		amount = 190
-		producer = ITA
-		variant_name = "Fiat 3000"
+}
+### Destroyer Variants
+create_equipment_variant = {
+	name = "Curtatone Class" 		#Represents the following WWI/1920s DDs/DEs: Curtatone, Sauro/Sella, Turbine, Pilo, Audace, Siritori, La Masa, Palestro, Cantore
+	type = ship_hull_light_1
+	name_group = ITA_DD_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = light_ship_engine_1
+		fixed_ship_torpedo_slot = ship_torpedo_1
+		mid_1_custom_slot = empty
+		rear_1_custom_slot = empty
+	}
+	obsolete = yes
+}
+create_equipment_variant = {
+	name = "Navigatori Class"			#Represents the following WWI/1920s Heavy DDs: Mirabello, (Aquila,) Leone, Navigatori
+	type = ship_hull_light_1
+	name_group = ITA_DD_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = light_ship_engine_1
+		fixed_ship_torpedo_slot = ship_torpedo_1
+		mid_1_custom_slot = ship_mine_layer_1
+		rear_1_custom_slot = ship_depth_charge_1
+	}
+	obsolete = yes
+}	
+create_equipment_variant = {
+	name = "Maestrale Class" 			#Represents the following WWI/1920s DDs: Freccia, Foglore, Mastrale, Oriani, Spica (and subclasses)
+	type = ship_hull_light_1
+	name_group = ITA_DD_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = light_ship_engine_2
+		fixed_ship_torpedo_slot = ship_torpedo_1
+		mid_1_custom_slot = empty
+		rear_1_custom_slot = ship_depth_charge_1
+	}
+}
+create_equipment_variant = {
+	name = "Aquila Class" 			#Represents the following WWI Aquila-Class Esploratori Leggeri
+	type = ship_hull_light_1
+	name_group = ITA_DD_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_battery_1
+		fixed_ship_anti_air_slot = empty
+		fixed_ship_fire_control_system_slot = empty
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = light_ship_engine_1
+		fixed_ship_torpedo_slot = ship_torpedo_1
+		mid_1_custom_slot = ship_mine_layer_1
+		rear_1_custom_slot = ship_depth_charge_1
+	}
+	obsolete = yes
+}
+create_equipment_variant = {
+	name = "Littorio Class"
+	type = ship_hull_heavy_2
+	name_group = ITA_BB_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_heavy_battery_2
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = heavy_ship_engine_3
+		fixed_ship_secondaries_slot = ship_secondaries_2
+		fixed_ship_armor_slot = ship_armor_bb_2
+		front_1_custom_slot = ship_anti_air_1
+		mid_1_custom_slot = ship_secondaries_2
+		mid_2_custom_slot = ship_airplane_launcher_2
+		rear_1_custom_slot = ship_heavy_battery_2
+	}
+}
+### Submarine Variants	
+create_equipment_variant = {
+	name = "Mameli Class"
+	type = ship_hull_submarine_1
+	name_group = ITA_SS_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_torpedo_slot = ship_torpedo_sub_1
+		fixed_ship_engine_slot = sub_ship_engine_1
+		rear_1_custom_slot = empty
+	}
+	obsolete = yes
+}	
+create_equipment_variant = {
+	name = "Bandiera Class"
+	type = ship_hull_submarine_1
+	name_group = ITA_SS_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_torpedo_slot = ship_torpedo_sub_1
+		fixed_ship_engine_slot = sub_ship_engine_1
+		rear_1_custom_slot = ship_torpedo_sub_1
+	}
+	obsolete = yes
+}
+create_equipment_variant = {
+	name = "Sirena Class"
+	type = ship_hull_submarine_1
+	name_group = ITA_SS_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_torpedo_slot = ship_torpedo_sub_1
+		fixed_ship_engine_slot = sub_ship_engine_1
+		rear_1_custom_slot = empty
+	}
+	obsolete = yes
+}
+create_equipment_variant = {
+	name = "Calvi Class"
+	type = ship_hull_submarine_2
+	name_group = ITA_SS_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_torpedo_slot = ship_torpedo_sub_1
+		fixed_ship_engine_slot = sub_ship_engine_1
+		rear_1_custom_slot = ship_torpedo_sub_1
 	}
 }
 
-if = {
-	limit = {
-		NOT = { has_dlc = "Man the Guns" }
-	}
-	### Ship Variants ###
-	create_equipment_variant = {
-		name = "Bandiera Class"
-		type = submarine_1
-		upgrades = {
-			ship_reliability_upgrade = 1
-			sub_engine_upgrade = 1
-			sub_stealth_upgrade = 1
-			sub_torpedo_upgrade = 1
-		}
-		obsolete = yes
-	}
-
-	create_equipment_variant = {
-		name = "Sirena Class"
-		type = submarine_1
-		upgrades = {
-			ship_reliability_upgrade = 2
-			sub_engine_upgrade = 2
-			sub_stealth_upgrade = 2
-			sub_torpedo_upgrade = 2
-		}
-	}
-
-	create_equipment_variant = {
-		name = "Navigatori Class"
-		type = destroyer_1
-		upgrades = {
-			ship_torpedo_upgrade = 1
-			destroyer_engine_upgrade = 1
-			ship_ASW_upgrade = 1
-			ship_anti_air_upgrade = 1
-		}
-		obsolete = yes
-	}
-
-	create_equipment_variant = {
-		name = "Maestrale Class"
-		type = destroyer_1
-		upgrades = {
-			ship_torpedo_upgrade = 3
-			destroyer_engine_upgrade = 3
-			ship_ASW_upgrade = 3
-			ship_anti_air_upgrade = 3
-		}
-	}
-
-	create_equipment_variant = {
-		name = "Giussano Class"
-		type = heavy_cruiser_1
-		upgrades = {
-			ship_reliability_upgrade = 1
-			ship_engine_upgrade = 1
-			ship_gun_upgrade = 1
-			ship_anti_air_upgrade = 1
-		}
-		obsolete = yes
-	}
-
-	create_equipment_variant = {
-		name = "Montecuccoli Class"
-		type = heavy_cruiser_1
-		upgrades = {
-			ship_reliability_upgrade = 3
-			ship_engine_upgrade = 3
-			ship_gun_upgrade = 3
-			ship_anti_air_upgrade = 3
-		}
-	}
-
-	create_equipment_variant = {
-		name = "Zara Class"
-		type = heavy_cruiser_1
-		upgrades = {
-			ship_reliability_upgrade = 2
-			ship_engine_upgrade = 2
-			ship_armor_upgrade = 2
-			ship_gun_upgrade = 2
-		}
-	}
-}
-if = {
-	limit = { has_dlc = "Man the Guns"}
-	### Battleship Variants	
-	create_equipment_variant = {			# original configuration of class pre-refit (refit in 1937-40)
-		name = "Andrea Doria Class"
-		type = ship_hull_heavy_1
-		name_group = ITA_BB_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_heavy_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = heavy_ship_engine_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
-			fixed_ship_armor_slot = ship_armor_bb_1
-			front_1_custom_slot = ship_anti_air_1
-			mid_1_custom_slot = ship_secondaries_1
-			mid_2_custom_slot = empty
-			rear_1_custom_slot = ship_heavy_battery_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Conte Di Cavour Class"
-		type = ship_hull_heavy_1
-		name_group = ITA_BB_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_heavy_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = heavy_ship_engine_2
-			fixed_ship_secondaries_slot = ship_secondaries_1
-			fixed_ship_armor_slot = ship_armor_bb_1
-			front_1_custom_slot = empty
-			mid_1_custom_slot = ship_secondaries_1
-			mid_2_custom_slot = ship_airplane_launcher_1
-			rear_1_custom_slot = ship_heavy_battery_1
-		}
-	}
-	### Heavy Cruiser Variants	
-	create_equipment_variant = {
-		name = "San Giorgio Class"
-		type = ship_hull_cruiser_1
-		name_group = ITA_CA_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_medium_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = cruiser_ship_engine_1
-			fixed_ship_armor_slot = ship_armor_cruiser_2
-			fixed_ship_secondaries_slot = ship_secondaries_1
-			mid_1_custom_slot = ship_secondaries_1
-			mid_2_custom_slot = empty
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Trento Class"
-		type = ship_hull_cruiser_1
-		name_group = ITA_CA_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_medium_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_armor_slot = ship_armor_cruiser_1
-			fixed_ship_secondaries_slot = empty
-			mid_1_custom_slot = ship_medium_battery_1
-			mid_2_custom_slot = ship_airplane_launcher_1
-			rear_1_custom_slot = ship_anti_air_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Zara Class"
-		type = ship_hull_cruiser_1
-		name_group = ITA_CA_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_medium_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_armor_slot = ship_armor_cruiser_2
-			fixed_ship_secondaries_slot = empty
-			mid_1_custom_slot = ship_medium_battery_1
-			mid_2_custom_slot = ship_airplane_launcher_1
-			rear_1_custom_slot = ship_anti_air_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Bolzano Class"
-		type = ship_hull_cruiser_2
-		name_group = ITA_CA_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_medium_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_armor_slot = ship_armor_cruiser_1
-			fixed_ship_secondaries_slot = empty
-			mid_1_custom_slot = ship_medium_battery_1
-			mid_2_custom_slot = ship_airplane_launcher_1
-			rear_1_custom_slot = ship_anti_air_1
-		}
-	}
-	### Light Cruiser Variants	
-	create_equipment_variant = {
-		name = "Taranto Class"
-		type = ship_hull_cruiser_1
-		name_group = ITA_CL_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_light_medium_battery_1
-			fixed_ship_anti_air_slot = empty
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = cruiser_ship_engine_1
-			fixed_ship_armor_slot = ship_armor_cruiser_1
-			mid_1_custom_slot = ship_torpedo_1
-			mid_2_custom_slot = empty
-			rear_1_custom_slot = ship_mine_layer_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Giussano Class"
-		type = ship_hull_cruiser_1
-		name_group = ITA_CL_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_light_medium_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_armor_slot = empty
-			mid_1_custom_slot = ship_torpedo_1
-			mid_2_custom_slot = ship_airplane_launcher_1
-			rear_1_custom_slot = ship_light_medium_battery_2
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Montecuccoli Class"
-		type = ship_hull_cruiser_2
-		name_group = ITA_CL_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_light_medium_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_armor_slot = empty
-			front_1_custom_slot = ship_anti_air_1
-			mid_1_custom_slot = ship_torpedo_1
-			mid_2_custom_slot = ship_airplane_launcher_1
-			rear_1_custom_slot = ship_light_medium_battery_2
-		}
-	}
-
-	### Light Cruiser Variants	
-	create_equipment_variant = {
-		name = "Duca degli Abruzzi Class"
-		type = ship_hull_cruiser_2
-		name_group = ITA_CL_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_light_medium_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_armor_slot = ship_armor_cruiser_1
-			front_1_custom_slot = ship_anti_air_2
-			mid_1_custom_slot = ship_torpedo_1
-			mid_2_custom_slot = ship_airplane_launcher_2
-			rear_1_custom_slot = ship_light_medium_battery_2
-		}
-	}
-	### Destroyer Variants
-	create_equipment_variant = {
-		name = "Curtatone Class" 		#Represents the following WWI/1920s DDs/DEs: Curtatone, Sauro/Sella, Turbine, Pilo, Audace, Siritori, La Masa, Palestro, Cantore
-		type = ship_hull_light_1
-		name_group = ITA_DD_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_light_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = light_ship_engine_1
-			fixed_ship_torpedo_slot = ship_torpedo_1
-			mid_1_custom_slot = empty
-			rear_1_custom_slot = empty
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Navigatori Class"			#Represents the following WWI/1920s Heavy DDs: Mirabello, (Aquila,) Leone, Navigatori
-		type = ship_hull_light_1
-		name_group = ITA_DD_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_light_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = light_ship_engine_1
-			fixed_ship_torpedo_slot = ship_torpedo_1
-			mid_1_custom_slot = ship_mine_layer_1
-			rear_1_custom_slot = ship_depth_charge_1
-		}
-		obsolete = yes
-	}	
-	create_equipment_variant = {
-		name = "Maestrale Class" 			#Represents the following WWI/1920s DDs: Freccia, Foglore, Mastrale, Oriani, Spica (and subclasses)
-		type = ship_hull_light_1
-		name_group = ITA_DD_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_light_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = light_ship_engine_2
-			fixed_ship_torpedo_slot = ship_torpedo_1
-			mid_1_custom_slot = empty
-			rear_1_custom_slot = ship_depth_charge_1
-		}
-	}
-	create_equipment_variant = {
-		name = "Aquila Class" 			#Represents the following WWI Aquila-Class Esploratori Leggeri
-		type = ship_hull_light_1
-		name_group = ITA_DD_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_light_battery_1
-			fixed_ship_anti_air_slot = empty
-			fixed_ship_fire_control_system_slot = empty
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = light_ship_engine_1
-			fixed_ship_torpedo_slot = ship_torpedo_1
-			mid_1_custom_slot = ship_mine_layer_1
-			rear_1_custom_slot = ship_depth_charge_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-			name = "Littorio Class"
-			type = ship_hull_heavy_2
-			name_group = ITA_BB_HISTORICAL
-			parent_version = 0
-			modules = {
-				fixed_ship_battery_slot = ship_heavy_battery_2
-				fixed_ship_anti_air_slot = ship_anti_air_1
-				fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-				fixed_ship_radar_slot = empty
-				fixed_ship_engine_slot = heavy_ship_engine_3
-				fixed_ship_secondaries_slot = ship_secondaries_2
-				fixed_ship_armor_slot = ship_armor_bb_2
-				front_1_custom_slot = ship_anti_air_1
-				mid_1_custom_slot = ship_secondaries_2
-				mid_2_custom_slot = ship_airplane_launcher_2
-				rear_1_custom_slot = ship_heavy_battery_2
-			}
-		}
-	### Submarine Variants	
-	create_equipment_variant = {
-		name = "Mameli Class"
-		type = ship_hull_submarine_1
-		name_group = ITA_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = empty
-		}
-		obsolete = yes
-	}	
-	create_equipment_variant = {
-		name = "Bandiera Class"
-		type = ship_hull_submarine_1
-		name_group = ITA_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Sirena Class"
-		type = ship_hull_submarine_1
-		name_group = ITA_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = empty
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Calvi Class"
-		type = ship_hull_submarine_2
-		name_group = ITA_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-		}
-	}
-}
-
-
-1939.1.1 = {
-	if = {
-		limit = {
-			has_dlc = "By Blood Alone"
-		}
-		create_equipment_variant = {
-			name = "CR.42" #
-			type = small_plane_airframe_0
-			modules = {
-				fixed_main_weapon_slot = heavy_mg_2x
-				engine_type_slot = engine_2_1x
-				special_type_slot_1 = empty
-			}
-			obsolete = yes
-			icon = "GFX_ITA_early_fighter_medium"
-		}
-		create_equipment_variant = {
-			name = "G.50" #
-			type = small_plane_airframe_1
-			modules = {
-				fixed_main_weapon_slot = heavy_mg_2x
-				engine_type_slot = engine_2_1x
-				special_type_slot_1 = empty
-			}
-		}
-		create_equipment_variant = {
-			name = "Re.2000" #
-			type = small_plane_airframe_2
-			modules = {
-				fixed_main_weapon_slot = heavy_mg_2x
-				engine_type_slot = engine_2_1x
-				special_type_slot_1 = empty
-			}
-		}
-		create_equipment_variant = {
-			name = "BR.20" #
-			type = medium_plane_airframe_1
-			modules = {
-				fixed_main_weapon_slot = medium_bomb_bay
-				engine_type_slot = engine_2_2x
-				special_type_slot_1 = fuel_tanks_medium
-				special_type_slot_2 = lmg_defense_turret
-			}
-		}
-		create_equipment_variant = {
-			name = "Z.506" #
-			type = medium_plane_airframe_1
-			modules = {
-				fixed_main_weapon_slot = medium_bomb_bay
-				fixed_auxiliary_weapon_slot_1 = torpedo_mounting
-				engine_type_slot = engine_2_3x
-				special_type_slot_1 = fuel_tanks_medium
-				special_type_slot_2 = lmg_defense_turret
-				special_type_slot_3 = flying_boat_medium
-			}
-			icon = "GFX_ITA_medium_plane_1_medium"
-		}
-		create_equipment_variant = {
-			name = "Ca.135" #
-			type = medium_plane_airframe_1
-			modules = {
-				fixed_main_weapon_slot = medium_bomb_bay
-				engine_type_slot = engine_2_2x
-				special_type_slot_1 = hmg_defense_turret
-			}
-		}
-	}
-	if = {
-		limit = { not = { has_dlc = "Man the Guns" } }
-		create_equipment_variant = {
-			name = "Marcello Class"
-			type = submarine_2
-			upgrades = {
-				ship_reliability_upgrade = 1
-				sub_engine_upgrade = 1
-				sub_stealth_upgrade = 1
-				sub_torpedo_upgrade = 1
-			}
-		}
-	}
-	if = {
-		limit = { has_dlc = "Man the Guns" }
-		### Battleship Variants	
-		create_equipment_variant = {
-			name = "Caio Duilio Class"			# refit variant (refit in 1937-40)
-			type = ship_hull_heavy_1
-			name_group = ITA_BB_HISTORICAL
-			parent_version = 0
-			modules = {
-				fixed_ship_battery_slot = ship_heavy_battery_1
-				fixed_ship_anti_air_slot = ship_anti_air_1
-				fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-				fixed_ship_radar_slot = empty
-				fixed_ship_engine_slot = heavy_ship_engine_2
-				fixed_ship_secondaries_slot = ship_secondaries_1
-				fixed_ship_armor_slot = ship_armor_bb_1
-				front_1_custom_slot = ship_anti_air_1
-				mid_1_custom_slot = ship_secondaries_1
-				mid_2_custom_slot = ship_anti_air_1
-				rear_1_custom_slot = ship_heavy_battery_1
-			}
-		obsolete = yes
-		}
-
-		### Light Cruiser Variants	
-		create_equipment_variant = {
-			name = "Duca degli Abruzzi Class"
-			type = ship_hull_cruiser_2
-			name_group = ITA_CL_HISTORICAL
-			parent_version = 0
-			modules = {
-				fixed_ship_battery_slot = ship_light_medium_battery_3
-				fixed_ship_anti_air_slot = ship_anti_air_2
-				fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-				fixed_ship_radar_slot = empty
-				fixed_ship_engine_slot = cruiser_ship_engine_2
-				fixed_ship_armor_slot = ship_armor_cruiser_1
-				front_1_custom_slot = ship_anti_air_2
-				mid_1_custom_slot = ship_torpedo_1
-				mid_2_custom_slot = ship_airplane_launcher_2
-				rear_1_custom_slot = ship_light_medium_battery_3
-			}
-		}
-		### Destroyer Variants
-		create_equipment_variant = {
-			name = "Soldati Class" 				# represents Soldati and Pegaso classes
-			type = ship_hull_light_2
-			name_group = ITA_DD_HISTORICAL
-			parent_version = 0
-			modules = {
-				fixed_ship_battery_slot = ship_light_battery_2
-				fixed_ship_anti_air_slot = ship_anti_air_1
-				fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-				fixed_ship_radar_slot = empty
-				fixed_ship_engine_slot = light_ship_engine_2
-				fixed_ship_torpedo_slot = ship_torpedo_1
-				mid_1_custom_slot = empty
-				rear_1_custom_slot = ship_depth_charge_1
-			}
-		}
-		### Submarine Variants	
-		create_equipment_variant = {
-			name = "Marcello Class"
-			type = ship_hull_submarine_2
-			name_group = ITA_SS_HISTORICAL
-			parent_version = 0
-			modules = {
-				fixed_ship_torpedo_slot = ship_torpedo_sub_1
-				fixed_ship_engine_slot = sub_ship_engine_2
-				rear_1_custom_slot = ship_torpedo_sub_1
-			}
-		}
-	}
-	if = {
-		limit = {
-			has_dlc = "No Step Back"
-		}
-		create_equipment_variant = {
-			name = "L6/40"
-			type = light_tank_chassis_1936
-			parent_version = 0
-			modules = {
-				main_armament_slot = tank_light_cannon_1
-				turret_type_slot = tank_light_turret_1
-				suspension_type_slot = tank_bogie_suspension
-				armor_type_slot = tank_riveted_armor
-				engine_type_slot = tank_gasoline_engine_1
-			}
-			upgrades = {
-				tank_nsb_engine_upgrade = 0
-				tank_nsb_armor_upgrade = 0
-			}
-			icon = "GFX_ITA_improved_light_tank_medium"
-		}
-
-		create_equipment_variant = {
-			name = "M11/39"
-			type = light_tank_chassis_1938
-			parent_version = 0
-			modules = {
-				main_armament_slot = tank_light_cannon_1
-				turret_type_slot = tank_light_superstructure_1
-				suspension_type_slot = tank_bogie_suspension
-				armor_type_slot = tank_riveted_armor
-				engine_type_slot = tank_gasoline_engine_1
-				special_type_slot_1 = secondary_turret_hmg
-			}
-			upgrades = {
-				tank_nsb_engine_upgrade = 0
-				tank_nsb_armor_upgrade = 0
-			}
-			icon = "GFX_ITA_basic_medium_tank_medium"
-		}
-	}
-}
 
 create_equipment_variant = {
 	name = "Inf Eq."

@@ -784,7 +784,6 @@ rule_britannia = {
 		game_rules_allow_achievements = yes
 		OR = {
 			tag = SAF
-			tag = NZL
 			tag = CAN
 			tag = AST
 			tag = RAJ			
@@ -898,8 +897,6 @@ the_empire_strikes_back = {
 			has_war_with = CAN
 			has_war_with = RAJ
 			has_war_with = AST
-			has_war_with = NZL
-			has_war_with = MAL
 		}
 	}
 }
@@ -932,7 +929,7 @@ freegypt = {
 	}
 	
 	happened = {
-		tag = EGY
+		always = no
 		has_country_flag = achievement_EGY_colony
 		has_country_flag = achievement_EGY_dominion
 		has_country_flag = achievement_EGY_free
@@ -1341,7 +1338,7 @@ the_people_have_stood_up = {
 	id = 58
 	
 	possible = {
-		tag = PRC
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -1391,7 +1388,7 @@ made_in_china = {
 	id = 59
 	
 	possible = {
-		tag = PRC
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -1516,22 +1513,7 @@ battlecry = {
 	id = 65
 	
 	possible = {
-		OR = {
-			tag = GXC
-			tag = YUN
-			tag = SHX
-			tag = XSM
-			tag = SIK
-			tag = KHM
-			tag = NXM
-			tag = GSM
-			tag = SIC
-			tag = GDC
-			tag = XIC
-			tag = SND
-			tag = HBC
-			tag = KUM
-		}
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -1563,22 +1545,7 @@ panda_monium = {
 	id = 66
 	
 	possible = {
-		OR = {		
-			tag = GXC
-			tag = YUN
-			tag = SHX
-			tag = XSM
-			tag = SIK
-			tag = GDC
-			tag = SND
-			tag = SIC
-			tag = NXM
-			tag = GSM
-			tag = XIC
-			tag = KHM
-			tag = KUM
-			tag = HBC
-		}
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -1589,41 +1556,36 @@ panda_monium = {
 	happened = {
 		if = {
 			limit = {
-				NOT = { tag = GXC }
 			}
-			has_war_with = GXC
+			always = no
 		}
 		
 		if = {
 			limit = {
-				NOT = { tag = YUN }
 			}
-			has_war_with = YUN
+			always = no
 		}
 		
 		if = {
 			limit = {
-				NOT = { tag = SHX }
 			}
-			has_war_with = SHX
+			always = no
 		}
 		
 		if = {
 			limit = {
-				NOT = { tag = XSM }
 			}
-			has_war_with = XSM
+			always = no
 		}
 		
 		if = {
 			limit = {
-				NOT = { tag = SIK }
 			}
-			has_war_with = SIK
+			always = no
 		}
 
 		has_war_with = CHI
-		has_war_with = PRC
+		always = no
 	}
 }
 
@@ -1631,22 +1593,7 @@ make_a_man_out_of_you = {
 	id = 67
 	
 	possible = {
-		OR = {		
-			tag = GXC
-			tag = YUN
-			tag = SHX
-			tag = XSM
-			tag = SIK
-			tag = GDC
-			tag = SND
-			tag = SIC
-			tag = NXM
-			tag = GSM
-			tag = XIC
-			tag = KHM
-			tag = KUM
-			tag = HBC
-		}
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -1738,7 +1685,7 @@ my_ships_dont_lie = {
 	id = 71
 	
 	possible = {
-		tag = COL
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -1810,7 +1757,6 @@ history_repeated_itself = {
 	
 	happened = {
 		has_global_flag = USA_civil_war_fired
-		CSA = { exists = no }
 	}
 }
 
@@ -1967,9 +1913,7 @@ william_wallis = {
 	
 	happened = {
 		has_completed_focus = ENG_the_kings_party
-		SCO = {
-			is_subject_of = ENG
-		}
+		always = no
 		USA = {
 			is_subject_of = ENG
 		}
@@ -2262,12 +2206,6 @@ portugal_macau_my_day = {
 			any_country = {
 				OR = {
 					original_tag = CHI
-					original_tag = PRC
-					original_tag = GXC
-					original_tag = YUN
-					original_tag = SHX
-					original_tag = XSM
-					original_tag = SIK
 				}
 				is_subject_of = POR
 				has_autonomy_state = autonomy_collaboration_government
@@ -2591,8 +2529,6 @@ die_albion = {
 			all_state = {
 				OR = {
 					NOT = { is_core_of = ENG }
-					is_core_of = IRE
-					is_core_of = NIR
 					NOT = { is_on_continent = europe }
 					is_controlled_by = FRA
 				}
@@ -2881,7 +2817,6 @@ kurdish_achievement = {
 	
 	happened = {
 		OR = {
-			original_tag = KUR #has to be here because you can't start as Kurdistan
 			has_country_flag = IRQ_has_become_kurdistan_flag
 		}
 		
@@ -2994,16 +2929,7 @@ draculas_revenge = {
 	}
 	
 	happened = {
-		custom_trigger_tooltip = {
-			tooltip = draculas_revenge_tt
-			country_exists = TRA
-			all_state = {
-				OR = {
-					NOT = { is_core_of = ROM }
-					is_owned_by = TRA
-				}
-			}
-		}
+		always = no
 	}
 }
 
@@ -3243,15 +3169,15 @@ master_puppeteer = {
 			HUN = { is_subject_of = ROOT }
 			GRE = { is_subject_of = ROOT }
 			ALB = { is_subject_of = ROOT }
-			SER = { is_subject_of = ROOT }
+			always = no
 			TUR = { is_subject_of = ROOT }
-			SLV = { is_subject_of = ROOT }
-			BOS = { is_subject_of = ROOT }
-			HRZ = { is_subject_of = ROOT }
-			MAC = { is_subject_of = ROOT }
-			CRO = { is_subject_of = ROOT }
-			KOS = { is_subject_of = ROOT }
-			MNT = { is_subject_of = ROOT }
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
 		}
 	}
 }
@@ -3866,16 +3792,11 @@ siberian_tiger = {
 		has_start_date < 1936.01.02
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes			
-		original_tag = TAN
+		always = no
 	}
 	
 	happened = {
-		TAN = {
-			custom_trigger_tooltip = {
-				tooltip = siberian_tiger_tt
-				has_cosmetic_tag = siberia_unified
-			}
-		}
+		always = no
 	}
 }
 
@@ -4082,52 +4003,52 @@ this_time_for_africa = {
 		count_triggers = {
 			amount = 13
 			is_in_faction_with = SAF
-			is_in_faction_with = SOM
-			is_in_faction_with = AFA
-			is_in_faction_with = DJI
-			is_in_faction_with = ERI
-			is_in_faction_with = SUD
-			is_in_faction_with = EGY
-			is_in_faction_with = LBA
-			is_in_faction_with = TUN
-			is_in_faction_with = ALG
-			is_in_faction_with = MOR
-			is_in_faction_with = WES
-			is_in_faction_with = MRT
-			is_in_faction_with = MLI
-			is_in_faction_with = SEN
-			is_in_faction_with = GAM
-			is_in_faction_with = GNB
-			is_in_faction_with = GNA
-			is_in_faction_with = VOL
-			is_in_faction_with = NGR
-			is_in_faction_with = SIE
-			is_in_faction_with = LIB
-			is_in_faction_with = IVO
-			is_in_faction_with = GHA
-			is_in_faction_with = TOG
-			is_in_faction_with = DAH
-			is_in_faction_with = NGA
-			is_in_faction_with = CHA
-			is_in_faction_with = CMR
-			is_in_faction_with = CAR
-			is_in_faction_with = EQG
-			is_in_faction_with = GAB
-			is_in_faction_with = COG
-			is_in_faction_with = RCG
-			is_in_faction_with = ANG
-			is_in_faction_with = UGA
-			is_in_faction_with = RWA
-			is_in_faction_with = BRD
-			is_in_faction_with = KEN
-			is_in_faction_with = TZN
-			is_in_faction_with = ZAM
-			is_in_faction_with = MLW
-			is_in_faction_with = MZB
-			is_in_faction_with = ZIM
-			is_in_faction_with = BOT
-			is_in_faction_with = NMB
-			is_in_faction_with = MAD
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
 		}
 	}
 }
@@ -4403,12 +4324,8 @@ sapmi_united_by_the_fire = { #works
 	}
 
 	happened = {
-		tag = SMI
-		SMI = {
-			all_core_state = {
-				is_owned_and_controlled_by = SMI
-			}
-		}
+		always = no
+		always = no
 	}
 }
 
@@ -4543,14 +4460,12 @@ vinland = { #works
 		has_start_date < 1936.01.02
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes
-		tag = ICE
+		always = no
 	}
 
 	happened = {
-		tag = ICE
-		331 = { 
-			is_fully_controlled_by = ICE
-		} #newfoundland
+		always = no
+		always = no #newfoundland
 	}
 }
 
@@ -4562,23 +4477,17 @@ brexit = { #works
 		has_start_date < 1936.01.02
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes
-		tag = ICE
+		always = no
 	}
 
 	happened = {
-		tag = ICE
+		always = no
 		has_country_flag = achivement_started_uprising_scotland
 		has_country_flag = achivement_started_uprising_wales
 		has_country_flag = achivement_started_uprising_northen_ireland
-		SCO = { 
-			has_war_with = ENG
-		}
-		NIR = {
-			has_war_with = ENG
-		}
-		WLS = {
-			has_war_with = ENG
-		}
+		always = no
+		always = no
+		always = no
 	}
 }
 
@@ -4615,14 +4524,14 @@ uralic_brothers_united = {
 		tag = FIN
 		HUN = { is_subject_of = FIN }
 		EST = { is_subject_of = FIN }
-		SMI = { is_subject_of = FIN }
-		KAR = { is_subject_of = FIN }
-		MEL = { is_subject_of = FIN }
-		UDM = { is_subject_of = FIN }
-		KOM = { is_subject_of = FIN }
-		OVO = { is_subject_of = FIN } #OwO  
-		YAM = { is_subject_of = FIN }
-		NEN = { is_subject_of = FIN }
+		always = no
+		always = no
+		always = no
+		always = no
+		always = no
+		always = no #OwO  
+		always = no
+		always = no
 	}
 }
 
@@ -4885,11 +4794,11 @@ cod_wars = { #works
 		has_start_date < 1936.01.02
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes
-		tag = ICE
+		always = no
 	}
 
 	happened = {
-		tag = ICE
+		always = no
 		has_global_flag = achivement_ice_capitulated_eng
 	}
 }
@@ -4923,15 +4832,7 @@ rumble_in_the_jungle = {
 		game_rules_allow_achievements = yes
 		OR = {
 			tag = BRA
-			tag = ARG
-			tag = PAR
-			tag = CHL
 			tag = VEN
-			tag = ECU
-			tag = PRU
-			tag = URG
-			tag = BOL
-			tag = COL
 		}
 	}
 	happened = {
@@ -4978,7 +4879,7 @@ red_hot_chile_peppers = {
 		has_start_date < 1936.01.02
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes
-		tag = CHL
+		always = no
 
 	}
 	happened = {
@@ -5051,15 +4952,7 @@ proactive_defense = {
 		game_rules_allow_achievements = yes
 		OR = {
 			tag = BRA
-			tag = ARG
-			tag = PAR
-			tag = CHL
 			tag = VEN
-			tag = ECU
-			tag = PRU
-			tag = URG
-			tag = BOL
-			tag = COL
 		}
 	}
 	happened = {
@@ -5093,7 +4986,7 @@ somehow_he_has_returned = {
 		has_start_date < 1936.01.02
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes
-		tag = ARG
+		always = no
 	}
 	happened = {
 		has_country_flag = ARG_worst_timeline_flag
@@ -5110,15 +5003,7 @@ ursal = {
 		game_rules_allow_achievements = yes
 		OR = {
 			tag = BRA
-			tag = ARG
-			tag = PAR
-			tag = CHL
 			tag = VEN
-			tag = ECU
-			tag = PRU
-			tag = URG
-			tag = BOL
-			tag = COL
 		}
 	}
 	happened = {
@@ -5218,7 +5103,7 @@ islas_malvinas = {
 		has_start_date < 1936.01.02
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes
-		tag = ARG	
+		always = no	
 	}
 	happened = {
 		# Falklands
@@ -5236,7 +5121,7 @@ lamento_boliviano = { #Boliviano
 		has_start_date < 1936.01.02
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes
-		tag = ARG	
+		always = no	
 	}
 	happened = {
 		NOT = {
@@ -5336,21 +5221,17 @@ revenge_for_the_triple_alliance = {
 		has_start_date < 1936.01.02
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes
-		tag = PAR	
+		always = no	
 	}
 	happened = {
 		has_war_with = BRA
-		has_war_with = ARG
-		has_war_with = URG
-		ARG = {
-			has_country_flag = PAR_revenge_flag
-		}
+		always = no
+		always = no
+		always = no
 		BRA = {
 			has_country_flag = PAR_revenge_flag
 		}
-		URG = {
-			has_country_flag = PAR_revenge_flag
-		}
+		always = no
 	}
 }
 
@@ -5364,7 +5245,7 @@ the_dragon_rises = {
 		game_rules_allow_achievements = yes	
 	}
 	happened = {
-		tag = WLA
+		always = no
 		controls_state = 122
 	}
 }
@@ -5377,11 +5258,11 @@ king_of_what = {
 		has_start_date < 1936.01.02
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes	
-		tag = CHL
+		always = no
 	}
 	happened = {
 		has_government = neutrality
-		has_completed_focus = CHL_crown_antoine_as_sovereign_king
+		always = no
 		controls_state = 16
 	}
 }
@@ -5395,12 +5276,7 @@ true_condor_legion = {
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes	
 		OR = {
-			tag = CHL
-			tag = BOL
-			tag = PRU
-			tag = ECU
 			tag = VEN
-			tag = COL
 		}
 	}
 	happened = {
@@ -5416,7 +5292,7 @@ chilean_empire = {
 		has_start_date < 1936.01.02
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes	
-		tag = CHL
+		always = no
 	}
 	happened = {
 		# South America
@@ -5509,22 +5385,10 @@ reconquistadors = {
 		has_start_date < 1936.01.02
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes	
-		OR = {
-			tag = CHL
-			tag = ARG
-		}
+		always = no
 	}
 	happened = {
-		OR = {
-			AND = {
-				tag = ARG
-				has_completed_focus = ARG_union_nacional_fascista
-			}
-			AND = {
-				tag = CHL
-				has_completed_focus = CHL_restore_the_old_kingdom
-			}
-		}
+		always = no
 		controls_state = 171
 		controls_state = 790
 		controls_state = 174
@@ -5556,192 +5420,12 @@ hispanics_of_the_world_unite = {
 		has_start_date < 1936.01.02
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes	
-		tag = CHL
+		always = no
 	}
 	happened = {
-		has_completed_focus = CHL_the_hispanic_alliance
+		always = no
 		is_faction_leader = yes
 		set_temp_variable = { t_count = 0 }
-		if = { 
-			limit = {
-				MEX = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				GUA = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				CUB = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				DOM = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				PUE = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				ELS = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				HON = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				NIC = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				COS = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				PAN = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				COL = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				VEN = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				ECU = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				PRU = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				BOL = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				PAR = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				URG = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
-		if = { 
-			limit = {
-				ARG = {
-					is_in_faction_with = CHL
-				}
-				add_to_temp_variable = {
-					t_count = 1
-				}
-			}
-		}
 
 		check_variable = { t_count > 7 }
 	}
@@ -5756,23 +5440,11 @@ cisplatine_war_2 = {
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes
 		OR = {
-			tag = ARG
 			tag = BRA
 		}
 	}
 	happened = {
-		OR = {
-			AND = {
-				tag = BRA
-				has_war_with = ARG
-				is_in_faction_with = URG
-			}
-			AND = {
-				tag = ARG
-				has_war_with = BRA
-				is_in_faction_with = URG
-			}
-		}
+		always = no
 	}
 }
 
@@ -5784,26 +5456,10 @@ america_decolonized = {
 		has_start_date < 1936.01.02
 		has_any_custom_difficulty_setting = no
 		game_rules_allow_achievements = yes
-		tag = CHL
+		always = no
 	}
 	happened = {
-	  CHL = {
-	  	has_country_flag = CHL_released_guarani_flag
-	  	has_country_flag = CHL_released_inca_flag
-	  	has_country_flag = CHL_released_miskito_flag
-	  	has_country_flag = CHL_released_maya_flag
-	  	has_country_flag = CHL_released_inuit_flag
-	  	has_country_flag = CHL_released_charrua_flag
-	  	has_country_flag = CHL_released_itza_flag
-	  	has_country_flag = CHL_released_nahua_flag
-	  	has_country_flag = CHL_released_isthmo_amerindia_flag
-	  	has_country_flag = CHL_reorganized_bolivia_flag
-	  	has_country_flag = CHL_reorganized_brazil_flag
-	  	has_country_flag = CHL_reorganized_mexico_flag
-	  	has_country_flag = CHL_established_the_guianas_flag
-	  	has_country_flag = CHL_reorganized_canada_flag
-	  	has_country_flag = CHL_reorganized_usa_flag
-	  }
+	  always = no
 	}
 }
 	 #  #						#  #
@@ -5981,32 +5637,11 @@ no_friends_only_family = {
 						}
 					}
 
-					TOS = {
-						has_capitulated = no
-						exists = yes
-						has_country_leader = {
-							ruling_only = yes 
-							character = TOS_joseph_ferdinand_von_habsburg
-						}
-					}
+					always = no
 
-					LBV = {
-						has_capitulated = no
-						exists = yes
-						has_country_leader = {
-							ruling_only = yes 
-							character = LBV_robert_von_habsburg
-						}
-					}
+					always = no
 
-					CRO = {
-						has_capitulated = no
-						exists = yes
-						has_country_leader = {
-							ruling_only = yes 
-							character = CRO_joseph_francis
-						}
-					}
+					always = no
 				}
 			}
 		}	
@@ -6289,7 +5924,7 @@ the_501st_legion = {
 congolese_belgium = {
 	id = 220
 	possible = {
-		tag = COG
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -6298,12 +5933,7 @@ congolese_belgium = {
 	}
 
 	happened = {
-		COG = {
-			controls_state = 980 #Ardennes
-			controls_state = 34 #Wallonie
-			controls_state = 977 #Antwerpen
-			controls_state = 6 #Vlaanderen
-		}	
+		always = no	
 	}
 }
 
@@ -6724,8 +6354,6 @@ graveyard_of_empires = {
 	id = 233
 	possible = {
 		OR = {
-			tag = AFG
-			tag = IRQ
 			tag = PER
 			tag = RAJ
 		}
@@ -6737,98 +6365,14 @@ graveyard_of_empires = {
 	}
 
 	happened = {
-		custom_trigger_tooltip = {
-			tooltip = graveyard_of_empires_tt
-			OR = {
-				AFG = {
-					has_country_flag = GOE_capitulated_IRQ
-					has_country_flag = GOE_capitulated_PER
-					has_country_flag = GOE_capitulated_RAJ
-					IRQ = {
-						all_core_state = {
-							is_fully_controlled_by = AFG
-						}
-					}
-					PER = {
-						all_core_state = {
-							is_fully_controlled_by = AFG
-						}
-					}
-					RAJ = {
-						all_core_state = {
-							is_fully_controlled_by = AFG
-						}
-					}
-				}
-				IRQ = {
-					has_country_flag = GOE_capitulated_AFG
-					has_country_flag = GOE_capitulated_PER
-					has_country_flag = GOE_capitulated_RAJ
-					AFG = {
-						all_core_state = {
-							is_fully_controlled_by = IRQ
-						}
-					}
-					PER = {
-						all_core_state = {
-							is_fully_controlled_by = IRQ
-						}
-					}
-					RAJ = {
-						all_core_state = {
-							is_fully_controlled_by = IRQ
-						}
-					}
-				}
-				PER = {
-					has_country_flag = GOE_capitulated_AFG
-					has_country_flag = GOE_capitulated_IRQ
-					has_country_flag = GOE_capitulated_RAJ
-					AFG = {
-						all_core_state = {
-							is_fully_controlled_by = PER
-						}
-					}
-					IRQ = {
-						all_core_state = {
-							is_fully_controlled_by = PER
-						}
-					}
-					RAJ = {
-						all_core_state = {
-							is_fully_controlled_by = PER
-						}
-					}
-				}
-				RAJ = {
-					has_country_flag = GOE_capitulated_AFG
-					has_country_flag = GOE_capitulated_IRQ
-					has_country_flag = GOE_capitulated_PER
-					AFG = {
-						all_core_state = {
-							is_fully_controlled_by = RAJ
-						}
-					}
-					IRQ = {
-						all_core_state = {
-							is_fully_controlled_by = RAJ
-						}
-					}
-					PER = {
-						all_core_state = {
-							is_fully_controlled_by = RAJ
-						}
-					}
-				}
-			}
-		}
+		always = no
 	}	
 }
 
 this_achievement_is_dedicated_to_the_brave_soldiers_of = {
 	id = 234
 	possible = {
-		tag = AFG
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -6837,16 +6381,14 @@ this_achievement_is_dedicated_to_the_brave_soldiers_of = {
 	}
 
 	happened = {
-		AFG = {
-			has_country_flag = AFG_capitulated_Soviet
-		}
+		always = no
 	}
 }
 
 i_have_the_high_ground = {
 	id = 235
 	possible = {
-		tag = AFG
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -6857,10 +6399,7 @@ i_have_the_high_ground = {
 	happened = {
 		custom_trigger_tooltip = {
 			tooltip = i_have_the_high_ground_tt
-			all_of_scopes = {
-				array = AFG.AFG_himalaya_states_array
-				is_controlled_by = AFG
-			}
+			always = no
 		}
 	}
 }
@@ -6868,7 +6407,7 @@ i_have_the_high_ground = {
 savior_of_the_holy_lands = {
 	id = 250
 	possible = {
-		tag = AFG
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -6877,19 +6416,15 @@ savior_of_the_holy_lands = {
 	}
 
 	happened = {
-		454 = {
-			is_owned_by = AFG
-		}
-		856 = {
-			is_owned_by = AFG
-		}
+		always = no
+		always = no
 	}
 }
 
 cradle_of_civilization = {
 	id = 240
 	possible = {
-		tag = IRQ
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -6898,22 +6433,14 @@ cradle_of_civilization = {
 	}
 
 	happened = {
-		IRQ = {
-			has_stability > 0.999
-			all_core_state = {
-				OR = {
-					impassable = yes
-					infrastructure > 4
-				}
-			}
-		}
+		always = no
 	}
 }
 
 oil_sheiks = {
 	id = 246
 	possible = {
-		tag = IRQ
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -6922,20 +6449,14 @@ oil_sheiks = {
 	}
 
 	happened = {
-		IRQ = {
-			has_resources_in_country = {
-			    resource = oil
-			    amount > 499 
-			    extracted = yes
-			}
-		}
+		always = no
 	}
 }
 
 revenge_for_1925 = {
 	id = 247
 	possible = {
-		tag = IRQ
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -6944,20 +6465,14 @@ revenge_for_1925 = {
 	}
 
 	happened = {
-		custom_trigger_tooltip = {
-			tooltip = revenge_for_1925_tt
-			IRQ = {
-				has_cosmetic_tag = IRQ_hashemite_arab_federation
-				has_country_flag = IRQ_capitulated_SAU
-			}
-		}
+		always = no
 	}
 }
 
 avenging_the_sack_of_baghdad = {
 	id = 248
 	possible = {
-		tag = IRQ
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -6966,9 +6481,7 @@ avenging_the_sack_of_baghdad = {
 	}
 
 	happened = {
-		330 = {
-			is_fully_controlled_by = IRQ
-		}
+		always = no
 	}
 }
 
@@ -6983,12 +6496,12 @@ thats_sikh = {
 	}
 
 	happened = {
-		original_tag = KHL
+		always = no
 		custom_trigger_tooltip = {
 			tooltip = thats_sikh_tt
 			all_of_scopes = {
 				array = RAJ.owned_states_at_game_start
-				is_controlled_by = KHL
+				always = no
 			}
 		}
 	}
@@ -7252,7 +6765,7 @@ i_shall_either_find_a_way_or_make_one = {
 battle_royale = {
 	id = 251
 	possible = {
-		tag = PRC
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -7261,21 +6774,14 @@ battle_royale = {
 	}
 
 	happened = {
-		custom_trigger_tooltip = {
-			tooltip = battle_royale_tt
-			has_global_flag = achievement_PRC_battle_royale #This flag is set if you're at war with both China and Japan within 90 days of the first war starting
-			PRC = {
-				has_country_flag = PRC_capitulated_CHI
-				has_country_flag = PRC_capitulated_JAP
-			}
-		}
+		always = no
 	}
 }
 
 the_winner_takes_it_all = {
 	id = 252
 	possible = {
-		tag = PRC
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -7288,7 +6794,7 @@ the_winner_takes_it_all = {
 			tooltip = the_winner_takes_it_all_tt
 			all_of_scopes = {
 				array = global.PRC_starting_PRC_core_states
-				is_owned_and_controlled_by = PRC
+				always = no
 			}
 		}
 	}
@@ -7297,7 +6803,7 @@ the_winner_takes_it_all = {
 master_infiltrator = {
 	id = 253
 	possible = {
-		tag = PRC
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -7463,7 +6969,7 @@ the_sun_will_never_set = {
 the_juannines = {
 	id = 260
 	possible = {
-		tag = PHI
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -7477,8 +6983,8 @@ the_juannines = {
 			tooltip = the_juannines_tt
 			all_of_scopes = {
 				array =  global.starting_SPR_european_core_states
-				is_fully_controlled_by = PHI
-				is_core_of = PHI
+				always = no
+				always = no
 			}
 		}
 	}
@@ -7487,7 +6993,7 @@ the_juannines = {
 declare_military_emergency = {
 	id = 261
 	possible = {
-		tag = PHI
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -7497,19 +7003,14 @@ declare_military_emergency = {
 	}
 
 	happened = {
-		custom_trigger_tooltip = {
-			tooltip = declare_military_emergency_tt
-			PHI = {
-				has_country_flag = PHI_military_emergency_flag
-			}
-		}
+		always = no
 	}
 }
 
 cobalt_sea = {
 	id = 262
 	possible = {
-		tag = PHI
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -7529,22 +7030,7 @@ cobalt_sea = {
 the_neverending_story = {
 	id = 263
 	possible = {
-		OR = {		
-			tag = GXC
-			tag = YUN
-			tag = SHX
-			tag = XSM
-			tag = SIK
-			tag = GDC
-			tag = SND
-			tag = SIC
-			tag = NXM
-			tag = GSM
-			tag = XIC
-			tag = KHM
-			tag = KUM
-			tag = HBC
-		}
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -7554,34 +7040,7 @@ the_neverending_story = {
 	}
 
 	happened = {
-		custom_trigger_tooltip = {
-			tooltip = the_neverending_story_tt
-			AND = {
-				OR = {		
-					tag = GXC
-					tag = YUN
-					tag = SHX
-					tag = XSM
-					tag = SIK
-					tag = GDC
-					tag = SND
-					tag = SIC
-					tag = NXM
-					tag = GSM
-					tag = XIC
-					tag = KHM
-					tag = KUM
-					tag = HBC
-				}
-				ROOT = {
-					has_completed_focus = CHI_tsr_restoration_of_the_chinese_empire
-				}
-				all_of_scopes = {
-					array = global.PRC_starting_PRC_core_states
-					is_fully_controlled_by = ROOT
-				}
-			}
-		}	
+		always = no	
 	}
 }
 
@@ -7590,22 +7049,6 @@ genghis_khant = {
 	possible = {
 		OR = {
 			tag = CHI
-			tag = PRC
-			tag = GXC
-			tag = YUN
-			tag = SHX
-			tag = XSM
-			tag = SIK
-			tag = GDC
-			tag = SND
-			tag = SIC
-			tag = NXM
-			tag = GSM
-			tag = XIC
-			tag = KHM
-			tag = KUM
-			tag = RNG
-			tag = HBC
 			tag = MAN
 		}
 		is_ironman = yes
@@ -7616,40 +7059,14 @@ genghis_khant = {
 	}
 
 	happened = {
-		AND = {
-			OR = {
-				tag = CHI
-				tag = PRC
-				tag = GXC
-				tag = YUN
-				tag = SHX
-				tag = XSM
-				tag = SIK
-				tag = GDC
-				tag = SND
-				tag = SIC
-				tag = NXM
-				tag = GSM
-				tag = XIC
-				tag = KHM
-				tag = KUM
-				tag = RNG
-				tag = HBC
-				tag = MAN				
-			}
-			MON = {
-				all_core_state = {
-					is_owned_and_controlled_by = ROOT
-				}
-			}
-		}
+		always = no
 	}
 }
 
 i_have_avenged_you_father = {
 	id = 265
 	possible = {
-		tag = XIC
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -7659,16 +7076,8 @@ i_have_avenged_you_father = {
 	}
 
 	happened = {
-		XIC = {
-			has_country_leader = {
-				ruling_only = yes 
-				character = CHI_zhang_xueliang
-			}
-			has_global_flag = achievement_XIC_i_have_avenged_you_father
-		}
-		716 = {
-			is_fully_controlled_by = XIC
-		}
+		always = no
+		always = no
 	}
 }
 
@@ -7991,7 +7400,7 @@ a_succulent_chinese_meal = {
 java_script = {
 	id = 280
 	possible = {
-		tag = INS
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -8015,10 +7424,7 @@ java_script = {
 maphilindia = {
 	id = 281
 	possible = {
-		OR = {
-			tag = PHI
-			tag = INS
-		}
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -8076,7 +7482,7 @@ walzing_matilda = {
 old_zealand = {
 	id = 283
 	possible = {
-		tag = NZL
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -8157,7 +7563,7 @@ from_rags_to_admiral_stripes = {
 the_man_of_medan = {
 	id = 288
 	possible = {
-		tag = INS
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -8173,7 +7579,7 @@ the_man_of_medan = {
 no_one_will_notice_the_difference = {
 	id = 289
 	possible = {
-		tag = INS
+		always = no
 		is_ironman = yes
 		difficulty > 1
 		has_start_date < 1936.01.02
@@ -8194,7 +7600,6 @@ anzac = {
 	possible = {
 		OR = {
 			tag = AST
-			tag = NZL
 		}
 		is_ironman = yes
 		difficulty > 1

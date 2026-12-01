@@ -1,0 +1,354 @@
+# Indonesia independence effect. Called by on action ID 1 & ID 2 since they do the same thing.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Volksraad effects
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+indonesia_union_HOL_START_effect = {
+	HOL = {
+		add_popularity = {
+			ideology = neutrality
+			popularity = 0.5
+		}
+		set_politics = {
+			ruling_party = neutrality
+			elections_allowed = no
+			last_election = "1935.1.1"
+		}
+		HOL_wilhelmina = {
+			promote_character = yes
+		}
+		custom_effect_tooltip = newline_tt
+		set_cosmetic_tag = INS_UNION
+	}
+}
+
+
+
+
+
+
+indonesia_increase_escalation_1_effect = {
+	hidden_effect = { }
+	hidden_effect = { }
+	custom_effect_tooltip = INS_increase_escalation_1_tt
+	indonesia_evaluate_escalation_effect = yes
+}
+
+
+
+
+
+
+
+
+
+
+indonesia_HOL_sign_accord_effect = {
+	ENG = {
+		add_manpower = -100000
+		if = {
+			limit = {
+				is_in_faction = yes
+				is_faction_leader = yes
+				NOT = {
+					is_in_faction_with = HOL
+				}
+			}
+			add_to_faction = HOL
+		}
+		random_unit_leader = {
+			limit = {
+				is_field_marshal = no
+				skill < 4
+			}
+			set_nationality = HOL
+		}
+	}
+	HOL = {
+		division_template={
+			name="British Division"
+			division_names_group="ENG_INF_01"
+			foreign_template_tag="ENG"
+			allow_new_equipment=yes
+			allow_foreign_equipment=yes
+			is_locked = yes
+			support={
+				engineer={ x=0 y=0 }
+				artillery={ x=0 y=1 }
+			}
+			regiments={
+				infantry={ x=0 y=0 }
+				infantry={ x=0 y=1 }
+				infantry={ x=0 y=2 }
+				infantry={ x=1 y=0 }
+				infantry={ x=1 y=1 }
+				infantry={ x=1 y=2 }
+				infantry={ x=2 y=0 }
+				infantry={ x=2 y=1 }
+				infantry={ x=2 y=2 }
+			}
+		}
+		if = {
+			limit = {
+				has_event_target = INS_dutch_indonesia
+			}
+			event_target:INS_dutch_indonesia = {
+				random_owned_controlled_state = {
+					limit = {
+						impassable = no
+					}
+					prioritize = { 1058 }
+					create_unit = {
+						division = "name = \"British Division\" division_template = \"British Division\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = HOL
+						allow_spawning_on_enemy_provs = no
+						count = 8
+					}
+				}
+			}
+		}
+		else = {
+		}
+	}
+}
+
+indonesia_HOL_sign_accord_FRA_effect = {
+	FRA = {
+		add_manpower = -150000
+		if = {
+			limit = {
+				is_in_faction = yes
+				is_faction_leader = yes
+				NOT = {
+					is_in_faction_with = HOL
+				}
+			}
+			add_to_faction = HOL
+		}
+		random_unit_leader = {
+			limit = {
+				is_field_marshal = no
+				skill < 4
+			}
+			set_nationality = HOL
+		}
+	}
+	HOL = {
+		division_template={
+			name="French Division"
+			division_names_group="FRA_INF_01"
+			foreign_template_tag="FRA"
+			allow_new_equipment=yes
+			allow_foreign_equipment=yes
+			is_locked = yes
+			support={
+				engineer={ x=0 y=0 }
+				artillery={ x=0 y=1 }
+			}
+			regiments={
+				infantry={ x=0 y=0 }
+				infantry={ x=0 y=1 }
+				infantry={ x=0 y=2 }
+				infantry={ x=1 y=0 }
+				infantry={ x=1 y=1 }
+				infantry={ x=1 y=2 }
+				infantry={ x=2 y=0 }
+				infantry={ x=2 y=1 }
+				infantry={ x=2 y=2 }
+			}
+		}
+		if = {
+			limit = {
+				has_event_target = INS_dutch_indonesia
+			}
+			event_target:INS_dutch_indonesia = {
+				random_owned_controlled_state = {
+					limit = {
+						impassable = no
+					}
+					prioritize = { 1058 }
+					create_unit = {
+						division = "name = \"French Division\" division_template = \"French Division\" start_experience_factor = 0.5 start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = HOL
+						allow_spawning_on_enemy_provs = no
+						count = 14
+					}
+				}
+			}
+		}
+		else = {
+		}
+	}
+}
+
+
+indonesia_HOL_british_support_effect = {
+	ENG = {
+		add_manpower = -25000
+
+	}
+	HOL = {
+		add_offsite_building = {
+			type = arms_factory
+			level = 1
+		}
+		add_manpower = 25000
+	}
+}
+
+
+indonesia_evaluate_escalation_effect = {
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+#Reset all variables related to limited wars
+
+#Re-Ads Indonesia to the old faction it was in pre-limited war if it was in one
+
+
+INS_set_hol_ally_strategy_effect = {
+	if = {
+		# Confirm the country is actually meant to have this, to avoid a double remove
+		limit = {
+			NOT = {
+				AND = {
+					has_global_flag = INSHOL_london_batavia_accord_signed
+					original_tag = ENG
+				}
+				AND = {
+					has_global_flag = INSHOL_franco_dutch_accord_signed
+					original_tag = FRA
+				}
+				has_global_flag = INS_should_be_defended
+			}
+		}
+		event_target:INS_dutch_indonesia = {
+			PREV = {
+				add_ai_strategy = {
+					type = dont_defend_ally_borders 
+					id = PREV
+					value = 100
+				}
+				add_ai_strategy = {
+					type = ignore 
+					id = PREV
+					value = 100
+				}
+			}
+		}
+	}
+}
+
+
+
+
+# INS_play_as_neutral_releasable = {
+# 	change_tag_from = ROOT #This changes ROOT. ROOT is now the new tag!!
+
+# 	ROOT = {
+# 		set_politics = {
+# 			ruling_party = neutrality
+# 			elections_allowed = no
+# 			last_election = "1930.01.01"
+# 			election_frequency = 48
+# 		}
+# 	}
+
+# 	ROOT = { load_focus_tree = { tree = indonesia_focus keep_completed = yes } }
+# }
+
+# INS_create_rump_java = {
+# 	create_dynamic_country = {
+# 		original_tag = INS
+# 		reserve_dynamic_country = yes
+# 		set_cosmetic_tag = INS_rump_java
+# 		save_global_event_target_as = ins_rump_java
+# 	}
+# }
+
+# # "Stay as Java" path: free every breakaway state. POK before GOW so Pontianak keeps contested Interior Borneo (1022).
+# INS_dismantle_release_all_fragments = {
+# 	if = { limit = { ATJ = { exists = no } } release = ATJ }
+# 	set_autonomy = { target = ATJ autonomy_state = autonomy_free }
+# 	if = { limit = { BLI = { exists = no } } release = BLI }
+# 	set_autonomy = { target = BLI autonomy_state = autonomy_free }
+# 	if = { limit = { SSI = { exists = no } } release = SSI }
+# 	set_autonomy = { target = SSI autonomy_state = autonomy_free }
+# 	if = { limit = { TNE = { exists = no } } release = TNE }
+# 	set_autonomy = { target = TNE autonomy_state = autonomy_free }
+# 	if = { limit = { POK = { exists = no } } release = POK }
+# 	set_autonomy = { target = POK autonomy_state = autonomy_free }
+# 	if = { limit = { GOW = { exists = no } } release = GOW }
+# 	set_autonomy = { target = GOW autonomy_state = autonomy_free }
+# 	if = { limit = { TML = { exists = no } } release = TML }
+# 	set_autonomy = { target = TML autonomy_state = autonomy_free }
+# 	if = { limit = { PNG = { exists = no } } release = PNG }
+# 	set_autonomy = { target = PNG autonomy_state = autonomy_free }
+# }
+
+# # "Rule from X" path helper: the AI rump (event_target:ins_rump_java) frees every breakaway whose
+# # cores it still holds. The fragment the player kept is auto-skipped - its cores stayed with the player.
+# # POK before GOW so Pontianak keeps contested Interior Borneo (1022).
+# INS_free_rump_breakaways = {
+# 	event_target:ins_rump_java = {
+# 		if = { limit = { any_owned_state = { is_core_of = ATJ } } release = ATJ set_autonomy = { target = ATJ autonomy_state = autonomy_free } }
+# 		if = { limit = { any_owned_state = { is_core_of = BLI } } release = BLI set_autonomy = { target = BLI autonomy_state = autonomy_free } }
+# 		if = { limit = { any_owned_state = { is_core_of = SSI } } release = SSI set_autonomy = { target = SSI autonomy_state = autonomy_free } }
+# 		if = { limit = { any_owned_state = { is_core_of = TNE } } release = TNE set_autonomy = { target = TNE autonomy_state = autonomy_free } }
+# 		if = { limit = { any_owned_state = { is_core_of = POK } } release = POK set_autonomy = { target = POK autonomy_state = autonomy_free } }
+# 		if = { limit = { any_owned_state = { is_core_of = GOW } } release = GOW set_autonomy = { target = GOW autonomy_state = autonomy_free } }
+# 		if = { limit = { any_owned_state = { is_core_of = TML } } release = TML set_autonomy = { target = TML autonomy_state = autonomy_free } }
+# 		if = { limit = { any_owned_state = { is_core_of = PNG } } release = PNG set_autonomy = { target = PNG autonomy_state = autonomy_free } }
+# 	}
+# 	clear_global_event_target = ins_rump_java
+# }

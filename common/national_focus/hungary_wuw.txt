@@ -542,7 +542,6 @@ focus_tree = {
 						original_tag = ROM
 						original_tag = YUG
 						original_tag = CZE
-						original_tag = SLO
 					}
 				}
 				country_event = {
@@ -707,7 +706,6 @@ focus_tree = {
 						original_tag = ROM
 						original_tag = CZE
 						original_tag = YUG
-						original_tag = SLO
 					}
 					NOT = {
 						OR = {
@@ -2685,9 +2683,6 @@ focus_tree = {
 
 			is_subject = no
 
-			GEO = {
-				exists = no
-			}
 
 			custom_trigger_tooltip = {
 				tooltip = wuw_HUN_the_kingdom_of_georgia_required_states_tt
@@ -2741,14 +2736,9 @@ focus_tree = {
 						state = 826
 					}
 				}
-				transfer_state_to = GEO
 			}
 
-			GEO = {
-				drop_cosmetic_tag = yes
-			}
 
-			puppet = GEO
 
 			set_country_flag = HUN_created_georgian_monarchy
 
@@ -2765,7 +2755,6 @@ focus_tree = {
 		relative_position_id = wuw_HUN_protect_czechoslovakia
 
 		will_lead_to_war_with = ROM
-		will_lead_to_war_with = TRA
 
 		cost = 10
 
@@ -2880,7 +2869,6 @@ focus_tree = {
 		y = 2
 		relative_position_id = wuw_HUN_protect_czechoslovakia
 
-		will_lead_to_war_with = SLO
 		will_lead_to_war_with = CZE
 
 		cost = 5
@@ -3004,7 +2992,6 @@ focus_tree = {
 
 		will_lead_to_war_with = GER
 		will_lead_to_war_with = POL
-		will_lead_to_war_with = SIL
 
 		cost = 10
 
@@ -3050,33 +3037,7 @@ focus_tree = {
 						is_subject_of = ROOT
 					}
 				}
-				every_state = {
-					limit = {
-						is_core_of = SIL
-						NOT = {
-							OR = {
-								is_claimed_by = CZE
-								is_core_of = CZE
-								is_owned_by = CZE
-							}
-						}
-					}
-					add_core_of = CZE
-				}
 				ELSE = {
-					every_state = {
-						limit = {
-							is_core_of = SIL
-							NOT = {
-								OR = {
-									is_claimed_by = ROOT
-									is_core_of = ROOT
-									is_owned_by = ROOT
-								}
-							}
-						}
-						add_claim_by = ROOT
-					}
 				}
 			}
 
@@ -3259,7 +3220,6 @@ focus_tree = {
 		relative_position_id = wuw_HUN_protect_czechoslovakia
 
 		will_lead_to_war_with = YUG
-		will_lead_to_war_with = CRO
 
 		cost = 10
 
@@ -3287,225 +3247,7 @@ focus_tree = {
 		completion_reward = {
 
 			IF = {
-				limit = {
-					CRO = {
-						exists = yes
-						is_subject = no
-					}
-				}
-				CRO = {
-					country_event = {
-						id = WW_hungary.66
-						days = 1
-						random_days = 2
-					}
-				}
-			}
-			ELSE_IF = {
-				limit = {
-					CRO = {
-						is_subject = yes
-						NOT = {
-							is_subject_of = ROOT
-						}
-					}
-				}
-				create_wargoal = {
-					type = puppet_wargoal_focus
-					target = CRO
-				}
-				unlock_decision_tooltip = HUN_place_a_habsburg_on_the_croatian_throne
-			}
-			ELSE_IF = {
-				limit = {
-					CRO = {
-						is_subject_of = ROOT
-					}
-				}
-				add_political_power = 75
-				add_stability = 0.05
-				add_war_support = 0.025
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				every_state = {
-					limit = {
-						controller = {
-							OR = {
-								tag = ROOT
-								is_subject_of = ROOT
-							}
-						}
-						NOT = {
-							is_core_of = ROOT
-						}
-						is_core_of = CRO
-						NOT = {
-							is_owned_and_controlled_by = CRO
-						}
-					}
-					transfer_state_to = CRO
-				}
-
-				CRO = {
-					drop_cosmetic_tag = yes
-					set_cosmetic_tag = CRO_croatia_slavonia_kingdom
-					country_event = {
-						id = WW_hungary.65
-						hours = 0
-					}
-				}
-
-				IF = {
-					limit = {
-						CRO = {
-							NOT = {
-								is_subject_of = ROOT
-							}
-						}
-					}
-					puppet = CRO
-				}
-
-				hidden_effect = {
-					set_country_flag = HUN_created_croatian_habsburg_monarchy
-				}
-			}
-			ELSE_IF = {
-				limit = {
-					CRO = {
-						exists = no
-						AND = {
-							109 = {
-								is_owned_and_controlled_by = ROOT
-							}
-							103 = {
-								is_owned_and_controlled_by = ROOT
-							}
-						}
-					}
-				}
-				add_political_power = 50
-
-				every_state = {
-					limit = {
-						OR  = {
-							state = 104
-							state = 804
-						}
-						NOT = {
-							is_core_of = CRO
-						}
-					}
-					add_core_of = CRO
-				}
-
-				CRO = {
-					every_core_state = {
-						limit = {
-							controller = {
-								OR = {
-									tag = ROOT
-									is_subject_of = ROOT
-								}
-							}
-							NOT = {
-								is_core_of = ROOT
-							}
-							NOT = {
-								is_owned_and_controlled_by = CRO
-							}
-						}
-						transfer_state_to = CRO
-					}
-				}
-
-				CRO = {
-					drop_cosmetic_tag = yes
-					set_cosmetic_tag = CRO_croatia_slavonia_kingdom
-					country_event = {
-						id = WW_hungary.65
-						hours = 0
-					}
-				}
-
-				IF = {
-					limit = {
-						CRO = {
-							NOT = {
-								is_subject_of = ROOT
-							}
-						}
-					}
-					puppet = CRO
-				}
-
-				hidden_effect = {
-					set_country_flag = HUN_created_croatian_habsburg_monarchy
-				}
-			}
-			ELSE_IF = {
-				limit = {
-					CRO = {
-						exists = no
-						any_other_country = {
-							NOT = {
-								OR = {
-									is_subject_of = ROOT
-									is_in_faction_with = ROOT
-								}
-							}
-							OR = {
-								owns_state = 109
-								owns_state = 103
-							}
-						}
-					}
-				}
-
-				CRO = {
-					every_core_state = {
-						limit = {
-							NOT = {
-								OR = {
-									is_core_of = ROOT
-									is_claimed_by = ROOT
-									is_owned_by = ROOT
-								}
-							}
-						}
-						add_claim_by = ROOT
-					}
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				every_country = {
-					limit = {
-						NOT = {
-							OR = {
-								is_subject_of = ROOT
-								is_in_faction_with = ROOT
-								original_tag = ROOT
-								original_tag = CRO
-							}
-						}
-						OR = {
-							owns_state = 109
-							owns_state = 103
-						}
-					}
-					ROOT = {
-						create_wargoal = {
-							type = take_claimed_state
-							target = PREV
-						}
-					}
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				unlock_decision_tooltip = HUN_place_a_habsburg_on_the_croatian_throne
+				limit = { always = no }
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -3584,231 +3326,7 @@ focus_tree = {
 		completion_reward = {
 
 				IF = {
-					limit = {
-						LBV = {
-							exists = yes
-							is_subject = no
-						}
-					}
-					LBV = {
-						country_event = {
-							id = WW_hungary.69
-							days = 1
-							random_days = 2
-						}
-					}
-				}
-				ELSE_IF = {
-					limit = {
-						LBV = {
-							is_subject = yes
-							NOT = {
-								is_subject_of = ROOT
-							}
-						}
-					}
-					create_wargoal = {
-						type = puppet_wargoal_focus
-						target = LBV
-					}
-					unlock_decision_tooltip = HUN_place_a_habsburg_on_the_lombardo_venetian_throne
-				}
-				ELSE_IF = {
-					limit = {
-						LBV = {
-							is_subject_of = ROOT
-						}
-					}
-					add_political_power = 75
-					add_stability = 0.05
-					add_war_support = 0.025
-
-					custom_effect_tooltip = generic_skip_one_line_tt
-
-					every_state = {
-						limit = {
-							controller = {
-								OR = {
-									tag = ROOT
-									is_subject_of = ROOT
-								}
-							}
-							NOT = {
-								is_core_of = ROOT
-							}
-							is_core_of = LBV
-							NOT = {
-								is_owned_and_controlled_by = LBV
-							}
-						}
-						transfer_state_to = LBV
-					}
-
-					LBV = {
-						drop_cosmetic_tag = yes
-					}
-
-					IF = {
-						limit = {
-							LBV = {
-								NOT = {
-									is_subject_of = ROOT
-								}
-							}
-						}
-						puppet = LBV
-					}
-
-					hidden_effect = {
-						set_country_flag = HUN_created_lombardo_venetian_habsburg_monarchy
-					}
-				}
-				ELSE_IF = {
-					limit = {
-						LBV = {
-							exists = no
-							AND = {
-								160 = {
-									controller = {
-										OR = {
-											AND = {
-												tag = ROOT
-												owns_state = PREV
-											}
-											is_subject_of = ROOT
-										}
-									}
-								}
-								850 = {
-									controller = {
-										OR = {
-											AND = {
-												tag = ROOT
-												owns_state = PREV
-											}
-											is_subject_of = ROOT
-										}
-									}
-								}
-								159 = {
-									controller = {
-										OR = {
-											AND = {
-												tag = ROOT
-												owns_state = PREV
-											}
-											is_subject_of = ROOT
-										}
-									}
-								}
-							}
-						}
-					}
-					add_political_power = 50
-
-					LBV = {
-						every_core_state = {
-							limit = {
-								controller = {
-									OR = {
-										tag = ROOT
-										is_subject_of = ROOT
-									}
-								}
-								NOT = {
-									is_core_of = ROOT
-								}
-								NOT = {
-									is_owned_and_controlled_by = LBV
-								}
-							}
-							transfer_state_to = LBV
-						}
-					}
-
-					LBV = {
-						drop_cosmetic_tag = yes
-					}
-
-					IF = {
-						limit = {
-							LBV = {
-								NOT = {
-									is_subject_of = ROOT
-								}
-							}
-						}
-						puppet = LBV
-					}
-
-					hidden_effect = {
-						set_country_flag = HUN_created_lombardo_venetian_habsburg_monarchy
-					}
-				}
-				ELSE_IF = {
-					limit = {
-						LBV = {
-							exists = no
-							any_other_country = {
-								NOT = {
-									OR = {
-										is_subject_of = ROOT
-										is_in_faction_with = ROOT
-									}
-								}
-								OR = {
-									owns_state = 160
-									owns_state = 850
-									owns_state = 159
-								}
-							}
-						}
-					}
-
-					LBV = {
-						every_core_state = {
-							limit = {
-								NOT = {
-									OR = {
-										is_core_of = ROOT
-										is_claimed_by = ROOT
-										is_owned_by = ROOT
-									}
-								}
-							}
-							add_claim_by = ROOT
-						}
-					}
-
-					custom_effect_tooltip = generic_skip_one_line_tt
-
-					every_country = {
-						limit = {
-							NOT = {
-								OR = {
-									is_subject_of = ROOT
-									is_in_faction_with = ROOT
-									original_tag = ROOT
-									original_tag = LBV
-								}
-							}
-							OR = {
-								owns_state = 160
-								owns_state = 850
-								owns_state = 159
-							}
-						}
-						ROOT = {
-							create_wargoal = {
-								type = take_claimed_state
-								target = PREV
-							}
-						}
-					}
-
-					custom_effect_tooltip = generic_skip_one_line_tt
-
-					unlock_decision_tooltip = HUN_place_a_habsburg_on_the_lombardo_venetian_throne
+					limit = { always = no }
 				}
 
 				custom_effect_tooltip = generic_skip_one_line_tt
@@ -3890,83 +3408,16 @@ focus_tree = {
 						114 = {
 							is_owned_or_subject_trigger = yes
 						}
-						SPM = {
-							exists = no
-						}
-					}
-					SPM = {
-						transfer_state = 158
-						transfer_state = 114
-						add_offsite_building = {
-							type = industrial_complex
-							level = 2
-						}
-						add_offsite_building = {
-							type = arms_factory
-							level = 1
-						}
-						add_political_power = 75
-						delete_unit_template_and_units = {
-							division_template = "Battaglione delle Guardie Reali"
-							disband = yes #if yes, will refund equipment/manpower.
-						}
-
-						division_template = {
-							name = "Battaglione delle Guardie Reali"
-							division_names_group = ITA_INF_01
-							role = infantry
-							is_locked = no
-							regiments = {
-								infantry = { x = 0 y = 0 }
-								infantry = { x = 0 y = 1 }
-								infantry = { x = 0 y = 2 }
-								infantry = { x = 1 y = 0 }
-								infantry = { x = 1 y = 1 }
-								infantry = { x = 1 y = 2 }
-								infantry = { x = 2 y = 0 }
-								infantry = { x = 2 y = 1 }
-								infantry = { x = 2 y = 2 }
-							}
-							support = {
-								engineer = { x = 0 y = 0 }
-							}
-							regimental_support = {
-								artillery = { x = 0 y = 0 }
-							}
-						}
-
-						random_state = {
-							limit = {
-								is_fully_controlled_by = PREV
-								is_owned_by = PREV
-								is_core_of = PREV
-							}
-							create_unit = {
-							    division = "name = \"Primo Battaglione delle Guardie Reali'\" division_template = \"Battaglione delle Guardie Reali\" start_experience_factor = 0.4 start_equipment_factor = 0.9"
-							    owner = PREV
-							}
-						}
 					}
 					ITA = {
-						ITA_vittorio_emanuele_iii = { set_nationality = SPM }
+						ITA_vittorio_emanuele_iii = { }
 					}
-					SPM = {
-						country_event = {
-							id = WW_hungary.79
-							hours = 0
-						}
-					}
-					puppet = SPM
 				}
 				IF = { # Sardinia-Piedmont puppet can gain Corsica if you control it
 					limit = {
 						1 = {
 							is_owned_or_subject_trigger = yes
 						}
-					}
-					SPM = {
-						transfer_state = 1
-						add_state_core = 1
 					}
 				}
 				IF = { # Sardinia-Piedmont puppet can gain Savoy if you control it
@@ -3975,89 +3426,15 @@ focus_tree = {
 							is_owned_or_subject_trigger = yes
 						}
 					}
-					SPM = {
-						transfer_state = 735
-						add_state_core = 735
-					}
 				}
 
-				IF = { # Lombardy-Venetia puppet can gain Ticino if you control it
-					limit = {
-						AND = {
-							846 = {
-								is_owned_or_subject_trigger = yes
-							}
-							LBV = {
-								is_subject_of = ROOT
-							}
-						}
-
-					}
-					LBV = {
-						transfer_state = 846
-						add_state_core = 846
-					}
-				}
 
 				IF = { #set up Tuscany puppet
 					limit = {
 						162 = {
 							is_owned_or_subject_trigger = yes
 						}
-						TOS = {
-							exists = no
-						}
 					}
-					TOS = {
-						transfer_state = 162
-						add_offsite_building = {
-							type = industrial_complex
-							level = 2
-						}
-						add_offsite_building = {
-							type = arms_factory
-							level = 1
-						}
-						add_political_power = 75
-						delete_unit_template_and_units = {
-							division_template = "Battaglione delle Guardie Reali"
-							disband = yes #if yes, will refund equipment/manpower.
-						}
-
-						division_template = {
-							name = "Battaglione delle Guardie Reali"
-							division_names_group = ITA_INF_01
-							role = infantry
-							is_locked = no
-							regiments = {
-								infantry = { x = 0 y = 0 }
-								infantry = { x = 0 y = 1 }
-								infantry = { x = 0 y = 2 }
-								infantry = { x = 1 y = 0 }
-								infantry = { x = 1 y = 1 }
-								infantry = { x = 1 y = 2 }
-								infantry = { x = 2 y = 0 }
-								infantry = { x = 2 y = 1 }
-								infantry = { x = 2 y = 2 }
-							}
-							support = {
-								engineer = { x = 0 y = 0 }
-							}
-						}
-
-						random_state = {
-							limit = {
-								is_fully_controlled_by = PREV
-								is_owned_by = PREV
-								is_core_of = PREV
-							}
-							create_unit = {
-							    division = "name = \"Primo Battaglione delle Guardie Reali'\" division_template = \"Battaglione delle Guardie Reali\" start_experience_factor = 0.4 start_equipment_factor = 0.9"
-							    owner = PREV
-							}
-						}
-					}
-					puppet = TOS
 				}
 
 				IF = { #set up Papal puppet
@@ -4071,74 +3448,10 @@ focus_tree = {
 						161 = {
 							is_owned_or_subject_trigger = yes
 						}
-						PAP = {
-							exists = no
-						}
-					}
-					PAP = {
-						transfer_state = 2
-						transfer_state = 157
-						transfer_state = 161
-						add_offsite_building = {
-							type = industrial_complex
-							level = 2
-						}
-						add_offsite_building = {
-							type = arms_factory
-							level = 1
-						}
-						add_political_power = 75
-						delete_unit_template_and_units = {
-							division_template = "Battaglione delle Guardie Reali"
-							disband = yes #if yes, will refund equipment/manpower.
-						}
-
-						division_template = {
-							name = "Battaglione delle Guardie Reali"
-							division_names_group = ITA_INF_01
-							role = infantry
-							is_locked = no
-							regiments = {
-								infantry = { x = 0 y = 0 }
-								infantry = { x = 0 y = 1 }
-								infantry = { x = 0 y = 2 }
-								infantry = { x = 1 y = 0 }
-								infantry = { x = 1 y = 1 }
-								infantry = { x = 1 y = 2 }
-								infantry = { x = 2 y = 0 }
-								infantry = { x = 2 y = 1 }
-								infantry = { x = 2 y = 2 }
-							}
-							support = {
-								engineer = { x = 0 y = 0 }
-							}
-							regimental_support = {
-								artillery = { x = 0 y = 0 }
-							}
-						}
-
-						random_state = {
-							limit = {
-								is_fully_controlled_by = PREV
-								is_owned_by = PREV
-								is_core_of = PREV
-							}
-							create_unit = {
-							    division = "name = \"Primo Battaglione delle Guardie Papa\" division_template = \"Battaglione delle Guardie Reali\" start_experience_factor = 0.4 start_equipment_factor = 0.9"
-							    owner = PREV
-							}
-						}
 					}
 					ITA = {
-						ITA_papa_pio_xii = { set_nationality = PAP }
+						ITA_papa_pio_xii = { }
 					}
-					PAP = {
-						country_event = {
-							id = WW_hungary.78
-							hours = 0
-						}
-					}
-					puppet = PAP
 				}
 
 				IF = { #set up Neapolitanian puppet
@@ -4155,66 +3468,7 @@ focus_tree = {
 						115 = {
 							is_owned_or_subject_trigger = yes
 						}
-						TTS = {
-							exists = no
-						}
 					}
-					TTS = {
-						transfer_state = 117
-						transfer_state = 849
-						transfer_state = 156
-						transfer_state = 115
-						add_offsite_building = {
-							type = industrial_complex
-							level = 2
-						}
-						add_offsite_building = {
-							type = arms_factory
-							level = 1
-						}
-						add_political_power = 75
-						delete_unit_template_and_units = {
-							division_template = "Battaglione delle Guardie Reali"
-							disband = yes #if yes, will refund equipment/manpower.
-						}
-
-						division_template = {
-							name = "Battaglione delle Guardie Reali"
-							division_names_group = ITA_INF_01
-							role = infantry
-							is_locked = no
-							regiments = {
-								infantry = { x = 0 y = 0 }
-								infantry = { x = 0 y = 1 }
-								infantry = { x = 0 y = 2 }
-								infantry = { x = 1 y = 0 }
-								infantry = { x = 1 y = 1 }
-								infantry = { x = 1 y = 2 }
-								infantry = { x = 2 y = 0 }
-								infantry = { x = 2 y = 1 }
-								infantry = { x = 2 y = 2 }
-							}
-							support = {
-								engineer = { x = 0 y = 0 }
-							}
-							regimental_support = {
-								artillery = { x = 0 y = 0 }
-							}
-						}
-
-						random_state = {
-							limit = {
-								is_fully_controlled_by = PREV
-								is_owned_by = PREV
-								is_core_of = PREV
-							}
-							create_unit = {
-							    division = "name = \"Primo Battaglione delle Guardie Reali'\" division_template = \"Battaglione delle Guardie Reali\" start_experience_factor = 0.4 start_equipment_factor = 0.9"
-							    owner = PREV
-							}
-						}
-					}
-					puppet = TTS
 				}
 
 				IF = { # Neapolitanian/two sicilies puppet can gain Malta if you control it
@@ -4222,10 +3476,6 @@ focus_tree = {
 						116 = {
 							is_owned_or_subject_trigger = yes
 						}
-					}
-					TTS = {
-						transfer_state = 116
-						add_state_core = 116
 					}
 				}
 			}
@@ -4428,23 +3678,6 @@ focus_tree = {
 					}
 				}
 
-				IF = {
-					limit = {
-						CRO = {
-							has_country_leader = {
-								ruling_only = yes
-								character = CRO_joseph_francis
-							}
-						}
-					}
-					CRO = {
-						add_trait = {
-						    character = CRO_joseph_francis
-						    ideology = despotism
-						    trait = blessed_monarch_trait
-						}
-					}
-				}
 
 				IF = {
 					limit = {
@@ -4536,77 +3769,9 @@ focus_tree = {
 					}
 				}
 
-				IF = {
-					limit = {
-						LBV = {
-							has_country_leader = {
-								ruling_only = yes
-								character = LBV_robert_von_habsburg
-							}
-						}
-					}
-					LBV = {
-						add_trait = {
-						    character = LBV_robert_von_habsburg
-						    ideology = despotism
-						    trait = blessed_monarch_trait
-						}
-					}
-				}
 
-				IF = {
-					limit = {
-						GEO = {
-							has_country_leader = {
-								ruling_only = yes
-								character = GEO_george_bagration
-							}
-						}
-					}
-					GEO = {
-						add_trait = {
-						    character = GEO_george_bagration
-						    ideology = despotism
-						    trait = blessed_monarch_trait
-						}
-					}
-				}
 
-				IF = {
-					limit = {
-						TTS = {
-							has_country_leader = {
-								ruling_only = yes
-								character = TTS_ferdinand_pius
-							}
-						}
-					}
-					TTS = {
-						add_trait = {
-						    character = TTS_ferdinand_pius
-						    ideology = despotism
-						    trait = blessed_monarch_trait
-						}
-					}
-				}
 
-				IF = {
-					limit = {
-						TOS = {
-							has_country_leader = {
-								ruling_only = yes
-								character = TOS_joseph_ferdinand_von_habsburg
-							}
-						}
-					}
-					TOS = {
-						add_trait = {
-						    character = TOS_joseph_ferdinand_von_habsburg
-						    ideology = despotism
-						    trait = blessed_monarch_trait
-						}
-					}
-				}
 
 
 
@@ -4875,25 +4040,6 @@ focus_tree = {
 				}
 			}
 
-			IF = {
-				limit = {
-					AND = {
-						has_dlc = "Trial of Allegiance"
-						CHL = {
-							OR = {
-								has_completed_focus = CHL_repeal_the_separation_of_church_an_state
-								has_completed_focus = CHL_state_catholicism
-							}
-						}
-					}
-				}
-				CHL = {
-					add_opinion_modifier = {
-						target = ROOT
-						modifier = embraced_catholicism
-					}
-				}
-			}
 
 		}
 	}
@@ -5590,20 +4736,6 @@ focus_tree = {
 					limit = {
 						country_exists = CZE
 						CZE = { has_opinion = { target = HUN value > 85 } }
-					}
-					add_offsite_building = { type = industrial_complex level = 1 }
-				}
-				IF = {
-					limit = {
-						country_exists = TRA
-						TRA = { has_opinion = { target = HUN value > 85 } }
-					}
-					add_offsite_building = { type = industrial_complex level = 1 }
-				}
-				IF = {
-					limit = {
-						country_exists = SLO
-						SLO = { has_opinion = { target = HUN value > 85 } }
 					}
 					add_offsite_building = { type = industrial_complex level = 1 }
 				}
@@ -6581,7 +5713,6 @@ focus_tree = {
 		relative_position_id = wuw_HUN_a_declaration_of_intentions
 
 		will_lead_to_war_with = CZE
-		will_lead_to_war_with = SLO
 
 		cost = 10
 
@@ -6645,7 +5776,6 @@ focus_tree = {
 		relative_position_id = wuw_HUN_a_declaration_of_intentions
 
 		will_lead_to_war_with = ROM
-		will_lead_to_war_with = TRA
 
 		cost = 10
 
@@ -6711,23 +5841,14 @@ focus_tree = {
 		will_lead_to_war_with = ROM
 		will_lead_to_war_with = YUG
 		will_lead_to_war_with = AUS
-		will_lead_to_war_with = SLO
 		will_lead_to_war_with = CZE
 		will_lead_to_war_with = POL
 		will_lead_to_war_with = SOV
 		will_lead_to_war_with = UKR
-		will_lead_to_war_with = MOL
-		will_lead_to_war_with = CRO
-		will_lead_to_war_with = SER
-		will_lead_to_war_with = ISR
-		will_lead_to_war_with = PAL
-		will_lead_to_war_with = EGY
 		will_lead_to_war_with = ENG
 		will_lead_to_war_with = TUR
 		will_lead_to_war_with = FRA
 		will_lead_to_war_with = GRE
-		will_lead_to_war_with = JOR
-		will_lead_to_war_with = SUD
 
 		cost = 10
 
@@ -6899,23 +6020,14 @@ focus_tree = {
 						original_tag = ROM
 						original_tag = YUG
 						original_tag = AUS
-						original_tag = SLO
 						original_tag = CZE
 						original_tag = POL
 						original_tag = SOV
 						original_tag = UKR
-						original_tag = MOL
-						original_tag = CRO
-						original_tag = SER
-						original_tag = ISR
-						original_tag = PAL
-						original_tag = EGY
 						original_tag = ENG
 						original_tag = TUR
 						original_tag = FRA
 						original_tag = GRE
-						original_tag = JOR
-						original_tag = SUD
 					}
 				}
 				ROOT = {
@@ -9488,7 +8600,6 @@ focus_tree = {
 		relative_position_id = wuw_HUN_wherever_the_cross_points
 
 		will_lead_to_war_with = YUG
-		will_lead_to_war_with = CRO
 
 		cost = 10
 
@@ -9582,7 +8693,6 @@ focus_tree = {
 		relative_position_id = wuw_HUN_reaffirm_territorial_claims
 
 		will_lead_to_war_with = CZE
-		will_lead_to_war_with = SLO
 
 		cost = 5
 
@@ -9609,13 +8719,6 @@ focus_tree = {
 					664 = { is_owned_by = CZE }
 				}
 				strength_ratio = { tag = CZE ratio > 0.75 }
-			}
-			IF = {
-				limit = {
-					country_exists = SLO
-					664 = { is_owned_by = SLO }
-				}
-				strength_ratio = { tag = SLO ratio > 0.75 }
 			}
 
 			# has_army_manpower = { size > 120000 }
@@ -9669,19 +8772,9 @@ focus_tree = {
 			}
 			ELSE_IF = {
 				limit = {
-					SLO = {
-						exists = yes
-						owns_state = 664
-					}
-				}
-				SLO = { country_event = DOD_hungary.80 }
-			}
-			ELSE_IF = {
-				limit = {
 					664 = {
 						NOT = {
 							OR = {
-								is_owned_by = SLO
 								is_owned_by = CZE
 								is_owned_by = ROOT
 							}
@@ -9713,7 +8806,6 @@ focus_tree = {
 		relative_position_id = wuw_HUN_reaffirm_territorial_claims
 
 		will_lead_to_war_with = CZE
-		will_lead_to_war_with = SLO
 		will_lead_to_war_with = UKR
 
 		available = {
@@ -9791,7 +8883,6 @@ focus_tree = {
 		relative_position_id = wuw_HUN_reaffirm_territorial_claims
 
 		will_lead_to_war_with = ROM
-		will_lead_to_war_with = TRA
 
 		cost = 5
 
@@ -10122,20 +9213,11 @@ focus_tree = {
 		y = 1
 		relative_position_id = wuw_HUN_demand_southern_slovakia
 
-		will_lead_to_war_with = SLO
 
 		cost = 10
 
 		ai_will_do = {
 			factor = 10
-			modifier = {
-				factor = 0
-				is_historical_focus_on = yes
-				has_war = yes	#if you manage to win WW2, whatever
-				GER = {
-					has_subject = SLO
-				}
-			}
 		}
 		allow_branch = {
 			always=no
@@ -10146,10 +9228,6 @@ focus_tree = {
 			is_subject = no
 
 			OR = {
-				SLO = {
-					exists = yes
-					NOT = { is_puppet_of = ROOT }
-				}
 				any_other_country = {
 					owns_state = 70
 					owns_state = 71
@@ -10160,11 +9238,6 @@ focus_tree = {
 					}
 				}
 			}
-			IF = {
-				limit = { country_exists = SLO }
-				strength_ratio = { tag = SLO ratio > 0.75 }
-				NOT = { has_war_with = SLO }
-			}
 			# has_army_manpower = { size > 175000 }
 
 		}
@@ -10172,10 +9245,6 @@ focus_tree = {
 		bypass = {
 
 			OR = {
-				SLO = {
-					exists = yes
-					is_subject_of = ROOT
-				}
 				AND = {
 					owns_state = 70
 					owns_state = 71
@@ -10204,7 +9273,6 @@ focus_tree = {
 							}
 						}
 					}
-					SLO = { exists = no }
 					any_other_country = {
 						NOT = {
 							owns_state = 70
@@ -10219,30 +9287,6 @@ focus_tree = {
 						country_event = { id = DOD_hungary.100 hours = 5 }
 					}
 				}
-			}
-			IF = {
-				limit = {
-					SLO = {
-						exists = yes
-						is_puppet = no
-						NOT = {
-							has_war_with = ROOT
-						}
-					}
-				}
-				SLO = { country_event = { id = DOD_hungary.107 hours = 3 } }
-			}
-			IF = {
-				limit = {
-					SLO = {
-						exists = yes
-						is_puppet = yes
-						NOT = {
-							has_war_with = ROOT
-						}
-					}
-				}
-				SLO = { OVERLORD = { country_event = { id = DOD_hungary.107 hours = 4 } } }
 			}
 			hidden_effect = {
 				news_event = { id = news.309 hours = 8 }
@@ -10260,7 +9304,6 @@ focus_tree = {
 		y = 1
 		relative_position_id = wuw_HUN_demand_southern_slovakia
 
-		will_lead_to_war_with = SLO
 		will_lead_to_war_with = CZE
 
 		cost = 10
@@ -10309,26 +9352,7 @@ focus_tree = {
 		completion_reward = {
 
 			IF = {
-				limit = {
-					SLO = {
-						exists = yes
-						is_subject = yes
-						NOT = {
-							is_subject_of = ROOT
-						}
-						is_ai = yes
-					}
-				}
-				every_country = {
-					limit = {
-						has_subject = SLO
-					}
-					country_event = {
-						id = WW_hungary.96
-						days = 2
-						random_days = 3
-					}
-				}
+				limit = { always = no }
 			}
 			ELSE = {
 				custom_effect_tooltip = HUN_demands_tt
@@ -12560,9 +11584,6 @@ focus_tree = {
 					controls_state = 76
 				}
 			}
-			TRA = {
-				exists = no
-			}
 		}
 
 		bypass = {
@@ -14072,7 +13093,6 @@ focus_tree = {
 		relative_position_id = wuw_HUN_promote_revanchist_sentiment
 
 		will_lead_to_war_with = CZE
-		will_lead_to_war_with = SLO
 
 		cost = 10
 
@@ -14165,7 +13185,6 @@ focus_tree = {
 		y = 1
 		relative_position_id = wuw_HUN_promote_revanchist_sentiment
 
-		will_lead_to_war_with = TRA
 		will_lead_to_war_with = ROM
 
 		cost = 10
@@ -14261,8 +13280,6 @@ focus_tree = {
 		relative_position_id = wuw_HUN_the_second_northern_campaign
 
 		will_lead_to_war_with = YUG
-		will_lead_to_war_with = TRA
-		will_lead_to_war_with = SER
 
 		cost = 10
 

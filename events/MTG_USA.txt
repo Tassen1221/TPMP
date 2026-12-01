@@ -376,15 +376,10 @@ country_event = {
 	is_triggered_only = yes
 	immediate = {
 		hidden_effect = {
-			CSA = { inherit_technology = ROOT }
 
 			random_owned_state = {
 				limit = {
 					is_csa_state = yes
-				}
-				CSA = {
-					transfer_state = PREV
-					add_state_core = PREV
 				}
 				save_event_target_as = CSAcapital
 				USA = { 
@@ -408,10 +403,6 @@ country_event = {
 		name = mtg_usa_civil_war_fascists.20.a
 		effect_tooltip = {
 			event_target:CSAcapital = {
-				CSA = {
-					transfer_state = PREV
-					add_state_core = PREV
-				}
 				USA = { 
 					remove_state_core = PREV 
 					add_state_claim = PREV
@@ -435,10 +426,6 @@ country_event = {
 				limit = {
 					is_csa_state = yes
 				}
-				CSA = {
-					transfer_state = PREV
-					add_state_core = PREV
-				}
 				USA = { 
 					remove_state_core = PREV 
 					add_state_claim = PREV
@@ -450,249 +437,6 @@ country_event = {
 			news_event = { id = mtg_news.1 days = 3 }
 			set_global_flag = USA_civil_war_fired
 			USA_naval_mutinies_effect = yes
-			CSA = {
-				load_oob = "CSA_fascist_uprising"
-				set_cosmetic_tag = USA_CSA
-				set_war_support = 0.7
-				set_stability = 0.6
-				add_political_power = 650
-				add_ideas = { 
-					limited_conscription
-					partial_economic_mobilisation 
-				}
-				add_manpower = USA.usa_fascists_recruits
-				add_manpower = 175000
-				add_offsite_building = { type = industrial_complex level = USA.usa_fascists_funds }
-				add_offsite_building = { type = arms_factory level = 5 }
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 27500
-				}
-				add_equipment_to_stockpile = {
-					type = support_equipment
-					amount = 750
-				}
-				add_equipment_to_stockpile = {
-					type = artillery_equipment
-					amount = 250
-				}
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = USA.usa_fascists_arms_stockpile
-				}
-				declare_war_on = { target = USA type = annex_everything }
-				add_ai_strategy = {
-					type = added_military_to_civilian_factory_ratio
-					value = 50
-				}
-				if = {
-					limit = {
-						any_owned_state = {
-							has_state_flag = ng_mobilized
-						}
-					}
-					division_template = {
-						name = "National Guard"
-						priority = 2
-						division_names_group = CSA_INF_01
-						regiments = {
-							infantry = { x = 0 y = 0 }
-							infantry = { x = 0 y = 1 }
-							infantry = { x = 0 y = 2 }
-							
-							infantry = { x = 1 y = 0 }
-							infantry = { x = 1 y = 1 }
-							infantry = { x = 1 y = 2 }
-							
-							infantry = { x = 2 y = 0 }
-							artillery_brigade = { x = 2 y = 1 }
-							artillery_brigade = { x = 2 y = 2 }
-						}
-					}
-				}
-				if = {
-					limit = {
-						366 = { has_state_flag = ng_mobilized }
-					}
-					366 = {
-						create_unit = {
-							division = "name = \"Florida National Guard\" division_template = \"National Guard\" start_experience_factor = 0.7" 
-							owner = CSA
-						}
-					}
-				}
-				if = {
-					limit = {
-						365 = { has_state_flag = ng_mobilized }
-					}
-					365 = {
-						create_unit = {
-							division = "name = \"Georgia National Guard\" division_template = \"National Guard\" start_experience_factor = 0.7" 
-							owner = CSA
-						}
-					}
-				}
-				if = {
-					limit = {
-						367 = { has_state_flag = ng_mobilized }
-					}
-					367 = {
-						create_unit = {
-							division = "name = \"Alabama National Guard\" division_template = \"National Guard\" start_experience_factor = 0.7" 
-							owner = CSA
-						}
-					}
-				}
-				if = {
-					limit = {
-						370 = { has_state_flag = ng_mobilized }
-					}
-					370 = {
-						create_unit = {
-							division = "name = \"Mississippi National Guard\" division_template = \"National Guard\" start_experience_factor = 0.7" 
-							owner = CSA
-						}
-					}
-				}
-				if = {
-					limit = {
-						362 = { has_state_flag = ng_mobilized }
-					}
-					362 = {
-						create_unit = {
-							division = "name = \"Virginia National Guard\" division_template = \"National Guard\" start_experience_factor = 0.7" 
-							owner = CSA
-						}
-					}
-				}
-				if = {
-					limit = {
-						363 = { has_state_flag = ng_mobilized }
-					}
-					363 = {
-						create_unit = {
-							division = "name = \"North Carolina National Guard\" division_template = \"National Guard\" start_experience_factor = 0.7" 
-							owner = CSA
-						}
-					}
-				}
-				if = {
-					limit = {
-						364 = { has_state_flag = ng_mobilized }
-					}
-					364 = {
-						create_unit = {
-							division = "name = \"South Carolina National Guard\" division_template = \"National Guard\" start_experience_factor = 0.7" 
-							owner = CSA
-						}
-					}
-				}
-				if = {
-					limit = {
-						371 = { has_state_flag = ng_mobilized }
-					}
-					371 = {
-						create_unit = {
-							division = "name = \"Louisiana National Guard\" division_template = \"National Guard\" start_experience_factor = 0.7" 
-							owner = CSA
-						}
-					}
-				}
-				if = {
-					limit = {
-						375 = { has_state_flag = ng_mobilized }
-					}
-					375 = {
-						create_unit = {
-							division = "name = \"Texas National Guard\" division_template = \"National Guard\" start_experience_factor = 0.7" 
-							owner = CSA
-						}
-					}
-				}
-				if = {
-					limit = {
-						372 = { has_state_flag = ng_mobilized }
-					}
-					372 = {
-						create_unit = {
-							division = "name = \"Arkansas National Guard\" division_template = \"National Guard\" start_experience_factor = 0.7" 
-							owner = CSA
-						}
-					}
-				}
-				every_other_country = {
-					limit = {
-						OR = {
-							has_government = fascism
-							has_completed_focus = ENG_organize_the_blackshirts
-							has_completed_focus = FRA_right_wing_rhetoric
-							has_completed_focus = FRA_utilize_the_leagues
-						}
-						is_major = yes
-						has_war = no
-					}
-					add_ai_strategy = {
-						type = support
-						id = CSA
-						value = 400
-					}
-					add_ai_strategy = {
-						type = protect
-						id = CSA
-						value = 400
-					}
-					add_ai_strategy = {
-						type = send_volunteers_desire
-						id = CSA
-						value = 400
-					}
-				}
-				every_other_country = {
-					limit = {
-						has_government = democratic
-						not = {
-							OR = {
-								has_completed_focus = ENG_organize_the_blackshirts
-								has_completed_focus = FRA_right_wing_rhetoric
-								has_completed_focus = FRA_utilize_the_leagues
-							}
-						}
-						is_major = yes
-					}
-					add_ai_strategy = {
-						type = alliance 
-						id = CSA
-						value =-200
-					}
-					if = {
-						limit = {
-							USA = { not = { has_government = communism } }
-						}
-						add_ai_strategy = {
-							type = support
-							id = USA
-							value = 100
-						}
-					}
-				}
-				every_other_country = {
-					limit = {
-						has_government = communism
-						is_major = yes
-						has_war = no
-					}
-					add_ai_strategy = {
-						type = support
-						id = USA
-						value = 400
-					}
-					add_ai_strategy = {
-						type = send_volunteers_desire
-						id = USA
-						value = 400
-					}
-				}
-			}
 		}
 	}
 		
@@ -704,7 +448,6 @@ country_event = {
 					has_unit_leader_flag = retired
 				}
 				retire = no
-				set_nationality = CSA
 			}
 		}
 	}
@@ -731,13 +474,6 @@ country_event = {
 						state = 391
 					}
 				}
-				USB = {
-					transfer_state = PREV
-					add_state_core = PREV
-				}
-				CSA = {
-					add_state_core = PREV
-				}
 				USA = {
 					USA_congress_remove_state = yes
 					
@@ -745,13 +481,6 @@ country_event = {
 			}		
 		}
 		hidden_effect = {
-			USB = {
-				set_stability = 1.0
-				set_war_support = 1.0
-				load_oob = "USB_defense_force"
-				country_event = { id = mtg_usa_civil_war_fascists.230 days = 5 }
-				
-			}
 		}
 	}
 	option = {
@@ -760,10 +489,6 @@ country_event = {
 			factor = 1
 		}
 		USA = {
-			give_guarantee = USB
-		}
-		CSA = {
-			give_guarantee = USB
 		}
 	}
 	option = {
@@ -780,20 +505,11 @@ country_event = {
 					state = 373
 				}
 			}
-			CSA = {
-				transfer_state = PREV
-				add_state_core = PREV
-			}
 			USA = {
 				USA_congress_remove_state = yes
 			}
 		}
 		hidden_effect = {
-			CSA = {
-				annex_country = { target = USB transfer_troops = yes }
-				add_offsite_building = { type = arms_factory level = 3 }
-				add_manpower = 80000
-			}
 		}
 	}
 }
@@ -807,33 +523,11 @@ country_event = {
 	fire_only_once = yes
 	trigger = {
 		original_tag = USA
-		OR = {
-			AND = {
-				country_exists = USB
-				not = {
-					country_exists = CSA
-				}
-				not = {
-					has_war_with = USB
-				}
-			}
-			is_in_faction_with = USB
-		}
+		always = no
 	}
 
 	option = {
 		name = mtg_usa_civil_war_fascists.23.a 
-		annex_country = { target = USB } #all your peripherals are belong to us
-		every_owned_state = {
-			limit = {
-				is_core_of = USB
-			}
-			remove_core_of = USB
-			USA = {
-				add_state_core = PREV
-				USA_congress_add_state = yes
-			}
-		}
 	}
 }
 
@@ -883,56 +577,13 @@ state_event = {
 		ai_chance = {
 			factor = 75
 		}
-		if = {
-			limit = {
-				CSA = {
-					not = {
-						has_country_flag = USA_civil_war_volunteers
-					}
-				}
-			}
-			CSA = {
-				division_template = {
-					name = "Local Volunteers"
-					priority = 0
-					
-					division_names_group = CSA_INF_01
-					regiments = {
-						infantry = { x = 0 y = 0 }
-						infantry = { x = 0 y = 1 }
-						infantry = { x = 0 y = 2 }
-						
-						infantry = { x = 1 y = 0 }
-						infantry = { x = 1 y = 1 }
-						infantry = { x = 1 y = 2 }
-					}
-				}
-				set_country_flag = USA_civil_war_volunteers
-			}
-		}
 		event_target:CSA_liberated_state = {
-			create_unit = {
-				division = "name = \"1. Local Volunteers\" division_template = \"Local Volunteers\" start_experience_factor = 0" 
-				owner = CSA
-			}
-			create_unit = {
-				division = "name = \"2. Local Volunteers\" division_template = \"Local Volunteers\" start_experience_factor = 0" 
-				owner = CSA
-			}
 		}
 	}
 	option = {
 		name = mtg_usa_civil_war_fascists.201.b #integrate them into the army
 		ai_chance = {
 			factor = 25
-			modifier = {
-				CSA = { has_manpower < 100000 }
-				factor = 3
-			}
-		}
-		CSA = {
-			add_manpower = 10000
-			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 }
 		}
 	}
 }
@@ -1024,7 +675,6 @@ country_event = {
 	trigger = {
 		has_global_flag = USA_civil_war_fired
 		original_tag = USA
-		not = { has_war_with = CSA }
 	}
 	mean_time_to_happen = { days = 20 }
 	fire_only_once = yes
@@ -3091,12 +2741,10 @@ country_event = {
 		trigger = {
 			OR = {
 				AST = { is_subject = yes }
-				NZL = { is_subject = yes }
 			}
 			NOT = {
 				OR = {
 					original_tag = AST
-					original_tag = NZL
 				}
 			}
 		}
@@ -3106,11 +2754,9 @@ country_event = {
 		trigger = {
 			OR = {
 				AST = { is_subject = no }
-				NZL = { is_subject = no }
 			}
 			OR = {
 				original_tag = AST
-				original_tag = NZL
 			}
 		}
 	}
@@ -3137,7 +2783,6 @@ country_event = {
 		effect_tooltip = {
 			FROM = {
 				puppet = AST
-				puppet = NZL
 			}
 		}
 	}
@@ -3191,18 +2836,9 @@ country_event = {
 		}
 		if = {
 			limit = {
-				NZL = {
-					is_subject = yes
-				}
-			}
-			puppet = NZL
-		}
-		if = {
-			limit = {
 				FROM = {
 					OR = {
 						original_tag = AST
-						original_tag = NZL
 					}
 				}
 			}
@@ -3381,7 +3017,6 @@ country_event = {
 		}
 		effect_tooltip = {
 			FROM = {
-				puppet = INS
 			}
 		}
 	}
@@ -3408,10 +3043,6 @@ country_event = {
 		}
 		effect_tooltip = {
 			FROM = {
-				create_wargoal = {
-					type = puppet_wargoal_focus
-					target = INS
-				}
 			}
 		}
 	}
@@ -3427,7 +3058,6 @@ country_event = {
 	is_triggered_only = yes
 	option = { #agree
 		name = mtg_usa_secure_asia.5.a
-		puppet = INS
 	}
 }
 
@@ -3447,10 +3077,6 @@ country_event = {
 				has_war = yes
 				factor = 0
 			}
-		}
-		create_wargoal = {
-			type = puppet_wargoal_focus
-			target = INS
 		}
 	}
 	option = { #no war!
@@ -4307,32 +3933,24 @@ country_event = {
  					OR = {
 						is_controlled_by = JAP
 						is_controlled_by = MAN
-						is_controlled_by = MEN
-						is_controlled_by = RNG
 					}
 			 	} 
 				614 = { #Hebei
 					OR = {
 						is_controlled_by = JAP
 						is_controlled_by = MAN
-						is_controlled_by = MEN
-						is_controlled_by = RNG
 					}
 			 	} 
 				597 = { #Shandong
 					OR = {
 						is_controlled_by = JAP
 						is_controlled_by = MAN
-						is_controlled_by = MEN
-						is_controlled_by = RNG
 					}
 				} 
 				598 = { #Jiangsu
 					OR = {
 						is_controlled_by = JAP
 						is_controlled_by = MAN
-						is_controlled_by = MEN
-						is_controlled_by = RNG
 					}
 				}
 			}
@@ -4341,16 +3959,12 @@ country_event = {
 					OR = {
 						is_controlled_by = JAP
 						is_controlled_by = MAN
-						is_controlled_by = MEN
-						is_controlled_by = RNG
 					}
 				}
 				592 = {  #Guangzhou
 					OR = {
 						is_controlled_by = JAP
 						is_controlled_by = MAN
-						is_controlled_by = MEN
-						is_controlled_by = RNG
 					}
 			 	}
 			}

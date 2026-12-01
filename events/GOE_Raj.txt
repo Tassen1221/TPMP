@@ -100,10 +100,6 @@ country_event = {
 			base = 1
 		}
 
-		declare_war_on = {
-			target = BHU
-			type = annex_everything
-		}
 	}
 }
 
@@ -579,11 +575,8 @@ country_event = {
 			}
 			transfer_state = 992
 			659 = { # Now all of Aden encompasses the Federation of South Arabia
-				add_core_of = FSA
 			}
 			1016 = {
-				add_core_of = FSA
-				add_claim_by = YEM
 			}
 		}
 	}
@@ -624,7 +617,6 @@ country_event = {
 			
 		}
 
-		give_guarantee = TIB 
 	}
 
 	option = {
@@ -1409,11 +1401,8 @@ country_event = {
             ENG = {
                 transfer_state = 992
                 659 = { # Now all of Aden encompasses the Federation of South Arabia
-                    add_core_of = FSA
                 }
                 1016 = {
-                    add_core_of = FSA
-                    add_claim_by = YEM
                 }
             }
         }
@@ -1702,21 +1691,12 @@ country_event = {
 		}
 
 		transfer_state = 986
-		if = {
-			limit = {
-				has_truce_with = PAK
-			}
-			set_truce = {
-				target = PAK
-				days = 0
-			}
-		}
 	}
 
 	option = {
 		name = GOE_RAJ.41.b
 		trigger = {
-			tag = PAK
+			always = no
 		}
 		effect_tooltip = {
 			986 = { set_state_owner_to = RAJ }
@@ -1756,21 +1736,12 @@ country_event = {
 		}
 
 		transfer_state = 431
-		if = {
-			limit = {
-				has_truce_with = PAK
-			}
-			set_truce = {
-				target = PAK
-				days = 0
-			}
-		}
 	}
 
 	option = {
 		name = GOE_RAJ.43.b
 		trigger = {
-			tag = PAK
+			always = no
 		}
 		effect_tooltip = {
 			431 = { set_state_owner_to = RAJ }
@@ -1809,21 +1780,12 @@ country_event = {
 		}
 
 		transfer_state = 433
-		if = {
-			limit = {
-				has_truce_with = PAK
-			}
-			set_truce = {
-				target = PAK
-				days = 0
-			}
-		}
 	}
 
 	option = {
 		name = GOE_RAJ.45.b
 		trigger = {
-			tag = PAK
+			always = no
 		}
 		effect_tooltip = {
 			433 = { set_state_owner_to = RAJ }
@@ -1988,7 +1950,7 @@ country_event = {
 	option = {
 		name = GOE_RAJ.49.b
 		trigger = {
-			tag = PAK
+			always = no
 		}
 	}
 }
@@ -2011,7 +1973,7 @@ country_event = {
 	option = {
 		name = GOE_RAJ.50.b
 		trigger = {
-			tag = PAK
+			always = no
 		}
 	}
 }
@@ -2034,7 +1996,7 @@ country_event = {
 	option = {
 		name = GOE_RAJ.51.b
 		trigger = {
-			tag = PAK
+			always = no
 		}
 	}
 }
@@ -2662,24 +2624,10 @@ country_event = {
 		# }
 
 		#setup pressure
-		PAK = { 
-			set_variable = { pressure_left = 6 } 
-			set_variable = { default_pressure = pressure_left }
-		}
 
 		RAJ = {  
 			set_variable = { pressure_left = 9 }
 			set_variable = { default_pressure = pressure_left }
-		}
-		if = {
-			limit = {
-				BAN = { exists = yes }
-			}
-			BAN = {
-				set_variable = { pressure_left = 3 }
-				set_variable = { default_pressure = pressure_left }
-			}
-
 		}
 		
 		set_global_flag = RAJ_GOE_partition_has_happened
@@ -2692,457 +2640,19 @@ country_event = {
 				is_historical_focus_on = no
 			}
 
-			KAS = { #Kashmir and Jammu
-				set_variable = { liberty_desire = 0 }
-
-				#Industry
-				set_variable = { industry = 0 }
-				set_variable = { industry = 787.arms_factory_level }
-				add_to_variable = { industry = 441.arms_factory_level }
-				multiply_variable = { industry = 3 }
-
-				set_variable = { civs = 0 }
-				add_to_variable = { civs = 787.industrial_complex_level }
-				add_to_variable = { civs = 441.industrial_complex_level }
-				
-				multiply_variable = { civs = 1.75 }
-				add_to_variable = { industry = civs }
-
-				#Pop
-				set_variable = { total_pop = 787.state_population_k }
-				add_to_variable = { total_pop = 441.state_population_k }
-				multiply_variable = { total_pop = 0.01 }
 
 
-				multiply_variable = { painful_memory = 3 }
-				add_to_variable = { liberty_desire = painful_memory }
-				add_to_variable = { liberty_desire = total_pop }
-				add_to_variable = { liberty_desire = industry }
-
-				if = {
-					limit = {
-						is_historical_focus_on = yes
-					}
-					set_variable = { base_value = 100 }
-				}
-				else = {
-					set_variable = { base_value = 5 }
-				}
-
-				add_to_variable = { liberty_desire = base_value }
-				set_variable = { historical_precedence = 2 }
-				multiply_variable = { liberty_desire = historical_precedence  }
-				
-			
-			}
-
-			HYD = { #hyderabad
-				set_variable = { liberty_desire = 0 }
-
-				#Industry
-				set_variable = { industry = 0 }
-				set_variable = { industry = 427.arms_factory_level }
-				multiply_variable = { industry = 3 }
-
-				set_variable = { civs = 0 }
-				add_to_variable = { civs = 427.industrial_complex_level }
-				
-				multiply_variable = { civs = 1.75 }
-				add_to_variable = { industry = civs }
-
-				#Pop
-				set_variable = { total_pop = 427.state_population_k }
-				multiply_variable = { total_pop = 0.01 }
 
 
-				multiply_variable = { painful_memory = 3 }
-				add_to_variable = { liberty_desire = painful_memory }
-				add_to_variable = { liberty_desire = total_pop }
-				add_to_variable = { liberty_desire = industry }
-
-				if = {
-					limit = {
-						is_historical_focus_on = yes
-					}
-					set_variable = { base_value = 100 }
-				}
-				else = {
-					set_variable = { base_value = 5 }
-				}
-
-				add_to_variable = { liberty_desire = base_value }
-				set_variable = { historical_precedence = 2 }
-				multiply_variable = { liberty_desire = historical_precedence  }
-				
-			}
-
-			MPU = { #Manipir
-				set_variable = { liberty_desire = 0 }
-
-				#Industry
-				set_variable = { industry = 0 }
-				set_variable = { industry = 990.arms_factory_level }
-				multiply_variable = { industry = 3 }
-
-				set_variable = { civs = 0 }
-				add_to_variable = { civs = 990.industrial_complex_level }
-				
-				multiply_variable = { civs = 1.75 }
-				add_to_variable = { industry = civs }
-
-				#Pop
-				set_variable = { total_pop = 990.state_population_k }
-				multiply_variable = { total_pop = 0.01 }
 
 
-				multiply_variable = { painful_memory = 3 }
-				add_to_variable = { liberty_desire = painful_memory }
-				add_to_variable = { liberty_desire = total_pop }
-				add_to_variable = { liberty_desire = industry }
-
-				if = {
-					limit = {
-						is_historical_focus_on = yes
-					}
-					set_variable = { base_value = 0 }
-				}
-				else = {
-					set_variable = { base_value = 5 }
-				}
-
-				add_to_variable = { liberty_desire = base_value }
-				set_variable = { historical_precedence = 0.75 }
-				multiply_variable = { liberty_desire = historical_precedence  }
-				
-			}
-
-
-			MYS = { #Mysore
-				set_variable = { liberty_desire = 0 }
-
-				#Industry
-				set_variable = { industry = 0 }
-				set_variable = { industry = 425.arms_factory_level }
-				multiply_variable = { industry = 3 }
-
-				set_variable = { civs = 0 }
-				add_to_variable = { civs = 425.industrial_complex_level }
-				
-				multiply_variable = { civs = 1.75 }
-				add_to_variable = { industry = civs }
-
-				#Pop
-				set_variable = { total_pop = 425.state_population_k }
-				multiply_variable = { total_pop = 0.01 }
-
-				multiply_variable = { painful_memory = 3 }
-				add_to_variable = { liberty_desire = painful_memory }
-				add_to_variable = { liberty_desire = total_pop }
-				add_to_variable = { liberty_desire = industry }
-
-				if = {
-					limit = {
-						is_historical_focus_on = yes
-					}
-					set_variable = { base_value = 0 }
-				}
-				else = {
-					set_variable = { base_value = 5 }
-				}
-
-				add_to_variable = { liberty_desire = base_value }
-				set_variable = { historical_precedence = 0.75 }
-				multiply_variable = { liberty_desire = historical_precedence  }
-				
-			}
-
-			NWF = { #North Western Frontier States
-				set_variable = { liberty_desire = 0 }
-
-
-				#Industry
-				set_variable = { industry = 0 }
-				set_variable = { industry = 442.arms_factory_level }
-				add_to_variable = { industry = 987.arms_factory_level }
-				multiply_variable = { industry = 3 }
-
-				set_variable = { civs = 0 }
-				add_to_variable = { civs = 442.industrial_complex_level }
-				add_to_variable = { civs = 987.industrial_complex_level }
-				
-				multiply_variable = { civs = 1.75 }
-				add_to_variable = { industry = civs }
-
-				#Pop
-				set_variable = { total_pop = 442.state_population_k }
-				add_to_variable = { total_pop = 987.state_population_k }
-				multiply_variable = { total_pop = 0.01 }
-
-
-				multiply_variable = { painful_memory = 3 }
-				add_to_variable = { liberty_desire = painful_memory }
-				add_to_variable = { liberty_desire = total_pop }
-				add_to_variable = { liberty_desire = industry }
-
-				if = {
-					limit = {
-						is_historical_focus_on = yes
-					}
-					set_variable = { base_value = 100 }
-				}
-				else = {
-					set_variable = { base_value = 5 }
-				}
-
-				add_to_variable = { liberty_desire = base_value }
-				set_variable = { historical_precedence = 0.35 }
-				multiply_variable = { liberty_desire = historical_precedence  }
-				
-			}
-
-			RJP = { #Rajputana
-				set_variable = { liberty_desire = 0 }
-
-
-				#Industry
-				set_variable = { industry = 0 }
-				set_variable = { industry = 433.arms_factory_level }
-				add_to_variable = { industry = 989.arms_factory_level }
-				multiply_variable = { industry = 3 }
-
-				set_variable = { civs = 0 }
-				add_to_variable = { civs = 433.industrial_complex_level }
-				add_to_variable = { civs = 989.industrial_complex_level }
-				
-				multiply_variable = { civs = 1.75 }
-				add_to_variable = { industry = civs }
-
-				#Pop
-				set_variable = { total_pop = 433.state_population_k }
-				add_to_variable = { total_pop = 989.state_population_k }
-				multiply_variable = { total_pop = 0.01 }
-
-				multiply_variable = { painful_memory = 3 }
-				add_to_variable = { liberty_desire = painful_memory }
-				add_to_variable = { liberty_desire = total_pop }
-				add_to_variable = { liberty_desire = industry }
-
-				if = {
-					limit = {
-						is_historical_focus_on = yes
-					}
-					set_variable = { base_value = 100 }
-				}
-				else = {
-					set_variable = { base_value = 5 }
-				}
-
-				add_to_variable = { liberty_desire = base_value }
-				set_variable = { historical_precedence = 0.8 }
-				multiply_variable = { liberty_desire = historical_precedence  }
-			}
 
 			
-			KOL = { #Deccan states and Koliphur
-				set_variable = { liberty_desire = 0 }
-
-				#Industry
-				set_variable = { industry = 0 }
-				set_variable = { industry = 311.arms_factory_level }
-				multiply_variable = { industry = 3 }
-
-				set_variable = { civs = 0 }
-				add_to_variable = { civs = 311.industrial_complex_level }
-				
-				multiply_variable = { civs = 1.75 }
-				add_to_variable = { industry = civs }
-
-				#Pop
-				set_variable = { total_pop = 311.state_population_k }
-				multiply_variable = { total_pop = 0.01 }
-
-
-				multiply_variable = { painful_memory = 3 }
-				add_to_variable = { liberty_desire = painful_memory }
-				add_to_variable = { liberty_desire = total_pop }
-				add_to_variable = { liberty_desire = industry }
-
-				if = {
-					limit = {
-						is_historical_focus_on = yes
-					}
-					set_variable = { base_value = 0 }
-				}
-				else = {
-					set_variable = { base_value = 5 }
-				}
-
-				add_to_variable = { liberty_desire = base_value }
-				set_variable = { historical_precedence = 0.3 }
-				multiply_variable = { liberty_desire = historical_precedence  }
-				
-			}
 
 			#Western Indian States (Gujarat)
-			WIS = { 
-				set_variable = { liberty_desire = 0 }
-
-				#Industry
-				set_variable = { industry = 0 }
-				set_variable = { industry = 428.arms_factory_level }
-				multiply_variable = { industry = 3 }
-
-				set_variable = { civs = 0 }
-				add_to_variable = { civs = 428.industrial_complex_level }
-				
-				multiply_variable = { civs = 1.75 }
-				add_to_variable = { industry = civs }
-
-				#Pop
-				set_variable = { total_pop = 428.state_population_k }
-				multiply_variable = { total_pop = 0.01 }
 
 
-				multiply_variable = { painful_memory = 3 }
-				add_to_variable = { liberty_desire = painful_memory }
-				add_to_variable = { liberty_desire = total_pop }
-				add_to_variable = { liberty_desire = industry }
 
-				if = {
-					limit = {
-						is_historical_focus_on = yes
-					}
-					set_variable = { base_value = 0 }
-				}
-				else = {
-					set_variable = { base_value = 5 }
-				}
-
-				add_to_variable = { liberty_desire = base_value }
-				set_variable = { historical_precedence = 1 }
-				multiply_variable = { liberty_desire = historical_precedence  }
-				
-			}
-
-			CIP = { #Central Indian states
-				set_variable = { liberty_desire = 0 }
-
-				#Industry
-				set_variable = { industry = 0 }
-				set_variable = { industry = 437.arms_factory_level }
-				multiply_variable = { industry = 3 }
-
-				set_variable = { civs = 0 }
-				add_to_variable = { civs = 437.industrial_complex_level }
-				
-				multiply_variable = { civs = 1.75 }
-				add_to_variable = { industry = civs }
-
-				#Pop
-				set_variable = { total_pop = 437.state_population_k }
-				multiply_variable = { total_pop = 0.01 }
-
-
-				multiply_variable = { painful_memory = 3 }
-				add_to_variable = { liberty_desire = painful_memory }
-				add_to_variable = { liberty_desire = total_pop }
-				add_to_variable = { liberty_desire = industry }
-
-				if = {
-					limit = {
-						is_historical_focus_on = yes
-					}
-					set_variable = { base_value = 0 }
-				}
-				else = {
-					set_variable = { base_value = 5 }
-				}
-
-				add_to_variable = { liberty_desire = base_value }
-				set_variable = { historical_precedence = 0.6 }
-				multiply_variable = { liberty_desire = historical_precedence  }
-				
-			}
-
-			RAS = { #Madras states
-				set_variable = { liberty_desire = 0 }
-
-				#Industry
-				set_variable = { industry = 0 }
-				set_variable = { industry = 982.arms_factory_level }
-				multiply_variable = { industry = 3 }
-
-				set_variable = { civs = 0 }
-				add_to_variable = { civs = 982.industrial_complex_level }
-				
-				multiply_variable = { civs = 1.75 }
-				add_to_variable = { industry = civs }
-
-				#Pop
-				set_variable = { total_pop = 982.state_population_k }
-				multiply_variable = { total_pop = 0.01 }
-
-
-				multiply_variable = { painful_memory = 3 }
-				add_to_variable = { liberty_desire = painful_memory }
-				add_to_variable = { liberty_desire = total_pop }
-				add_to_variable = { liberty_desire = industry }
-
-				if = {
-					limit = {
-						is_historical_focus_on = yes
-					}
-					set_variable = { base_value = 0 }
-				}
-				else = {
-					set_variable = { base_value = 5 }
-				}
-
-				add_to_variable = { liberty_desire = base_value }
-				set_variable = { historical_precedence = 0.4 }
-				multiply_variable = { liberty_desire = historical_precedence  }
-				
-			}
-
-			SKK = { #Sikkim states
-				set_variable = { liberty_desire = 0 }
-
-				#Industry
-				set_variable = { industry = 0 }
-				set_variable = { industry = 985.arms_factory_level }
-				multiply_variable = { industry = 3 }
-
-				set_variable = { civs = 0 }
-				add_to_variable = { civs = 985.industrial_complex_level }
-				
-				multiply_variable = { civs = 1.75 }
-				add_to_variable = { industry = civs }
-
-				#Pop
-				set_variable = { total_pop = 985.state_population_k }
-				multiply_variable = { total_pop = 0.01 }
-
-
-				multiply_variable = { painful_memory = 3 }
-				add_to_variable = { liberty_desire = painful_memory }
-				add_to_variable = { liberty_desire = total_pop }
-				add_to_variable = { liberty_desire = industry }
-
-				if = {
-					limit = {
-						is_historical_focus_on = yes
-					}
-					set_variable = { base_value = 0 }
-				}
-				else = {
-					set_variable = { base_value = 5 }
-				}
-
-				add_to_variable = { liberty_desire = base_value }
-				set_variable = { historical_precedence = 2 }
-				multiply_variable = { liberty_desire = historical_precedence  }
-				
-			}
 		}
 
 
@@ -3173,30 +2683,6 @@ country_event = {
 
 			#Hyderabad
 
-			if = {
-				limit = {
-					HYD = {
-						all_core_state = {
-							is_controlled_by = ROOT
-						}
-					}
-				}
-				release = HYD
-				HYD = {
-					every_core_state = {
-						limit = { is_controlled_by = PREV }
-						add_to_array = { array = RAJ.states_in_play_partition }
-						hidden_effect = {
-							set_state_flag = prefers_raj
-							set_variable = { preference = 1.5 }
-							set_variable = { RAJ_pressure = 0 }
-							set_variable  = { PAK_pressure = 0 }
-							set_variable = { BAN_pressure = 0 }
-						}
-					}
-				}
-
-			}
 
 			#Kashmir
 			if = {
@@ -3204,131 +2690,27 @@ country_event = {
 					always = yes
 				}
 
-				release = KAS
-				KAS = {
-					every_core_state = {
-						limit = { is_controlled_by = PREV }
-						add_to_array = { array = RAJ.states_in_play_partition }
-						hidden_effect = {
-							set_variable = { RAJ_pressure = 0 }
-							set_variable  = { PAK_pressure = 0 }
-							set_variable = { BAN_pressure = 0 }
-							
-							if = {
-								limit = {
-									state = 441
-								}
-
-								set_state_flag = prefers_raj
-								set_variable = { preference = 1.5 }
-
-							}
-							if = {
-								limit = {
-									state = 787
-								}
-								set_state_flag = prefers_pak
-								set_variable = { preference = 1.5 }
-							}
-						}
-					}
-				}
 			}
 
 			#Kalat
-			if = {
-				limit = {
-					KLT = {
-						all_core_state = {
-							is_controlled_by = ROOT
-						}
-					}
-				}
-				release = KLT #kalat
-				KLT = {
-					every_core_state = {
-						limit = { is_controlled_by = PREV }
-
-						set_variable = { RAJ_pressure = 0 }
-						set_variable  = { PAK_pressure = 0 }
-						set_variable = { BAN_pressure = 0 }
-						add_to_array = { array = RAJ.states_in_play_partition }
-						hidden_effect = {
-							set_state_flag = prefers_pak
-							set_variable = { preference = 1.5 }
-						}
-					}
-				}
-			}
 
 
 			#Kalat
-			if = {
-				limit = {
-					SKK = {
-						all_core_state = {
-							is_controlled_by = ROOT
-						}
-					}
-				}
-				release = SKK #Sikkim
-				SKK = {
-					every_core_state = {
-						limit = { is_controlled_by = PREV }
-
-						set_variable = { RAJ_pressure = 0 }
-						set_variable  = { PAK_pressure = 0 }
-						set_variable = { BAN_pressure = 0 }
-						add_to_array = { array = RAJ.states_in_play_partition }
-						hidden_effect = {
-							set_state_flag = prefers_raj
-							set_variable = { preference = 1.5 }
-						}
-					}
-				}
-			}
 
 			#Travancore and the Madras states, whose Diwan held out for independence
-			if = {
-				limit = {
-					RAS = {
-						all_core_state = {
-							is_controlled_by = ROOT
-						}
-					}
-				}
-				release = RAS
-				RAS = {
-					every_core_state = {
-						limit = { is_controlled_by = PREV }
-
-						set_variable = { RAJ_pressure = 0 }
-						set_variable  = { PAK_pressure = 0 }
-						set_variable = { BAN_pressure = 0 }
-						add_to_array = { array = RAJ.states_in_play_partition }
-						hidden_effect = {
-							set_state_flag = prefers_raj
-							set_variable = { preference = 1.25 }
-						}
-					}
-				}
-			}
 
 			# release BAN before pakistan if united bengal
 			if = {
 				limit = {
 					has_completed_focus = RAJ_united_bengal
 				}
-				release = BAN
 			}
 
 			#always release pakistan
-			release = PAK
 			every_unit_leader = {
 				limit = {
 					has_trait = loyalty_to_pakistan
 				}
-				set_nationality = PAK
 			}
 		}
 		else = {
@@ -3340,417 +2722,85 @@ country_event = {
 				limit = {
 					has_completed_focus = RAJ_united_bengal
 				}
-				release = BAN
 			}
 
 			#always release pakistan
-			release = PAK
 			every_unit_leader = {
 				limit = {
 					has_trait = loyalty_to_pakistan
 				}
-				set_nationality = PAK
 			}
 			hidden_effect = { #
 				#Kashmir
 				set_variable = { no_independence = 100 }
-				subtract_from_variable = { no_independence = KAS.liberty_desire }
 				random_list = {
 					seed = random 
 					var:no_independence = {   } 
-					var:KAS.liberty_desire = { 
-						release = KAS
-								#setup pressure
-						PAK = { 
-							add_to_variable = { pressure_left = 0.5 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-
-						RAJ = {  
-							add_to_variable = { pressure_left = 0.8 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-						if = {
-							limit = {
-								BAN = { exists = yes }
-							}
-							BAN = {
-								add_to_variable = { pressure_left = 0.25 }
-								set_variable = { default_pressure = pressure_left }
-							}
-
-						}
-						hidden_effect = {
-							every_core_state = {
-								limit = { is_controlled_by = PREV }
-
-								add_to_array = { array = RAJ.states_in_play_partition }
-								if = {
-									limit = {
-										state = 441
-									}
-
-									set_state_flag = prefers_raj
-									set_variable = { preference = 1.5 }
-								}
-								if = {
-									limit = {
-										state = 787
-									}
-									set_state_flag = prefers_pak
-									set_variable = { preference = 1.5 }
-								}
-							}
-						}
-					} 
 				}
 
 				#Hyderabad
 				set_variable = { no_independence = 100 }
-				subtract_from_variable = { no_independence = HYD.liberty_desire }
 				random_list = {
 					seed = random 
 					var:no_independence = {   } 
-					var:HYD.liberty_desire = { 
-						release = HYD 
-						HYD = {
-							every_core_state = {
-								limit = { is_controlled_by = PREV }
-
-								add_to_array = { array = RAJ.states_in_play_partition }
-								if = {
-									limit = {
-										state = 441
-									}
-
-									set_state_flag = prefers_raj
-									set_variable = { preference = 1.5 }
-								}
-								if = {
-									limit = {
-										state = 787
-									}
-									set_state_flag = prefers_pak
-									set_variable = { preference = 1.5 }
-								}
-							}
-						}
-					} 
 				}
 
 				#MPU
 				set_variable = { no_independence = 100 }
-				subtract_from_variable = { no_independence = MPU.liberty_desire }
 				random_list = {
 					seed = random 
 					var:no_independence = {   } 
-					var:MPU.liberty_desire = { 
-						release = MPU 
-						PAK = { 
-							add_to_variable = { pressure_left = 0.5 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-
-						RAJ = {  
-							add_to_variable = { pressure_left = 0.8 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-						if = {
-							limit = {
-								BAN = { exists = yes }
-							}
-							BAN = {
-								add_to_variable = { pressure_left = 0.25 }
-								set_variable = { default_pressure = pressure_left }
-							}
-
-						}
-						MPU = {
-							every_core_state = {
-								limit = { is_controlled_by = PREV }
-
-								add_to_array = { array = RAJ.states_in_play_partition }
-							}
-						}
-					} 
 				}
 
 				#Mysore
 				set_variable = { no_independence = 100 }
-				subtract_from_variable = { no_independence = MYS.liberty_desire }
 				random_list = {
 					seed = random 
 					var:no_independence = {   } 
-					var:MYS.liberty_desire = { 
-						release = MYS 
-						PAK = { 
-							add_to_variable = { pressure_left = 0.5 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-
-						RAJ = {  
-							add_to_variable = { pressure_left = 0.8 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-						if = {
-							limit = {
-								BAN = { exists = yes }
-							}
-							BAN = {
-								add_to_variable = { pressure_left = 0.25 }
-								set_variable = { default_pressure = pressure_left }
-							}
-
-						}
-						MYS = {
-							every_core_state = {
-								limit = { is_controlled_by = PREV }
-
-								add_to_array = { array = RAJ.states_in_play_partition }
-								set_state_flag = prefers_raj
-								set_variable = { preference = 1.5 }
-							}
-						}
-					} 
 				}
 
 
 				set_variable = { no_independence = 100 }
-				subtract_from_variable = { no_independence = NWF.liberty_desire }
 				random_list = {
 					seed = random 
 					var:no_independence = {   } 
-					var:NWF.liberty_desire = { 
-						release = NWF 
-						PAK = { 
-							add_to_variable = { pressure_left = 0.5 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-
-						RAJ = {  
-							add_to_variable = { pressure_left = 0.8 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-						if = {
-							limit = {
-								BAN = { exists = yes }
-							}
-							BAN = {
-								add_to_variable = { pressure_left = 0.25 }
-								set_variable = { default_pressure = pressure_left }
-							}
-
-						}
-						NWF = {
-							every_core_state = {
-								limit = { is_controlled_by = PREV }
-
-								add_to_array = { array = RAJ.states_in_play_partition }
-								set_state_flag = prefers_pak
-								set_variable = { preference = 1.25 }
-							}
-						}
-					} 
 				}
 
 				set_variable = { no_independence = 100 }
-				subtract_from_variable = { no_independence = RJP.liberty_desire }
 				random_list = {
 					seed = random 
 					var:no_independence = {   } 
-					var:RJP.liberty_desire = { 
-						PAK = { 
-							add_to_variable = { pressure_left = 1.5 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-
-						RAJ = {  
-							add_to_variable = { pressure_left = 2 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-						if = {
-							limit = {
-								BAN = { exists = yes }
-							}
-							BAN = {
-								add_to_variable = { pressure_left = 1 }
-								set_variable = { default_pressure = pressure_left }
-							}
-
-						}
-						release = RJP 
-						RJP = {
-							every_core_state = {
-								limit = { is_controlled_by = PREV }
-
-								add_to_array = { array = RAJ.states_in_play_partition }
-							}
-						}
-					} 
 				}
 
 				set_variable = { no_independence = 100 }
-				subtract_from_variable = { no_independence = KOL.liberty_desire }
 				random_list = {
 					seed = random 
 					var:no_independence = {   } 
-					var:KOL.liberty_desire = { 
-						PAK = { 
-							add_to_variable = { pressure_left = 0.5 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-
-						RAJ = {  
-							add_to_variable = { pressure_left = 0.8 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-						if = {
-							limit = {
-								BAN = { exists = yes }
-							}
-							BAN = {
-								add_to_variable = { pressure_left = 0.25 }
-								set_variable = { default_pressure = pressure_left }
-							}
-
-						}
-						release = KOL 
-						KOL = {
-							every_core_state = {
-								limit = { is_controlled_by = PREV }
-
-								add_to_array = { array = RAJ.states_in_play_partition }
-								set_state_flag = prefers_raj
-								set_variable = { preference = 1.25 }
-							}
-						}
-					}
 				}
 
 				set_variable = { no_independence = 100 }
-				subtract_from_variable = { no_independence = WIS.liberty_desire }
 				random_list = {
 					seed = random 
 					var:no_independence = {   } 
-					var:WIS.liberty_desire = { 
-						release = WIS 
-						PAK = { 
-							add_to_variable = { pressure_left = 0.5 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-
-						RAJ = {  
-							add_to_variable = { pressure_left = 0.8 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-						if = {
-							limit = {
-								BAN = { exists = yes }
-							}
-							BAN = {
-								add_to_variable = { pressure_left = 0.25 }
-								set_variable = { default_pressure = pressure_left }
-							}
-
-						}
-						WIS = {
-							every_core_state = {
-								limit = { is_controlled_by = PREV }
-
-								add_to_array = { array = RAJ.states_in_play_partition }
-							}
-						}
-					} 
 
 				}
 
 				set_variable = { no_independence = 100 }
-				subtract_from_variable = { no_independence = CIP.liberty_desire }
 				random_list = {
 					seed = random 
 					var:no_independence = {   } 
-					var:CIP.liberty_desire = { 
-						release = CIP
-						PAK = { 
-							add_to_variable = { pressure_left = 0.5 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-
-						RAJ = {  
-							add_to_variable = { pressure_left = 0.8 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-						if = {
-							limit = {
-								BAN = { exists = yes }
-							}
-							BAN = {
-								add_to_variable = { pressure_left = 0.25 }
-								set_variable = { default_pressure = pressure_left }
-							}
-
-						}
-						CIP = {
-							every_core_state = {
-								limit = { is_controlled_by = PREV }
-
-								add_to_array = { array = RAJ.states_in_play_partition }
-							}
-						}
-					} 
 				}
 
 				set_variable = { no_independence = 100 }
-				subtract_from_variable = { no_independence = RAS.liberty_desire }
 				random_list = {
 					seed = random 
 					var:no_independence = {   } 
-					var:RAS.liberty_desire = { 
-						release = RAS
-						PAK = { 
-							add_to_variable = { pressure_left = 0.5 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-
-						RAJ = {  
-							add_to_variable = { pressure_left = 0.8 } 
-							set_variable = { default_pressure = pressure_left }
-						}
-						if = {
-							limit = {
-								BAN = { exists = yes }
-							}
-							BAN = {
-								add_to_variable = { pressure_left = 0.25 }
-								set_variable = { default_pressure = pressure_left }
-							}
-
-						} 
-						RAS = {
-							every_core_state = {
-								limit = { is_controlled_by = PREV }
-
-								add_to_array = { array = RAJ.states_in_play_partition }
-							}
-						}
-					} 
 				}
 
 				set_variable = { no_independence = 100 }
-				subtract_from_variable = { no_independence = SKK.liberty_desire }
 				random_list = {
 					seed = random 
 					var:no_independence = {   } 
-					var:SKK.liberty_desire = { 
-						release = SKK 
-						SKK = {
-							every_core_state = {
-								limit = { is_controlled_by = PREV }
-
-								add_to_array = { array = RAJ.states_in_play_partition }
-							}
-						}
-					} 
 				}
 
 			}
@@ -3761,38 +2811,8 @@ country_event = {
 				min = 0
 				max = 13
 			}
-			PAK = { 
-				round_variable = pressure_left
-				clamp_variable = {
-					var = pressure_left
-					min = 0
-					max = 13
-				}
-				set_variable = { default_pressure = pressure_left }
-			}
 
 			RAJ = {  
-				set_variable = { default_pressure = pressure_left }
-			}
-		}
-		if = {
-			limit = {
-				BAN = { exists = yes }
-			}
-			BAN = {
-				# Bengal is released after the immediate setup ran, so its base pressure lands here instead
-				if = {
-					limit = {
-						check_variable = { pressure_left < 3 }
-					}
-					add_to_variable = { pressure_left = 3 }
-				}
-				round_variable = pressure_left
-				clamp_variable = {
-					var = pressure_left
-					min = 0
-					max = 13
-				}
 				set_variable = { default_pressure = pressure_left }
 			}
 		}
@@ -3812,50 +2832,10 @@ country_event = {
 			}
 		}
 
-		if = {
-			limit = {
-				PAK = {
-					is_subject = yes
-				}
-			}
-
-			PAK = { overlord = { set_autonomy = { target = PAK autonomy_state = autonomy_free } } } 
-			log = "Error: Somehow Pak is a subject after partition. Please Check"
-		}
 
 
-		if = {
-			limit = {
-				BAN = {
-					is_subject = yes
-				}
-			}
-
-			BAN = { overlord = { set_autonomy = { target = BAN autonomy_state = autonomy_free } } } 
-			log = "Error: Somehow BAN is a subject after partition. Please Check"
-		}
 		hidden_effect = {
-			PAK = {
-				set_rule = {  can_declare_war_on_same_ideology = yes }
-				set_rule = {  can_only_justify_war_on_threat_country = no }
-				set_rule = { can_join_factions = no }
-				if = {
-					limit = { is_in_faction = yes }
-					leave_faction = yes
-				}
-				add_ideas = neutrality_idea
-			}
 
-			BAN = {
-				set_rule = {  can_declare_war_on_same_ideology = yes }
-				set_rule = {  can_only_justify_war_on_threat_country = no }
-				set_rule = { can_join_factions = no }
-				if = {
-					limit = { is_in_faction = yes }
-					leave_faction = yes
-				}
-				add_ideas = neutrality_idea
-			}
 		}
 		for_each_scope_loop = {
 			array = RAJ.raj_releasables
@@ -3863,7 +2843,6 @@ country_event = {
 			if = {
 				limit = {
 					THIS = { exists = yes }
-					NOT = { original_tag = PAK }
 				}
 
 				set_rule = { can_declare_war_on_same_ideology = yes }
@@ -3918,7 +2897,6 @@ country_event = {
 
 
 			RAJ_GOE_muhammad_ali_jinnah= {
-				set_nationality = PAK
 			}
 
 			hidden_effect = {
@@ -3934,99 +2912,6 @@ country_event = {
 					}
 				}
 
-				PAK = {
-
-					set_politics = {
-						ruling_party = democratic
-						elections_allowed = yes
-
-					}
-					inherit_technology = RAJ
-					if = {
-						limit = { NOT = { has_tech = artillery0_tech } }
-						set_technology = {
-							artillery0_tech = 1
-							popup = no
-						}
-					}
-
-					if = {
-						limit = { NOT = { has_tech = antiair0_tech } }
-						set_technology = {
-							antiair0_tech = 1
-							popup = no
-						}
-					}
-					division_template = {
-						name = "Pakistan Fauj"
-						
-						priority = 1
-						regiments = {
-							infantry = { x = 0 y = 0 }
-							infantry = { x = 0 y = 1 }
-							infantry = { x = 0 y = 2 }
-							infantry = { x = 0 y = 3 }
-							infantry = { x = 1 y = 0 }
-							infantry = { x = 1 y = 1 }
-							infantry = { x = 1 y = 2 }
-							artillery_brigade = { x = 2 y = 0 }
-						
-						}
-						support = {
-							artillery = { x = 0 y = 0 }
-							engineer = { x = 0 y = 1 }
-							anti_air = { x = 0 y = 2 }
-						}
-					}
-
-					division_template = {
-						name = "Pakistani Armored Division"
-						regiments = {
-							medium_armor = { x = 0 y = 0 }
-							medium_armor = { x = 0 y = 1 }
-							medium_armor = { x = 0 y = 2 }
-							motorized = { x = 1 y = 0 }
-							motorized = { x = 1 y = 1 }
-							motorized = { x = 1 y = 2 }
-							motorized = { x = 1 y = 3 }
-							motorized = { x = 2 y = 0 }
-						}
-						support = {
-							engineer = { x = 0 y = 0 }
-							artillery = { x = 0 y = 1 } 
-							anti_air = { x = 0 y = 2 }
-						}
-					}
-
-					add_equipment_to_stockpile = { 
-						type = artillery_equipment_0
-						amount = 530
-						producer = ENG
-					}
-
-					add_equipment_to_stockpile = { 
-						type = anti_air_equipment_1
-						amount = 340
-						producer = ENG
-					}
-					random_core_state = {
-						limit = { is_owned_and_controlled_by = PAK }
-							create_unit = {
-							division = "name = \"Peshawar Division\" division_template = \"Pakistan Fauj\" start_experience_factor = 1.1 start_equipment_factor = 1 start_manpower_factor = 1"
-							owner = PAK
-						}
-					}
-
-					every_core_state = {
-						random_select_amount = 9
-						limit = { is_owned_and_controlled_by = PAK }
-						create_unit = {
-							division = "name = \"Pakistan Fauj\" division_template = \"Pakistan Fauj\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
-							owner = PAK
-						}
-					}
-
-				}
 
 				if = {
 					limit = {
@@ -4088,16 +2973,6 @@ country_event = {
 					}
 				}
 
-				PAK = {
-
-					capital_scope = {
-
-						create_unit = {
-								division = "name = \"Pakistani Armored Division\" division_template = \"Pakistani Armored Division\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
-								owner = PAK
-						}
-					}
-				}
 			}
 		}
 	}
@@ -4224,7 +3099,6 @@ country_event = {
 		name = GOE_RAJ_partition.7.c
 		trigger = {
 			has_completed_focus = RAJ_a_secular_state	
-			PAK = { exists = no }
 		}
 
 
@@ -4926,10 +3800,6 @@ country_event = {
 
 		effect_tooltip = {
 			FROM = {
-				annex_country = {
-					target = MAL
-					transfer_troops = yes
-				}
 			}
 		}
 
@@ -5032,10 +3902,6 @@ country_event = {
 
 		effect_tooltip = {
 			FROM = {
-				annex_country = {
-					target = BRM
-					transfer_troops = yes
-				}
 			}
 		}
 
@@ -5072,21 +3938,9 @@ country_event = {
 		name = GOE_RAJ_loyalist.10.a
 
 		if = {
-			limit = {
-				event_target:RAJ_annexing_country_target = {
-					tag = BRM
-				}
-			}
-			annex_country = {
-				target = BRM
-				transfer_troops = yes
-			}
+			limit = { always = no }
 		}
 		else = {
-			annex_country = {
-				target = MAL
-				transfer_troops = yes
-			}
 		}
 	}
 }
@@ -5650,15 +4504,9 @@ country_event = {
 				if = {
 					limit = { has_resistance = no }
 					start_resistance = yes
-					force_enable_resistance = { 
-						clear = no
-						occupier = ROOT
-						occupied = DIP
-					}
 				}
 				
 			}
-			add_core_of = DIP
 		}
 
 		hidden_effect = {
@@ -5747,16 +4595,11 @@ country_event = {
 									set_state_flag = pre_famine_core
 									remove_core_of = ROOT
 								}
-								add_core_of = DIP
 								if = {
 									limit = {
 										has_resistance = no
 									}
 									start_resistance = yes
-									force_enable_resistance = {
-										occupier = ROOT
-										occupied = DIP
-									}
 								}
 							}
 
@@ -5872,7 +4715,6 @@ country_event = {
 			modifier = {
 				OR = {
 					original_tag = AUS
-					original_tag = IRQ
 					is_in_faction_with = FROM
 				}
 				factor = 3
@@ -5995,12 +4837,6 @@ country_event = {
 			}
 			add_core_of = ROOT
 			
-			if = {
-				limit = {
-					is_core_of = DIP
-				}
-				remove_core_of = DIP
-			}
 			
 		}
 	}
@@ -6093,16 +4929,6 @@ country_event = {
 			}
 
 		}
-		else_if = {
-			limit = {
-				original_tag = GXC
-			}
-
-			FROM = { 
-				transfer_state = 591 
-				country_event = { id = GOE_RAJ_eic.5 days = 3 random_days = 2 }
-			} 
-		}
 		else = {
 			if = {
 				limit = {
@@ -6125,11 +4951,6 @@ country_event = {
 				factor = 0
 			}
 
-			modifier = {
-				original_tag = GXC
-				NOT = { controls_state = 591 }
-				factor = 0
-			}
 
 			modifier = {
 				original_tag = GER
@@ -6900,13 +5721,6 @@ country_event = {
 	picture = GFX_report_event_indian_soldiers
 	option = {
 		name = GOE_RAJ_princely.1.a
-		HYD = {
-			RAJ_mir_osman_ali_khan = {
-				set_nationality = RAJ
-				set_character_flag = is_mughal_emperor
-			}
-			promote_character = RAJ_mir_osman_ali_khan
-		}	
 	}
 	option = {
 		name = GOE_RAJ_princely.1.b
@@ -6926,23 +5740,9 @@ country_event = {
 	}
 	option = {
 		name = GOE_RAJ_princely.1.c
-		KLT = {
-			RAJ_ahmad_yar_khan = {
-				set_nationality = RAJ
-				set_character_flag = is_mughal_emperor
-			}
-			promote_character = RAJ_ahmad_yar_khan
-		}	
 	}
 	option = {
 		name = GOE_RAJ_princely.1.d
-		BAN = {
-			RAJ_huseyn_shaheed_suhrawardy = {
-				set_nationality = RAJ
-				set_character_flag = is_mughal_emperor
-			}
-			promote_character = RAJ_huseyn_shaheed_suhrawardy
-		}	
 	}
 }
 
@@ -6954,13 +5754,6 @@ country_event = {
 	picture = GFX_report_event_indian_soldiers
 	option = {
 		name = GOE_RAJ_princely.2.a
-		BAN = {
-			RAJ_huseyn_shaheed_suhrawardy = {
-				set_nationality = RAJ
-				set_character_flag = is_mughal_emperor
-			}
-			promote_character = RAJ_huseyn_shaheed_suhrawardy
-		}	
 	}
 	#option = {
 	#	name = GOE_RAJ_princely.2.b

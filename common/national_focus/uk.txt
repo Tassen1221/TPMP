@@ -3070,39 +3070,6 @@ focus_tree = {
 					hidden_effect = { country_event = { id =  mtg_britain.17 hours = 6 } }
 				}
 			}
-			NZL = {
-				if = {
-					limit = {
-						is_subject_of = ENG
-					}
-					add_stability = 0.05
-					add_opinion_modifier = { target = ENG modifier = ENG_guiding_the_colonies }
-					add_ideas = ENG_guided_by_britain_1
-					hidden_effect = { country_event = { id =  mtg_britain.17 hours = 6 } }
-				}
-			}
-			MAL = {
-				if = {
-					limit = {
-						is_subject_of = ENG
-					}
-					add_stability = 0.05
-					add_opinion_modifier = { target = ENG modifier = ENG_guiding_the_colonies }
-					add_ideas = ENG_guided_by_britain_2
-					hidden_effect = { country_event = { id =  mtg_britain.17 hours = 6 } }
-				}
-			}
-			BRM = {
-				if = {
-					limit = {
-						is_subject_of = ENG
-					}
-					add_stability = 0.05
-					add_opinion_modifier = { target = ENG modifier = ENG_guiding_the_colonies }
-					add_ideas = ENG_guided_by_britain_2
-					hidden_effect = { country_event = { id =  mtg_britain.17 hours = 6 } }
-				}
-			}
 		}
 	}
 
@@ -3115,17 +3082,10 @@ focus_tree = {
 				CAN = { is_subject_of = ENG }
 				SAF = { is_subject_of = ENG }
 				AST = { is_subject_of = ENG }
-				NZL = { is_subject_of = ENG }
 			}
 		}
 		bypass = {
 			OR = {
-				AND = {
-					CAN = { is_subject = no }
-					SAF = { is_subject = no }
-					AST = { is_subject = no }
-					NZL = { is_subject = no }
-				}
 				has_completed_focus = ENG_bring_the_dominions_back_into_the_fold
 			}
 		}
@@ -3171,19 +3131,6 @@ focus_tree = {
 				}
 			}
 			AST = {
-				if = {
-					limit = {
-						is_subject_of = ENG
-						has_idea = ENG_guided_by_britain_1
-					}
-					swap_ideas = {
-						remove_idea = ENG_guided_by_britain_1
-						add_idea = ENG_guided_by_britain_2
-					}
-					hidden_effect = { country_event = { id =  mtg_britain.18 hours = 6 } }
-				}
-			}
-			NZL = {
 				if = {
 					limit = {
 						is_subject_of = ENG
@@ -3391,63 +3338,6 @@ focus_tree = {
 						has_full_control_of_state = 441
 						has_full_control_of_state = 430
 					}
-					effect_tooltip = {
-						add_opinion_modifier = { target = ENG modifier = ENG_three_nation_solution }
-						release = BAN
-						ENG = { set_autonomy = { target = BAN autonomy_state = autonomy_colony } }
-						BAN = {
-							add_ideas = ENG_guided_by_britain_raj_1
-							hidden_effect = {
-								set_politics = {
-									ruling_party = democratic
-									last_election = "1936.1.1"
-									election_frequency = 48
-									elections_allowed = yes
-								}
-								set_popularities = {
-									democratic = 65
-									fascism = 10
-									communism =  2
-									neutrality = 23
-								}
-								every_other_country = {
-									limit = {
-										has_war_with = ENG
-									}
-									BAN = {
-										add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
-									}
-								}
-							}
-						}
-						release = PAK
-						ENG = { set_autonomy = { target = PAK autonomy_state = autonomy_colony } }
-						PAK = {
-							add_ideas = ENG_guided_by_britain_raj_1
-							hidden_effect = {
-								set_politics = {
-									ruling_party = neutrality
-									last_election = "1935.11.14"
-									election_frequency = 48
-									elections_allowed = no
-								}
-								set_popularities = {
-									democratic = 17
-									fascism = 2
-									communism = 1
-									neutrality = 80
-								}
-								every_other_country = {
-									limit = {
-										has_war_with = ENG
-									}
-									PAK = {
-										add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
-									}
-								}
-							}
-						}
-					}
 					hidden_effect = {
 						country_event = { id = mtg_britain.20 hours = 6 }
 					}
@@ -3558,30 +3448,6 @@ focus_tree = {
 
 			if = {
 				limit = {
-					country_exists = PAK
-				}
-				PAK = {
-					swap_ideas = {
-						remove_idea = ENG_guided_by_britain_RAJ_1
-						add_idea = ENG_guided_by_britain_RAJ_2
-					}
-					hidden_effect = { country_event = { id = mtg_britain.21  hours = 6 } }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = BAN
-				}
-				BAN = {
-					swap_ideas = {
-						remove_idea = ENG_guided_by_britain_RAJ_1
-						add_idea = ENG_guided_by_britain_RAJ_2
-					}
-					hidden_effect = { country_event = { id = mtg_britain.21  hours = 6 } }
-				}
-			}
-			if = {
-				limit = {
 					has_dlc = "Together for Victory"
 					RAJ = {
 						is_subject = yes
@@ -3607,26 +3473,6 @@ focus_tree = {
 
 
 
-			if = {
-				limit = {
-					has_dlc = "Together for Victory"
-					BAN = {
-						is_subject = yes
-						NOT = { has_autonomy_state = autonomy_dominion }
-					}
-				}
-				set_autonomy = { target = BAN autonomy_state = autonomy_dominion }
-			}
-			if = {
-				limit = {
-					has_dlc = "Together for Victory"
-					PAK = {
-						is_subject = yes
-						NOT = { has_autonomy_state = autonomy_dominion }
-					}
-				}
-				set_autonomy = { target = PAK autonomy_state = autonomy_dominion }
-			}
 			if = {
 				limit = {
 					NOT = { has_dlc = "Graveyard of Empires" }
@@ -3691,40 +3537,17 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 659
 				}
-				YEM = {
-					transfer_state = 659
-					add_opinion_modifier = { target = ENG modifier = ENG_returned_our_territory }
-				}
 				659 = {
-					add_core_of = FSA
 				}
 			}
 			if = {
 				limit = {
 					has_full_control_of_state = 906
 				}
-				YEM = {
-					transfer_state = 906
-					IF = {
-						limit = {
-							YEM = { NOT = { has_opinion_modifier = ENG_returned_our_territory} }
-						}
-						add_opinion_modifier = { target = ENG modifier = ENG_returned_our_territory }
-					}
-				}
 			}
 			if = {
 				limit = {
 					has_full_control_of_state = 992
-				}
-				YEM = {
-					transfer_state = 992
-					IF = {
-						limit = {
-							YEM = { NOT = { has_opinion_modifier = ENG_returned_our_territory} }
-						}
-						add_opinion_modifier = { target = ENG modifier = ENG_returned_our_territory }
-					}
 				}
 			}
 			if = {
@@ -3732,16 +3555,6 @@ focus_tree = {
 					RAJ = {
 						has_full_control_of_state = 992
 						is_subject_of = ROOT
-					}
-				}
-				YEM = {
-					transfer_state = 992
-					IF = {
-						limit = {
-							YEM = { NOT = { has_opinion_modifier = ENG_returned_our_territory} }
-						}
-						add_opinion_modifier = { target = ENG modifier = ENG_returned_our_territory }
-						add_opinion_modifier = { target = RAJ modifier = ENG_returned_our_territory }
 					}
 				}
 			}
@@ -3776,38 +3589,20 @@ focus_tree = {
 					has_full_control_of_state = 299
 					has_full_control_of_state = 720
 				}
-				ARG = {
-					transfer_state = 299
-					299 = { add_core_of = ARG }
-					transfer_state = 720
-					add_opinion_modifier = { target = ENG modifier = ENG_returned_our_territory }
-				}
 			}
 			if = {
 				limit = {
 					has_full_control_of_state = 119
-				}
-				IRE = {
-					transfer_state = 119
-					add_opinion_modifier = { target = ENG modifier = ENG_returned_our_territory }
 				}
 			}
 			if = {
 				limit = {
 					has_full_control_of_state = 1021
 				}
-				MAL = {
-					transfer_state = 1021
-					add_opinion_modifier = { target = ENG modifier = ENG_returned_our_territory }
-				}
 			}
 			if = {
 				limit = {
 					has_full_control_of_state = 1065
-				}
-				MAL = {
-					transfer_state = 1065
-					add_opinion_modifier = { target = ENG modifier = ENG_returned_our_territory }
 				}
 			}
 			if = {
@@ -3899,26 +3694,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 116
 				}
-				release = MLT
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = MLT autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = MLT
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						MLT = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -3927,26 +3716,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 183
 				}
-				release = CYP
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = CYP autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = CYP
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						CYP = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4048,26 +3831,20 @@ focus_tree = {
 					has_full_control_of_state = 886
 					has_full_control_of_state = 887
 				}
-				release = SUD
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = SUD autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = SUD
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						SUD = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4081,38 +3858,23 @@ focus_tree = {
 						has_full_control_of_state = 904
 						has_full_control_of_state = 905
 					}
-					KEN = { exists = no }
-				}
-				effect_tooltip = {
-					release = KEN 
 				}
 				hidden_effect = {
-					every_owned_state = {
-						limit = {
-							is_core_of = KEN 
-						}
-						KEN = { transfer_state = PREV }
-					}
 				}
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = KEN autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = KEN
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						KEN = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4121,31 +3883,10 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 269
 				}
-				release = SOM
-				if = {
-					limit = {
-						SOM = { is_subject = no }
-					}
-					if = {
-						limit = {
-							has_dlc = "Together for Victory"
-						}
-						set_autonomy = { target = SOM autonomy_state = autonomy_dominion }
-					}
-					if = {
-						limit = {
-							NOT = { has_dlc = "Together for Victory" }
-						}
-						puppet = SOM
-					}
-				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						SOM = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4154,26 +3895,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 548
 				}
-				release = UGA
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = UGA autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = UGA
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						UGA = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4182,26 +3917,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 546
 				}
-				release = TZN
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = TZN autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = TZN
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						TZN = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4211,26 +3940,20 @@ focus_tree = {
 					has_full_control_of_state = 771
 					has_full_control_of_state = 981
 				}
-				release = ZAM
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = ZAM autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = ZAM
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						ZAM = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4239,26 +3962,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 770
 				}
-				release = MLW
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = MLW autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = MLW
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						MLW = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4267,26 +3984,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 545
 				}
-				release = ZIM
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = ZIM autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = ZIM
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						ZIM = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4295,26 +4006,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 542
 				}
-				release = BOT
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = BOT autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = BOT
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						BOT = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4326,26 +4031,20 @@ focus_tree = {
 					has_full_control_of_state = 901
 					has_full_control_of_state = 902
 				}
-				release = NGA
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = NGA autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = NGA
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						NGA = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4354,26 +4053,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 274
 				}
-				release = GHA
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = GHA autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = GHA
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						GHA = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4382,26 +4075,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 700
 				}
-				release = SIE
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = SIE autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = SIE
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						SIE = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4410,26 +4097,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 701
 				}
-				release = GAM
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = GAM autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = GAM
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						GAM = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4499,26 +4180,20 @@ focus_tree = {
 					has_full_control_of_state = 454
 					date < 1939.01.01
 				}
-				release = PAL
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = PAL autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = PAL
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						PAL = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4528,90 +4203,42 @@ focus_tree = {
 					has_full_control_of_state = 454
 					date > 1939.01.01
 				}
-				release = ISR
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = ISR autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = ISR
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
 						}
-						ISR = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
-						}
 					}
-				}
-			}
-			if = {
-				limit = {
-					has_dlc = "Together for Victory"
-					PAL = {
-						is_subject_of = ENG
-						NOT = { has_autonomy_state = autonomy_dominion }
-					}
-				}
-				set_autonomy = { target = PAL autonomy_state = autonomy_dominion }
-				PAL = {
-					drop_cosmetic_tag = yes
-					retire_country_leader = yes
-				}
-			}
-			if = {
-				limit = {
-					has_dlc = "Together for Victory"
-					KUW = {
-						is_subject_of = ENG
-					}
-				}
-				KUW = {
-					drop_cosmetic_tag = yes
-				}
-			}
-			if = {
-				limit = {
-					has_dlc = "Together for Victory"
-					JOR = {
-						is_subject_of = ENG
-					}
-				}
-				JOR = {
-					drop_cosmetic_tag = yes
 				}
 			}
 			if = {
 				limit = {
 					has_full_control_of_state = 455
 				}
-				release = JOR
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = JOR autonomy_state = autonomy_colony }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = JOR
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						JOR = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4625,26 +4252,20 @@ focus_tree = {
 					has_full_control_of_state = 457
 					has_full_control_of_state = 456
 				}
-				release = EGY
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = EGY autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = EGY
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						EGY = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4653,26 +4274,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 656
 				}
-				release = KUW
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = KUW autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = KUW
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						KUW = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4681,26 +4296,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 765
 				}
-				release = QAT
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = QAT autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = QAT
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						QAT = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4709,26 +4318,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 1014
 				}
-				release = BHR
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = BHR autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = BHR
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						BHR = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4737,26 +4340,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 658
 				}
-				release = UAE
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = UAE autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = UAE
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						UAE = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4813,26 +4410,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 311
 				}
-				release = BLZ
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = BLZ autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = BLZ
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						BLZ = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4842,26 +4433,20 @@ focus_tree = {
 					has_full_control_of_state = 690
 					has_full_control_of_state = 693
 				}
-				release = BAH
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = BAH autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = BAH
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						BAH = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4870,26 +4455,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 689
 				}
-				release = JAM
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = JAM autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = JAM
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						JAM = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4898,26 +4477,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 691
 				}
-				release = TRI
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = TRI autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = TRI
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						TRI = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4927,26 +4500,20 @@ focus_tree = {
 					has_full_control_of_state = 692
 					has_full_control_of_state = 308
 				}
-				release = BAS
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = BAS autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = BAS
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						BAS = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -4955,26 +4522,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 687
 				}
-				release = GYA
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = GYA autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = GYA
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						GYA = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -5003,11 +4564,6 @@ focus_tree = {
 						has_full_control_of_state = 640
 						has_full_control_of_state = 288
 					}
-					BRM = {
-						is_subject_of = ENG
-						has_full_control_of_state = 640
-						has_full_control_of_state = 288
-					}
 					RAJ = { NOT = { is_subject_of = ENG } }
 					ENG = {
 						has_full_control_of_state = 640
@@ -5029,11 +4585,6 @@ focus_tree = {
 					owns_state = 634 
 					OR = {
 						RAJ = {
-							is_subject_of = ENG
-							owns_state = 640
-							owns_state = 288
-						}
-						BRM = {
 							is_subject_of = ENG
 							owns_state = 640
 							owns_state = 288
@@ -5066,26 +4617,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 422
 				}
-				release = SRL
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = SRL autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = SRL
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						SRL = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -5094,26 +4639,20 @@ focus_tree = {
 				limit = {
 					has_full_control_of_state = 281
 				}
-				release = MLD
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = MLD autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = MLD
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						MLD = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -5127,26 +4666,20 @@ focus_tree = {
 						has_full_control_of_state = 725
 					}
 				}
-				release = FIJ
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = FIJ autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = FIJ
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						FIJ = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -5158,26 +4691,20 @@ focus_tree = {
 						has_full_control_of_state = 734 
 					}
 				}
-				release = SOL
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = SOL autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = SOL
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
-						}
-						SOL = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
 						}
 					}
 				}
@@ -5190,66 +4717,23 @@ focus_tree = {
 						is_subject = yes
 					}
 				}
-				RAJ = { release = BRM }
+				RAJ = { }
 				if = {
 					limit = {
 						has_dlc = "Together for Victory"
 					}
-					set_autonomy = { target = BRM autonomy_state = autonomy_dominion }
 				}
 				if = {
 					limit = {
 						NOT = { has_dlc = "Together for Victory" }
 					}
-					puppet = BRM
 				}
 				hidden_effect = {
 					every_other_country = {
 						limit = {
 							has_war_with = ENG
 						}
-						BRM = {
-							add_to_war = { targeted_alliance = ENG enemy = PREV hostility_reason = asked_to_join }
-						}
 					}
-				}
-			}
-			if = {
-				limit = {
-					has_dlc = "Together for Victory"
-					MAL = {
-						is_subject_of = ENG
-						NOT = { has_autonomy_state = autonomy_dominion }
-					}
-				}
-				set_autonomy = { target = MAL autonomy_state = autonomy_dominion }
-			}
-			MAL = {
-				drop_cosmetic_tag = yes
-				IF = {
-					limit = {
-						has_character = MAL_shenton_thomas
-					}
-					retire_character = MAL_shenton_thomas
-				}
-			}
-			if = {
-				limit = {
-					has_dlc = "Together for Victory"
-					BRM = {
-						is_subject_of = ENG
-						NOT = { has_autonomy_state = autonomy_dominion }
-					}
-				}
-				set_autonomy = { target = BRM autonomy_state = autonomy_dominion }
-			}
-			BRM = {
-				drop_cosmetic_tag = yes
-				IF = {
-					limit = {
-						has_character = BRM_archibald_cochrane
-					}
-					retire_character = BRM_archibald_cochrane
 				}
 			}
 			RAJ = {
@@ -5432,8 +4916,6 @@ focus_tree = {
 							tag = SAF
 							tag = RAJ
 							tag = AST
-							tag = NZL
-							tag = MAL
 						}
 					}
 					OR = {
@@ -5492,8 +4974,6 @@ focus_tree = {
 							tag = SAF
 							tag = RAJ
 							tag = AST
-							tag = NZL
-							tag = MAL
 						}
 					}
 					NOT = {
@@ -5551,7 +5031,6 @@ focus_tree = {
 					NOT = { is_in_faction_with = SAF }
 					NOT = { is_in_faction_with = RAJ }
 					NOT = { is_in_faction_with = AST }
-					NOT = { is_in_faction_with = NZL }
 				}
 				remove_from_tech_sharing_group = commonwealth_research
 			}
@@ -5621,21 +5100,6 @@ focus_tree = {
 				}
 				else_if = {
 					limit = {
-						NZL = {
-							has_war_together_with = ENG
-							has_country_flag = ENG_decolonization_left_faction
-						}
-					}
-					NZL = { 
-						create_faction_from_template = {
-							template = faction_template_allies
-							name = ENG_coalition_of_free_commonwealth_states
-							icon = GFX_faction_logo_generic_2
-						}
-					}
-				}
-				else_if = {
-					limit = {
 						NOT = {
 							CAN = {
 								has_war_together_with = ENG
@@ -5660,12 +5124,6 @@ focus_tree = {
 								has_country_flag = ENG_decolonization_left_faction
 							}
 						}
-						NOT = {
-							NZL = {
-								has_war_together_with = ENG
-								has_country_flag = ENG_decolonization_left_faction
-							}
-						}
 					}
 					random_other_country = {
 						limit = {
@@ -5675,7 +5133,6 @@ focus_tree = {
 									tag = SAF
 									tag = RAJ
 									tag = AST
-									tag = NZL
 								}
 							}
 							has_country_flag = ENG_decolonization_left_faction
@@ -5698,16 +5155,6 @@ focus_tree = {
 						}
 						add_to_faction = PREV
 					}
-				}
-			}
-			IF = {
-				limit = {
-					IRQ = {
-						has_idea = IRQ_anglo_iraqi_treaty
-					}
-				}
-				IRQ = {
-					remove_ideas = IRQ_anglo_iraqi_treaty
 				}
 			}
 			clr_country_flag = ENG_switched_to_communism_civil_war_flag
@@ -6097,10 +5544,6 @@ focus_tree = {
 				add_opinion_modifier = { target = ENG modifier = burma_road_good } 
 				country_event = britain.4
 			}
-			YUN = {
-				add_opinion_modifier = { target = ENG modifier = burma_road_good } 
-				country_event = britain.5
-			}
 			JAP = {
 				add_opinion_modifier = { target = ENG modifier = burma_road_bad } 
 			} 
@@ -6455,24 +5898,12 @@ focus_tree = {
 		}	
 
 		available = {
-			MAL = {
-				any_core_state = {
-					is_controlled_by = ROOT
-				}
-			}
+			always = no
 		}
 
 		available_if_capitulated = no
 
 		bypass = {
-			NOT = {
-				MAL = {
-					any_core_state = {
-						is_fully_controlled_by = ROOT
-					}
-				}
-				has_subject = MAL 
-			}
 		}
 
 		completion_reward = {
@@ -6515,20 +5946,6 @@ focus_tree = {
 
 			}
 
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = MAL
-					is_fully_controlled_by = ROOT
-				}
-				create_unit = {
-				    division = "name = \"1st Royal Malay Regiment\" division_template = \"Royal Malay Regiment\" start_experience_factor = 0.3 start_equipment_factor = 0.95"
-				    owner = ROOT
-				}
-				create_unit = {
-				    division = "name = \"2nd Royal Malay Regiment\" division_template = \"Royal Malay Regiment\" start_experience_factor = 0.3 start_equipment_factor = 0.95"
-				    owner = ROOT
-				}
-			}
 
 		}
 
@@ -6554,60 +5971,19 @@ focus_tree = {
 		}	
 
 		available = {
-			has_subject = MAL
+			always = no
 		}
 
 		available_if_capitulated = no
 
 		bypass = {
-			NOT = {
-				has_subject = MAL 
-			}
 		}
 
 		completion_reward = {
 
-			MAL = {
-				add_autonomy_score = { 
-					value = 150
-					localization = ENG_territorial_army_of_malaysia_focus
-				}	
-				army_experience = 50 
-				add_manpower = 10000
-			}
 
 			IF = {
-				limit = {
-					MAL = {
-						has_idea = MAL_ketuanan_melayu
-					}
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				MAL = {
-					remove_ideas = MAL_ketuanan_melayu
-				}
-			}
-			ELSE_IF = {
-				limit = {
-					MAL = {
-						has_idea = MAL_ketuanan_melayu_2
-					}
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				MAL = {
-					remove_ideas = MAL_ketuanan_melayu_2
-				}
-			}
-			ELSE_IF = {
-				limit = {
-					MAL = {
-						has_idea = MAL_ketuanan_melayu_3
-					}
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				MAL = {
-					remove_ideas = MAL_ketuanan_melayu_3
-				}
+				limit = { always = no }
 			}
 
 		}
@@ -6792,8 +6168,6 @@ focus_tree = {
 
 		available = {
 			OR = {
-				has_subject = MAL
-				has_subject = SAR
 				333 = {
 					is_owned_and_controlled_by = ROOT 
 				}
@@ -6839,97 +6213,7 @@ focus_tree = {
 				custom_effect_tooltip = generic_skip_one_line_tt
 			}
 
-			IF = {
-				limit = {
-					has_subject = MAL
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				MAL = {
 
-					hidden_effect = {
-						set_technology = { 
-							popup = no
-						}
-					}
-					custom_effect_tooltip = SMB_jungle_pioneers_tt
-
-					IF = {
-						limit = {
-							has_dlc = "No Compromise, No Surrender"
-						}
-
-						custom_effect_tooltip = generic_skip_one_line_tt
-						
-						add_tech_bonus = {
-							name = ENG_sarawakrangers_focus
-							bonus = 0.75 
-							uses = 1
-							category = rangers_tech_cat
-						}
-						
-						IF = {
-							limit = {
-								has_dlc = "Arms Against Tyranny"
-							}
-							add_doctrine_cost_reduction = {
-								name = ENG_sarawakrangers_focus
-								cost_reduction = 0.75 
-								uses = 1
-								category = special_forces_doctrine
-							}
-							custom_effect_tooltip = ranger_subdoctrines_default_add_mastery_bonus_effect_tooltip
-							hidden_effect = {
-							}				
-						}
-					}
-				}
-			}
-
-			IF = {
-				limit = {
-					has_subject = SAR
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				SAR = {
-
-					hidden_effect = {
-						set_technology = { 
-							popup = no
-						}
-					}
-					custom_effect_tooltip = SMB_jungle_pioneers_tt
-
-					IF = {
-						limit = {
-							has_dlc = "No Compromise, No Surrender"
-						}
-
-						custom_effect_tooltip = generic_skip_one_line_tt
-						
-						add_tech_bonus = {
-							name = ENG_sarawakrangers_focus
-							bonus = 0.75 
-							uses = 1
-							category = rangers_tech_cat
-						}
-						
-						IF = {
-							limit = {
-								has_dlc = "Arms Against Tyranny"
-							}
-							add_doctrine_cost_reduction = {
-								name = ENG_sarawakrangers_focus
-								cost_reduction = 0.75 
-								uses = 1
-								category = special_forces_doctrine
-							}
-							custom_effect_tooltip = ranger_subdoctrines_default_add_mastery_bonus_effect_tooltip
-							hidden_effect = {
-							}				
-						}
-					}
-				}
-			}
 		}
 	}
 
@@ -7384,7 +6668,7 @@ focus_tree = {
 		available = {
 			any_country_with_original_tag_of = {
 				exists = yes
-				target = {NZL SAF RAJ AST CAN MAL PAL JOR KUW BRM}
+				target = {SAF RAJ AST CAN }
 				is_in_faction_with = ROOT
 			}
 		}
@@ -7402,24 +6686,6 @@ focus_tree = {
 			AST = {
 				exists = no
 			}
-			NZL = {
-				exists = no
-			}
-			MAL = {
-				exists = no
-			}
-			PAL = {
-				exists = no
-			}
-			JOR = {
-				exists = no
-			}
-			KUW = {
-				exists = no
-			}
-			BRM = {
-				exists = no
-			}
 			NOT = {
 				any_state = {
 					OR = {
@@ -7427,10 +6693,7 @@ focus_tree = {
 						is_core_of = CAN
 						is_core_of = SAF
 						is_core_of = AST
-						is_core_of = NZL
 						is_core_of = RAJ
-						is_core_of = MAL
-						is_core_of = BRM
 					}
 					NOT = { state = 320 }
 					NOT = { state = 321 }
@@ -7482,61 +6745,7 @@ focus_tree = {
 			}
 			random_country = {
 				limit = {
-					original_tag = NZL
-					exists = yes
-					is_in_faction_with = ROOT
-				}
-				add_political_power = 50
-				add_opinion_modifier = { target = ENG modifier = ENG_commonwealth_ties }
-			}
-			random_country = {
-				limit = {
 					original_tag = SAF
-					exists = yes
-					is_in_faction_with = ROOT
-				}
-				add_political_power = 50
-				add_opinion_modifier = { target = ENG modifier = ENG_commonwealth_ties }
-			}
-			random_country = {
-				limit = {
-					original_tag = MAL
-					exists = yes
-					is_in_faction_with = ROOT
-				}
-				add_political_power = 50
-				add_opinion_modifier = { target = ENG modifier = ENG_commonwealth_ties }
-			}
-			random_country = {
-				limit = {
-					original_tag = PAL
-					exists = yes
-					is_in_faction_with = ROOT
-				}
-				add_political_power = 50
-				add_opinion_modifier = { target = ENG modifier = ENG_commonwealth_ties }
-			}
-			random_country = {
-				limit = {
-					original_tag = JOR
-					exists = yes
-					is_in_faction_with = ROOT
-				}
-				add_political_power = 50
-				add_opinion_modifier = { target = ENG modifier = ENG_commonwealth_ties }
-			}
-			random_country = {
-				limit = {
-					original_tag = KUW
-					exists = yes
-					is_in_faction_with = ROOT
-				}
-				add_political_power = 50
-				add_opinion_modifier = { target = ENG modifier = ENG_commonwealth_ties }
-			}
-			random_country = {
-				limit = {
-					original_tag = BRM
 					exists = yes
 					is_in_faction_with = ROOT
 				}
@@ -7564,7 +6773,6 @@ focus_tree = {
 				SAF = { is_in_faction_with = ENG }
 				RAJ = { is_in_faction_with = ENG }
 				AST = { is_in_faction_with = ENG }
-				NZL = { is_in_faction_with = ENG }
 			}
 		}
 
@@ -8314,15 +7522,7 @@ focus_tree = {
 					exists = no
 				}
 			}
-			NZL = {
-				OR = {
-					AND = {
-						is_subject_of = ENG
-						has_government = ROOT
-					}
-					exists = no
-				}
-			}
+			always = no
 			NOT = {
 				any_state = {
 					OR = {
@@ -8330,7 +7530,6 @@ focus_tree = {
 						is_core_of = CAN
 						is_core_of = SAF
 						is_core_of = AST
-						is_core_of = NZL
 					}
 					NOT = { state = 331 }
 					OWNER = {
@@ -8340,7 +7539,6 @@ focus_tree = {
 								tag = CAN
 								tag = SAF
 								tag = AST
-								tag = NZL
 							}
 						}
 					}
@@ -8365,9 +7563,6 @@ focus_tree = {
 			AST = {
 				exists = no
 			}
-			NZL = {
-				exists = no
-			}
 			NOT = {
 				any_state = {
 					OR = {
@@ -8375,7 +7570,6 @@ focus_tree = {
 						is_core_of = CAN
 						is_core_of = SAF
 						is_core_of = AST
-						is_core_of = NZL
 					}
 					OWNER = {
 						NOT = { tag = ENG }
@@ -8421,10 +7615,6 @@ focus_tree = {
 						AND = {
 							is_subject_of = ENG
 							tag = AST
-						}
-						AND = {
-							is_subject_of = ENG
-							tag = NZL
 						}
 					}
 				}
@@ -8575,25 +7765,7 @@ focus_tree = {
 						}
 					}
 				}
-				NZL = {
-					OR = {
-						AND = {
-							is_subject_of = ENG
-							OR = {
-								has_autonomy_state = autonomy_integrated_puppet
-								has_autonomy_state = autonomy_reichskommissariat
-							}
-						}
-						AND = {
-							exists = no
-							NOT = {
-								any_core_state = {
-									NOT = { is_owned_by = ROOT }
-								}
-							}
-						}
-					}
-				}
+				always = no
 			}
 			else_if = {
 				limit = {
@@ -8671,22 +7843,7 @@ focus_tree = {
 						}
 					}
 				}
-				NZL = {
-					OR = {
-						AND = {
-							is_subject_of = ENG
-							has_autonomy_state = autonomy_integrated_puppet
-						}
-						AND = {
-							exists = no
-							NOT = {
-								any_core_state = {
-									NOT = { is_owned_by = ROOT }
-								}
-							}
-						}
-					}
-				}
+				always = no
 			}
 			else_if = {
 				limit = {
@@ -8765,22 +7922,7 @@ focus_tree = {
 						}
 					}
 				}
-				NZL = {
-					OR = {
-						AND = {
-							is_subject_of = ENG
-							has_autonomy_state = autonomy_reichskommissariat
-						}
-						AND = {
-							exists = no
-							NOT = {
-								any_core_state = {
-									NOT = { is_owned_by = ROOT }
-								}
-							}
-						}
-					}
-				}
+				always = no
 			}
 			else = {
 				CAN = {
@@ -8859,23 +8001,7 @@ focus_tree = {
 						}
 					}
 				}
-				NZL = {
-					OR = {
-						AND = {
-							is_subject_of = ENG
-							compare_autonomy_progress_ratio < 0.1
-						}
-						AND = {
-							exists = no
-							NOT = {
-								any_core_state = {
-									NOT = { is_owned_by = ROOT }
-								}
-							}
-
-						}
-					}
-				}
+				always = no
 			}
 			if = {
 				limit = {
@@ -8883,7 +8009,6 @@ focus_tree = {
 						CAN = { exists = yes }
 						SAF = { exists = yes }
 						AST = { exists = yes }
-						NZL = { exists = yes }
 					}
 				}
 				has_country_flag = ENG_dominions_accepted_federation
@@ -9003,30 +8128,6 @@ focus_tree = {
 					is_core_of = AST
 				}
 				add_core_of = ENG
-			}
-			NZL = {
-				every_unit_leader = {
-					set_nationality = ENG
-				}
-			}
-			annex_country = {
-			    target = NZL
-			    transfer_troops = yes
-			}
-			every_state = {
-				limit = {
-					is_core_of = NZL
-				}
-				add_core_of = ENG
-			}
-			MAL = {
-				every_unit_leader = {
-					set_nationality = ENG
-				}
-			}
-			annex_country = {
-			    target = MAL
-			    transfer_troops = yes
 			}
 		}
 	}
@@ -9190,10 +8291,6 @@ focus_tree = {
 					limit = {
 						OR = {
 							is_controlled_by = ROOT
-							AND = {
-								is_controlled_by = MAL
-								MAL = { is_in_faction_with = ROOT }
-							}
 						}
 					}
 					add_building_construction = {
@@ -9216,10 +8313,6 @@ focus_tree = {
 					limit = {
 						OR = {
 							is_controlled_by = ROOT
-							AND = {
-								is_controlled_by = EGY
-								EGY = { is_in_faction_with = ROOT }
-							}
 						}
 					}
 					add_building_construction = {
@@ -9234,10 +8327,6 @@ focus_tree = {
 					limit = {
 						OR = {
 							is_controlled_by = ROOT
-							AND = {
-								is_controlled_by = EGY
-								EGY = { is_in_faction_with = ROOT }
-							}
 						}
 					}
 					# Alexandria
@@ -9282,10 +8371,6 @@ focus_tree = {
 					limit = {
 						OR = {
 							is_controlled_by = ROOT
-							AND = {
-								is_controlled_by = MLT
-								MLT = { is_in_faction_with = ROOT }
-							}
 						}
 					}
 					add_building_construction = {
@@ -9499,18 +8584,15 @@ focus_tree = {
 		available = { 
 			is_subject = no
 			OR = {
-				country_exists = IRQ
 				country_exists = PER
 				country_exists = HOL
 				country_exists = VEN
 			}
 		}
 
-		will_lead_to_war_with = IRQ
 		will_lead_to_war_with = PER
 		will_lead_to_war_with = HOL
 		will_lead_to_war_with = VEN
-		will_lead_to_war_with = CRC
 
 		continue_if_invalid = yes
 
@@ -9528,11 +8610,6 @@ focus_tree = {
 
 		completion_reward = {
 
-			create_wargoal = {
-				target = IRQ
-				type = puppet_wargoal_focus
-				expire = 0
-			}
 
 			create_wargoal = {
 				target = PER
@@ -9546,17 +8623,6 @@ focus_tree = {
 				}
 				create_wargoal = {
 					target = HOL
-					type = take_state_focus
-					generator = { 695 }
-					expire = 0
-				}
-			}
-			else_if = {
-				limit = {
-					695 = { is_owned_by = CRC }
-				}
-				create_wargoal = {
-					target = CRC
 					type = take_state_focus
 					generator = { 695 }
 					expire = 0
@@ -9621,12 +8687,6 @@ focus_tree = {
 					}
 				}
 				AST = {
-					if = {
-						limit = { is_in_faction_with = ENG }
-						add_ideas = ENG_maintaining_imperial_integrity_idea
-					}
-				}
-				NZL = {
 					if = {
 						limit = { is_in_faction_with = ENG }
 						add_ideas = ENG_maintaining_imperial_integrity_idea
@@ -9975,27 +9035,12 @@ focus_tree = {
 	focus = {
 		id = uk_iraq_focus
 		available = {
-			IRQ = {
-				OR = { 
-					communism > 0.2
-			 		fascism > 0.2
-			 	} 
-			}
+			always = no
 		} #UK at war with fascist/commie. iraq is fascist/commie
 
-		bypass = {
-			IRQ = { 
-				OR = {
-					exists = no 
-					has_war_with = ROOT
-					is_subject_of = ROOT 
-				}
-			}
-		}
 		allow_branch = {
 			always = no
 		}
-		will_lead_to_war_with = IRQ
 		prerequisite = { focus = ENG_home_defence }
 		icon = GFX_focus_generic_attack_iraq
 		x = -2
@@ -10013,12 +9058,6 @@ focus_tree = {
 			factor = 1
 		}	
 		completion_reward = {
-			create_wargoal = {
-				type = take_state_focus
-				target = IRQ
-				generator = { 291 }
-				expire = 0
-			}
 		}
 	}
 	focus = {
@@ -12028,29 +11067,12 @@ focus_tree = {
 		prerequisite = { focus = ENG_imperial_conscription }	
 		available = {
 			is_subject = no
-			BRM = {
-				exists = yes
-				NOT = {
-					is_subject_of = ROOT
-				}
-			}
+			always = no
 
 		}
 		bypass = {
-			OR = {
-				NOT = { country_exists = BRM }
-				BRM = {
-					is_in_faction_with = ENG
-					OR = {
-						has_country_flag = ENG_dominions_stayed_with_fascist_britain_flag
-						has_country_flag = britain_enforced_our_loyalty
-					}
-				}
-				has_completed_focus = ENG_towards_indian_independence
-			}
 		}
 		icon = GFX_goal_generic_occupy_states_ongoing_war
-		will_lead_to_war_with = BRM
 		x = 1
 		y = 2
 		relative_position_id = ENG_imperial_conscription
@@ -12060,26 +11082,6 @@ focus_tree = {
 		}	
 		completion_reward = {
 			ENG_mosley_pacifism_level_down = yes
-			every_state = {
-				limit = {
-					OR = {
-						is_core_of = BRM
-					}
-					NOT = { state = 321 }
-					NOT = { state = 320 }
-				}
-				add_claim_by = ENG
-			}
-			if = {
-				limit = {
-					country_exists = BRM
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = BRM
-					expire = 0
-				}
-			}
 		}
 	}
 
@@ -12125,14 +11127,9 @@ focus_tree = {
 					country_exists = PER
 					NOT = { is_in_faction_with = PER }
 				}
-				AND = {
-					country_exists = AFG
-					NOT = { is_in_faction_with = AFG }
-				}
 			}
 		}
 		will_lead_to_war_with = PER
-		will_lead_to_war_with = AFG
 		icon = GFX_focus_eng_expose_the_belly_of_the_bear
 		x = -1
 		y = 1
@@ -12151,15 +11148,6 @@ focus_tree = {
 					}
 					country_event = { id = mtg_britain.79 hours = 6 }
 				} 	
-			}
-			AFG = {
-				if = {
-					limit = {
-						exists = yes
-						NOT = { is_in_faction_with = ENG }
-					}
-					country_event = { id = mtg_britain.79 hours = 6 }
-				} 
 			}
 		}
 	}
@@ -12212,8 +11200,6 @@ focus_tree = {
 			}
 		icon = GFX_focus_RAJ_british_investors
 		will_lead_to_war_with = RAJ
-		will_lead_to_war_with = PAK
-		will_lead_to_war_with = BAN
 		x = -1
 		y = 2
 		relative_position_id = ENG_imperial_conscription
@@ -12226,7 +11212,6 @@ focus_tree = {
 			every_state = {
 				limit = {
 					OR = {
-						is_core_of = PAK
 						is_core_of = RAJ
 					}
 					NOT = { state = 321 }
@@ -12244,26 +11229,6 @@ focus_tree = {
 					expire = 0
 				}
 			}
-			if = {
-				limit = {
-					country_exists = PAK
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = PAK
-					expire = 0
-				}
-			}
-			if = {
-				limit = {
-					country_exists = BAN
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = BAN
-					expire = 0
-				}
-			}
 		}
 	}
 
@@ -12272,8 +11237,7 @@ focus_tree = {
 		prerequisite = { focus = ENG_god_save_the_king }	
 		available = {
 			is_subject = no
-			country_exists = IRE
-			NOT = { is_in_faction_with = IRE }
+			always = no
 		}
 		bypass = {
 			owns_state = 113
@@ -12286,7 +11250,6 @@ focus_tree = {
 			owns_state = 136
 			owns_state = 120
 		}
-		will_lead_to_war_with = IRE
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		x = 0
 		y = 2
@@ -12377,46 +11340,14 @@ focus_tree = {
 				country_exists = CAN
 				country_exists = SAF
 				country_exists = AST
-				country_exists = NZL
 			}
 		}
 		bypass = {
 			OR = {
-				AND = {
-					is_in_faction_with = CAN
-					CAN = {
-						OR = {
-							has_country_flag = ENG_dominions_stayed_with_fascist_britain_flag
-							has_country_flag = britain_enforced_our_loyalty
-						}
-					}
-					is_in_faction_with = SAF
-					SAF = {
-						OR = {
-							has_country_flag = ENG_dominions_stayed_with_fascist_britain_flag
-							has_country_flag = britain_enforced_our_loyalty
-						}
-					}
-					is_in_faction_with = AST
-					AST = {
-						OR = {
-							has_country_flag = ENG_dominions_stayed_with_fascist_britain_flag
-							has_country_flag = britain_enforced_our_loyalty
-						}
-					}
-					is_in_faction_with = NZL
-					NZL = {
-						OR = {
-							has_country_flag = ENG_dominions_stayed_with_fascist_britain_flag
-							has_country_flag = britain_enforced_our_loyalty
-						}
-					}
-				}
 				NOT = {
 					country_exists = CAN
 					country_exists = SAF
 					country_exists = AST
-					country_exists = NZL
 				}
 				has_completed_focus = ENG_towards_dominion_independence
 			}
@@ -12447,37 +11378,6 @@ focus_tree = {
 					NOT = { country_exists = CAN }
 					NOT = { country_exists = SAF }
 					NOT = { country_exists = AST }
-					NOT = { country_exists = NZL }
-				}
-				AND = {
-					is_in_faction_with = CAN
-					CAN = {
-						OR = {
-							has_country_flag = ENG_dominions_stayed_with_fascist_britain_flag
-							has_country_flag = britain_enforced_our_loyalty
-						}
-					}
-					is_in_faction_with = SAF
-					SAF = {
-						OR = {
-							has_country_flag = ENG_dominions_stayed_with_fascist_britain_flag
-							has_country_flag = britain_enforced_our_loyalty
-						}
-					}
-					is_in_faction_with = AST
-					AST = {
-						OR = {
-							has_country_flag = ENG_dominions_stayed_with_fascist_britain_flag
-							has_country_flag = britain_enforced_our_loyalty
-						}
-					}
-					is_in_faction_with = NZL
-					NZL = {
-						OR = {
-							has_country_flag = ENG_dominions_stayed_with_fascist_britain_flag
-							has_country_flag = britain_enforced_our_loyalty
-						}
-					}
 				}
 				has_completed_focus = ENG_towards_dominion_independence
 			}
@@ -12485,7 +11385,6 @@ focus_tree = {
 		will_lead_to_war_with = CAN
 		will_lead_to_war_with = SAF
 		will_lead_to_war_with = AST
-		will_lead_to_war_with = NZL
 		icon = GFX_focus_eng_bring_the_dominions_back_into_the_fold
 		x = 0
 		y = 2
@@ -12549,19 +11448,7 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					NOT = { is_in_faction_with = NZL }
 					is_ai = no
-				}
-				every_state = {
-					limit = {
-						is_core_of = NZL
-					}
-					add_claim_by = ENG
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = NZL
-					expire = 0
 				}
 			}
 			custom_effect_tooltip = ENG_bring_the_dominions_back_into_the_fold_tt
@@ -12809,7 +11696,6 @@ focus_tree = {
 				CAN = { is_subject_of = ENG }
 				SAF = { is_subject_of = ENG }
 				AST = { is_subject_of = ENG }
-				NZL = { is_subject_of = ENG }
 			}
 		}
 		icon = GFX_focus_eng_move_to_secure_the_dominions
@@ -12856,14 +11742,6 @@ focus_tree = {
 					}
 				}
 				AST = { country_event = { id = mtg_britain.62 hours = 6 } }
-			}
-			if = {
-				limit = {
-					NZL = {
-						is_subject_of = ENG
-					}
-				}
-				NZL = { country_event = { id = mtg_britain.62 hours = 6 } }
 			}
 			hidden_effect = { news_event = { id = mtg_news.30 days = 1 } }
 		}
@@ -13042,23 +11920,14 @@ focus_tree = {
 				limit = {
 					OR = {
 						AND = {
-							NOT = { original_tag = PUE }
 							owns_state = 686
 							has_full_control_of_state = 686
 						}
-						PUE = {
-							is_subject_of = PREV
-						}
-						"PHI" = {
-							is_subject_of = PREV
-						}
 						AND = {
-							NOT = { original_tag = GDL }
 							owns_state = 694
 							has_full_control_of_state = 694
 						}
 						AND = {
-							NOT = { original_tag = SYR }
 							owns_state = 677
 							has_full_control_of_state = 677
 							owns_state = 680
@@ -13067,12 +11936,10 @@ focus_tree = {
 							has_full_control_of_state = 554
 						}
 						AND = {
-							NOT = { original_tag = LEB }
 							owns_state = 553
 							has_full_control_of_state = 553
 						}
 						AND = {
-							NOT = { original_tag = MAD }
 							owns_state = 543
 							has_full_control_of_state = 543
 						}
@@ -13105,14 +11972,12 @@ focus_tree = {
 							has_full_control_of_state = 728
 						}
 						AND = {
-							NOT = { original_tag = MOR }
 							owns_state = 461
 							has_full_control_of_state = 461
 							owns_state = 462
 							has_full_control_of_state = 462
 						}
 						AND = {
-							NOT = { original_tag = ALG }
 							owns_state = 459
 							has_full_control_of_state = 459
 							owns_state = 513
@@ -13123,170 +11988,78 @@ focus_tree = {
 							has_full_control_of_state = 514
 						}
 						AND = {
-							NOT = { original_tag = TUN }
 							owns_state = 458
 							has_full_control_of_state = 458
 							owns_state = 665
 							has_full_control_of_state = 665
 						}
 						AND = {
-							NOT = { original_tag = DJI }
 							owns_state = 268
 							has_full_control_of_state = 268
 						}
 						AND = {
-							NOT = { original_tag = RCG }
 							owns_state = 772
 							has_full_control_of_state = 772
 						}
 						AND = {
-							NOT = { original_tag = GAB }
 							owns_state = 539
 							has_full_control_of_state = 539
 						}
 						AND = {
-							NOT = { original_tag = CMR }
 							owns_state = 773
 							has_full_control_of_state = 773
 						}
 						AND = {
-							NOT = { original_tag = CAR }
 							owns_state = 660
 							has_full_control_of_state = 660
 						}
 						AND = {
-							NOT = { original_tag = CHA }
 							owns_state = 774
 							has_full_control_of_state = 774
 							owns_state = 775
 							has_full_control_of_state = 775
 						}
 						AND = {
-							NOT = { original_tag = NGR }
 							owns_state = 781
 							has_full_control_of_state = 781
 							owns_state = 515
 							has_full_control_of_state = 515
 						}
 						AND = {
-							NOT = { original_tag = DAH }
 							owns_state = 776
 							has_full_control_of_state = 776
 						}
 						AND = {
-							NOT = { original_tag = TOG }
 							owns_state = 777
 							has_full_control_of_state = 777
 						}
 						AND = {
-							NOT = { original_tag = VOL }
 							owns_state = 778
 							has_full_control_of_state = 778
 						}
 						AND = {
-							NOT = { original_tag = IVO }
 							owns_state = 779
 							has_full_control_of_state = 779
 						}
 						AND = {
-							NOT = { original_tag = GNA }
 							owns_state = 780
 							has_full_control_of_state = 780
 						}
 						AND = {
-							NOT = { original_tag = MLI }
 							owns_state = 556
 							has_full_control_of_state = 556
 							owns_state = 782
 							has_full_control_of_state = 782
 						}
 						AND = {
-							NOT = { original_tag = SEN }
 							owns_state = 272
 							has_full_control_of_state = 272
 						}
 						AND = {
-							NOT = { original_tag = CAY }
 							owns_state = 310
 							has_full_control_of_state = 310
 						}
-						GDL = {
-							is_subject_of = PREV
-						}
-						SYR = {
-							is_subject_of = PREV
-						}
-						LEB = {
-							is_subject_of = PREV
-						}
-						LAO = {
-							is_subject_of = PREV
-						}
-						CAM = {
-							is_subject_of = PREV
-						}
-						VIN = {
-							is_subject_of = PREV
-						}
-						MAD = {
-							is_subject_of = PREV
-						}
-						MOR = {
-							is_subject_of = PREV
-						}
-						ALG = {
-							is_subject_of = PREV
-						}
-						TUN = {
-							is_subject_of = PREV
-						}
-						DJI = {
-							is_subject_of = PREV
-						}
-						RCG = {
-							is_subject_of = PREV
-						}
-						GAB = {
-							is_subject_of = PREV
-						}
-						CMR = {
-							is_subject_of = PREV
-						}
-						CAR = {
-							is_subject_of = PREV
-						}
-						CHA = {
-							is_subject_of = PREV
-						}
-						NGR = {
-							is_subject_of = PREV
-						}
-						DAH = {
-							is_subject_of = PREV
-						}
-						TOG = {
-							is_subject_of = PREV
-						}
-						VOL = {
-							is_subject_of = PREV
-						}
-						IVO = {
-							is_subject_of = PREV
-						}
-						GNA = {
-							is_subject_of = PREV
-						}
-						MLI = {
-							is_subject_of = PREV
-						}
-						SEN = {
-							is_subject_of = PREV
-						}
-						CAY = {
-							is_subject_of = PREV
-						}
 						AND = {
-							NOT = { original_tag = LBA }
 							owns_state = 448
 							has_full_control_of_state = 448
 							owns_state = 661
@@ -13310,29 +12083,17 @@ focus_tree = {
 							has_full_control_of_state = 271
 						}
 						AND = {
-							NOT = { original_tag = ERI }
 							owns_state = 550
 							has_full_control_of_state = 550
 						}
 						AND = {
-							NOT = { original_tag = SOM }
 							owns_state = 559
 							has_full_control_of_state = 559
-						}
-						LBA = {
-							is_subject_of = PREV
 						}
 						ETH = {
 							is_subject_of = PREV
 						}
-						ERI = {
-							is_subject_of = PREV
-						}
-						SOM = {
-							is_subject_of = PREV
-						}
 						AND = {
-							NOT = { original_tag = KOR }
 							owns_state = 527
 							has_full_control_of_state = 527
 							owns_state = 525
@@ -13356,14 +12117,7 @@ focus_tree = {
 						MAN = {
 							is_subject_of = PREV
 						}
-						MEN = {
-							is_subject_of = PREV
-						}
-						KOR = {
-							is_subject_of = PREV
-						}
 						AND = {
-							NOT = { original_tag = ANG }
 							owns_state = 540
 							has_full_control_of_state = 540
 							owns_state = 891
@@ -13372,7 +12126,6 @@ focus_tree = {
 							has_full_control_of_state = 892
 						}
 						AND = {
-							NOT = { original_tag = MZB }
 							owns_state = 544
 							has_full_control_of_state = 544
 						}
@@ -13382,71 +12135,38 @@ focus_tree = {
 							has_full_control_of_state = 729
 						}
 						AND = {
-							NOT = { original_tag = INS }
 							owns_state = 721
 							has_full_control_of_state = 721
 						}
 						AND = {
-							NOT = { original_tag = GNB }
 							owns_state = 296
 							has_full_control_of_state = 296
 						}
-						ANG = {
-							is_subject_of = PREV
-						}
-						MZB = {
-							is_subject_of = PREV
-						}
-						GNB = {
-							is_subject_of = PREV
-						}
 						AND = {
-							NOT = { original_tag = EQG }
 							owns_state = 297
 							has_full_control_of_state = 297
 						}
 						AND = {
-							NOT = { original_tag = WES }
 							owns_state = 699
 							has_full_control_of_state = 699
 						}
 						AND = {
-							NOT = { original_tag = MOR }
 							owns_state = 783
 							has_full_control_of_state = 783
 						}
 						AND = {
-							NOT = { original_tag = MOR }
 							owns_state = 290
 							has_full_control_of_state = 290
 						}
-						EQG = {
-							is_subject_of = PREV
-						}
-						WES = {
-							is_subject_of = PREV
-						}
 						AND = {
-							NOT = { original_tag = CRC }
 							owns_state = 695
 							has_full_control_of_state = 695
 						}
 						AND = {
-							NOT = { original_tag = SUR }
 							owns_state = 309
 							has_full_control_of_state = 309
 						}
-						CRC = {
-							is_subject_of = PREV
-						}
-						SUR = {
-							is_subject_of = PREV
-						}
-						INS = {
-							is_subject_of = PREV
-						}
 						AND = {
-							NOT = { original_tag = INS }
 							owns_state = 335
 							has_full_control_of_state = 335
 							owns_state = 672
@@ -13467,7 +12187,6 @@ focus_tree = {
 							has_full_control_of_state = 669
 						}
 						AND = {
-							NOT = { original_tag = COG }
 							owns_state = 295
 							has_full_control_of_state = 295
 							owns_state = 538
@@ -13480,9 +12199,6 @@ focus_tree = {
 							has_full_control_of_state = 889
 							owns_state = 890
 							has_full_control_of_state = 890
-						}
-						COG = {
-							is_subject_of = PREV
 						}
 					}
 				}

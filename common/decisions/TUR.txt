@@ -3122,93 +3122,6 @@ TUR_kurdish_state_management_category = {
 		}
 	}
 
-	TUR_offer_conscription_exceptions_to_kurdish_groups = {
-
-		icon = generic_military
-
-		available = {
-			any_owned_state = {
-				AND = {
-					is_core_of = KUR
-					NOT = { is_core_of = TUR }
-				}
-			}
-		}
-
-		#on_map_mode = map_only
-
-		cost = 120
-		ai_will_do = {
-			factor = 5
-			modifier = {
-				factor = 10
-				has_political_power > 250
-			}
-			modifier = {
-				has_manpower < 50000
-				has_war = yes
-				factor = 0 # we need every man!
-			}
-			modifier = {
-				OR = {
-					350 = { resistance > 50 }
-					353 = { resistance > 50 }
-					352 = { resistance > 50 }
-					800 = { resistance > 50 }
-				}
-				factor = 2
-			}
-		}
-		visible = {
-			has_completed_focus = TUR_peace_at_home
-			NOT = {
-				AND = {
-					350 = { 
-						is_core_of = KUR
-						is_core_of = TUR
-					}
-					353 = { 
-						is_core_of = KUR
-						is_core_of = TUR
-					}
-					352 = { 
-						is_core_of = KUR
-						is_core_of = TUR
-					}
-					800 = { 
-						is_core_of = KUR
-						is_core_of = TUR
-					}
-				}
-			}
-		}
-
-		cancel_if_not_visible = yes
-
-		complete_effect = {
-			random_owned_state = {
-				limit = {
-					AND = {
-						is_core_of = KUR
-						NOT = { is_core_of = TUR }
-					}
-				}
-				save_event_target_as = TUR_kurdish_state_event_target
-				hidden_effect = { 
-					event_target:TUR_kurdish_state_event_target = {
-						add_dynamic_modifier = { modifier = conscription_exemptions_granted }
-						TUR_integrate_kurdish_state_forced_effect = yes
-					}
-				}
-			}
-			effect_tooltip = { 
-				event_target:TUR_kurdish_state_event_target = {
-					add_ideas = conscription_exemptions_granted
-					TUR_integrate_kurdish_state_forced_effect = yes
-				}
-			}
-		}
-	}
 
 	TUR_integrate_diyarbakir = {
 
@@ -3261,16 +3174,6 @@ TUR_kurdish_state_management_category = {
 		complete_effect = {
 			if = {
 				limit = {
-					NOT = {
-						any_owned_state = {
-							AND = {
-								is_core_of = KUR
-								NOT = { is_core_of = TUR }
-								compliance > 70
-								resistance < 30
-							}
-						}
-					}
 				}
 				custom_effect_tooltip = TUR_no_current_integration_targets_available_tt
 			}
@@ -3333,16 +3236,6 @@ TUR_kurdish_state_management_category = {
 		complete_effect = {
 			if = {
 				limit = {
-					NOT = {
-						any_owned_state = {
-							AND = {
-								is_core_of = KUR
-								NOT = { is_core_of = TUR }
-								compliance > 70
-								resistance < 30
-							}
-						}
-					}
 				}
 				custom_effect_tooltip = TUR_no_current_integration_targets_available_tt
 			}
@@ -3404,16 +3297,6 @@ TUR_kurdish_state_management_category = {
 		complete_effect = {
 			if = {
 				limit = {
-					NOT = {
-						any_owned_state = {
-							AND = {
-								is_core_of = KUR
-								NOT = { is_core_of = TUR }
-								compliance > 70
-								resistance < 30
-							}
-						}
-					}
 				}
 				custom_effect_tooltip = TUR_no_current_integration_targets_available_tt
 			}
@@ -3475,16 +3358,6 @@ TUR_kurdish_state_management_category = {
 		complete_effect = {
 			if = {
 				limit = {
-					NOT = {
-						any_owned_state = {
-							AND = {
-								is_core_of = KUR
-								NOT = { is_core_of = TUR }
-								compliance > 70
-								resistance < 30
-							}
-						}
-					}
 				}
 				custom_effect_tooltip = TUR_no_current_integration_targets_available_tt
 			}
@@ -5664,227 +5537,9 @@ crisis = {
 
 category_faction_debug_decisions = {
 	
-		TUR_kurdish_pacification_debug_decision = {
 
-		icon = faction_tur_kurdish
 
-		available = {
-			any_owned_state = {
-				AND = {
-					is_core_of = KUR
-					NOT = { is_core_of = TUR }
-				}
-			}
-		}
 
-		#highlight_states_trigger =
-
-		#on_map_mode = map_only
-
-		cost = 0
-
-		visible = {
-			
-		}
-
-		cancel_if_not_visible = yes
-
-		complete_effect = {
-			random_owned_state = {
-				limit = {
-					AND = {
-						is_core_of = KUR
-						NOT = { is_core_of = TUR }
-					}
-				}
-				save_event_target_as = TUR_kurdish_state_event_target
-			}
-			random_list = {
-				95 = {
-					modifier = {
-						factor = 0.25
-					}
-					event_target:TUR_kurdish_state_event_target = { TUR_pacify_kurdish_state_effect = yes }
-				}
-				5 = {
-					modifier = {
-						factor = 0.5
-					}
-					event_target:TUR_kurdish_state_event_target = { TUR_pacify_kurdish_state_effect = yes }
-				}
-			}
-		}
-	}
-
-	TUR_kurdish_agitation_debug_decision = {
-
-		icon = faction_tur_kurdish
-
-		available = {
-			any_owned_state = {
-				AND = {
-					is_core_of = KUR
-					NOT = { is_core_of = TUR }
-				}
-			}
-		}
-
-		#highlight_states_trigger =
-
-		#on_map_mode = map_only
-
-		cost = 0
-
-		visible = {
-			
-		}
-
-		cancel_if_not_visible = yes
-
-		complete_effect = {
-			random_owned_state = {
-				limit = {
-					AND = {
-						is_core_of = KUR
-						NOT = { is_core_of = TUR }
-					}
-				}
-				save_event_target_as = TUR_kurdish_state_event_target
-			}
-			random_list = {
-				95 = {
-					modifier = {
-						factor = 0.25
-					}
-					event_target:TUR_kurdish_state_event_target = { TUR_agitate_kurdish_state_effect = yes }
-				}
-				5 = {
-					modifier = {
-						factor = 0.5
-					}
-					event_target:TUR_kurdish_state_event_target = { TUR_agitate_kurdish_state_effect = yes }
-				}
-			}
-		}
-	}
-
-	TUR_kurdish_integration_debug_decision = {
-
-		icon = faction_tur_kurdish
-
-		available = {
-			any_owned_state = {
-				AND = {
-					is_core_of = KUR
-					NOT = { is_core_of = TUR }
-				}
-			}
-		}
-
-		#highlight_states_trigger =
-
-		#on_map_mode = map_only
-
-		cost = 0
-
-		visible = {
-			
-		}
-
-		cancel_if_not_visible = yes
-
-		complete_effect = {
-			random_owned_state = {
-				limit = {
-					AND = {
-						is_core_of = KUR
-						NOT = { is_core_of = TUR }
-					}
-				}
-				save_event_target_as = TUR_kurdish_state_event_target
-			}
-			random_list = {
-				95 = {
-					modifier = {
-						factor = 100
-						event_target:TUR_kurdish_state_event_target = { compliance > 70 }
-					}
-					modifier = {
-						factor = 0
-						event_target:TUR_kurdish_state_event_target = { compliance < 70 }
-					}
-					event_target:TUR_kurdish_state_event_target = { TUR_integrate_kurdish_state_effect = yes }
-				}
-				5 = {
-					modifier = {
-						factor = 100
-						event_target:TUR_kurdish_state_event_target = { compliance < 70 }
-					}
-					event_target:TUR_kurdish_state_event_target = { add_compliance = 70 }
-				}
-			}
-		}
-	}
-
-	TUR_kurdish_exemptions_debug_decision = {
-
-		icon = faction_tur_kurdish
-
-		available = {
-			any_owned_state = {
-				AND = {
-					is_core_of = KUR
-					NOT = { is_core_of = TUR }
-				}
-			}
-		}
-
-		#highlight_states_trigger =
-
-		#on_map_mode = map_only
-
-		cost = 0
-
-		visible = {
-			NOT = {
-				AND = {
-					350 = { 
-						is_core_of = KUR
-						is_core_of = TUR
-					}
-					353 = { 
-						is_core_of = KUR
-						is_core_of = TUR
-					}
-					352 = { 
-						is_core_of = KUR
-						is_core_of = TUR
-					}
-					800 = { 
-						is_core_of = KUR
-						is_core_of = TUR
-					}
-				}
-			}
-		}
-
-		cancel_if_not_visible = yes
-
-		complete_effect = {
-			random_owned_state = {
-				limit = {
-					AND = {
-						is_core_of = KUR
-						NOT = { is_core_of = TUR }
-					}
-				}
-				save_event_target_as = TUR_kurdish_state_event_target
-				event_target:TUR_kurdish_state_event_target = {
-					add_dynamic_modifier = { modifier = conscription_exemptions_granted }
-				}
-			}
-		}
-	}
 
 	TUR_traditionalist_unrest_debug_decision = {
 

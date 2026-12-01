@@ -219,21 +219,7 @@ focus_tree = {
 				}	
 			}
 
-			INS = { 
-				OR = {
-					exists = no
-					AND = {
-						has_opinion = {
-							target = ROOT 
-							value > 14
-						}
-						NOT = {
-							has_war_with = ROOT
-							has_non_aggression_pact_with = ROOT
-						}
-					} 
-				}
-			}
+			always = no
 
 			CHI = { 
 				OR = {
@@ -262,7 +248,6 @@ focus_tree = {
 			add_political_power = 75
 			custom_effect_tooltip = generic_skip_one_line_tt
 			JAP = { country_event = { id = AST_diplomatic_events.1 days = 7  random_days = 7 } }
-			INS = { country_event = { id = AST_diplomatic_events.1 days = 7 random_days = 7 } }
 			CHI = { country_event = { id = AST_diplomatic_events.1 days = 7 random_days = 7 } }
 		}
 
@@ -389,7 +374,6 @@ focus_tree = {
 		available = {
 			OR = {
 				has_non_aggression_pact_with = JAP
-				has_non_aggression_pact_with = INS
 				has_non_aggression_pact_with = CHI
 			}
 		}
@@ -414,17 +398,6 @@ focus_tree = {
 				}
 			}
 
-			IF = {
-				limit = {
-					has_non_aggression_pact_with = INS
-				}
-				set_country_flag = AST_advance_pacific_initiatives_ins
-				custom_effect_tooltip = AST_advance_pacific_initiatives_ins_2_tt
-				add_offsite_building = {
-					type = synthetic_refinery
-			   		level = 1
-				}
-			}
 			
 			IF = {
 				limit = {
@@ -442,11 +415,6 @@ focus_tree = {
 				limit = {
 					NOT = {
 						has_completed_focus = AST_advance_pacific_initiatives
-					}
-					OR = {
-						NOT = { has_non_aggression_pact_with = JAP }
-						NOT = { has_non_aggression_pact_with = INS }
-						NOT = { has_non_aggression_pact_with = CHI }
 					}
 				}
 				custom_effect_tooltip = AST_advance_pacific_initiatives_tt
@@ -466,7 +434,6 @@ focus_tree = {
 				limit = {
 					NOT = {
 						has_completed_focus = AST_advance_pacific_initiatives
-						has_non_aggression_pact_with = INS
 					}
 				}
 				custom_effect_tooltip = AST_advance_pacific_initiatives_ins_tt
@@ -1958,34 +1925,9 @@ focus_tree = {
 				634 = { #Solomons
 					is_owned_and_controlled_by = ENG
 				}
-				MAL = {
-					is_puppet_of = ENG
-					is_ai = yes
-				}
-				BRM = { 
-					is_puppet_of = ENG
-					is_ai = yes
-				}
 			}
 		}
 
-		bypass = {
-			634 = { #Solomons
-				NOT = { is_owned_and_controlled_by = ENG }
-			}
-			MAL = {
-				OR = {
-					NOT = { is_puppet_of = ENG }
-					is_ai = no
-				}
-			}
-			BRM = { 
-				OR = {
-					NOT = { is_puppet_of = ENG }
-					is_ai = no
-				}
-			}
-		}
 
 		available_if_capitulated = no
 	
@@ -2004,29 +1946,7 @@ focus_tree = {
 					} 
 				}
 
-				IF = {	
-					limit = { 
-						MAL = {
-							is_puppet_of = ENG
-							is_ai = yes
-						}
-					}
-					AST = {
-						annex_country = { target = MAL }
-					}
-				}
 
-				IF = {	
-					limit = { 
-						BRM = { 
-							is_puppet_of = ENG
-							is_ai = yes	
-						}
-					}
-					AST = {
-						annex_country = { target = BRM }
-					}
-				}
 			}
 		}
 
@@ -3325,14 +3245,7 @@ focus_tree = {
 
 		available = {
 			threat > 0.8
-			INS = {
-				exists = yes
-			}
-			NOT = {
-				INS = {
-					is_subject_of = AST
-				}
-			}
+			always = no
 			is_subject = no
 		}
 
@@ -3342,20 +3255,13 @@ focus_tree = {
 		available_if_capitulated = no
 	
 		completion_reward = {
-			INS = { country_event = { id = AST_diplomatic_events.17 days = 1 } }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = possible_outcomes_tt
 			effect_tooltip = {
 				AST = {
-					puppet = INS
 				}
 				custom_effect_tooltip = generic_skip_one_line_tt
 				custom_effect_tooltip = possible_outcomes_tt
-				diplomatic_relation = {
-	  				country = INS
-	 				relation = military_access
-	  				active = yes
-	  			}
 	  		}
 		}
 
@@ -3403,9 +3309,7 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			NZL = {
-				exists = yes
-			}
+			always = no
 		}
 
 		bypass = {
@@ -3414,20 +3318,13 @@ focus_tree = {
 		available_if_capitulated = no
 	
 		completion_reward = {
-			every_state = {
-	 			limit = {
-  					is_core_of = NZL
-  				}
-  				add_core_of = AST
-  			}
   			custom_effect_tooltip = generic_skip_one_line_tt
 
-			NZL = { country_event = { id = AST_diplomatic_events.13 days = 1 } }
 			custom_effect_tooltip = if_they_accept_tt
 			effect_tooltip = {
 				custom_effect_tooltip = AST_reclaim_the_lost_territory_tt
 				custom_effect_tooltip = generic_skip_one_line_tt
-				AST = { annex_country = { target = NZL } }
+				AST = { }
 			}
 		}
 
@@ -5645,25 +5542,7 @@ focus_tree = {
 			unlock_decision_category_tooltip = AST_kingdom_expansions_cat
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			IF = {
-				limit = {
-					NZL = {
-						is_ai = yes
-						exists = yes
-					}
-				}
-				unlock_decision_tooltip = AST_new_zealand_and_clause_6
-			}
 
-			IF = {
-				limit = {
-					INS = {
-						is_ai = yes
-						exists = yes
-					}
-				}
-				unlock_decision_tooltip = AST_protector_of_the_indies
-			}
 			
 			IF = {
 				limit = {
@@ -6197,33 +6076,7 @@ focus_tree = {
 	
 		completion_reward = {
 			IF = {
-				limit = {
-					BRM = {
-						OR = { 
-							is_ai = no 
-							NOT = { is_subject_of = ENG }
-						}
-					}
-					MAL = { 
-						OR = {
-							is_ai = no 
-							NOT = { is_subject_of = ENG }
-						}
-					}
-					NOT = {
-			            any_state = {
-			                is_core_of = BRM
-			                is_owned_by = ENG
-			            }
-			        }
-			        NOT = {
-			            any_state = {
-			                is_core_of = MAL
-			                is_owned_by = ENG
-			            }
-			        }
-				}
-				AST_hand_in_glove_deny_effect = yes
+				limit = { always = no }
 			}
 
 			ELSE = {
@@ -6522,15 +6375,7 @@ focus_tree = {
 		available_if_capitulated = no
 	
 		completion_reward = {
-			create_wargoal = {
-                type = annex_everything
-                target = SOL
-            }
 
-			create_wargoal = {
-                type = annex_everything
-                target = NZL
-            }
 
             custom_effect_tooltip = generic_skip_one_line_tt
             GER = { country_event = { id = AST_diplomatic_events.42 hours = 3 } }
@@ -6684,17 +6529,7 @@ focus_tree = {
 		available_if_capitulated = no
 	
 		completion_reward = {
-			every_state = {
-				limit = {
-					is_owned_by = INS
-				}
-				add_claim_by = AST
-			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			create_wargoal = {
-                type = annex_everything
-                target = INS
-            }
 		}
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
@@ -6901,9 +6736,6 @@ focus_tree = {
 			IF = {
 				limit = {
 					OR = {
-						PHI = {
-							is_subject_of = USA
-						}
 						has_country_flag = AST_request_phi_of_usa #tt reasons
 					}
 				}
@@ -6913,7 +6745,6 @@ focus_tree = {
 				custom_effect_tooltip = possible_outcomes_tt
 				effect_tooltip = {
 					AST = {
-						puppet = PHI
 					}
 					custom_effect_tooltip = generic_skip_one_line_tt
 					custom_effect_tooltip = possible_outcomes_tt
@@ -7733,18 +7564,6 @@ focus = {
 	completion_reward = {
 		add_to_array = {
 			array = AST_union_control_target_array
-			value = NZL
-		}
-		add_to_array = {
-			array = AST_union_control_target_array
-			value = MAL
-		}
-		add_to_array = {
-			array = AST_union_control_target_array
-			value = BRM
-		}
-		add_to_array = {
-			array = AST_union_control_target_array
 			value = RAJ
 		}
 		custom_effect_tooltip = AST_union_control_commonwealth
@@ -7777,14 +7596,6 @@ focus = {
 		available_if_capitulated = no
 
 		completion_reward = {
-			add_to_array = {
-				array = AST_union_control_target_array
-				value = PHI
-			}
-			add_to_array = {
-				array = AST_union_control_target_array
-				value = INS
-			}
 			custom_effect_tooltip = AST_union_control_local
 		}
 
@@ -7846,7 +7657,7 @@ focus = {
 				tag = ENG
 				ratio > 0.3
 			}
-			country_exists = IRE
+			always = no
 		}
 
 		bypass = {
@@ -7855,51 +7666,8 @@ focus = {
 		available_if_capitulated = no
 	
 		completion_reward = {
-			IRE = {
-				country_event = { id = AST_diplomatic_events.62 }
-			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = AST_ireland_anti_british_pact_offer_accept_tt
-			effect_tooltip = {
-				IRE = {
-					diplomatic_relation = { 
-						country = ENG
-						relation = military_access 
-						active = no
-					}
-					diplomatic_relation = { 
-						country = ENG
-						relation = docking_rights 
-						active = no
-					}
-					diplomatic_relation = { 
-						country = ENG
-						relation = non_aggression_pact 
-						active = no
-					}
-					AST = {
-						diplomatic_relation = {
-							country = IRE
-							relation = military_access
-							active = yes
-						}
-						diplomatic_relation = {
-							country = IRE
-							relation = docking_rights
-							active = yes
-						}
-					}
-					diplomatic_relation = {
-						country = AST
-						relation = non_aggression_pact
-						active = yes
-					}
-					custom_effect_tooltip = generic_skip_one_line_tt
-					custom_effect_tooltip = AST_ireland_anti_british_pact_offer_accept_later_tt
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				activate_mission = AST_northern_ireland_rises_up
-			}
 		}
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -8070,14 +7838,6 @@ focus = {
 				type = puppet_wargoal_focus
 				target = ENG
 			}
-			if = {
-				limit = {
-					IRE = {
-						has_country_flag = AST_IRE_joined_anti_britain_pact
-					}
-				}
-				custom_effect_tooltip = AST_end_the_kingdom_ireland_join_tt
-			}
 		}
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
@@ -8102,41 +7862,6 @@ focus = {
 					original_tag = CAN
 					original_tag = SAF
 					original_tag = RAJ
-					original_tag = MAL
-					original_tag = BRM
-					original_tag = NZL
-					original_tag = OMA
-					original_tag = KUW
-					original_tag = JOR
-					original_tag = EGY
-					original_tag = SUD
-					original_tag = UGA
-					original_tag = KEN
-					original_tag = TZN
-					original_tag = MLW
-					original_tag = ZAM
-					original_tag = ZIM
-					original_tag = BOT
-					original_tag = NGA
-					original_tag = GHA
-					original_tag = SIE
-					original_tag = FSA
-					original_tag = YEM
-					original_tag = UAE
-					original_tag = QAT
-					original_tag = BHR
-					original_tag = GAM
-					original_tag = CYP
-					original_tag = BAH
-					original_tag = BLZ
-					original_tag = GYA
-					original_tag = JAM
-					original_tag = TRI
-					original_tag = BAS
-					original_tag = SOM
-					original_tag = FIJ
-					original_tag = SOL
-					original_tag = NIR
 				}
 			}
 		}
@@ -8154,41 +7879,6 @@ focus = {
 						original_tag = CAN
 						original_tag = SAF
 						original_tag = RAJ
-						original_tag = MAL
-						original_tag = BRM
-						original_tag = NZL
-						original_tag = OMA
-						original_tag = KUW
-						original_tag = JOR
-						original_tag = EGY
-						original_tag = SUD
-						original_tag = UGA
-						original_tag = KEN
-						original_tag = TZN
-						original_tag = MLW
-						original_tag = ZAM
-						original_tag = ZIM
-						original_tag = BOT
-						original_tag = NGA
-						original_tag = GHA
-						original_tag = SIE
-						original_tag = FSA
-						original_tag = YEM
-						original_tag = UAE
-						original_tag = QAT
-						original_tag = BHR
-						original_tag = GAM
-						original_tag = CYP
-						original_tag = BAH
-						original_tag = BLZ
-						original_tag = GYA
-						original_tag = JAM
-						original_tag = TRI
-						original_tag = BAS
-						original_tag = SOM
-						original_tag = FIJ
-						original_tag = SOL
-						original_tag = NIR
 					}
 				}
 				ROOT = {
@@ -8219,10 +7909,7 @@ focus = {
 		cost = 10
 
 		available = {
-			PRC = {
-				has_government = communism
-				has_war_with_major = yes
-			}
+			always = no
 		}
 
 		bypass = {
@@ -8231,36 +7918,13 @@ focus = {
 		available_if_capitulated = no
 	
 		completion_reward = {
-			add_relation_rule_override = {
-				  	target = PRC
-				  	can_send_volunteers = yes
-				}	
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
 			## Send event to PRC
-			PRC = {
-				country_event = {
-					id = AST_diplomatic_events.65
-					hours = 3 
-					random_hours = 6
-				}
-			}
 
 			custom_effect_tooltip = if_they_accept_tt
 			effect_tooltip = {
-				add_equipment_to_stockpile = { 
-					type = line_infantry_equipment_1
-					amount = -2500
-					producer = PHI
-				}
-				PRC = { 
-					add_equipment_to_stockpile = { 
-						type = line_infantry_equipment_1
-						amount = 2500
-						producer = AST
-					}
-				}
 			}
 		}
 
@@ -8323,9 +7987,7 @@ focus = {
 		cost = 10
 
 		available = {
-			PRC = {
-				has_war_with = CHI
-			}
+			always = no
 		}
 
 		bypass = {
@@ -8335,29 +7997,9 @@ focus = {
 	
 		completion_reward = {
 			if = {
-				limit = {
-					PRC = {
-						is_in_faction = no
-					}
-					is_in_faction = yes
-				}
-				add_to_faction = PRC
-			}
-			else_if = {
-				limit = {
-					PRC = {
-						is_in_faction = yes
-					}
-					is_in_faction = no
-				}
-				PRC = { add_to_faction = AST }
+				limit = { always = no }
 			}
 			else = {
-				add_to_war = {
-					targeted_alliance = PRC
-					enemy = CHI
-					hostility_reason = asked_to_join
-				}
 			}
 
 			custom_effect_tooltip = AST_red_solidarity_tt

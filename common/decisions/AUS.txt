@@ -2205,7 +2205,7 @@ AUS_subjugating_the_lands_of_old_category = {
 
 		fire_only_once = yes
 
-		targets = { POL CZE HUN CRO }
+		targets = { POL CZE HUN }
 
 		target_trigger = {
 			country_exists = FROM
@@ -2300,19 +2300,6 @@ AUS_subjugating_the_lands_of_old_category = {
 				}
 			}
 
-			ELSE_IF = {
-				limit = {
-					FROM = {
-						original_tag = CRO
-						has_character = CRO_joseph_francis
-					}
-				}
-
-				FROM = {
-					drop_cosmetic_tag = yes
-					set_cosmetic_tag = CRO_croatia_slavonia_kingdom
-				}
-			}
 
 			hidden_effect = {
 				IF = {
@@ -2368,93 +2355,10 @@ AUS_subjugating_the_lands_of_old_category = {
 								
 				}
 
-				ELSE_IF = {
-					limit = {
-						FROM = {
-							original_tag = CRO
-							has_character = CRO_joseph_francis
-						}
-					}
-
-					
-					CRO = {
-						add_country_leader_role = {
-						    character = CRO_joseph_francis
-						    promote_leader = yes
-						    country_leader = {
-						        ideology = despotism
-						        expire = "1965.1.1.1"
-						        traits = { ban_of_croatia_slavonia }
-						    }
-						}
-					}
-								
-				}
 			}
 		}
 	}
 
-	AUS_hand_bosnia_to_our_cro_puppet = {
-		icon = GFX_decision_generic_form_nation
-		priority = 70
-		ai_will_do = {
-			base = 0.1 #this is a player thing
-		}
-
-		fire_only_once = yes
-
-		cost = 25
-
-		targets = { CRO }
-
-		days_remove = 5
-
-		target_trigger = {
-			FROM = {
-				#is_subject_of = ROOT
-				has_country_leader = {
-					ruling_only = yes
-					character = CRO_joseph_francis
-				}
-			}
-		}
-
-		allowed = {
-			original_tag = AUS
-		}
-
-		available = {
-			always = yes
-		}
-
-		visible = {
-			always = yes
-		}
-
-		cancel_trigger = {
-			FROM = {
-				NOT = {
-					is_subject_of = ROOT
-				}
-			}
-			ROOT = { is_subject = yes }
-
-		}
-
-		complete_effect = {
-
-		}
-
-		remove_effect = {
-			804 = {
-				transfer_state_to = FROM
-			}
-
-			104 = {
-				transfer_state_to = FROM
-			}
-		}
-	}
 }
 
 AUS_the_danubian_federation_category = {
@@ -2473,7 +2377,7 @@ AUS_the_danubian_federation_category = {
 		
 		fire_only_once = yes
 
-		targets = { HUN CZE SLO TRA CRO LBV SIL MNT BOS SLV YUG ROM BUL}
+		targets = { HUN CZE YUG ROM BUL}
 
 		target_trigger = {
 			country_exists = FROM
@@ -2584,7 +2488,7 @@ AUS_the_danubian_federation_category = {
 		
 		fire_only_once = yes
 
-		targets = { FRA TUR GRE HOL LUX BEL MNT MAC }
+		targets = { FRA TUR GRE HOL LUX BEL }
 
 		target_trigger = {
 			country_exists = FROM
@@ -2696,7 +2600,7 @@ AUS_the_danubian_federation_category = {
 		
 		fire_only_once = yes
 
-		targets = { FRA TUR GRE HOL LUX BEL MNT MAC HUN CZE SLO TRA CRO LBV SIL MNT BOS SLV YUG ROM BUL }
+		targets = { FRA TUR GRE HOL LUX BEL HUN CZE YUG ROM BUL }
 
 		target_trigger = {
 			country_exists = FROM
@@ -2767,7 +2671,7 @@ AUS_the_danubian_federation_category = {
 		
 		fire_only_once = yes
 
-		targets = { FRA TUR GRE HOL LUX BEL MNT MAC HUN CZE SLO TRA CRO LBV SIL MNT BOS SLV YUG ROM BUL }
+		targets = { FRA TUR GRE HOL LUX BEL HUN CZE YUG ROM BUL }
 
 		target_trigger = {
 			country_exists = FROM
@@ -2841,7 +2745,7 @@ AUS_the_danubian_federation_category = {
 		
 		fire_only_once = yes
 
-		targets = { FRA TUR GRE HOL LUX BEL MNT MAC HUN CZE SLO TRA CRO LBV SIL BOS SLV YUG ROM BUL }
+		targets = { FRA TUR GRE HOL LUX BEL HUN CZE YUG ROM BUL }
 
 		target_trigger = {
 			country_exists = FROM
@@ -2931,7 +2835,7 @@ AUS_danubian_communism_category = {
 		
 		fire_only_once = yes
 
-		targets = { HUN CZE SLO TRA CRO LBV SIL BOS SLV YUG ROM BUL FRA TUR GRE HOL LUX BEL MNT MAC }
+		targets = { HUN CZE YUG ROM BUL FRA TUR GRE HOL LUX BEL }
 
 		target_trigger = {
 			country_exists = FROM
@@ -3000,7 +2904,7 @@ AUS_danubian_communism_category = {
 		
 		fire_only_once = yes
 
-		targets = { HUN CZE SLO TRA CRO LBV SIL MNT BOS SLV YUG ROM BUL FRA TUR GRE HOL LUX BEL MNT MAC }
+		targets = { HUN CZE YUG ROM BUL FRA TUR GRE HOL LUX BEL }
 
 		target_trigger = {
 			country_exists = FROM

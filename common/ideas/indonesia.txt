@@ -1,0 +1,257 @@
+ideas = {
+	country = {
+
+
+
+
+
+
+
+
+
+
+		#idea_INS_great_depression_1 = {
+#
+		#	allowed = {
+		#		original_tag = INS
+		#		has_dlc = "Thunder at Our Gates"
+		#	}
+#
+		#	cancel = {
+		#		has_country_flag = { flag = INS_freed_from_dutch }
+		#	}
+#
+		#	allowed_civil_war = {
+		#		always = yes
+		#	}
+#
+		#	removal_cost = -1
+#
+		#	picture = great_depression
+#
+		#	modifier = {
+		#		consumer_goods_factor = 0.30
+		#		industrial_capacity_factory = -0.2
+		#		industrial_capacity_dockyard = -0.15
+		#		stability_factor = -0.15
+		#	}
+		#}
+
+
+
+
+
+
+		idea_INS_prioritizing_dutch_profits = {
+			allowed = {
+				always = no
+				has_dlc = "Thunder at Our Gates"
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			cancel = {
+				NOT = {
+					is_subject_of = HOL
+				}
+			}
+
+			picture = INS_prioritizing_dutch_profits
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.1
+			}
+		}
+
+
+
+
+
+		idea_HOL_prioritizing_dutch_profits = {
+			allowed = {
+				original_tag = HOL
+				has_dlc = "Thunder at Our Gates"
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			cancel = {
+			}
+
+			picture = INS_prioritizing_dutch_profits
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.1
+			}
+		}
+
+
+		idea_INS_radio_democratic = { 
+
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			picture = SWE_radiotjanst_corrupted
+
+			modifier = {
+				research_speed_factor = 0.07
+				drift_defence_factor = -0.3
+				democratic_drift = 0.05
+				fascism_drift = -0.02
+				stability_factor = 0.05
+			}
+		}
+
+
+
+
+
+
+
+
+
+
+		idea_HOL_comite_rijksenheeid = {
+			allowed = {
+				OR = {
+					original_tag = HOL
+					tag = event_target:INS_dutch_indonesia
+				}
+			}
+
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			picture = chi_war_of_resistance3
+
+		}
+
+
+		INS_JAP_repaying_industrialists = {
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			picture = generic_economic_crisis
+
+			modifier = {
+				consumer_goods_factor = 0.1
+			}
+		}
+
+
+
+
+
+
+
+		INS_pan_asian_economic_area_subject = {
+			allowed = { #Only allowed in countries that can be invited/integrated via the decision in the branch
+				OR = {
+					tag = SIA
+					tag = AST
+				}
+			}
+
+			picture = SOV_stakhanovite_movement
+
+			cancel = {
+			}
+
+			allowed_civil_war = { always = yes }
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.05
+				production_speed_buildings_factor = 0.05
+				cic_to_overlord_factor = 0.35
+				mic_to_overlord_factor = 0.35
+			}
+		}
+
+
+		INS_strenghtened_ins_jap_trade = {
+			allowed = {
+				original_tag = JAP
+			}
+
+			picture = JAP_pro_japanese_sentiments
+
+			allowed_civil_war = { always = yes }
+
+			removal_cost = -1
+
+		}
+
+
+
+	}
+
+	
+
+	tank_manufacturer = {
+		designer = yes
+
+	}
+
+	naval_manufacturer = {
+		designer = yes
+
+
+	}
+
+	materiel_manufacturer = {
+
+		designer = yes
+
+
+
+
+	}
+
+	aircraft_manufacturer = {
+		designer = yes
+
+		fokker_ins = {
+			allowed = {
+				always = no
+			}
+
+			available = {
+				if = {
+					limit = {
+						has_dlc = "Thunder at Our Gates"
+					}
+					has_completed_focus = INSHOL_east_indies_fokker_division
+				}
+			}
+
+			picture = fokker
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+
+			traits = { light_aircraft_manufacturer_2 }
+		}
+	}
+
+
+
+}

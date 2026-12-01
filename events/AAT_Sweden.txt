@@ -3646,12 +3646,6 @@ country_event = { #yes
 				add = 2
 			}
 
-			modifier = {
-				ICE = {
-					has_completed_focus = ICE_break_with_the_crown 
-				}
-				factor = 0.5
-			}
 		}
 
 		if = {
@@ -3674,23 +3668,6 @@ country_event = { #yes
 			FROM = { transfer_state = 101 }
 		}
 
-		if = {
-			limit = {
-				ICE = {
-					has_capitulated = no
-					exists = yes
-					is_subject_of = ROOT
-				}
-			}
-
-			FROM = {
-				set_autonomy = {
-					target = ICE
-					autonomy_state = autonomy_integrated_puppet
-					end_wars = no
-				}
-			}
-		}
 
 		FROM = {
 			country_event = { id = AAT_Sweden.35 hours = 6 }
@@ -3731,10 +3708,6 @@ country_event = { #yes
 					generator = { 337 101 } # optional 
 				}
 
-				create_wargoal = {
-					type = puppet_wargoal_focus
-					target = ICE
-				}
 			}
 		}
 
@@ -3776,17 +3749,6 @@ country_event = { #overseas territories is accepted
 				}
 			}
 
-			if = {
-				limit = {
-					ICE = {
-						is_subject_of = ROOT
-					}
-				}
-
-				ROOT = {
-					puppet = ICE 
-				}
-			}
 		}
 	}
 }
@@ -3806,10 +3768,6 @@ country_event = { #overseas is rejected
 			generator = { 337 101 } # optional 
 		}
 
-		create_wargoal = {
-			type = puppet_wargoal_focus
-			target = ICE
-		}
 	}
 }
 
@@ -7806,13 +7764,6 @@ country_event = {
 
 		#cant use FROM here due to ICE being a puppet, and DEN is the one sending  that event via Sweden
 		hidden_effect = {
-			if = {
-				limit = {
-					ICE = { is_subject_of = PREV }
-				}
-
-				set_country_flag = SWE_ice_was_a_subject_of_den
-			}
 		}
 
 		SWE = { 
@@ -7884,9 +7835,6 @@ country_event = {
 			}
 			#scope to SWE to not break loc
 			SWE = {
-				ICE = {
-					country_event = { id = AAT_Sweden_nordic_defense_council.1 hours = 3 }
-				}
 			}
 			clr_country_flag = SWE_ice_was_a_subject_of_den
 		}

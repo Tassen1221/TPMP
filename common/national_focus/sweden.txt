@@ -4815,17 +4815,6 @@ focus_tree = {
 				}
 
 
-				ICE = { 
-					OR = {
-						has_capitulated = yes 
-						exists = no
-						AND = {
-							is_subject = yes
-							NOT = { is_subject_of = DEN }
-						}
-					}
-					NOT = { has_war_with = ROOT }
-				}
 			}
 		}
 
@@ -5212,14 +5201,6 @@ focus_tree = {
 					has_war = no
 				}
 
-				ICE = {
-					has_capitulated = no
-					has_war = no
-					OR = {
-						is_subject = no
-						is_subject_of = DEN
-					}
-				}
 
 				DEN = {
 					has_capitulated = no
@@ -5277,16 +5258,6 @@ focus_tree = {
                 }
             }
             hidden_effect = {
-	            add_opinion_modifier = {
-	                target = ICE
-	                modifier = DEN_deepening_partnership
-	            }
-            }
-            ICE = {
-                add_opinion_modifier = {
-                    target = SWE
-                    modifier = DEN_deepening_partnership
-                }
             }
 		}
 	}
@@ -5373,18 +5344,6 @@ focus_tree = {
 				DEN = { country_event = { id = AAT_Sweden_nordic_defense_council.1 hours = 3 } }
 			}
 
-			if = {
-				limit = {
-					ICE = {
-						is_subject = no
-						NOT = {
-							has_war_with = ROOT
-						}
-					}
-				}
-				ICE = { country_event = { id = AAT_Sweden_nordic_defense_council.1 hours = 3 } }
-
-			}
 
 
 			#unlock_decision_category_tooltip = SWE_coax_nordic_defense_council_cat
@@ -5507,11 +5466,7 @@ focus_tree = {
 			}
 
 
-			ICE = {
-				is_subject_of = ROOT
-				exists = yes
-				has_capitulated = no
-			}
+			always = no
 		}
 
 		bypass = {
@@ -9548,7 +9503,6 @@ focus_tree = {
 
 					exists = yes
 				}
-				ICE = { is_subject_of = DEN }
 			}
 		}
 
@@ -9575,14 +9529,6 @@ focus_tree = {
 			}
 			custom_effect_tooltip = if_they_accept_tt
 			effect_tooltip = {
-				if = {
-					limit = {
-						ICE = {
-							is_subject_of = DEN
-						}
-					}
-					puppet = ICE 
-				}
 
 				transfer_state = 101
 				transfer_state = 337
@@ -9867,7 +9813,6 @@ focus_tree = {
 			unlock_decision_tooltip = SWE_integrate_fin
 			unlock_decision_tooltip = SWE_integrate_nor
 			unlock_decision_tooltip = SWE_integrate_den
-			unlock_decision_tooltip = SWE_integrate_ice
 			set_cosmetic_tag = SWE_greater_nordic_reich_tag
 		}
 	}
@@ -9934,12 +9879,6 @@ focus_tree = {
 							is_subject = no
 						}
 					}
-				ICE = { 
-					AND = { 
-						exists = yes 
-						is_subject = no
-					}
-				}
 			}
 		}
 
@@ -9973,7 +9912,6 @@ focus_tree = {
 			NOR = {	SWE_scandinavian_defense_union_invite = yes	}
 			DEN = {	SWE_scandinavian_defense_union_invite = yes	}
 			FIN = {	SWE_scandinavian_defense_union_invite = yes	}
-			ICE = {	SWE_scandinavian_defense_union_invite = yes	}
 		}
 	}
 	focus = {
@@ -10468,12 +10406,6 @@ focus_tree = {
 					limit = { original_tag = FRA }
 					SWE = {
 						add_ideas = { SWE_anti_fra_cold_war }
-					}
-				}
-				IF = {
-					limit = { original_tag = PRC }
-					SWE = {
-						add_ideas = { SWE_anti_prc_cold_war }
 					}
 				}
 				IF = {

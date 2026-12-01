@@ -1893,11 +1893,6 @@ focus_tree = {
             search_filters = {FOCUS_FILTER_ANNEXATION}
 
             completion_reward = {
-                BRM = {
-                    every_core_state = {
-                        add_core_of = ROOT
-                    }
-                }
                 every_state = {
                     limit = {
                         is_in_array = {
@@ -1962,38 +1957,10 @@ focus_tree = {
                 }
 
                 if = {
-                    limit = {
-                        BRM = {
-                            all_core_state = {
-                                is_fully_controlled_by = PREV
-                            }
-                        }
-                    }
+                    limit = { always = no }
 
-                    create_wargoal = {
-                        type = annex_everything
-                        target = BRM
-                    }
                 }
                 else = {
-                    BRM = {
-                        every_core_state = {
-                            if = {
-                                limit = {
-
-                                    NOT = { ROOT = { has_annex_war_goal =  PREV.controller } }
-                                    controller = {  NOT = { original_tag = ROOT } } 
-                                }
-
-                                ROOT = {
-                                    create_wargoal = {
-                                        type = annex_everything
-                                        target = PREV.controller
-                                    }
-                                }
-                            }
-                        }
-                    }
                 }
                 
                 if = {
@@ -2109,136 +2076,6 @@ focus_tree = {
 
         completion_reward = {
             hidden_effect = {
-                HYD = {
-                    RAJ_mir_osman_ali_khan = {
-                        if = {
-                            limit = {
-                                NOT = {
-                                    has_character_flag = is_mughal_emperor
-                                }
-                            }
-                            set_nationality = RAJ
-                            remove_country_leader_role = {
-                                character = RAJ_mir_osman_ali_khan
-                                ideology = despotism
-                            }
-                        }
-                    }
-                }
-                RAS = {
-                    RAJ_chithira_thirunal_balarma_varma = {
-                        if = {
-                            limit = {
-                                NOT = {
-                                    has_character_flag = is_mughal_emperor
-                                }
-                            }
-                            set_nationality = RAJ
-                            remove_country_leader_role = {
-                                character = RAJ_chithira_thirunal_balarma_varma
-                                ideology = despotism
-                            }
-                        }
-                    }
-                }
-                KLT = {
-                    RAJ_ahmad_yar_khan = {
-                        if = {
-                            limit = {
-                                NOT = {
-                                    has_character_flag = is_mughal_emperor
-                                }
-                            }
-                            set_nationality = RAJ
-                            remove_country_leader_role = {
-                                character = RAJ_ahmad_yar_khan
-                                ideology = despotism
-                            }
-                        }
-                    }
-                }
-                BAN = {
-                    RAJ_huseyn_shaheed_suhrawardy = {
-                        if = {
-                            limit = {
-                                NOT = {
-                                    has_character_flag = is_mughal_emperor
-                                }
-                            }
-                            set_nationality = RAJ
-                            remove_country_leader_role = {
-                                character = RAJ_huseyn_shaheed_suhrawardy
-                                ideology = despotism
-                            }
-                        }
-                    }
-                }
-                KAS = {
-                    RAJ_maharaja_hari_singh = {
-                        if = {
-                            limit = {
-                                NOT = {
-                                    has_character_flag = is_mughal_emperor
-                                }
-                            }
-                            set_nationality = RAJ
-                            remove_country_leader_role = {
-                                character = RAJ_maharaja_hari_singh
-                                ideology = despotism
-                            }
-                        }
-                    }
-                }
-                MPU = {
-                    RAJ_bodh_chandra_singh = {
-                        if = {
-                            limit = {
-                                NOT = {
-                                    has_character_flag = is_mughal_emperor
-                                }
-                            }
-                            set_nationality = RAJ
-                            remove_country_leader_role = {
-                                character = RAJ_bodh_chandra_singh
-                                ideology = despotism
-                            }
-                        }
-                    }
-                }
-                RJP = {
-                    RAJ_umed_singh = {
-                        if = {
-                            limit = {
-                                NOT = {
-                                    has_character_flag = is_mughal_emperor
-                                }
-                            }
-                            set_nationality = RAJ
-                            remove_country_leader_role = {
-                                character = RAJ_umed_singh
-                                ideology = despotism
-                            }
-                        }
-                    }
-                }
-                WIS = {
-                    RAJ_pratap_singh_rao_gaekwad = {
-                        if = {
-                            limit = {
-                                NOT = {
-                                    has_character_flag = is_mughal_emperor
-                                }
-                            }
-                            set_nationality = RAJ
-                            hidden_effect = {
-                                remove_country_leader_role = {
-                                    character = RAJ_pratap_singh_rao_gaekwad
-                                    ideology = despotism
-                                }
-                            }
-                        }
-                    }
-                }
             }
             custom_effect_tooltip = RAJ_mughal_court_tt
             show_ideas_tooltip = idea_RAJ_central_mughal_court
@@ -2246,65 +2083,8 @@ focus_tree = {
             custom_effect_tooltip = RAJ_mughal_court_princely_states_tt
             custom_effect_tooltip = generic_skip_one_line_tt
 
-            HYD = {
-                custom_effect_tooltip = available_political_advisor
-                show_ideas_tooltip = RAJ_mir_osman_ali_khan
-            }
-            RAS = {
-                custom_effect_tooltip = available_political_advisor
-                show_ideas_tooltip = RAJ_chithira_thirunal_balarma_varma
-            }
-            KLT = {
-                custom_effect_tooltip = available_political_advisor
-                show_ideas_tooltip = RAJ_ahmad_yar_khan
-            }
-            BAN = {
-                custom_effect_tooltip = available_political_advisor
-                show_ideas_tooltip = RAJ_huseyn_shaheed_suhrawardy
-            }
-            KAS = {
-                custom_effect_tooltip = available_political_advisor
-                show_ideas_tooltip = RAJ_maharaja_hari_singh
-            }
-            MPU = {
-                custom_effect_tooltip = available_political_advisor
-                show_ideas_tooltip = RAJ_bodh_chandra_singh
-            }
-            RJP = {
-                custom_effect_tooltip = available_political_advisor
-                show_ideas_tooltip = RAJ_umed_singh
-            }
-            WIS = {
-                custom_effect_tooltip = available_political_advisor
-                show_ideas_tooltip = RAJ_pratap_singh_rao_gaekwad
-            }
 
             hidden_effect = {
-                every_country = {
-                    limit = {
-                        OR = {
-                            tag = PSH
-                            tag = HYD
-                            tag = MYS
-                            tag = RJP
-                            tag = CIP
-                            tag = RAS
-                            tag = NWF
-                            tag = KAS
-                            tag = MPU
-                            tag = WIS
-                            tag = KOL
-                            tag = KHL
-                            tag = SIN
-                            tag = KLT
-                            tag = SKK
-                            tag = BLC
-                        }
-                        exists = yes
-                        is_subject_of = ROOT
-                    }
-                    add_ideas = idea_RAJ_central_mughal_court
-                }
             }
         }
     }
@@ -2327,15 +2107,6 @@ focus_tree = {
         available = {
         }
         
-        bypass = {
-            AFG = {
-                OR = {
-                    exists = no
-                    is_subject_of = ROOT
-                    has_war_with = ROOT
-                }
-            }
-        }
 
         cancel_if_invalid = yes
         continue_if_invalid = no
@@ -2358,38 +2129,10 @@ focus_tree = {
                 army_experience = 100
             }
             if = {
-                limit = {
-                    AFG = {
-                        all_core_state = {
-                            is_fully_controlled_by = PREV
-                        }
-                    }
-                }
+                limit = { always = no }
 
-                create_wargoal = {
-                    type = annex_everything
-                    target = AFG
-                }
             }
             else = {
-                AFG = {
-                    every_core_state = {
-                        if = {
-                            limit = {
-
-                                NOT = { ROOT = { has_annex_war_goal =  PREV.controller } }
-                                controller = {  NOT = { original_tag = ROOT } } 
-                            }
-
-                            ROOT = {
-                                create_wargoal = {
-                                    type = annex_everything
-                                    target = PREV.controller
-                                }
-                            }
-                        }
-                    }
-                }
             }
         }
     }
@@ -2459,38 +2202,10 @@ focus_tree = {
 
 
             if = {
-                limit = {
-                    SIK = {
-                        all_core_state = {
-                            is_fully_controlled_by = PREV
-                        }
-                    }
-                }
+                limit = { always = no }
 
-                create_wargoal = {
-                    type = annex_everything
-                    target = SIK
-                }
             }
             else = {
-                SIK = {
-                    every_core_state = {
-                        if = {
-                            limit = {
-
-                                NOT = { ROOT = { has_annex_war_goal =  PREV.controller } }
-                                controller = {  NOT = { original_tag = ROOT } } 
-                            }
-
-                            ROOT = {
-                                create_wargoal = {
-                                    type = annex_everything
-                                    target = PREV.controller
-                                }
-                            }
-                        }
-                    }
-                }
             }
         }
     }
@@ -2608,12 +2323,6 @@ focus_tree = {
         search_filters = {FOCUS_FILTER_POLITICAL}
 
         completion_reward = {
-            every_state = {
-                limit = {
-                    is_core_of = AFG
-                }
-                add_core_of = ROOT
-            }            
         }
     }
 
@@ -2747,108 +2456,24 @@ focus_tree = {
 
         completion_reward = {
             if = {
-                limit = {
-                    TIB = {
-                        all_core_state = {
-                            is_fully_controlled_by = PREV
-                        }
-                    }
-                }
+                limit = { always = no }
 
-                create_wargoal = {
-                    type = annex_everything
-                    target = TIB
-                }
             }
             else = {
-                TIB = {
-                    every_core_state = {
-                        if = {
-                            limit = {
-
-                                NOT = { ROOT = { has_annex_war_goal =  PREV.controller } }
-                                controller = {  NOT = { original_tag = ROOT } } 
-                            }
-
-                            ROOT = {
-                                create_wargoal = {
-                                    type = annex_everything
-                                    target = PREV.controller
-                                }
-                            }
-                        }
-                    }
-                }
             }
 
             if = {
-                limit = {
-                    BHU = {
-                        all_core_state = {
-                            is_fully_controlled_by = PREV
-                        }
-                    }
-                }
+                limit = { always = no }
 
-                create_wargoal = {
-                    type = annex_everything
-                    target = BHU
-                }
             }
             else = {
-                BHU = {
-                    every_core_state = {
-                        if = {
-                            limit = {
-
-                                NOT = { ROOT = { has_annex_war_goal =  PREV.controller } }
-                                controller = {  NOT = { original_tag = ROOT } } 
-                            }
-
-                            ROOT = {
-                                create_wargoal = {
-                                    type = annex_everything
-                                    target = PREV.controller
-                                }
-                            }
-                        }
-                    }
-                }
             }
 
             if = {
-                limit = {
-                    NEP = {
-                        all_core_state = {
-                            is_fully_controlled_by = PREV
-                        }
-                    }
-                }
+                limit = { always = no }
 
-                create_wargoal = {
-                    type = annex_everything
-                    target = NEP
-                }
             }
             else = {
-                NEP = {
-                    every_core_state = {
-                        if = {
-                            limit = {
-
-                                NOT = { ROOT = { has_annex_war_goal =  PREV.controller } }
-                                controller = {  NOT = { original_tag = ROOT } } 
-                            }
-
-                            ROOT = {
-                                create_wargoal = {
-                                    type = annex_everything
-                                    target = PREV.controller
-                                }
-                            }
-                        }
-                    }
-                }
             }
         }
     }
@@ -2936,15 +2561,7 @@ focus_tree = {
         }
 
         available = {
-            IRQ = {
-                exists = yes
-                NOT = {
-                    OR = {
-                        is_subject_of = ROOT
-                        is_in_faction_with = ROOT
-                    }
-                }
-            }
+            always = no
         }
         
         bypass = {
@@ -2958,10 +2575,6 @@ focus_tree = {
         search_filters = {FOCUS_FILTER_ANNEXATION}
 
         completion_reward = {
-            create_wargoal = {
-                target = IRQ
-                type = annex_everything
-            }
         }
     }
 
@@ -3040,38 +2653,10 @@ focus_tree = {
 
         completion_reward = {
             if = {
-                limit = {
-                    MON = {
-                        all_core_state = {
-                            is_fully_controlled_by = PREV
-                        }
-                    }
-                }
+                limit = { always = no }
 
-                create_wargoal = {
-                    type = annex_everything
-                    target = MON
-                }
             }
             else = {
-                MON = {
-                    every_core_state = {
-                        if = {
-                            limit = {
-
-                                NOT = { ROOT = { has_annex_war_goal =  PREV.controller } }
-                                controller = {  NOT = { original_tag = ROOT } } 
-                            }
-
-                            ROOT = {
-                                create_wargoal = {
-                                    type = annex_everything
-                                    target = PREV.controller
-                                }
-                            }
-                        }
-                    }
-                }
             }
         }
     }
@@ -3126,8 +2711,6 @@ focus_tree = {
                 limit = {
                     OR = {
                         is_core_of = PER
-                        is_core_of = AFG
-                        is_core_of = IRQ
                     }
                 }
                 add_core_of = ROOT
@@ -3815,147 +3398,28 @@ focus_tree = {
             add_stability = 0.05
             if = {
                 limit = {
-                    NOT = {
-                        MPU = { is_subject_of = ROOT } 
-                        KAS = { is_subject_of = ROOT } 
-                        HYD = { is_subject_of = ROOT }
-                        MYS = { is_subject_of = ROOT } 
-                        NWF = { is_subject_of = ROOT }
-                        RJP = { is_subject_of = ROOT }
-                        KOL = { is_subject_of = ROOT } 
-                        WIS = { is_subject_of = ROOT }
-                        CIP = { is_subject_of = ROOT }
-                        RAS = { is_subject_of = ROOT } 
-                        SKK = { is_subject_of = ROOT }
-                        KLT = { is_subject_of = ROOT }
-                        KHL = { is_subject_of = ROOT }
-                        SIN = { is_subject_of = ROOT }
-                        PAK = { is_subject_of = ROOT }
-                    }
                 }
                 custom_effect_tooltip = RAJ_princely_autonomy_tt
                 show_ideas_tooltip = idea_RAJ_princely_autonomy
             }
 
 
-            if = {
-                limit = {
-                    MPU = { is_subject_of = ROOT } 
-                }
-                MPU = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    KAS = { is_subject_of = ROOT } 
-                }
-                KAS = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    HYD = { is_subject_of = ROOT } 
-                }
-                HYD = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    MYS = { is_subject_of = ROOT } 
-                }
-                MYS = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    NWF = { is_subject_of = ROOT } 
-                }
-                NWF = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    RJP = { is_subject_of = ROOT } 
-                }
-                RJP = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    KOL = { is_subject_of = ROOT } 
-                }
-                KOL = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    WIS = { is_subject_of = ROOT } 
-                }
-                WIS = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    CIP = { is_subject_of = ROOT } 
-                }
-                CIP = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    RAS = { is_subject_of = ROOT } 
-                }
-                RAS = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    SKK = { is_subject_of = ROOT } 
-                }
-                SKK = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    KLT = { is_subject_of = ROOT } 
-                }
-                KLT = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    KHL = { is_subject_of = ROOT } 
-                }
-                KHL = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    SIN = { is_subject_of = ROOT } 
-                }
-                SIN = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    PAK = { is_subject_of = ROOT } 
-                }
-                PAK = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    BLC = { is_subject_of = ROOT } 
-                }
-                BLC = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
-            if = {
-                limit = {
-                    SKK = { is_subject_of = ROOT } 
-                }
-                SKK = { add_ideas = idea_RAJ_princely_autonomy }
-            }
 
             for_each_scope_loop = { #just as failsafe
                 array = RAJ.raj_releasables
@@ -5197,33 +4661,7 @@ focus_tree = {
         search_filters = {FOCUS_FILTER_ANNEXATION}
 
         completion_reward = {
-            if = {
-                limit = {
-                    BHU = {
-                        exists = yes
-                        NOT = { is_subject_of = ROOT }
-                    }
-                }
 
-                create_wargoal = {
-                    type = annex_everything
-                    target = BHU
-                }
-            }
-
-            if = {
-                limit = {
-                    NEP = {
-                        exists = yes
-                        NOT = { is_subject_of = ROOT }
-                    }
-                }
-
-                create_wargoal = {
-                    type = annex_everything
-                    target = NEP
-                }
-            }
 
             if = {
                 limit = {
@@ -5239,19 +4677,6 @@ focus_tree = {
                 }
             }
 
-            if = {
-                limit = {
-                    TIB = {
-                        exists = yes
-                        NOT = { is_subject_of = ROOT }
-                    }
-                }
-
-                create_wargoal = {
-                    type = annex_everything
-                    target = TIB
-                }
-            }
         }
     }
         
@@ -6055,11 +5480,6 @@ focus_tree = {
         completion_reward = {
             try_build_dockyard_in_core_otherwise_build_in_controlled = yes
             try_build_dockyard_in_core_otherwise_build_in_controlled = yes
-            create_wargoal = {
-                type = annex_everything
-                target = INS
-                #generator = { state_id } # optional 
-            }
 
             create_wargoal = {
                 type = annex_everything
@@ -6167,13 +5587,6 @@ focus_tree = {
                 }
 
 
-                BRM = {
-                    exists = yes
-                    NOT = { 
-                        is_subject_of = ROOT 
-                        is_in_faction_with = ROOT
-                    }
-                }
 
 
                 SAF = {
@@ -6194,69 +5607,9 @@ focus_tree = {
                 }
 
 
-                NZL = {
-                    exists = yes
-                    NOT = { 
-                        is_subject_of = ROOT 
-                        is_in_faction_with = ROOT
-                    }
-                }
             }
         }
         
-        bypass = {
-            ENG = {
-                OR = { 
-                    exists = no
-                    is_subject_of = ROOT 
-                    is_in_faction_with = ROOT
-                }
-            }
-
-            AST = {
-                OR = { 
-                    exists = no
-                    is_subject_of = ROOT 
-                    is_in_faction_with = ROOT
-                }
-            }
-
-
-            BRM = {
-                OR = { 
-                    exists = no
-                    is_subject_of = ROOT 
-                    is_in_faction_with = ROOT
-                }
-            }
-
-
-            SAF = {
-                OR = { 
-                    exists = no
-                    is_subject_of = ROOT 
-                    is_in_faction_with = ROOT
-                }
-            }
-
-
-            CAN = {
-                OR = { 
-                    exists = no
-                    is_subject_of = ROOT 
-                    is_in_faction_with = ROOT
-                }
-            }
-
-
-            NZL = {
-                OR = { 
-                    exists = no
-                    is_subject_of = ROOT 
-                    is_in_faction_with = ROOT
-                }
-            }
-        }
 
         cancel_if_invalid = yes
         continue_if_invalid = no
@@ -6285,13 +5638,6 @@ focus_tree = {
                         }
 
 
-                        BRM = {
-                            exists = yes
-                            NOT = { 
-                                is_subject_of = ROOT 
-                                is_in_faction_with = ROOT
-                            }
-                        }
 
 
                         SAF = {
@@ -6312,13 +5658,6 @@ focus_tree = {
                         }
 
 
-                        NZL = {
-                            exists = yes
-                            NOT = { 
-                                is_subject_of = ROOT 
-                                is_in_faction_with = ROOT
-                            }
-                        }
                     }
                 }
                 custom_effect_tooltip = RAJ_nothing_personal_tt
@@ -6358,22 +5697,6 @@ focus_tree = {
                 }
             }
 
-            if = {
-                limit = {
-                    BRM = {
-                        exists = yes
-                        NOT = { 
-                            is_subject_of = ROOT 
-                            is_in_faction_with = ROOT
-                        }
-                    }
-                }
-
-                create_wargoal = {
-                    type = annex_everything
-                    target = BRM
-                }
-            }
 
             if = {
                 limit = {
@@ -6392,22 +5715,6 @@ focus_tree = {
                 }
             }
 
-            if = {
-                limit = {
-                    NZL = {
-                        exists = yes
-                        NOT = { 
-                            is_subject_of = ROOT 
-                            is_in_faction_with = ROOT
-                        }
-                    }
-                }
-
-                create_wargoal = {
-                    type = annex_everything
-                    target = NZL
-                }
-            }
 
             if = {
                 limit = {
@@ -6605,11 +5912,6 @@ focus_tree = {
                     owns_state = 743
                     is_subject = no
                 }
-                GXC = {
-                    controls_state = 591
-                    owns_state = 591
-                    is_subject = no
-                }
             }
         }
         
@@ -6640,23 +5942,6 @@ focus_tree = {
                     RAJ = {  transfer_state = 743  } 
                     custom_effect_tooltip = RAJ_force_china_to_accept_opium_trade_tt
                 }
-            }
-            else_if = {
-                limit = {
-                    GXC = {
-                        controls_state = 591
-                        owns_state = 591
-                        is_subject = no
-                    }
-                }
-
-                GXC = {
-                    country_event = { id = GOE_RAJ_eic.3  hours = 2 }
-                }
-
-                custom_effect_tooltip = if_they_accept_tt
-                effect_tooltip = { RAJ = {  transfer_state = 591  } }
-                custom_effect_tooltip = RAJ_force_china_to_accept_opium_trade_tt
             }
             else = {
                 743 = {
@@ -9298,12 +8583,7 @@ focus_tree = {
 
         available = {
             communism > var:RAJ_royal_indian_navy_mutiny_threshold
-            PAK = {
-                OR = {
-                    is_subject = no
-                    is_subject_of = RAJ
-                }
-            }
+            always = no
         }
         
         bypass = {
@@ -9408,22 +8688,13 @@ focus_tree = {
 
             if = {
                 limit = {
-                    PAK = { exists = no }
                 }
-                release = PAK
             }
             else = {
-                if = {
-                    limit = {
-                        PAK = { is_subject_of = RAJ }
-                    }
-                    end_puppet = PAK
-                }
             }
             hidden_effect = {
                RAJ = { 
                     RAJ_GOE_muhammad_ali_jinnah = {
-                        set_nationality = PAK
                         add_country_leader_role = {
                             promote_leader = yes
                             country_leader = {
@@ -9440,87 +8711,8 @@ focus_tree = {
                    }
                }
            }
-           PAK = {
-                if = {
-                    limit = {
-                        ENG = {
-                            NOT = {
-                                has_government = communism
-                            }
-                        }
-                    }
-                    add_ideas = idea_RAJ_PAK_british_anti_communist_investments
-                    add_opinion_modifier = {
-                        target = RAJ
-                        modifier = modifier_RAJ_ENG_anti_communist
-                    }
-                }
-                transfer_state = 986
-                transfer_state = 441
-                transfer_state = 989
-                transfer_state = 443
-                transfer_state = 428
-                transfer_state = 431
-                transfer_state = 433
-
-                hidden_effect = {
-                    inherit_technology = RAJ
-                    986 = { add_core_of = THIS }
-                    441 = { add_core_of = THIS }
-                    989 = { add_core_of = THIS }
-                    443 = { add_core_of = THIS }
-                    428 = { add_core_of = THIS }
-                    431 = { add_core_of = THIS }
-                    433 = { add_core_of = THIS }
-                    add_equipment_to_stockpile = { 
-                        type = convoy_1
-                        amount = 80
-                        producer = PAK
-                    }
-
-                    add_equipment_to_stockpile = { 
-                        type = train_equipment_1
-                        amount = 15
-                        producer = PAK
-                    }
-
-                    433 = {
-                        add_building_construction = {
-                            type = supply_node
-                            level = 1
-                            province = 7998
-                            instant_build = yes
-                        }
-                    }
-
-                    build_railway = {
-                        level = 1
-                        start_province = 7998
-                        target_province = 10772
-                    }
-
-                    build_railway = {
-                        level = 1
-                        start_province = 7998
-                        target_province = 1908
-                    }
-                }
-            }   
             hidden_effect = {
             
-               random_core_state = {
-                    limit = {
-                        is_controlled_by = PAK   
-                    }
-                    prioritize = { 443 } #optional: to pick those states first if they fulfill the limit
-                    create_unit = {
-                        division = "name = \"Infantry Division\" division_template = \"Infantry Division\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 0.8"
-                        owner = PAK
-
-                        count = 27
-                    }
-                    
-                }
             }
 
             hidden_effect = {
@@ -9528,32 +8720,16 @@ focus_tree = {
                     limit = {
                         has_idea = idea_RAJ_great_depression_1
                     }
-                    PAK = {
-                        add_ideas = idea_RAJ_great_depression_1
-                    }
                 }
                 else_if = {
                     limit = {
                         has_idea = idea_RAJ_great_depression_2
                     }
-                    PAK = {
-                        add_ideas = idea_RAJ_great_depression_2
-                    }
                 }
 
-                PAK = {
-                    add_dynamic_modifier = { modifier = idea_RAJ_agrarian_society }
-                    set_variable = { RAJ_agrarian_society_conscription_factor = RAJ.RAJ_agrarian_society_conscription_factor } #3
-                    set_variable = { RAJ_agrarian_society_mobilization_laws_cost_factor = RAJ.RAJ_agrarian_society_mobilization_laws_cost_factor } #9
-                    set_variable = { RAJ_agrarian_society_mobilization_speed = RAJ.RAJ_agrarian_society_mobilization_speed } #3
-                }
 
             }
 
-           set_truce = {
-               target = PAK
-               days = 580
-           }
 
 
            add_stability = -0.15
@@ -9565,8 +8741,6 @@ focus_tree = {
                             original_tag = RAJ
                             is_major = yes
                             is_neighbor_of = RAJ
-                            tag = PAK
-                            is_neighbor_of = PAK
                         }
                     }
                     news_event = {
@@ -11442,15 +10616,6 @@ focus_tree = {
         
         bypass = {
 
-            OR = {
-                PAK = { exists = no }
-                PAK = { is_subject_of = ROOT }
-                has_war_with = PAK
-                AND = {
-                    PAK = { NOT = { controls_state = 430 } }
-                    PAK = { NOT = { controls_state = 431 } }
-                }
-            }
         }
 
         bypass_effect = {
@@ -12041,12 +11206,6 @@ focus_tree = {
 
                     if = {
                         limit = { has_state_flag = pre_bose_core }
-                        force_disable_resistance = { 
-                            clear = no #if yes, will clear previously disabled resistance
-                            occupier = RAJ
-                            occupied = DIP
-                        }
-                        remove_core_of = DIP 
                         add_core_of = RAJ
                     }
 
@@ -13315,10 +12474,7 @@ focus_tree = {
         }
 
         available = {
-            BHU = {
-                exists = yes
-                NOT = { is_subject_of = ROOT }
-            }
+            always = no
         }
         
         bypass = {
@@ -13333,10 +12489,6 @@ focus_tree = {
 
         completion_reward = {
 
-            create_wargoal = {
-                type = annex_everything
-                target = BHU 
-            }
         }
     }
 
@@ -13401,10 +12553,7 @@ focus_tree = {
         }
 
         available = {
-            BHU = {
-                exists = yes
-                is_subject = no
-            }
+            always = no
         }
         
         bypass = {
@@ -13418,9 +12567,6 @@ focus_tree = {
         search_filters = {FOCUS_FILTER_ANNEXATION}
 
         completion_reward = {
-            BHU = {
-              country_event = { id = GOE_RAJ.4 hours = 3 random_hours = 2  }
-            }
             custom_effect_tooltip = if_they_accept_tt
             custom_effect_tooltip = RAJ_bhutanese_protectorate_tt
         }
@@ -13504,9 +12650,6 @@ focus_tree = {
         }
         
         bypass = {
-            TIB = {
-                exists = no
-            }
         }
 
         cancel_if_invalid = yes
@@ -13516,38 +12659,6 @@ focus_tree = {
         search_filters = {FOCUS_FILTER_POLITICAL}
 
         completion_reward = {
-            TIB = {
-                every_core_state = {
-                    limit = {
-                        NOT = { state = 601 } #Chinese core
-                        controller = {
-                            NOT = { original_tag = ROOT }
-                            NOT = { is_subject_of = ROOT }
-                        }
-                        NOT = { 
-                            controller = {
-                                ROOT = {
-                                    has_wargoal_against = {
-                                         target = PREV
-                                     } 
-                                }
-                            }
-
-                        }
-                    }
-
-                    controller = {
-                        ROOT = {
-                            create_wargoal = {
-                                type = puppet_wargoal_focus
-                                target = PREV
-                                expire = 0
-                            }
-                        }
-                    }
-
-                }
-            }
             if = {
                 limit = {
                     CHI = {
@@ -13726,10 +12837,7 @@ focus_tree = {
         }
 
         available = {
-            BRM = { 
-                exists = yes 
-                NOT = { is_subject_of = ROOT }
-            }
+            always = no
 
         }
         
@@ -13745,10 +12853,6 @@ focus_tree = {
         search_filters = {FOCUS_FILTER_POLITICAL}
 
         completion_reward = {
-            create_wargoal = {
-                type = annex_everything
-                target = BRM
-            }
         }
     }
 
@@ -13784,19 +12888,9 @@ focus_tree = {
         completion_reward = {
             if = {
                 limit = {
-                    NOT = { has_war_with = MAL }
                 }
 
-                create_wargoal = {
-                    type = annex_everything
-                    target = MAL
-                }
 
-                MAL = {
-                    every_core_state = {
-                        add_claim_by = ROOT
-                    }
-                }
             }
 
             custom_effect_tooltip = generic_skip_one_line_tt
@@ -14142,9 +13236,6 @@ focus_tree = {
         }
         
         bypass = {
-            NEP = {
-                exists = no
-            }
         }
 
         cancel_if_invalid = yes
@@ -14154,37 +13245,6 @@ focus_tree = {
         search_filters = {FOCUS_FILTER_POLITICAL}
 
         completion_reward = {
-            NEP = {
-                every_core_state = {
-                    limit = {
-                        controller = {
-                            NOT = { original_tag = ROOT }
-                            NOT = { is_subject_of = ROOT }
-                        }
-                        NOT = { 
-                            controller = {
-                                ROOT = {
-                                    has_wargoal_against = {
-                                         target = PREV
-                                     } 
-                                }
-                            }
-
-                        }
-                    }
-
-                    controller = {
-                        ROOT = {
-                            create_wargoal = {
-                                type = puppet_wargoal_focus
-                                target = PREV
-                                expire = 0
-                            }
-                        }
-                    }
-
-                }
-            }
         }
     }
 
@@ -14242,25 +13302,7 @@ focus_tree = {
 
         available = {
             has_tech = tech_mountaineers
-            OR = {
-                TIB = {
-                    any_core_state = {
-                        is_controlled_by = ROOT
-                    }
-                }
-
-                NEP = {
-                    any_core_state = {
-                        is_controlled_by = ROOT
-                    }
-                }
-
-                BHU = {
-                    any_core_state = {
-                        is_controlled_by = ROOT
-                    }
-                }
-            }
+            always = no
         }
         
         bypass = {
@@ -14446,11 +13488,6 @@ focus_tree = {
 
         completion_reward = {
             custom_effect_tooltip = RAJ_akhand_bharat_tt
-            unlock_decision_tooltip = {
-                decision =  RAJ_form_akhand_bharat
-                show_effect_tooltip = yes # default is no
-                show_modifiers = yes # default is no
-            }
         }
     }
 
@@ -15195,9 +14232,6 @@ focus_tree = {
         bypass = {
            OR = {
                 is_subject = no
-                BAN = {
-                    exists = yes
-                }
             }
         }
         
@@ -15243,9 +14277,6 @@ focus_tree = {
         bypass = {
             OR = {
                 is_subject = no
-                PAK = {
-                    exists = yes
-                }
             }
         }
 
@@ -15385,20 +14416,7 @@ focus_tree = {
         cost = 10
         available = {
             if = {
-                limit = {
-                    PAK = {
-                        exists = yes
-                    }
-                }
-                custom_trigger_tooltip = {
-                    tooltip = RAJ_hedgemony_pakistan_assessed_tt
-                    has_variable = pak_factories
-                    has_variable = pak_researched_techs
-                }
-                OR = {
-                    check_variable = { RAJ.num_of_factories >  pak_factories tooltip = pak_factories_tt }
-                    check_variable = { RAJ.num_researched_technologies > pak_researched_techs tooltip = pak_tech_tt }
-                }
+                limit = { always = no }
             }
             else = {
                 is_subject = no
@@ -15524,12 +14542,6 @@ focus_tree = {
     focus = {
         id = RAJ_tryst_with_destiny
         icon = {
-            GFX_focus_RAJ_tryst_with_destiny_BAN = {
-                tag = BAN
-            }
-            GFX_focus_RAJ_tryst_with_destiny_PAK = {
-                tag = PAK
-            }
             GFX_focus_RAJ_tryst_with_destiny = yes
         }
         prerequisite = { focus = RAJ_united_bengal focus = RAJ_eastern_pakistan focus = RAJ_a_secular_state }
@@ -20031,47 +19043,7 @@ focus = {
 
 		#Event to annex Malay
 		if = { # MAL is independent -> Send event to them
-			limit = {
-				MAL = {
-					exists = yes 
-					controls_state = 336 #SINGAPORE
-					OR = { #To avoid transferring states controlled by enemy, messing up the controller.
-						has_war = no
-						all_enemy_country = {
-							has_war_with = ROOT	
-						}
-					}
-					is_subject = no
-					is_in_faction = no
-					is_ai = yes #No point on sending an event to get annexed to a player, would be just clickbait
-				}
-				NOT = {
-					has_war_with = MAL
-					any_allied_country = { has_war_with = MAL }
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			MAL = { save_event_target_as = RAJ_annexing_country_target }
-			MAL = { country_event = { id = GOE_RAJ_loyalist.07 hours = 8 random_hours = 4 } }
-		}
-		else_if = { # MAL is subject of an ally -> Send event to overlord
-			limit = {
-				is_ally_with = MAL.OVERLORD
-				MAL = {
-					is_ai = yes #Do not annex a player without they having a say
-					exists = yes 
-					controls_state = 336 #SINGAPORE
-					OR = { #To avoid transferring states controlled by enemy, messing up the controller.
-						has_war = no
-						all_enemy_country = {
-							has_war_with = ROOT	
-						}
-					}
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			MAL = { save_event_target_as = RAJ_annexing_country_target }
-			var:MAL.OVERLORD = { country_event = { id = GOE_RAJ_loyalist.08 hours = 8 random_hours = 4 } }
+			limit = { always = no }
 		}
 	}
 }
@@ -20501,49 +19473,7 @@ focus = {
 
 		#Event to annex Burma
 		if = { # BRM is independent -> Send event to them
-			limit = {
-				BRM = {
-					exists = yes 
-					controls_state = 995 # PEGU (Rangoon)
-					controls_state = 998 # SAGAING (Myitkyina)
-					OR = { #To avoid transferring states controlled by enemy, messing up the controller.
-						has_war = no
-						all_enemy_country = {
-							has_war_with = ROOT	
-						}
-					}
-					is_subject = no
-					is_in_faction = no
-					is_ai = yes #No point on sending an event to get annexed to a player, would be just clickbait
-				}
-				NOT = {
-					has_war_with = BRM
-					any_allied_country = { has_war_with = BRM }
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			BRM = { save_event_target_as = RAJ_annexing_country_target }
-			BRM = { country_event = { id = GOE_RAJ_loyalist.77 hours = 8 random_hours = 4 } }
-		}
-		else_if = { # BRM is subject of an ally -> Send event to overlord
-			limit = {
-				is_ally_with = BRM.OVERLORD
-				BRM = {
-					is_ai = yes #Do not annex a player without they having a say
-					exists = yes 
-					controls_state = 995 # PEGU (Rangoon)
-					controls_state = 998 # SAGAING (Myitkyina)
-					OR = { #To avoid transferring states controlled by enemy, messing up the controller.
-						has_war = no
-						all_enemy_country = {
-							has_war_with = ROOT	
-						}
-					}
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			BRM = { save_event_target_as = RAJ_annexing_country_target }
-			var:BRM.OVERLORD = { country_event = { id = GOE_RAJ_loyalist.88 hours = 8 random_hours = 4 } }
+			limit = { always = no }
 		}
 	}
 }
@@ -24214,7 +23144,6 @@ focus = {
                 any_enemy_country = {
                     is_major = yes
                     NOT = { 
-                        original_tag = BRM 
                         is_in_faction_with = RAJ
                         original_tag = RAJ
                     }
@@ -24607,7 +23536,6 @@ focus = {
                 any_enemy_country = {
                     is_major = yes
                     NOT = { 
-                        original_tag = BRM 
                         is_in_faction_with = RAJ
                         original_tag = RAJ
                     }
@@ -25730,19 +24658,11 @@ focus = {
         }
 
         available = {
-            NOT = { has_war_with = PAK }
         }
         
         bypass = {
             OR = {
-                PAK = {
-                    OR = {
-                        exists = no
-                        is_subject_of = ROOT
-                    }
-                }
 
-                has_war_with = PAK
                 controls_state = 986
             }
 
@@ -25755,11 +24675,6 @@ focus = {
         search_filters = {FOCUS_FILTER_ANNEXATION}
 
         completion_reward = {
-            unlock_decision_tooltip = {
-                decision = RAJ_red_punjab_operation_decision
-                show_effect_tooltip = yes # default is no
-                show_modifiers = yes # default is no
-            }
         }
     }
 
@@ -25778,21 +24693,13 @@ focus = {
         }
 
         available = {
-            NOT = { has_war_with = PAK }
             controls_state = 437
             controls_state = 991
         }
         
         bypass = {
             OR = {
-                PAK = {
-                    OR = {
-                        exists = no
-                        is_subject_of = ROOT
-                    }
-                }
 
-                has_war_with = PAK
                 controls_state = 433
             }
 
@@ -25805,11 +24712,6 @@ focus = {
         search_filters = {FOCUS_FILTER_ANNEXATION}
 
         completion_reward = {
-            unlock_decision_tooltip = {
-                decision = RAJ_secure_rajahsthan_decision
-                show_effect_tooltip = yes # default is no
-                show_modifiers = yes # default is no
-            }
         }
     }
 
@@ -25828,19 +24730,11 @@ focus = {
         }
 
         available = {
-            NOT = { has_war_with = PAK }
         }
         
         bypass = {
             OR = {
-                PAK = {
-                    OR = {
-                        exists = no
-                        is_subject_of = ROOT
-                    }
-                }
 
-                has_war_with = PAK
                 controls_state = 431
             }
 
@@ -25853,11 +24747,6 @@ focus = {
         search_filters = {FOCUS_FILTER_ANNEXATION}
 
         completion_reward = {
-            unlock_decision_tooltip = {
-                decision = RAJ_secure_west_bengal_decision
-                show_effect_tooltip = yes # default is no
-                show_modifiers = yes # default is no
-            }
         }
     }
 
@@ -25876,9 +24765,6 @@ focus = {
         }
 
         available = {
-            NOT = {
-                has_truce_with = PAK
-            }
         }
         
         bypass = {
@@ -25892,35 +24778,8 @@ focus = {
         search_filters = {FOCUS_FILTER_ANNEXATION}
 
         completion_reward = {
-            create_wargoal = {
-                type = annex_everything
-                target = PAK 
-            }
             custom_effect_tooltip = generic_skip_one_line_tt
-            PAK = {
-                every_core_state = {
-                    add_core_of = ROOT
-                }
-            }
 
-            if = {
-                limit = {
-                    BRM = {
-                        is_in_faction_with = ENG
-                    }
-                }
-
-                create_wargoal = {
-                    type = annex_everything
-                    target = BRM 
-                }
-                custom_effect_tooltip = generic_skip_one_line_tt
-                BRM = {
-                    every_core_state = {
-                        add_core_of = ROOT
-                    }
-                }
-            }
         }
     }
 

@@ -4090,7 +4090,6 @@ focus_tree = {
 	
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
-		will_lead_to_war_with = ICE
 	
 		completion_reward = {
 			add_autonomy_score = { 
@@ -7585,67 +7584,12 @@ focus_tree = {
 		available = {
 		}
 
-		bypass = {
-			ICE = {
-				all_core_state = {
-					is_controlled_by = DEN
-				}
-			}
-		}
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
 			if = {
-				limit = {
-					ICE = {
-						is_subject_of = PREV
-					}
-				}
-				ICE = { country_event = { id = denmark_expansion_event.1 days = 1 }}
-				custom_effect_tooltip = if_they_accept_tt
-				event_option_tooltip = denmark_expansion_event.2.a
-				custom_effect_tooltip = if_they_refuse_tt
-				event_option_tooltip = denmark_expansion_event.3.a
-			}
-			else_if = {
-				limit = {
-					ICE = {
-						is_subject = yes
-						NOT = { is_subject_of = PREV }
-					}
-				}
-				ICE = {
-					OVERLORD = { country_event = { id = denmark_expansion_event.4 days = 1 }}
-				}
-				custom_effect_tooltip = if_they_accept_tt
-				event_option_tooltip = denmark_expansion_event.5.a
-				custom_effect_tooltip = if_they_refuse_tt
-				event_option_tooltip = denmark_expansion_event.6.a
-			}
-			else_if = {
-				limit = {
-					ICE = {
-						exists = yes
-					}
-				}
-				create_wargoal = {
-				    type = annex_everything
-				    target = ICE
-				}
-			}
-			if = {
-				limit = {
-					ICE = {
-						any_core_state = {
-							NOT = {
-								is_owned_and_controlled_by = ICE
-								is_owned_and_controlled_by = PREV #DEN
-							}
-						}
-					}
-				}
-				unlock_decision_tooltip = DEN_demand_icelandic_territory
+				limit = { always = no }
 			}
 		}
 	}
@@ -7668,11 +7612,6 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			ICE = {
-				every_core_state = {
-					add_core_of = ROOT
-				}
-			}
 			100 = {
 				add_extra_state_shared_building_slots = 1
 				add_dynamic_modifier = {
@@ -7716,9 +7655,6 @@ focus_tree = {
 				LIT = {
 					exists = yes
 				}
-				SMI = {
-					exists = yes
-				}
 			}
 			is_subject = no
 		}
@@ -7759,9 +7695,6 @@ focus_tree = {
 					exists = yes
 				}
 				LIT = {
-					exists = yes
-				}
-				SMI = {
 					exists = yes
 				}
 			}
@@ -8289,7 +8222,6 @@ focus_tree = {
 				tooltip = army_defence_factor_tt
 			}
 
-			unlock_decision_tooltip = DEN_rally_the_icelanders
 			unlock_decision_tooltip = DEN_rally_the_swedes
 			unlock_decision_tooltip = DEN_rally_the_finnish
 			unlock_decision_tooltip = DEN_rally_the_norwegians

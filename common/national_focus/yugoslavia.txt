@@ -399,36 +399,12 @@ focus_tree = {
 			remove_ideas = YUG_idea_slovene_nationalism
 			
 			#tooltip
-			effect_tooltip ={
-				release_puppet = SLV
-				SLV = {
-					custom_effect_tooltip = create_two_units_tt
-				}
-			}
 			
 			hidden_effect = {
 				if = {
-					limit = { SLV = { exists = no } }
-					release_puppet = SLV 
-					set_autonomy = { target = SLV autonomy_state = autonomy_integrated_puppet }
-					SLV = { save_event_target_as = released_nation_target }
+					limit = { }
 				}
 				else = {
-					create_dynamic_country = {
-						original_tag = SLV
-						
-						save_event_target_as = released_nation_target
-						PREV = {
-							every_owned_state = {
-								limit = { is_core_of = SLV }
-								PREV.PREV = { transfer_state = PREV }
-							}
-						}
-						PREV = {
-							puppet = PREV
-							set_autonomy = { target = PREV autonomy_state = autonomy_integrated_puppet }
-						}
-					}
 				}
 				event_target:released_nation_target = {
 					division_template = {
@@ -468,64 +444,6 @@ focus_tree = {
 				}
 
 
-				IF = {
-					limit = {
-						SLV = {
-							capital_scope = {
-								NOT = {
-									is_in_array = {
-										array = AUS.expansion_targets
-										value = THIS
-									}
-								}
-							} 
-						}
-						AUS = {
-							has_completed_focus = AUS_reclaiming_yugoslavian_territories
-						}
-					}
-
-					SLV = {
-						capital_scope = {
-							add_to_array = {
-								array = AUS.expansion_targets
-								value = THIS
-							}
-
-							log = "[THIS.GetName] Added to AUS expansion Array"
-						}
-					}
-					
-
-					IF = {
-						limit = {
-							CRO = {
-								capital_scope = {
-									is_in_array = {
-										array = AUS.expansion_targets
-										value = THIS
-									}
-								}
-							}
-							AUS = {
-								has_completed_focus = AUS_reclaiming_yugoslavian_territories
-							}
-						}
-
-						YUG = {
-							capital_scope = {
-								remove_from_array = {
-									array = AUS.expansion_targets
-									value = THIS
-								}
-
-								log = "[THIS.GetName] was removed from the array"
-							}
-						}
-
-						
-					}
-				}
 			}
 		}
 	}
@@ -569,37 +487,13 @@ focus_tree = {
 			remove_ideas = YUG_idea_croatian_opposition
 			
 			#tooltip
-			effect_tooltip ={
-				release_puppet = CRO
-				CRO = {
-					custom_effect_tooltip = create_four_units_tt
-				}
-			}
 			
 			#actual effect
 			hidden_effect = {
 				if = {
-					limit = { CRO = { exists = no } }
-					release_puppet = CRO
-					set_autonomy = { target = CRO autonomy_state = autonomy_integrated_puppet }
-					CRO = { save_event_target_as = released_nation_target }
+					limit = { }
 				}
 				else = {
-					create_dynamic_country = {
-						original_tag = CRO
-						
-						save_event_target_as = released_nation_target
-						PREV = {
-							every_owned_state = {
-								limit = { is_core_of = CRO }
-								PREV.PREV = { transfer_state = PREV }
-							}
-						}
-						PREV = {
-							puppet = PREV
-							set_autonomy = { target = PREV autonomy_state = autonomy_integrated_puppet }
-						}
-					}
 				}
 				event_target:released_nation_target = {
 					division_template = {
@@ -652,63 +546,6 @@ focus_tree = {
 					}
 				}
 
-				IF = {
-					limit = {
-						CRO = {
-							capital_scope = {
-								NOT = {
-									is_in_array = {
-										array = AUS.expansion_targets
-										value = THIS
-									}
-								}
-							}
-						}
-						AUS = {
-							has_completed_focus = AUS_reclaiming_yugoslavian_territories
-						}
-					}
-
-					CRO = {
-						capital_scope = {
-							add_to_array = {
-								array = AUS.expansion_targets
-								value = THIS
-							}
-
-							log = "[THIS.GetName] Added to AUS expansion Array"
-						}
-					}
-					
-
-					IF = {
-						limit = {
-							SLV = {
-								capital_scope = {
-									is_in_array = {
-										array = AUS.expansion_targets
-										value = THIS
-									}
-								}
-							}
-							AUS = {
-								has_completed_focus = AUS_reclaiming_yugoslavian_territories
-							}
-						}
-
-						YUG = {
-							capital_scope = {
-								remove_from_array = {
-									array = AUS.expansion_targets
-									value = THIS
-								}
-
-								set_state_flag = AUS_no_longer_expansion_target
-							}
-						}
-						
-					}
-				}
 			}
 		}
 	}
@@ -746,40 +583,14 @@ focus_tree = {
 			remove_ideas = YUG_idea_croatian_opposition
 			
 			#tooltip
-			effect_tooltip ={
-				release_puppet = CRO
-				CRO = {
-					custom_effect_tooltip = create_two_units_tt
-				}
-			}
 			custom_effect_tooltip = release_dalmatia_tt
 			custom_effect_tooltip = release_dalmatia_units_tt
 			
 			hidden_effect = {
 				if = {
-					limit = { CRO = { exists = no } }
-					release_puppet = CRO 
-					set_autonomy = { target = CRO autonomy_state = autonomy_integrated_puppet }
-					CRO = { save_event_target_as = released_nation_target }
+					limit = { }
 				}
 				else = {
-					create_dynamic_country = {
-						original_tag = CRO
-						
-						save_event_target_as = released_nation_target
-						PREV = {
-							every_owned_state = {
-								limit = { is_core_of = CRO }
-								PREV.PREV = { transfer_state = PREV }
-							}
-						}
-						PREV = {
-							puppet = PREV
-							set_autonomy = { target = PREV autonomy_state = autonomy_integrated_puppet }
-
-						}
-						set_country_flag = yug_croatia_flag
-					}
 				}
 				event_target:released_nation_target = {
 					division_template = {
@@ -820,100 +631,7 @@ focus_tree = {
 			}
 			
 			hidden_effect = {
-				create_dynamic_country = {
-					original_tag = CRO
-					
-					set_cosmetic_tag = dalmatia
-					transfer_state = 103
-					PREV = {
-						puppet = PREV
-						set_autonomy = { target = PREV autonomy_state = autonomy_integrated_puppet }
-					}
-					division_template = {
-						name = "Yugoslavian Division"
-						priority = 1
-						division_names_group = YUG_INF_01
-						regiments = {
-							infantry = { x = 0 y = 0 }
-							infantry = { x = 0 y = 1 }
-							infantry = { x = 0 y = 2 }
-				
-							infantry = { x = 1 y = 0 }
-							infantry = { x = 1 y = 1 }
-							infantry = { x = 1 y = 2 }
-				
-							infantry = { x = 2 y = 0 }
-							infantry = { x = 2 y = 1 }
-						}
-						support = {
-							engineer = { x = 0 y = 0 }
-						}
-					}
-					random_owned_controlled_state = {
-						limit = { PREV = { has_full_control_of_state = PREV } }
-						create_unit = {
-							division = "name = \"Dalmatian Division\" division_template = \"Yugoslavian Division\" start_experience_factor = 0.9" 
-							owner = PREV
-						}
-					}
-				}
 
-				IF = {
-					limit = {
-						CRO = {
-							capital_scope = {
-								NOT = {
-									is_in_array = {
-										array = AUS.expansion_targets
-										value = THIS
-									}
-								}
-							}
-						}
-						AUS = {
-							has_completed_focus = AUS_reclaiming_yugoslavian_territories
-						}
-					}
-
-					CRO = {
-						capital_scope = {
-							add_to_array = {
-								array = AUS.expansion_targets
-								value = THIS
-							}
-
-							log = "[THIS.GetName] Added to AUS expansion Array"
-						}
-					}
-					
-
-					IF = {
-						limit = {
-							SLV = {
-								capital_scope = {
-									is_in_array = {
-										array = AUS.expansion_targets
-										value = THIS
-									}
-								}
-							}
-							AUS = {
-								has_completed_focus = AUS_reclaiming_yugoslavian_territories
-							}
-						}
-
-						YUG = {
-							capital_scope = {
-								remove_from_array = {
-									array = AUS.expansion_targets
-									value = THIS
-								}
-
-								set_state_flag = AUS_no_longer_expansion_target
-							}
-						}
-					}
-				}
 			}
 		}
 	}
@@ -949,37 +667,12 @@ focus_tree = {
 		completion_reward = {
 		
 			#tooltip
-			effect_tooltip ={
-				release_puppet = BOS
-				BOS = {
-					custom_effect_tooltip = create_three_units_tt
-				}
-			}
 			
 			hidden_effect = {
 				if = {
-					limit = { BOS = { exists = no } }
-					release_puppet = BOS 
-					set_autonomy = { target = BOS autonomy_state = autonomy_integrated_puppet }
-					BOS = { save_event_target_as = released_nation_target }
+					limit = { }
 				}
 				else = {
-					create_dynamic_country = {
-						original_tag = BOS
-						
-						save_event_target_as = released_nation_target
-						PREV = {
-							every_owned_state = {
-								limit = { is_core_of = BOS }
-								PREV.PREV = { transfer_state = PREV }
-							}
-						}
-						PREV = {
-							puppet = PREV
-							set_autonomy = { target = PREV autonomy_state = autonomy_integrated_puppet }
-						}
-						set_country_flag = yug_bosnia_flag
-					}
 				}
 				event_target:released_nation_target = {
 					division_template = {
@@ -1058,20 +751,9 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
 		completion_reward = {
-			release_puppet = HRZ 
-			set_autonomy = { target = HRZ autonomy_state = autonomy_integrated_puppet }
-			HRZ = { custom_effect_tooltip = create_one_units_tt }
 			
-			effect_tooltip ={
-				release_puppet = BOS
-				BOS = {
-					set_cosmetic_tag = BOS_without_HRZ
-					custom_effect_tooltip = create_one_units_tt
-				}
-			}
 			
 			hidden_effect = {
-				HRZ = { save_event_target_as = released_nation_target }
 				event_target:released_nation_target = {
 					division_template = {
 						name = "Yugoslavian Division"
@@ -1102,27 +784,9 @@ focus_tree = {
 					}
 				}
 				if = {
-					limit = { BOS = { exists = no } }
-					release_puppet = BOS 
-					set_autonomy = { target = BOS autonomy_state = autonomy_integrated_puppet }
-					BOS = { save_event_target_as = released_nation_target }
+					limit = { }
 				}
 				else = {
-					create_dynamic_country = {
-						original_tag = BOS
-						
-						save_event_target_as = released_nation_target
-						PREV = {
-							every_owned_state = {
-								limit = { is_core_of = BOS }
-								PREV.PREV = { transfer_state = PREV }
-							}
-						}
-						PREV = {
-							puppet = PREV
-							set_autonomy = { target = PREV autonomy_state = autonomy_integrated_puppet }
-						}
-					}
 				}
 				event_target:released_nation_target = {
 					set_cosmetic_tag = BOS_without_HRZ
@@ -1194,12 +858,7 @@ focus_tree = {
 		completion_reward = {
 			remove_ideas = YUG_idea_macedonian_opposition
 			remove_ideas = YUG_idea_serbian_general_staff
-			release_puppet = MAC
-			MAC = {
-				custom_effect_tooltip = create_two_units_tt
-			}
 			hidden_effect = {
-				MAC = { save_event_target_as = released_nation_target }
 				event_target:released_nation_target = {
 					division_template = {
 						name = "Yugoslavian Division"
@@ -1237,12 +896,7 @@ focus_tree = {
 					}
 				}
 			}
-			release_puppet = KOS 
-			KOS = {
-				custom_effect_tooltip = create_one_units_tt
-			}
 			hidden_effect = {
-				KOS = { save_event_target_as = released_nation_target }
 				event_target:released_nation_target = {
 					division_template = {
 						name = "Yugoslavian Division"
@@ -1273,12 +927,7 @@ focus_tree = {
 					}
 				}
 			}
-			release_puppet = MNT
-			MNT = {
-				custom_effect_tooltip = create_one_units_tt
-			}
 			hidden_effect = {
-				MNT = { save_event_target_as = released_nation_target }
 				event_target:released_nation_target = {
 					division_template = {
 						name = "Yugoslavian Division"
@@ -1309,9 +958,6 @@ focus_tree = {
 					}
 				}
 			}
-			set_autonomy = { target = MAC autonomy_state = autonomy_integrated_puppet }
-			set_autonomy = { target = KOS autonomy_state = autonomy_integrated_puppet }
-			set_autonomy = { target = MNT autonomy_state = autonomy_integrated_puppet }
 			
 		}
 	}
@@ -1400,15 +1046,8 @@ focus_tree = {
 				every_state = {
 					limit = {
 						is_core_of = YUG
-						NOT = { is_core_of = SER }
 					}
 					remove_core_of = YUG
-				}
-				every_state = {
-					limit = {
-						is_core_of = SER
-					}
-					remove_core_of = SER
 				}
 			}
 		}
@@ -1469,29 +1108,11 @@ focus_tree = {
 						controls_state = 764
 					}
 					hidden_effect = {
-					764 = { add_core_of = TRA }
+					764 = { }
 					if = {
-						limit = { TRA = { exists = no } }
-						release_puppet = TRA 
-						set_autonomy = { target = TRA autonomy_state = autonomy_integrated_puppet }
-						TRA = { save_event_target_as = released_nation_target }
+						limit = { }
 					}
 					else = {
-						create_dynamic_country = {
-							original_tag = TRA
-							save_event_target_as = released_nation_target
-							PREV = {
-								every_owned_state = {
-									limit = { is_core_of = TRA }
-									PREV.PREV = { transfer_state = PREV }
-								}
-							}
-							PREV = {
-								puppet = PREV
-								set_autonomy = { target = PREV autonomy_state = autonomy_integrated_puppet }
-							}
-							set_country_flag = yug_transylvania_flag
-						}
 					}
 					event_target:released_nation_target = {
 							82 = {
@@ -1632,18 +1253,11 @@ focus_tree = {
 				every_state = {
 					limit = {
 						is_core_of = YUG
-						NOT = { is_core_of = SER }
 					}
 					remove_core_of = YUG
 				}
 				45 = {
 					remove_core_of = YUG
-				}
-				every_state = {
-					limit = {
-						is_core_of = SER
-					}
-					remove_core_of = SER
 				}
 			}
 		}
@@ -1719,15 +1333,8 @@ focus_tree = {
 				every_state = {
 					limit = {
 						is_core_of = YUG
-						NOT = { is_core_of = SER }
 					}
 					remove_core_of = YUG
-				}
-				every_state = {
-					limit = {
-						is_core_of = SER
-					}
-					remove_core_of = SER
 				}
 			}
 		}
@@ -1767,12 +1374,6 @@ focus_tree = {
 
 		completion_reward = {
 			add_stability = -0.10
-			every_owned_state = {
-				limit = {
-					is_core_of = SER
-				}
-				add_extra_state_shared_building_slots = 1
-			}
 		}
 	}
 
@@ -1813,8 +1414,6 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			activate_mission = YUG_ustasa_uprising
-			activate_mission = YUG_ustasa_crushed_mission
 		}
 	}
 
@@ -2444,9 +2043,6 @@ focus_tree = {
 						}
 					}
 				}
-				MAC = {
-					is_in_faction_with = ROOT
-				}
 			}
 			NOT = { has_completed_focus = YUG_end_the_regency }
 		}
@@ -2460,9 +2056,6 @@ focus_tree = {
 							is_subject_of = ROOT
 						}
 					}
-				}
-				MAC = {
-					is_in_faction_with = ROOT
 				}
 			}
 		}
@@ -2494,9 +2087,6 @@ focus_tree = {
 				}
 			}
 			else = {
-				MAC = {
-					add_state_core = 731
-				}
 			}
 			news_event = { id = news.327 }
 		}
@@ -3470,15 +3060,6 @@ focus_tree = {
 			every_other_country = {
 				limit = {
 					OR = {
-						original_tag = SER
-						original_tag = SLV
-						original_tag = CRO
-						original_tag = MNT
-						original_tag = KOS
-						original_tag = BOS
-						original_tag = HRZ
-						original_tag = MAC
-						original_tag = TRA
 						original_tag = HUN
 						original_tag = BUL
 					}
@@ -4499,11 +4080,6 @@ focus_tree = {
 								is_subject_of = ROOT
 								has_full_control_of_state = PREV
 							}
-							controller = {
-								tag = MNT
-								is_in_faction_with = ROOT
-								has_full_control_of_state = PREV
-							}
 						}
 					}
 				}
@@ -4530,11 +4106,6 @@ focus_tree = {
 							is_fully_controlled_by = ROOT
 							controller = {
 								is_subject_of = ROOT
-								has_full_control_of_state = PREV
-							}
-							controller = {
-								tag = MNT
-								is_in_faction_with = ROOT
 								has_full_control_of_state = PREV
 							}
 						}
@@ -4797,15 +4368,6 @@ focus_tree = {
 					owner = {
 						NOT = { tag = ROOT }
 						OR = {
-							original_tag = SER
-							original_tag = SLV
-							original_tag = CRO
-							original_tag = MNT
-							original_tag = KOS
-							original_tag = BOS
-							original_tag = HRZ
-							original_tag = MAC
-							original_tag = TRA
 							original_tag = HUN
 							original_tag = BUL
 						}
@@ -4914,11 +4476,6 @@ focus_tree = {
 							is_subject_of = ROOT
 							has_full_control_of_state = PREV
 						}
-						controller = {
-							tag = SLV
-							is_in_faction_with = ROOT
-							has_full_control_of_state = PREV
-						}
 					}
 				}
 				102 = {
@@ -4926,11 +4483,6 @@ focus_tree = {
 						is_fully_controlled_by = ROOT
 						controller = {
 							is_subject_of = ROOT
-							has_full_control_of_state = PREV
-						}
-						controller = {
-							tag = SLV
-							is_in_faction_with = ROOT
 							has_full_control_of_state = PREV
 						}
 					}
@@ -4961,11 +4513,6 @@ focus_tree = {
 								is_subject_of = ROOT
 								has_full_control_of_state = PREV
 							}
-							controller = {
-								tag = SLV
-								is_in_faction_with = ROOT
-								has_full_control_of_state = PREV
-							}
 						}
 					}
 				}
@@ -4990,11 +4537,6 @@ focus_tree = {
 							is_fully_controlled_by = ROOT
 							controller = {
 								is_subject_of = ROOT
-								has_full_control_of_state = PREV
-							}
-							controller = {
-								tag = SLV
-								is_in_faction_with = ROOT
 								has_full_control_of_state = PREV
 							}
 						}
@@ -5444,11 +4986,6 @@ focus_tree = {
 						is_subject_of = ROOT
 						has_full_control_of_state = PREV
 					}
-					controller = {
-						tag = BOS
-						is_in_faction_with = ROOT
-						has_full_control_of_state = PREV
-					}
 				}
 			}
 		}
@@ -5471,11 +5008,6 @@ focus_tree = {
 							is_fully_controlled_by = ROOT
 							controller = {
 								is_subject_of = ROOT
-								has_full_control_of_state = PREV
-							}
-							controller = {
-								tag = BOS
-								is_in_faction_with = ROOT
 								has_full_control_of_state = PREV
 							}
 						}

@@ -2367,7 +2367,6 @@ country_event = {
 					original_tag = LUX
 					original_tag = FRA
 					original_tag = ENG
-					original_tag = IRE
 					original_tag = USA
 				}
 			}
@@ -3570,20 +3569,6 @@ country_event = {
 					country_event = germany.59
 				}
 			}
-			else_if = {
-				limit = {
-					SLO = {
-						controls_state = 664
-						is_subject_of = CZE
-					}
-				}
-				SLO = {
-					country_event = germany.59
-				}
-				CZE = {
-					country_event = germany.59
-				}
-			}
 		}
 	}
 
@@ -3901,42 +3886,6 @@ country_event = {
 		create_wargoal = {
 			type = annex_everything
 			target = CZE
-		}
-		if = {
-			limit = {
-				SLO = {
-					exists = yes
-					is_subject_of = CZE
-				}
-			}
-			add_ai_strategy = {
-				type = declare_war
-				id = SLO
-				value = 100
-			}
-			add_ai_strategy = {
-				type = conquer
-				id = SLO
-				value = 100
-			}
-		}
-		if = {
-			limit = {
-				RUT = {
-					exists = yes
-					is_subject_of = CZE
-				}
-			}
-			add_ai_strategy = {
-				type = declare_war
-				id = RUT
-				value = 100
-			}
-			add_ai_strategy = {
-				type = conquer
-				id = RUT
-				value = 100
-			}
 		}
 	}
 }
@@ -4846,18 +4795,6 @@ country_event = {
 				or = {
 					is_fully_controlled_by = ROOT
 					is_fully_controlled_by = CZE
-					AND = {
-						CZE = {
-							has_subject = SLO
-						}
-						is_fully_controlled_by = SLO
-					}
-					AND = {
-						CZE = {
-							has_subject = RUT
-						}
-						is_fully_controlled_by = RUT
-					}
 				}
 			}
 		}
@@ -4899,100 +4836,7 @@ country_event = {
 			}
 			#Hungary or FROM 153 owner get's event on if they should invade RUT if it exists after the breakup of the Czechs
 			if = { #First some overly safe sanity checks
-				limit = {
-					country_exists = RUT
-					HUN = { #doesn't fire in this context for HUN
-						exists = yes
-						is_neighbor_of = RUT
-						controls_state = 154
-						has_war_with_major = no
-						is_subject = no
-						NOT = {
-							OR = {
-								has_war_with = GER
-								is_in_faction_with = RUT
-								has_war_together_with = RUT
-							}
-						}
-					}
-					RUT = {
-						controls_state = 73
-						is_subject = no
-						is_in_faction = no
-						has_idea = CZE_back_against_the_mountains_RUT
-						NOT = {
-							has_war_together_with = GER
-							has_war_together_with = SOV
-							OR = {
-								is_guaranteed_by = ENG
-								is_guaranteed_by = FRA
-							}
-						}
-					}
-				}
-				hidden_effect = {
-					HUN = { country_event = { id = MUN_the_fall_of_the_republic.4 days = 3 } }
-				}
-			}
-			else_if = {
-				limit = { #First some overly safe sanity checks
-					country_exists = RUT
-					any_other_country = {
-						exists = yes
-						is_neighbor_of = RUT
-						controls_state = 154
-						has_war_with_major = no
-						is_subject = no
-						NOT = {
-							OR = {
-								original_tag = CZE
-								original_tag = GER
-								original_tag = SLO
-								tag = RKH
-							}
-						}
-					}
-					RUT = {
-						controls_state = 73
-						is_subject = no
-						is_in_faction = no
-						has_idea = CZE_back_against_the_mountains_RUT
-						NOT = {
-							has_war_together_with = GER
-							has_war_together_with = SOV
-							OR = {
-								is_guaranteed_by = ENG
-								is_guaranteed_by = FRA
-							}
-						}
-					}
-				}
-				hidden_effect = {
-					random_other_country = {
-						limit = {
-							exists = yes
-							is_neighbor_of = RUT
-							controls_state = 154
-							has_war = no
-							is_subject = no
-							NOT = {
-								OR = {
-									original_tag = CZE
-									original_tag = GER
-									original_tag = SLO
-									tag = RKH
-								}
-							}
-						}
-						THIS = {
-							set_country_flag = CZE_pfot_rut_war_news_event_flag #Tags THIS so they can trigger the news event
-							country_event = { id = MUN_the_fall_of_the_republic.4 days = 3 } 
-						}
-					}
-					RUT = {
-						load_oob = "RUT_fall_of_the_republic"
-					}
-				}
+				limit = { always = no }
 			}
 		}
 		hidden_effect = {
@@ -5024,17 +4868,6 @@ country_event = {
 		if = {
 			limit = { 
 				country_exists = CZE 
-			}
-			if = {
-				limit = {
-					country_exists = SLO
-					SLO = {
-						is_subject_of = CZE
-					}
-				}
-				annex_country = { 
-					target = SLO
-				}
 			}
 			annex_country = { 
 				target = CZE 
@@ -5177,103 +5010,7 @@ country_event = {
 			}
 			#Hungary or FROM 153 owner get's event on if they should invade RUT if it exists after the breakup of the Czechs
 			if = { #First some overly safe sanity checks
-				limit = {
-					country_exists = RUT
-					HUN = {
-						exists = yes
-						is_neighbor_of = RUT
-						controls_state = 154
-						has_war_with_major = no
-						is_subject = no
-						NOT = {
-							OR = {
-								has_war_with = GER
-								is_in_faction_with = RUT
-								has_war_together_with = RUT
-							}
-						}
-					}
-					RUT = {
-						controls_state = 73
-						is_subject = no
-						is_in_faction = no
-						has_idea = CZE_back_against_the_mountains_RUT
-						NOT = {
-							has_war_together_with = GER
-							has_war_together_with = SOV
-							OR = {
-								is_guaranteed_by = ENG
-								is_guaranteed_by = FRA
-							}
-						}
-					}
-				}
-				hidden_effect = {
-					HUN = { country_event = { id = MUN_the_fall_of_the_republic.4 days = 1 } }
-					RUT = {
-						load_oob = "RUT_fall_of_the_republic"
-					}
-				}
-			}
-			else_if = {
-				limit = { #First some overly safe sanity checks
-					country_exists = RUT
-					any_other_country = {
-						exists = yes
-						is_neighbor_of = RUT
-						controls_state = 154
-						has_war_with_major = no
-						is_subject = no
-						NOT = {
-							OR = {
-								original_tag = CZE
-								original_tag = GER
-								original_tag = SLO
-								tag = RKH
-							}
-						}
-					}
-					RUT = {
-						controls_state = 73
-						is_subject = no
-						is_in_faction = no
-						has_idea = CZE_back_against_the_mountains_RUT
-						NOT = {
-							has_war_together_with = GER
-							has_war_together_with = SOV
-							OR = {
-								is_guaranteed_by = ENG
-								is_guaranteed_by = FRA
-							}
-						}
-					}
-				}
-				hidden_effect = {
-					random_other_country = {
-						limit = {
-							exists = yes
-							is_neighbor_of = RUT
-							controls_state = 154
-							has_war = no
-							is_subject = no
-							NOT = {
-								OR = {
-									original_tag = CZE
-									original_tag = GER
-									original_tag = SLO
-									tag = RKH
-								}
-							}
-						}
-						THIS = {
-							set_country_flag = CZE_pfot_rut_war_news_event_flag #Tags THIS so they can trigger the news event
-							country_event = { id = MUN_the_fall_of_the_republic.4 days = 3 } 
-						}
-					}
-					RUT = {
-						load_oob = "RUT_fall_of_the_republic"
-					}
-				}
+				limit = { always = no }
 			}
 		}
 	}
@@ -5343,18 +5080,6 @@ country_event = {
 				OR = {
 					is_fully_controlled_by = FROM
 					is_fully_controlled_by = CZE
-					AND = {
-						SLO = {
-							is_subject_of = CZE
-						}
-						is_fully_controlled_by = SLO
-					}
-					AND = {
-						RUT = {
-							is_subject_of = CZE
-						}
-						is_fully_controlled_by = RUT
-					}
 				}
 			}
 			transfer_state_to = ROOT
@@ -5417,18 +5142,9 @@ country_event = {
 					OR = {
 						is_owned_by = CZE
 						is_owned_by = GER
-						if = {
-							limit = {
-								RUT = {
-									is_subject_of = CZE
-								}
-							}
-							is_owned_by = RUT
-						}
 					}
 				}
 			}
-			SLO = { transfer_state = 70 }
 		}
 		if = {
 			limit = {
@@ -5436,18 +5152,9 @@ country_event = {
 					OR = {
 						is_owned_by = CZE
 						is_owned_by = GER
-						if = {
-							limit = {
-								RUT = {
-									is_subject_of = CZE
-								}
-							}
-							is_owned_by = RUT
-						}
 					}
 				}
 			}
-			SLO = { transfer_state = 71 }
 		}
 		if = {
 			limit = {
@@ -5471,7 +5178,6 @@ country_event = {
 					}
 				}
 			}
-			SLO = { transfer_state = 73 }
 		}
 		if = {
 			limit = {
@@ -5482,19 +5188,10 @@ country_event = {
 					}
 				}
 			}
-			SLO = { transfer_state = 664 }
 		}
 		if = {
 			limit = { country_exists = CZE }
 			annex_country = { target = CZE }
-		}
-		add_to_faction = SLO
-		SLO = {
-			add_ai_strategy = {
-				type = alliance
-				id = "GER"
-				value = 200
-			}
 		}
 		if = {
 			limit = {
@@ -7777,10 +7474,6 @@ country_event = {
 		GER = { country_event = { id = germany.81 days = 1 } }
 		effect_tooltip = {
 			if = {
-				limit = { SLO = { exists = yes } }
-				annex_country = { target = SLO }
-			}
-			if = {
 				limit = { GER = { owns_state = 70 } }
 				transfer_state = 70
 			}
@@ -7860,10 +7553,6 @@ country_event = {
 
 	option = {
 		name = germany.81.a
-		if = {
-			limit = { SLO = { exists = yes } }
-			POL = { annex_country = { target = SLO } }
-		}
 		if = {
 			limit = { owns_state = 70 }
 			POL = { transfer_state = 70 }
@@ -8652,11 +8341,6 @@ country_event = {
 			}
 		}
 		else = {
-			create_wargoal = {
-				type = take_state_focus
-				target = SLV
-				generator = { 102 853 }
-			}
 		}
 
 		# Claiming German Slovenia
@@ -8767,32 +8451,6 @@ country_event = {
 
 		YUG = { country_event = yugoslavia.8 }
 		custom_effect_tooltip = germany.98_tt
-		effect_tooltip = {
-			add_political_power = -25
-			add_named_threat = { threat = 3 name = GER_fate_of_yugoslavia }
-			CRO = {
-				if = {
-					limit = { YUG = { owns_state = 103 } }
-					transfer_state = 103
-				}
-				if = {
-					limit = { YUG = { owns_state = 104 } }
-					transfer_state = 104
-				}
-				if = {
-					limit = { YUG = { owns_state = 109 } }
-					transfer_state = 109
-				}
-				if = {
-					limit = { YUG = { owns_state = 804 } }
-					transfer_state = 804
-				}
-			}
-			puppet = CRO
-			annex_country = { target = YUG transfer_troops = no }
-			custom_effect_tooltip = yugoslavia_mefo_bills_tt
-			add_to_variable = { var = GER_mefo_bill_counter value = -10 }
-		}
 	}
 
 	option = {
@@ -8801,36 +8459,6 @@ country_event = {
 
 		YUG = { country_event = yugoslavia.9 }
 		custom_effect_tooltip = germany.98_tt
-		effect_tooltip = {
-			add_named_threat = { threat = 2 name = GER_fate_of_yugoslavia }
-
-			CRO = {
-				if = {
-					limit = { YUG = { owns_state = 103 } }
-					transfer_state = 103
-				}
-				if = {
-					limit = { YUG = { owns_state = 104 } }
-					transfer_state = 104
-				}
-				if = {
-					limit = { YUG = { owns_state = 109 } }
-					transfer_state = 109
-				}
-				if = {
-					limit = { YUG = { owns_state = 804 } }
-					transfer_state = 804
-				}
-			}
-			puppet = CRO
-			puppet = YUG
-			hidden_effect = {
-				set_global_flag = GER_fate_of_yugoslavia_puppet_CRO_YUG
-				news_event = { hours = 6 id = news.169 }
-			}
-			#custom_effect_tooltip = yugoslavia_mefo_bills_tt
-			#add_to_variable = { var = GER_mefo_bill_counter value = -10 }
-		}
 	}
 }
 
@@ -9980,20 +9608,12 @@ country_event = {
 			base = 0
 		}
 		hidden_effect = {
-			create_wargoal = {
-				type = liberate_wargoal
-				target = DDR
-			}
 		}
 		event_target:yalta_origin = {
 			country_event = {
 				id = germany.120
 			}
 			hidden_effect = {
-				create_wargoal = {
-					type = liberate_wargoal
-					target = WGR
-				}
 			}
 		}
 	}

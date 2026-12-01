@@ -1,6 +1,6 @@
 ﻿capital = 202 #Kiev
 
-oob = "UKR_1936"
+oob = "TPMP_UKR_1936"
 
 set_research_slots = 4
 set_stability = 0.6
@@ -30,82 +30,37 @@ set_technology = {
 set_grand_doctrine = mass_assault
 set_grand_doctrine = new_fleet_in_being
 
-if = {
-	limit = {
-		NOT = { has_dlc = "By Blood Alone" }
-	}
-	set_technology = {
-		early_fighter = 1
-		fighter1 = 1
-		early_bomber = 1
-		strategic_bomber1 = 1
-		naval_bomber1 = 1
-	}
+set_technology = {
+	tank0_tech = 1
+	lighttank1_tech = 1
 }
-
-if = {
-	limit = {
-		NOT = { has_dlc = "No Step Back" }
+create_equipment_variant = {
+	name = "T-26TU mod. 1933"
+	type = light_tank_chassis_1936
+	parent_version = 0
+	modules = {
+		main_armament_slot = tank_light_cannon_1
+		turret_type_slot = tank_light_turret_1
+		suspension_type_slot = tank_bogie_suspension
+		armor_type_slot = tank_riveted_armor
+		engine_type_slot = tank_gasoline_engine_1
+		radio_type_slot = tank_radio_1
 	}
-	set_technology = {
-		gwtank = 1
-		basic_light_tank = 1
-	}	
-}
-if = {
-	limit = {
-		has_dlc = "No Step Back"
+	upgrades = {
+		tank_nsb_engine_upgrade = 0
+		tank_nsb_armor_upgrade = 0
 	}
-	set_technology = {
-		tank0_tech = 1
-		lighttank1_tech = 1
-	}
-	create_equipment_variant = {
-		name = "T-26TU mod. 1933"
-		type = light_tank_chassis_1936
-		parent_version = 0
-		modules = {
-			main_armament_slot = tank_light_cannon_1
-			turret_type_slot = tank_light_turret_1
-			suspension_type_slot = tank_bogie_suspension
-			armor_type_slot = tank_riveted_armor
-			engine_type_slot = tank_gasoline_engine_1
-			radio_type_slot = tank_radio_1
-		}
-		upgrades = {
-			tank_nsb_engine_upgrade = 0
-			tank_nsb_armor_upgrade = 0
-		}
-		icon = "GFX_SOV_basic_light_tank_medium"
-	}	
-}
-if = {
-	limit = {
-		not = { has_dlc = "Man the Guns" }
-	}
-	set_technology = {
-		early_submarine = 1
-		basic_submarine = 1
-		early_destroyer = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-		transport = 1
-	}
-}
-if = {
-	limit = {
-		has_dlc = "Man the Guns"
-	}
-	set_technology = {
-		early_ship_hull_submarine = 1
-		basic_ship_hull_submarine = 1
-		early_ship_hull_light = 1
-		early_ship_hull_cruiser = 1
-		early_ship_hull_heavy = 1
-		mtg_transport = 1
-		basic_battery = 1
-		basic_torpedo = 1
-	}
+	icon = "GFX_SOV_basic_light_tank_medium"
+}	
+set_technology = {
+	early_ship_hull_submarine = 1
+	basic_ship_hull_submarine = 1
+	early_ship_hull_light = 1
+	early_ship_hull_cruiser = 1
+	early_ship_hull_heavy = 1
+	mtg_transport = 1
+	basic_battery = 1
+	basic_torpedo = 1
 }
 set_convoys = 40
 

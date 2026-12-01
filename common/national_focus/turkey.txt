@@ -662,9 +662,7 @@ focus_tree = {
 		bypass = {
 			OR = {
 				AND = {
-					AFG = { exists = no }
 					PER = { exists = no }
-					IRQ = { exists = no }
 				}
 				is_subject = yes
 			}
@@ -678,48 +676,12 @@ focus_tree = {
 		completion_reward = {
 			if = {
 				limit = {
-					AFG = { 
-						exists = yes
-						is_subject = no 
-					}
-				}
-				AFG = { country_event = { id = bftb_turkey.23 } }
-			}
-			if = {
-				limit = {
-					EGY = { 
-						exists = yes
-						is_subject = no 
-					}
-				}
-				EGY = { country_event = { id = bftb_turkey.23 } }
-			}
-			if = {
-				limit = {
 					PER = { 
 						exists = yes
 						is_subject = no 
 					}
 				}
 				PER = { country_event = { id = bftb_turkey.23 } }
-			}
-			if = {
-				limit = {
-					IRQ = { 
-						exists = yes
-						is_subject = no 
-					}
-				}
-				IRQ = { country_event = { id = bftb_turkey.23 } }
-			}
-			if = {
-				limit = {
-					SYR = { 
-						exists = yes
-						is_subject = no 
-					}
-				}
-				SYR = { country_event = { id = bftb_turkey.23 } }
 			}
 			add_war_support = 0.05
 		}
@@ -876,7 +838,6 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			unlock_decision_tooltip = TUR_counter_influence_of_fundamentalists_in_state
-			unlock_decision_tooltip = TUR_offer_conscription_exceptions_to_kurdish_groups
 		}
 	}
 
@@ -939,20 +900,6 @@ focus_tree = {
 			every_owned_state = {
 				limit = { 
 					has_dynamic_modifier = { modifier = kemalist_loyalties }
-					free_building_slots = {
-						building = infrastructure
-						size > 0
-					}
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 1
-					instant_build = yes
-				}
-			}
-			every_owned_state = {
-				limit = { 
-					is_core_of = KUR
 					free_building_slots = {
 						building = infrastructure
 						size > 0
@@ -2943,30 +2890,6 @@ focus_tree = {
 				custom_effect_tooltip = SSB_faction_invite_tt
 				if = {
 					limit = {
-						IRQ = {
-							has_dynamic_modifier = { modifier = SSB_saadabad_pact }
-							has_government = neutrality
-						}
-					}
-					IRQ = {
-						custom_effect_tooltip = invite_to_faction_tt
-						hidden_effect = { country_event = { id = generic.5 } }
-					}
-				}
-				if = {
-					limit = {
-						AFG = {
-							has_dynamic_modifier = { modifier = SSB_saadabad_pact }
-							has_government = neutrality
-						}
-					}
-					AFG = {
-						custom_effect_tooltip = invite_to_faction_tt
-						hidden_effect = { country_event = { id = generic.5 } }
-					}
-				}
-				if = {
-					limit = {
 						PER = {
 							has_dynamic_modifier = { modifier = SSB_saadabad_pact }
 							has_government = neutrality
@@ -3158,32 +3081,12 @@ focus_tree = {
 				if = {
 					limit = { tag = PER }
 					OR = {
-						is_in_faction_with = AFG
-						is_in_faction_with = IRQ
-						is_in_faction_with = TUR
-					}
-				}
-				if = {
-					limit = { tag = IRQ }
-					OR = {
-						is_in_faction_with = AFG
-						is_in_faction_with = PER
-						is_in_faction_with = TUR
-					}
-				}
-				if = {
-					limit = { tag = AFG }
-					OR = {
-						is_in_faction_with = PER
-						is_in_faction_with = IRQ
 						is_in_faction_with = TUR
 					}
 				}
 				if = {
 					limit = { tag = TUR }
 					OR = {
-						is_in_faction_with = AFG
-						is_in_faction_with = IRQ
 						is_in_faction_with = PER
 					}
 				}
@@ -3200,23 +3103,6 @@ focus_tree = {
 					limit = {
 						NOT = { has_completed_focus = TUR_treaty_of_saadabad }
 					}
-					effect_tooltip = {
-						puppet = AFG
-						puppet = PER
-						puppet = IRQ
-					}
-				}
-				if = { 
-					limit = {
-						has_completed_focus = TUR_treaty_of_saadabad
-						AFG = {
-							AND = {
-								NOT = { is_in_faction_with = TUR }
-								has_country_flag = TUR_saadabad_pact_member
-							}
-						}
-					}
-					effect_tooltip = { TUR = { puppet = AFG } }
 				}
 				if = { 
 					limit = {
@@ -3233,42 +3119,6 @@ focus_tree = {
 				if = { 
 					limit = {
 						has_completed_focus = TUR_treaty_of_saadabad
-						IRQ = {
-							AND = {
-								NOT = { is_in_faction_with = TUR }
-								has_country_flag = TUR_saadabad_pact_member
-							}
-						}
-					}
-					effect_tooltip = { TUR = { puppet = IRQ } }
-				}
-				if = { 
-					limit = {
-						has_completed_focus = TUR_treaty_of_saadabad
-						SYR = {
-							AND = {
-								NOT = { is_in_faction_with = TUR }
-								has_country_flag = TUR_saadabad_pact_member
-							}
-						}
-					}
-					effect_tooltip = { TUR = { puppet = SYR } }
-				}
-				if = { 
-					limit = {
-						has_completed_focus = TUR_treaty_of_saadabad
-						AFG = {
-							AND = {
-								is_in_faction_with = TUR
-								has_country_flag = TUR_saadabad_pact_member
-							}
-						}
-					}
-					TUR = { puppet = AFG }
-				}
-				if = { 
-					limit = {
-						has_completed_focus = TUR_treaty_of_saadabad
 						PER = {
 							AND = {
 								is_in_faction_with = TUR
@@ -3277,30 +3127,6 @@ focus_tree = {
 						}
 					}
 					TUR = { puppet = PER }
-				}
-				if = { 
-					limit = {
-						has_completed_focus = TUR_treaty_of_saadabad
-						IRQ = {
-							AND = {
-								is_in_faction_with = TUR
-								has_country_flag = TUR_saadabad_pact_member
-							}
-						}
-					}
-					TUR = { puppet = IRQ }
-				}
-				if = { 
-					limit = {
-						has_completed_focus = TUR_treaty_of_saadabad
-						SYR = {
-							AND = {
-								is_in_faction_with = TUR
-								has_country_flag = TUR_saadabad_pact_member
-							}
-						}
-					}
-					TUR = { puppet = SYR }
 				}
 			}
 			else = {
@@ -3409,23 +3235,10 @@ focus_tree = {
 			}
 
 			IF = {
-				limit = {
-					ATJ = {
-						exists = yes 
-					}
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				create_wargoal = {
-					type = puppet_wargoal_focus
-					target = ATJ 
-					expire = 0 
-				}	
+				limit = { always = no }
 			}
 			ELSE_IF = {
 				limit = {
-					ATJ = {
-						exists = no  
-					}
 					1050 = {
 						NOT = {
 							is_owned_by = ROOT 
@@ -5382,15 +5195,6 @@ focus_tree = {
 			base = 10
 		}
 
-		bypass = {
-			IRQ = {
-				OR = { 
-					exists = no
-					has_capitulated = yes
-					is_subject = yes
-				}
-			}
-		}
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -5400,24 +5204,10 @@ focus_tree = {
 					modifier = offered_support
 				}
 			}
-			IRQ = {
-				add_opinion_modifier = {
-					target = TUR
-					modifier = TUR_imperialist_puppets
-				}
-				add_opinion_modifier = {
-					target = GER
-					modifier = embargo
-				}
-			}
 			GER = {
 				add_opinion_modifier = {
 					target = TUR
 					modifier = TUR_aiding_our_enemies
-				}
-				add_opinion_modifier = {
-					target = IRQ
-					modifier = embargo
 				}
 			}
 			hidden_effect = {
@@ -6974,15 +6764,8 @@ focus_tree = {
 						has_dlc = "Graveyard of Empires"
 					}
 				}
-				IRQ = { country_event = { id = bftb_turkey.67 hours = 8 } }
 			}
 			ELSE = {
-				IRQ = {
-					add_timed_idea = {
-						idea = AFG_fascism_influence
-						days = 365
-					}
-				}
 			}			
 		}
 	}
@@ -7004,24 +6787,9 @@ focus_tree = {
 			is_subject = no
 		}
 
-		bypass = {
-			IRQ = {
-				OR = { 
-					exists = no
-					has_capitulated = yes
-					is_subject = yes
-					is_in_faction_with = ROOT
-					has_war_with = ROOT
-				}
-			}
-		}
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			create_wargoal = {
-				type = annex_everything
-				target = IRQ
-			}
 		}
 	}
 
@@ -9211,17 +8979,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
 			effect_tooltip = {
-				every_state = {
-					limit = { is_core_of = KUR }
-					add_core_of = TUR
-				}
 			}
 			hidden_effect = { 
-				for_each_scope_loop = {
-					array = KUR.core_states
-					tooltip = EFFECT_EVERY_STATE_STARTS
-					add_core_of = TUR
-				}
 			}
 			if = {
 				limit = {
@@ -9429,17 +9188,7 @@ focus_tree = {
 			every_state = {
 				limit = {
 					OR = {
-						is_core_of = SIK
-						is_core_of = XSM
-						is_core_of = MON
-						is_core_of = MEN
-						is_core_of = TAN
-						is_core_of = GSM
-						is_core_of = NXM 
-						is_core_of = KHM 
-						is_core_of = SHX 
 						is_core_of = MAN 
-						is_core_of = SIC 
 					}
 				}
 				add_claim_by = ROOT
@@ -9452,101 +9201,11 @@ focus_tree = {
 			}
 			if = { 
 				limit = {
-					SIK = { exists = yes }
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = SIK
-				}
-			}
-			if = { 
-				limit = {
-					XSM = { exists = yes }
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = XSM
-				}
-			}
-			if = { 
-				limit = {
-					MON = { exists = yes }
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = MON
-				}
-			}
-			if = { 
-				limit = {
-					MEN = { exists = yes }
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = MEN
-				}
-			}
-			if = { 
-				limit = {
-					TAN = { exists = yes }
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = TAN
-				}
-			}
-			if = { 
-				limit = {
-					GSM = { exists = yes }
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = GSM
-				}
-			}
-			if = { 
-				limit = {
-					NXM = { exists = yes }
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = NXM
-				}
-			}
-			if = { 
-				limit = {
-					KHM = { exists = yes }
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = KHM
-				}
-			}
-			if = { 
-				limit = {
-					SHX = { exists = yes }
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = SHX
-				}
-			}
-			if = { 
-				limit = {
 					MAN = { exists = yes }
 				}
 				create_wargoal = {
 					type = annex_everything
 					target = MAN
-				}
-			}
-			if = { 
-				limit = {
-					SIC = { exists = yes }
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = SIC
 				}
 			}
 			if = { 

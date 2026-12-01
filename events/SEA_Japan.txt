@@ -526,10 +526,6 @@ country_event = {
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
-		unlock_decision_tooltip = {
-			decision = MEN_request_initiation_of_the_suiyuan_campaign_decision
-			show_effect_tooltip = no 
-		}	
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -616,26 +612,10 @@ country_event = {
 			limit = {
 				has_government = neutrality
 			}
-			MEN = {
-				MEN_prince_demchugdongrub = {
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = despotism
-							expire = "1965.1.1.1"
-							traits = { MEN_borjigin_descendant } 
-						}
-					}	
-				}
-			}
 		}
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
-		MEN = {
-			drop_cosmetic_tag = yes
-			set_cosmetic_tag = MEN_mongol_military_government_tag
-		}
 
 		JAP_setup_faction_wide_aoe_effects_root = yes
 
@@ -1553,61 +1533,7 @@ country_event = {
 		add_to_faction = FROM
 
 		IF = {
-			limit = {
-				FROM = {
-					original_tag = BHU
-				}
-			}
-			add_ai_strategy = {
-				type = protect
-				id = BHU
-				value = 100
-			}
-			FROM = {
-				add_ai_strategy = {
-					type = alliance
-					id = JAP
-					value = 200
-				}
-			}
-		}
-		ELSE_IF = {
-			limit = {
-				FROM = {
-					original_tag = NEP
-				}
-			}
-			add_ai_strategy = {
-				type = protect
-				id = NEP
-				value = 100
-			}
-			FROM = {
-				add_ai_strategy = {
-					type = alliance
-					id = JAP
-					value = 200
-				}
-			}
-		}
-		ELSE_IF = {
-			limit = {
-				FROM = {
-					original_tag = AFG
-				}
-			}
-			add_ai_strategy = {
-				type = protect
-				id = AFG
-				value = 100
-			}
-			FROM = {
-				add_ai_strategy = {
-					type = alliance
-					id = JAP
-					value = 200
-				}
-			}
+			limit = { always = no }
 		}
 
 		JAP_setup_faction_wide_aoe_effects_root = yes
@@ -1758,22 +1684,7 @@ country_event = {
 		}
 		
 		IF = {
-			limit = {
-				original_tag = TIB
-			}
-			add_timed_idea = {
-				idea = JAP_japanese_influence_growing_tibet_2
-				days = 176
-			}	
-		}
-		ELSE_IF = {
-			limit = {
-				original_tag = MON
-			}
-			add_timed_idea = {
-				idea = JAP_japanese_influence_growing_mongolia
-				days = 176
-			}	
+			limit = { always = no }
 		}
 
 	}
@@ -1932,26 +1843,10 @@ country_event = {
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
-		MON = {
-			every_core_state = {
-				limit = {
-					NOT = {
-						is_core_of = ROOT
-						is_claimed_by = ROOT
-					}
-				}
-				add_claim_by = ROOT
-			}
-		}
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
 		FROM = {
-			create_wargoal = {
-				type = annex_everything
-				target = MON
-				expire = 0
-			}
 		}
 
 	}
@@ -2037,113 +1932,14 @@ country_event = {
 				}
 			}
 			IF = {
-				limit = {
-					621 = {
-						is_controlled_by_ROOT_or_subject = yes
-					}
-					746 = {
-						NOT = {
-							is_controlled_by_ROOT_or_subject = yes
-						}
-					}
-					MEN = {
-						exists = yes
-						is_ally_with = ROOT
-					}
-				}
-				621 = {
-					transfer_state_to = MEN
-				}
-				MEN = {
-					add_war_support = 0.05
-					add_political_power = 50 
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			ELSE_IF = {
-				limit = {
-					621 = {
-						is_controlled_by_ROOT_or_subject = yes
-					}
-					746 = {
-						is_controlled_by_ROOT_or_subject = yes
-					}
-					MEN = {
-						exists = yes
-						is_ally_with = ROOT
-					}
-				}
-				621 = {
-					transfer_state_to = MEN
-				}
-				746 = {
-					transfer_state_to = MEN
-				}
-				MEN = {
-					add_war_support = 0.1
-					add_political_power = 150 
-				}
-				add_political_power = 100
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			ELSE_IF = {
-				limit = {
-					621 = {
-						NOT = {
-							is_controlled_by_ROOT_or_subject = yes
-						}
-					}
-					746 = {
-						NOT = {
-							is_controlled_by_ROOT_or_subject = yes
-						}
-					}
-					MEN = {
-						exists = yes
-						is_ally_with = ROOT
-					}
-				}
-				MEN = {
-					add_stability = -0.05
-					add_political_power = -50 
-				}
-				add_political_power = -25
-				custom_effect_tooltip = generic_skip_one_line_tt
+				limit = { always = no }
 			}
 
 			ROOT = {
-				white_peace = {
-					tag = SHX
-				}
-			}
-			every_country = {
-				limit = {
-					is_ally_with = ROOT
-					has_war_with = SHX
-				}
-				white_peace = {
-					tag = SHX
-				}
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			IF = {
-				limit = {
-					SHX = {
-						exists = yes
-						NOT = {
-							is_ally_with = ROOT
-						}
-					}
-				}
-				SHX = {
-					country_event = {
-						id = SEA_japan_foreign_policy.30
-						hours = 2
-					}	
-				}
-			}
 		}
 	}
 	
@@ -2153,113 +1949,14 @@ country_event = {
 
 		effect_tooltip = {
 			IF = {
-				limit = {
-					621 = {
-						has_state_flag = MEN_occupied_state_suiyuan_campaign
-					}
-					746 = {
-						NOT = {
-							has_state_flag = MEN_occupied_state_suiyuan_campaign
-						}
-					}
-					MEN = {
-						exists = yes
-						is_ally_with = ROOT
-					}
-				}
-				621 = {
-					transfer_state_to = MEN
-				}
-				MEN = {
-					add_war_support = 0.05
-					add_political_power = 50 
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			ELSE_IF = {
-				limit = {
-					621 = {
-						has_state_flag = MEN_occupied_state_suiyuan_campaign
-					}
-					746 = {
-						has_state_flag = MEN_occupied_state_suiyuan_campaign
-					}
-					MEN = {
-						exists = yes
-						is_ally_with = ROOT
-					}
-				}
-				621 = {
-					transfer_state_to = MEN
-				}
-				746 = {
-					transfer_state_to = MEN
-				}
-				MEN = {
-					add_war_support = 0.1
-					add_political_power = 150 
-				}
-				add_political_power = 100
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			ELSE_IF = {
-				limit = {
-					621 = {
-						NOT = {
-							has_state_flag = MEN_occupied_state_suiyuan_campaign
-						}
-					}
-					746 = {
-						NOT = {
-							has_state_flag = MEN_occupied_state_suiyuan_campaign
-						}
-					}
-					MEN = {
-						exists = yes
-						is_ally_with = ROOT
-					}
-				}
-				MEN = {
-					add_stability = -0.05
-					add_political_power = -50 
-				}
-				add_political_power = -25
-				custom_effect_tooltip = generic_skip_one_line_tt
+				limit = { always = no }
 			}
 
 			ROOT = {
-				white_peace = {
-					tag = SHX
-				}
-			}
-			every_country = {
-				limit = {
-					is_ally_with = ROOT
-					has_war_with = SHX
-				}
-				white_peace = {
-					tag = SHX
-				}
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			IF = {
-				limit = {
-					SHX = {
-						exists = yes
-						NOT = {
-							is_ally_with = ROOT
-						}
-					}
-				}
-				SHX = {
-					country_event = {
-						id = SEA_japan_foreign_policy.30
-						hours = 2
-					}	
-				}
-			}
 		}		
 
 	}
@@ -2352,23 +2049,6 @@ country_event = {
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
-		IF = {
-			limit = {
-				XIC = {
-					exists = yes
-					NOT = {
-						is_ally_with = ROOT
-						has_war_with = ROOT
-					}
-				}
-			}
-			create_wargoal = {
-				type = annex_everything
-				target = XIC
-				expire = 0
-			}	
-			custom_effect_tooltip = generic_skip_one_line_tt
-		}
 
 		FROM = {
 			country_event = {
@@ -2825,10 +2505,6 @@ country_event = {
 		}
 
 		effect_tooltip = {
-			declare_war_on = {
-				target = PRC
-				type = annex_everything
-			}	
 		}
 
 		FROM = {
@@ -2899,10 +2575,6 @@ country_event = {
 		}	
 
 		CHI = {
-			declare_war_on = {
-				target = PRC
-				type = annex_everything
-			}	
 		}
 
 		IF = {
@@ -3378,10 +3050,6 @@ country_event = {
 
 		add_stability = -0.05
 		
-		add_popularity = {
-			ideology = MON
-			popularity = -0.1
-		}	
 
 		add_political_power = -50
 
@@ -3771,7 +3439,6 @@ country_event = {
 					state = 524 # Taiwan
 				}
 			}
-			add_contested_owner = RNG
 			set_state_controller_to = ROOT
 			add_claim_by = ROOT
 		}
@@ -4002,13 +3669,6 @@ country_event = {
 							}	
 						}
 					}
-					every_state = {
-						limit = {
-							is_core_of = BRM
-							has_state_flag = is_state_that_should_go_to_japanese_burma_flag
-						}
-						set_state_controller_to = PREV
-					}
 				}
 				
 			}
@@ -4092,13 +3752,6 @@ country_event = {
 							}	
 						}
 					}
-					every_state = {
-						limit = {
-							is_core_of = BRM
-							has_state_flag = is_state_that_should_go_to_japanese_burma_flag
-						}
-						set_state_controller_to = PREV
-					}
 				}
 			}
 			ELSE = {
@@ -4177,13 +3830,6 @@ country_event = {
 								hours = 2
 							}	
 						}
-					}
-					every_state = {
-						limit = {
-							is_core_of = BRM
-							has_state_flag = is_state_that_should_go_to_japanese_burma_flag
-						}
-						set_state_controller_to = PREV
 					}
 				}
 			}
@@ -4290,13 +3936,6 @@ country_event = {
 								}	
 							}
 						}
-						every_state = {
-							limit = {
-								is_core_of = BRM
-								has_state_flag = is_state_that_should_go_to_japanese_burma_flag
-							}
-							set_state_controller_to = PREV
-						}
 					}
 					
 				}
@@ -4380,13 +4019,6 @@ country_event = {
 								}	
 							}
 						}
-						every_state = {
-							limit = {
-								is_core_of = BRM
-								has_state_flag = is_state_that_should_go_to_japanese_burma_flag
-							}
-							set_state_controller_to = PREV
-						}
 					}
 				}
 				ELSE = {
@@ -4466,13 +4098,6 @@ country_event = {
 								}	
 							}
 						}
-						every_state = {
-							limit = {
-								is_core_of = BRM
-								has_state_flag = is_state_that_should_go_to_japanese_burma_flag
-							}
-							set_state_controller_to = PREV
-						}
 					}
 				}
 			}
@@ -4505,16 +4130,8 @@ country_event = {
 		custom_effect_tooltip = generic_skip_one_line_tt
 
 		CHI_wang_jingwei = {
-			set_nationality = RNG
 		}
 		hidden_effect = {
-			RNG = {
-				country_event = {
-					id = SEA_japan_foreign_policy.62
-					hours = 2
-					random_hours = 6
-				}	
-			}
 		}
 
 	}
@@ -4526,9 +4143,6 @@ country_event = {
 			base = 0
 		}
 
-		RNG = {
-			change_tag_from = ROOT
-		}
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -4538,16 +4152,8 @@ country_event = {
 		custom_effect_tooltip = generic_skip_one_line_tt
 
 		CHI_wang_jingwei = {
-			set_nationality = RNG
 		}
 		hidden_effect = {
-			RNG = {
-				country_event = {
-					id = SEA_japan_foreign_policy.62
-					hours = 2
-					random_hours = 6
-				}	
-			}
 		}
 
 	}
@@ -4638,26 +4244,12 @@ country_event = {
 			base = 100
 		}
 		
-		RNG = {
-			country_event = {
-				id = SEA_japan_foreign_policy.64
-				hours = 2
-				random_hours = 4
-			}	
-		}
 		custom_effect_tooltip = GAME_OVER_TT
 		effect_tooltip = {
-			RNG = {
-				annex_country = {
-					target = ROOT
-					transfer_troops = yes
-				}	
-			}	
 			every_state = {
 				limit = {
 					is_core_of = ROOT
 				}
-				add_core_of = RNG
 			}
 		}
 
@@ -5616,13 +5208,6 @@ country_event = {
 						}	
 					}
 				}
-				every_state = {
-					limit = {
-						is_core_of = PHI
-						is_controlled_by = JAP
-					}
-					set_state_controller_to = PREV
-				}
 			}
 			
 		}
@@ -5700,13 +5285,6 @@ country_event = {
 						}	
 					}
 				}
-				every_state = {
-					limit = {
-						is_core_of = PHI
-						is_controlled_by = JAP
-					}
-					set_state_controller_to = PREV
-				}
 			}
 		}
 		ELSE = {
@@ -5779,13 +5357,6 @@ country_event = {
 							hours = 2
 						}	
 					}
-				}
-				every_state = {
-					limit = {
-						is_core_of = PHI
-						is_controlled_by = JAP
-					}
-					set_state_controller_to = PREV
 				}
 			}
 		}
@@ -8827,36 +8398,8 @@ country_event = {
 			}
 		}
 
-		random_country = {
-			limit = {
-				original_tag = KOR
-				has_government = communism
-				is_subject = no
-			}
-			FROM = {
-				puppet = {
-				    target = PREV
-				    end_wars = no
-				    end_civil_wars = no
-				}
-			}
-		}
 
 		hidden_effect = {
-			random_country = {
-				limit = {
-					original_tag = KOR
-					NOT = {
-						has_government = communism
-					}
-				}
-				FROM = {
-					declare_war_on = {
-						target = PREV
-						type = annex_everything
-					}	
-				}
-			}
 		}
 
 	}
@@ -8932,36 +8475,8 @@ country_event = {
 			}
 		}
 
-		random_country = {
-			limit = {
-				original_tag = KOR
-				has_government = communism
-				is_subject = no
-			}
-			FROM = {
-				puppet = {
-				    target = PREV
-				    end_wars = no
-				    end_civil_wars = no
-				}
-			}
-		}
 
 		hidden_effect = {
-			random_country = {
-				limit = {
-					original_tag = KOR
-					NOT = {
-						has_government = communism
-					}
-				}
-				FROM = {
-					declare_war_on = {
-						target = PREV
-						type = annex_everything
-					}	
-				}
-			}
 		}
 
 		
@@ -11812,15 +11327,6 @@ country_event = {
 			base = 75
 		}
 		
-		every_owned_state = {
-			limit = {
-				is_core_of = ANU
-			}
-			add_dynamic_modifier = {
-				modifier = JAP_ainu_revoluton_theory_implemented_dm
-				scope = ROOT
-			}	
-		}
 
 	}
 
@@ -11831,27 +11337,12 @@ country_event = {
 			base = 25 
 		}
 		trigger = {
-			ANU = {
-				exists = no
-			}
 		}
 		
-		every_owned_state = {
-			limit = {
-				is_core_of = ANU
-			}
-			transfer_state_to = ANU
-		}
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
-		puppet = ANU
 
-		ANU = {
-			add_political_power = 150
-			add_stability = 0.1
-			add_war_support = 0.1
-		}
 
 	}
 
@@ -12550,7 +12041,7 @@ country_event = {
 			has_global_flag = MON_choibalsan_ascended_flag
 		}
 
-		tag = MON
+		always = no
 		
 		date > 1939.1.1
 
@@ -14836,10 +14327,6 @@ news_event = {
 			995 = {
 				is_owned_by = ENG
 			}
-			BRM = {
-				is_subject_of = ENG
-				owns_state = 995
-			}
 		}
 		JAP = { has_war_with = ENG }
 		NOT = { has_global_flag = fall_of_rangoon }
@@ -14859,7 +14346,6 @@ news_event = {
 			NOT = {
 				TAG = JAP
 				TAG = ENG
-				TAG = BRM
 			}
 		}
 	}
@@ -14884,7 +14370,6 @@ news_event = {
 		trigger = { 
 			OR = {
 				TAG = ENG 
-				TAG = BRM 
 			}
 		}
 	}
@@ -14943,7 +14428,6 @@ country_event = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 
 			761 = {
-				add_core_of = MON
 			}
 		}
 
@@ -14996,21 +14480,6 @@ country_event = {
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
-		MON = {
-			country_event = {
-				id = SEA_border_incidents_events.8
-				hours = 6
-			}	
-			effect_tooltip = {
-				add_ideas = MON_income_from_hulunbuir_idea 
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				761 = {
-					add_core_of = PREV
-				}
-			}
-		}
 
 	}
 }
@@ -15084,7 +14553,7 @@ country_event = {
 	option = {
 		name = SEA_border_incidents_events.5.b
 		trigger = {
-			original_tag = MON
+			always = no
 		}
 
 		add_war_support = -0.05
@@ -15122,7 +14591,7 @@ country_event = {
 	option = {
 		name = SEA_border_incidents_events.6.b
 		trigger = {
-			original_tag = MON
+			always = no
 		}
 
 		add_ideas = MON_income_from_hulunbuir_idea 
@@ -15130,7 +14599,6 @@ country_event = {
 		custom_effect_tooltip = generic_skip_one_line_tt
 
 		761 = {
-			add_core_of = MON
 		}
 		
 	}
@@ -15165,7 +14633,7 @@ country_event = {
 	option = {
 		name = SEA_border_incidents_events.7.b
 		trigger = {
-			original_tag = MON
+			always = no
 		}
 
 		army_experience = 15  
@@ -15190,7 +14658,6 @@ country_event = {
 		custom_effect_tooltip = generic_skip_one_line_tt
 
 		761 = {
-			add_core_of = MON
 		}
 
 	}

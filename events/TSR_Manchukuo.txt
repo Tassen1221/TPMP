@@ -277,39 +277,8 @@ country_event = {
 			}
 		}
 
-		random_country = {
-			limit = {
-				original_tag = MEN
-				has_government = communism
-				is_subject = no
-			}
-			FROM = {
-				puppet = {
-				    target = PREV
-				    end_wars = no
-				    end_civil_wars = no
-				}
-			}
-			set_politics = {
-				ruling_party = communism
-			}
-		}
 
 		hidden_effect = {
-			random_country = {
-				limit = {
-					original_tag = MEN
-					NOT = {
-						has_government = communism
-					}
-				}
-				FROM = {
-					declare_war_on = {
-						target = PREV
-						type = annex_everything
-					}	
-				}
-			}
 		}
 
 	}
@@ -341,39 +310,8 @@ country_event = {
 			}
 		}
 
-		random_country = {
-			limit = {
-				original_tag = MEN
-				has_government = communism
-				is_subject = no
-			}
-			FROM = {
-				puppet = {
-				    target = PREV
-				    end_wars = no
-				    end_civil_wars = no
-				}
-			}
-			set_politics = {
-				ruling_party = communism
-			}
-		}
 
 		hidden_effect = {
-			random_country = {
-				limit = {
-					original_tag = MEN
-					NOT = {
-						has_government = communism
-					}
-				}
-				FROM = {
-					declare_war_on = {
-						target = PREV
-						type = annex_everything
-					}	
-				}
-			}
 		}
 	}
 }
@@ -579,34 +517,15 @@ country_event = {
 					817 = { is_owned_and_controlled_by = ROOT }
 					819 = { is_owned_and_controlled_by = ROOT }
 				}
-				MON = {
-					is_in_faction_with = ROOT
-					exists = yes
-				}
 			}
 			OR = {
 				329 = {
 					is_owned_and_controlled_by = ROOT
 				}
-				TAN = {
-					is_in_faction_with = ROOT
-					exists = yes
-				}
 			}
 		}
 		IF = {
-			limit = {
-				MON = {
-					exists = yes
-					is_in_faction_with = ROOT
-				}
-			}
-			MON = {	
-				country_event = {
-					id = tsr_manchukuo.10
-					hours = 2
-				}
-			}
+			limit = { always = no }
 		}
 		ELSE = {
 			330 = { transfer_state_to = FROM }
@@ -616,18 +535,7 @@ country_event = {
 			819 = { transfer_state_to = FROM }
 		}
 		IF = {
-			limit = {
-				TAN = {
-					exists = yes
-					is_in_faction_with = ROOT
-				}
-			}
-			TAN = {	
-				country_event = {
-					id = tsr_manchukuo.10
-					hours = 2
-				}
-			}
+			limit = { always = no }
 		}
 		ELSE = {
 			329 = { transfer_state_to = FROM }
@@ -729,18 +637,10 @@ country_event = {
 					817 = { is_owned_and_controlled_by = ROOT }
 					819 = { is_owned_and_controlled_by = ROOT }
 				}
-				MON = {
-					is_in_faction_with = ROOT
-					exists = yes
-				}
 			}
 			OR = {
 				329 = {
 					is_owned_and_controlled_by = ROOT
-				}
-				TAN = {
-					is_in_faction_with = ROOT
-					exists = yes
 				}
 			}
 			560 = { is_owned_and_controlled_by = ROOT }
@@ -755,18 +655,7 @@ country_event = {
 		409 = { transfer_state_to = FROM }
 		408 = { transfer_state_to = FROM }
 		IF = {
-			limit = {
-				MON = {
-					exists = yes
-					is_in_faction_with = ROOT
-				}
-			}
-			MON = {	
-				country_event = {
-					id = tsr_manchukuo.10
-					hours = 2
-				}
-			}
+			limit = { always = no }
 		}
 		ELSE = {
 			330 = { transfer_state_to = FROM }
@@ -776,18 +665,7 @@ country_event = {
 			819 = { transfer_state_to = FROM }
 		}
 		IF = {
-			limit = {
-				TAN = {
-					exists = yes
-					is_in_faction_with = ROOT
-				}
-			}
-			TAN = {	
-				country_event = {
-					id = tsr_manchukuo.10
-					hours = 2
-				}
-			}
+			limit = { always = no }
 		}
 		ELSE = { 
 			329 = { transfer_state_to = FROM }
@@ -1044,10 +922,6 @@ country_event = {
 		}
 		effect_tooltip = {
 			FROM = {
-				annex_country = {
-					target = RNG
-					transfer_troops = yes
-				}
 			}
 		}
 	}
@@ -1081,10 +955,6 @@ country_event = {
 		name = tsr_manchukuo.17.a
 		ai_chance = { 
 			base = 10
-		}
-		annex_country = {
-			target = RNG
-			transfer_troops = yes
 		}
 	}
 }

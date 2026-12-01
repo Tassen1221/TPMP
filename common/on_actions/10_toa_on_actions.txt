@@ -74,43 +74,8 @@ on_actions = {
 	}
 	on_ruling_party_change = {
 		effect = {
-			if = {
-				limit = {
-					has_dlc = "Trial of Allegiance"
-					OR = {
-						original_tag = URG
-						original_tag = PAR
-					}
-				}
-				if = {
-					limit = {
-						has_completed_focus = GUAY_the_permanent_leader
-						NOT = { has_country_leader_with_trait = JUNO_the_permanent_leader }
-					}
-
-					add_country_leader_trait = JUNO_the_permanent_leader
-				}
-
-				if = {
-					limit = {
-						has_completed_focus = GUAY_cult_of_personality
-						NOT = { has_country_leader_with_trait = JUNO_cult_of_personality }
-					}
-
-					add_country_leader_trait = JUNO_cult_of_personality
-				}
-
-			}
 		}
 		effect = {
-			IF = {
-				limit = {
-					NOT = { has_dlc = "Trial of Allegiance" }
-					original_tag = URG
-					has_cosmetic_tag = URG_is_unaligned_URG_but_has_normal_URG_flag
-				}
-				drop_cosmetic_tag = yes
-			}
 		}
 		effect = {
 			if = {
@@ -175,16 +140,8 @@ on_actions = {
 				every_country = {	
 					limit = {
 						OR = {
-							original_tag = URG
 							original_tag = BRA
-							original_tag = PAR
-							original_tag = CHL
-							original_tag = BOL
-							original_tag = ARG
-							original_tag = PRU
 							original_tag = VEN
-							original_tag = ECU
-							original_tag = COL
 							
 						}
 					}
@@ -201,11 +158,6 @@ on_actions = {
 						value = -250
 					}
 
-					add_ai_strategy = { 
-						type = alliance 
-						id = PRC
-						value = -250
-					}
 
 					add_ai_strategy = { 
 						type = alliance 
@@ -245,8 +197,6 @@ on_actions = {
 						capital_scope = { is_on_continent = south_america }
 						capital_scope = { is_on_continent = north_america }
 						tag = CUB
-						tag = DOM
-						tag = HAI
 					}
 				}
 				add_ideas = USA_monroe_doctrine_idea
@@ -258,109 +208,27 @@ on_actions = {
 
 		# Make sure that Uruguay get's their cosmetic tag if it applies
 		effect = {
-			IF = {
-				limit = {
-					URG = {
-						NOT = {
-							has_cosmetic_tag = URG_german
-						}
-						is_subject = yes
-						is_subject_of = GER
-					}
-				}
-				URG = {
-					set_cosmetic_tag = URG_german
-				}
-			}
 		}	
 		# Make sure that Uruguay drops their cosmetic tag if it applies
 		effect = {
-			IF = {
-				limit = {
-					URG = {
-						has_cosmetic_tag = URG_german
-						is_subject = no
-					}
-				}
-				URG = {
-					drop_cosmetic_tag = yes
-				}
-			}
 		}	
 
 		# Make sure that Bolivia get's their araucanian cosmetic tag if it applies
 		effect = {
-			IF = {
-				limit = {
-					BOL = {
-						NOT = {
-							has_cosmetic_tag = BOL_orelia
-						}
-						is_subject = yes
-						is_subject_of = CHL
-						CHL = {
-							has_completed_focus = CHL_crown_antoine_as_sovereign_king
-						}
-					}
-				}
-				BOL = {
-					set_cosmetic_tag = BOL_orelia
-				}
-			}
 		}	
 		# Make sure that Bolivia drops their araucanian cosmetic tag if it applies
 		effect = {
-			IF = {
-				limit = {
-					BOL = {
-						has_cosmetic_tag = BOL_orelia
-						is_subject = no
-					}
-				}
-				BOL = {
-					drop_cosmetic_tag = yes
-				}
-			}
 		}	
 	}
 
 	on_puppet = { #ROOT = nation being puppeted, FROM = overlord
 		effect = {
 
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = URG
-					}
-					FROM = {
-						original_tag = GER
-					}
-				}
-				ROOT = {
-					set_cosmetic_tag = URG_german
-				}
-			}
 
 		}
 
 		# Make sure that Bolivia get's their araucanian cosmetic tag if it applies
 		effect = {
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = BOL
-					}
-					FROM = {
-						original_tag = CHL
-					}
-					CHL = {
-						has_completed_focus = CHL_crown_antoine_as_sovereign_king
-					}
-				}
-				ROOT = {
-					set_cosmetic_tag = BOL_orelia
-				}
-			}
 		}	
 
 
@@ -369,85 +237,20 @@ on_actions = {
 	on_release_as_puppet = { # ROOT is the nation being released, FROM is the overlord.
 
 		effect = {
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = BOL
-					}
-					FROM = {
-						original_tag = CHL
-					}
-					CHL = {
-						has_completed_focus = CHL_crown_antoine_as_sovereign_king
-					}
-				}
-				ROOT = {
-					set_cosmetic_tag = BOL_orelia
-				}
-			}
 		}
 
 		effect = {
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = URG
-					}
-					FROM = {
-						original_tag = GER
-					}
-				}
-				ROOT = {
-					set_cosmetic_tag = URG_german
-				}
-			}
 		}
 
 		effect = {
-			IF = {
-				limit = {
-					ROOT = {
-						tag = WLA
-					}
-				}
-				WLA = {
-					load_oob = "WLA_1936"
-				}
-			}
 		}
 	}
 
 	#ROOT is subject FROM is previous overlord
 	on_subject_free = {
 		effect = {
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = URG
-					}
-					FROM = {
-						original_tag = GER
-					}
-				}
-				ROOT = {
-					drop_cosmetic_tag = yes
-				}
-			}
 		}
 		effect = {
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = BOL
-					}
-					FROM = {
-						original_tag = CHL
-					}
-				}
-				ROOT = {
-					drop_cosmetic_tag = yes
-				}
-			}
 		}
 		effect = {
 			USA_add_monroe_doctrine_to_target = yes
@@ -459,15 +262,6 @@ on_actions = {
 	# ROOT is sender, FROM is receiver
 	on_send_volunteers = { #sets flag for whether Argentina has sent volunteers to Nationalist Spain
 		effect = {
-			if = { #Checks that sender is ARG and reciever is SPA
-				limit = {
-					original_tag = ARG
-					FROM = { 
-						tag = SPA
-					}
-				}
-				ROOT = { set_country_flag = ARG_argentinian_volunteers_in_spain }
-			}	
 		}
 		effect = {
 			if = { 
@@ -475,12 +269,7 @@ on_actions = {
 					ROOT = {
 						is_ai = no
 						OR = {
-							tag = CHL
-							tag = BOL
-							tag = PRU
-							tag = ECU
 							tag = VEN
-							tag = COL
 						}
 					}
 					FROM = {
@@ -497,41 +286,9 @@ on_actions = {
 	on_declare_war = {
 
 		effect = {
-			IF = {
-				limit = {
-					has_dlc = "Trial of Allegiance"
-					ROOT = {
-						tag = ARG
-					}
-					FROM = { tag = URG }
-				}
-
-				BRA = {
-					country_event = {
-						id = ARG_political_events.110
-						hours = 5
-					}
-				}
-			}
 		}
 
 		effect = {
-			IF = {
-				limit = {
-					has_dlc = "Trial of Allegiance"
-					ROOT = {
-						tag = BRA
-					}
-					FROM = { tag = URG }
-				}
-
-				ARG = {
-					country_event = {
-						id = ARG_political_events.110
-						hours = 5
-					}
-				}
-			}
 		}
 
 		effect = {
@@ -591,32 +348,6 @@ on_actions = {
 			}
 		}
 		effect = {
-			IF = {
-				limit = {
-					ROOT = {
-						tag = PAR
-					}
-					FROM = {
-						NOT = {
-							has_country_flag = PAR_revenge_flag
-						}
-						OR = {
-							tag = BRA
-							tag = ARG
-							tag = URG
-						}
-					}
-				}
-				hidden_effect = {
-					FROM = { 
-						set_country_flag = PAR_revenge_flag 
-						country_event = {
-							id = south_american_events.56
-							days = 31
-						}
-					}
-				}
-			}
 		}
 	}
 
@@ -754,16 +485,6 @@ on_actions = {
 			USA_add_monroe_doctrine_to_target = yes
 		}
 		effect = {
-			IF = {
-				limit = {
-					ROOT = {
-						tag = WLA
-					}
-				}
-				WLA = {
-					load_oob = "WLA_1936"
-				}
-			}
 		}
 	}	
 
@@ -773,109 +494,12 @@ on_actions = {
 		}
 	}
 
-	on_weekly_ECU = {
-
-		effect = {
-			
-			IF = {
-				limit = {
-					AND = {
-						649 = {
-							is_owned_and_controlled_by = ROOT
-						}
-						305 = {
-							NOT = {
-								is_owned_and_controlled_by = ROOT
-							}
-						}
-						490 = {
-							NOT = {
-								is_owned_and_controlled_by = ROOT
-							}
-						}
-					}
-					ROOT = {
-						NOT = {
-							has_cosmetic_tag = ECU_galapagos_regime
-						}
-					}
-				}
-				ROOT = {
-					set_cosmetic_tag = ECU_galapagos_regime
-				}
-			}
-			
-		}
-
-		effect = {
-			
-			IF = {
-				limit = {
-					305 = {
-						is_owned_and_controlled_by = ROOT
-					}
-					ROOT = {
-						has_cosmetic_tag = ECU_galapagos_regime
-					}
-				}
-				ROOT = {
-					drop_cosmetic_tag = yes
-				}
-			}
-			
-		}
-
-	}
 	# ROOT is capitulated country, FROM is winner
 	on_capitulation = {
 		effect = {
-			IF = {
-				limit = {
-					has_dlc = "Trial of Allegiance"
-					ROOT = {
-						original_tag = GER
-						has_government = fascism
-						has_country_leader = {
-							character = GER_adolf_hitler
-							ruling_only = yes
-						}
-					}
-					ARG = {
-						has_government = fascism
-					}
-				} 
-				ARG = {
-					country_event = {
-						id = ARG_political_events.120
-						days = 14
-					}
-				}
-			}
 		}
 
 		effect = {
-			if = {
-				limit = {
-					has_dlc = "Trial of Allegiance"
-					ROOT = {
-						original_tag = PAR
-					}
-				}
-
-				PAR = {
-					every_core_state = {
-						limit = {
-							has_dynamic_modifier = {
-								modifier = idea_PAR_river_navy
-							}
-						}
-
-						remove_dynamic_modifier = {
-							modifier = idea_PAR_river_navy
-						}
-					}
-				}
-			}
 		}
 	}
 }

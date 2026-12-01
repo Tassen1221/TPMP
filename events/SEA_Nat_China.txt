@@ -613,16 +613,6 @@ country_event = { # Event for Chiang get's killed
 					has_completed_focus = CHI_reform_the_blue_shirts
 				}
 			}
-			create_wargoal = {
-				type = annex_everything
-				target = GXC
-				expire = 365
-			}
-			create_wargoal = {
-				type = annex_everything
-				target = GDC
-				expire = 365
-			}
 		}
 	}
 }
@@ -1254,23 +1244,12 @@ country_event = { # China tries to stall war with Japan, HBC and SND get the cha
 		}
 
 		IF = {
-			limit = {
-				1039 = {
-					is_controlled_by = ROOT
-				}
-				FROM = { has_subject = MEN }
-			}
-			MEN = {
-				transfer_state = 1039
-			}
+			limit = { always = no }
 		}
 		ELSE_IF = {
 			limit = {
 				1039 = {
 					is_controlled_by = ROOT
-				}
-				NOT = {
-					FROM = { has_subject = MEN }
 				}
 			}
 			JAP = {
@@ -1571,22 +1550,22 @@ country_event = { # Event for pressing warlords to become subject
 		ai_chance = {
 			base = 1
 			modifier = {
-				has_completed_focus = CHI_opposition
+				always = no
 				add = 2
 			}
 
 			modifier = {
-				has_completed_focus = CHI_proclaim_rival_government
+				always = no
 				add = 4
 			}
 
 			modifier = {
-				has_completed_focus = CHI_cooperation_with_the_communists
+				always = no
 				add = 1
 			}
 
 			modifier = {
-				has_completed_focus = CHI_join_the_chinese_soviet
+				always = no
 				add = 2.5
 			}
 		}
@@ -1606,12 +1585,12 @@ country_event = { # Event for pressing warlords to become subject
 				factor = 0
 			}
 			modifier = {
-				has_completed_focus = CHI_cooperation_with_the_nationalists
+				always = no
 				add = 2
 			}
 
 			modifier = {
-				has_completed_focus = CHI_join_the_republican_government
+				always = no
 				add = 2
 			}
 
@@ -1899,23 +1878,7 @@ country_event = {
 		}
 
 		IF = {
-			limit = {
-				PRC = {
-					NOT = {
-						has_government = democratic
-						has_completed_focus = PRC_peaceful_reunification
-					}
-				}
-			}
-			add_country_leader_role = {
-				character = CHI_zhang_lan
-				promote_leader = yes
-				country_leader = {
-					ideology = socialism
-					expire = "1965.1.1.1"
-					traits = { JAP_democratic_socialist } 
-				}
-			}	
+			limit = { always = no }
 		}
 		ELSE = {
 			add_country_leader_role = {
@@ -2708,22 +2671,22 @@ country_event = { # Event for pressing warlords to become subject
 		ai_chance = {
 			base = 1
 			modifier = {
-				has_completed_focus = CHI_opposition
+				always = no
 				add = 2
 			}
 
 			modifier = {
-				has_completed_focus = CHI_proclaim_rival_government
+				always = no
 				add = 4
 			}
 
 			modifier = {
-				has_completed_focus = CHI_cooperation_with_the_communists
+				always = no
 				add = 1
 			}
 
 			modifier = {
-				has_completed_focus = CHI_join_the_chinese_soviet
+				always = no
 				add = 2.5
 			}
 		}
@@ -2761,12 +2724,12 @@ country_event = { # Event for pressing warlords to become subject
 			}
 
 			modifier = {
-				has_completed_focus = CHI_cooperation_with_the_nationalists
+				always = no
 				add = 2
 			}
 
 			modifier = {
-				has_completed_focus = CHI_join_the_republican_government
+				always = no
 				add = 2
 			}
 
@@ -2941,7 +2904,7 @@ country_event = { #China is losing against PRC
 		original_tag = CHI
 		is_subject = no
 		has_completed_focus = CHI_dang_guo
-		has_war_with = PRC
+		always = no
 		surrender_progress > 0.7
 		524 = { is_fully_controlled_by = ROOT}
 		1035 = { state_is_fully_controlled_by_ROOT_or_subject = no }

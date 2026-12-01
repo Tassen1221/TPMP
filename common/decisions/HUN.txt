@@ -3739,276 +3739,8 @@ HUN_the_empire_category = {
 	}
 
 	# Establish a Habsburg Croatia
-	HUN_place_a_habsburg_on_the_croatian_throne = {
-	
-		priority = 31
-	
-		icon = GFX_decision_eng_trade_unions_support
-	
-		ai_will_do = {
-			base = 100
-		}
-	
-		allowed = {  
-			original_tag = HUN
-		}
-	
-		visible = { 
-			original_tag = HUN
-			has_completed_focus = wuw_HUN_the_triple_kingdom
-			NOT = { has_country_flag = HUN_created_croatian_habsburg_monarchy }
-		} 
-	
-		available = {
-			has_completed_focus = wuw_HUN_the_triple_kingdom
-			has_government = neutrality
-			is_subject = no
-			OR = {
-				AND = {
-					CRO = {
-						exists = no
-					}
-					OR = {
-						109 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 109
-						}
-					}
-					109 = {
-						controller = {
-							OR = {
-								tag = ROOT
-								is_subject_of = ROOT
-							}
-						}
-					}
-				}
-				CRO = {
-					is_subject_of = ROOT
-				}
-			}	
-		}
-	
-		cost = 10
-
-		complete_effect = {
-
-			every_state = {
-				limit = {
-					OR  = {
-						state = 104
-						state = 804
-					}
-					NOT = {
-						is_core_of = CRO
-					}
-				}
-				add_core_of = CRO
-			}
-
-			CRO = {
-				every_core_state = {
-					limit = {
-						OR = {
-							is_controlled_by = ROOT
-							any_country = {
-								is_subject_of = ROOT
-								controls_state = PREV
-							}
-						}
-						NOT = {
-							is_core_of = ROOT
-						}
-						NOT = {
-							is_owned_and_controlled_by = CRO
-						}
-					}
-					transfer_state_to = CRO
-				}
-			}
-
-			custom_effect_tooltip = HUN_croatia_slavonia_tt
-
-			CRO = {
-				hidden_effect = {
-					drop_cosmetic_tag = yes
-					set_cosmetic_tag = CRO_croatia_slavonia_kingdom
-				}
-				country_event = {
-					id = WW_hungary.65
-					hours = 0
-				}	
-			}
-
-			IF = {
-				limit = {
-					CRO = {
-						NOT = {
-							is_subject_of = ROOT
-						}
-					}
-				}
-				puppet = CRO 
-			}
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			IF = {
-				limit = {
-					102 = {
-						NOT = {
-							is_core_of = AUS
-						}
-					}
-				}
-				102 = {
-					add_core_of = AUS
-				}
-			}
-
-			IF = {
-				limit = {
-					853 = {
-						NOT = {
-							is_core_of = AUS
-						}
-					}
-				}
-				853 = {
-					add_core_of = AUS
-				}
-			}
-
-			IF = {
-				limit = {
-					AUS = {
-						is_subject_of = ROOT
-					}
-				}
-				102 = {
-					transfer_state_to = AUS
-				}
-				853 = {
-					transfer_state_to = AUS
-				}
-			}
-
-			hidden_effect = {
-				set_country_flag = HUN_created_croatian_habsburg_monarchy 
-			}
-
-		}
-	
-	}
 
 	# Place a Habsburg on the Lombardo-Venetian Throne
-	HUN_place_a_habsburg_on_the_lombardo_venetian_throne = {
-	
-		priority = 32
-	
-		icon = GFX_decision_eng_trade_unions_support
-	
-		ai_will_do = {
-			base = 100
-		}
-	
-		allowed = {  
-			original_tag = HUN
-		}
-	
-		visible = { 
-			original_tag = HUN
-			has_completed_focus = wuw_HUN_restore_the_lombardo_venetian_kingdom
-			NOT = { has_country_flag = HUN_created_lombardo_venetian_habsburg_monarchy }
-		} 
-	
-		available = {
-			has_completed_focus = wuw_HUN_restore_the_lombardo_venetian_kingdom
-			has_government = neutrality
-			is_subject = no
-			OR = {
-				AND = {
-					LBV = {
-						exists = no
-					}
-					AND = {
-						160 = {
-							controller = {
-								OR = {
-									tag = ROOT
-									is_subject_of = ROOT
-								}
-							}
-						}
-						159 = {
-							controller = {
-								OR = {
-									tag = ROOT
-									is_subject_of = ROOT
-								}
-							}
-						}
-					}
-				}
-				LBV = {
-					is_subject_of = ROOT
-				}
-			}	
-		}
-	
-		cost = 10
-
-		complete_effect = {
-
-			LBV = {
-				every_core_state = {
-					limit = {
-						OR = {
-							is_controlled_by = ROOT
-							any_country = {
-								is_subject_of = ROOT
-								controls_state = PREV
-							}
-						}
-						NOT = {
-							is_core_of = ROOT
-						}
-						NOT = {
-							is_owned_and_controlled_by = LBV
-						}
-						NOT = {
-							state = 163
-						}
-					}
-					transfer_state_to = LBV
-				}
-			}
-
-			LBV = {
-				drop_cosmetic_tag = yes	
-			}
-
-			IF = {
-				limit = {
-					LBV = {
-						NOT = {
-							is_subject_of = ROOT
-						}
-					}
-				}
-				puppet = LBV 
-			}
-
-			hidden_effect = {
-				set_country_flag = HUN_created_lombardo_venetian_habsburg_monarchy 
-			}
-
-		}
-	
-	}
 
 	HUN_integrating_an_imperial_subject_decision = {
 		icon = GFX_decision_generic_monarchy
@@ -4019,7 +3751,7 @@ HUN_the_empire_category = {
 
 		fire_only_once = yes
 
-		targets = { AUS CZE SLO TRA CRO LBV SIL MNT BOS HRZ SLV SWI }
+		targets = { AUS CZE SWI }
 
 		target_trigger = {
 			country_exists = FROM
@@ -4382,7 +4114,7 @@ HUN_balkan_pact_category = {
 		
 		fire_only_once = yes
 
-		targets = { CZE SLO TRA CRO MNT BOS SLV YUG ROM MOL GRE ALB MAC SER HRZ BUL AUS }
+		targets = { CZE YUG ROM GRE ALB BUL AUS }
 
 		target_trigger = {
 			country_exists = FROM
@@ -5244,7 +4976,7 @@ HUN_the_danubian_federation_category = {
 		
 		fire_only_once = yes
 
-		targets = { AUS CZE SLO TRA CRO LBV SIL MNT BOS SLV YUG ROM BUL UKR MOL SER HRZ }
+		targets = { AUS CZE YUG ROM BUL UKR }
 
 		target_trigger = {
 			country_exists = FROM

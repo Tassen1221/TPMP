@@ -5578,96 +5578,20 @@ focus = {
 		cost = 10
 
 		available = {
-			COG = {
-				is_subject_of = ROOT
-			}
+			always = no
 		}
 
 		available_if_capitulated = yes
 
-		bypass = {
-			COG = {
-				NOT = { is_subject_of = ROOT }
-			}
-		}
 	
 		completion_reward = {
 			IF = {
-				limit = { COG = { is_subject_of = BEL } }
-				COG = {
-					add_ideas = BEL_communism_in_congo
-
-					custom_effect_tooltip = generic_skip_one_line_tt
-					custom_effect_tooltip = generic_skip_one_line_tt
-
-					COG_cyrille_adoula = {
-						set_nationality = BEL
-						add_advisor_role = {
-							advisor = {
-								slot = political_advisor
-								cost = 150
-								idea_token = COG_cyrille_adoula
-								traits = {
-									COG_trade_unionist 
-								}
-								allowed = {}
-							}
-						}
-					}
-
-					hidden_effect = {
-						COG_cristophe_gbenye = {
-							add_country_leader_role = {
-								promote_leader = yes
-								country_leader = {
-									ideology = marxism
-									expire = "1980.1.1.1"
-									traits = { revolutionary_general } 
-								}
-							}
-						}
-					}
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
+				limit = { always = no }
 
 
-				IF = {
-					limit = {
-						COG = {
-							capital_scope = {
-								infrastructure < 5
-							}
-						}
-					}
-					COG = {
-						every_controlled_state = {
-							limit = { 
-								is_capital = yes 
-							}
-							add_building_construction = {
-								type = infrastructure
-								level = 1
-								instant_build = yes
-							}
-						}
-					}
-				}
+
 
 				ELSE = {
-					COG = {
-						random_controlled_state = {
-							limit = {
-								infrastructure < 5
-							}
-							add_building_construction = {
-								type = infrastructure
-								level = 1
-								instant_build = yes
-							}
-							
-						}
-					}
 				}
 				
 			}
@@ -6257,24 +6181,6 @@ focus = {
 		available_if_capitulated = yes
 	
 		completion_reward = {
-			IF = {
-				limit = {
-					COG = {
-						NOT = {
-							has_dynamic_modifier = {
-								modifier = COG_belgian_congo_colonial_dynamic_modifier
-							}	
-						}
-					}
-				}
-				COG = {
-					add_dynamic_modifier = { 
-						modifier = COG_belgian_congo_colonial_dynamic_modifier
-					}
-					custom_effect_tooltip = generic_skip_one_line_tt
-					custom_effect_tooltip = warning_this_idea_can_be_removed_tt
-				}
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -7090,9 +6996,6 @@ focus = {
 		available_if_capitulated = yes
 	
 		completion_reward = {
-			COG = { 
-				country_event = { id = ww_congo.62 hours = 6 }
-			}
 		}
 
 	}

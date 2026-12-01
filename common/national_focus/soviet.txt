@@ -9084,64 +9084,20 @@ focus_tree = {
 			# Georgia
 			IF = {
 				limit = { 231 = { is_owned_and_controlled_by = ROOT }}
-				release_autonomy = {
-					target = GEO
-					autonomy_state = autonomy_puppet
-					freedom_level = 0.5
-				}
-				GEO = {
-					add_ideas = {
-						SOV_system_decentralization_idea
-						SOV_the_local_soviets_idea
-					}
-				}
 			}
 			# Armenia
 			IF = {
 				limit = { 230 = { is_owned_and_controlled_by = ROOT }}
-				release_autonomy = {
-					target = ARM
-					autonomy_state = autonomy_puppet
-					freedom_level = 0.5
-				}
-				ARM = {
-					add_ideas = {
-						SOV_system_decentralization_idea
-						SOV_the_local_soviets_idea
-					}
-				}
 			}
 
 			# Axerbaijan
 			IF = {
 				limit = { 229 = { is_owned_and_controlled_by = ROOT }}
-				release_autonomy = {
-					target = AZR
-					autonomy_state = autonomy_puppet
-					freedom_level = 0.5
-				}
-				AZR = {
-					add_ideas = {
-						SOV_system_decentralization_idea
-						SOV_the_local_soviets_idea
-					}
-				}
 			}
 
 			# Belarus
 			IF = {
 				limit = { 206 = { is_owned_and_controlled_by = ROOT }}
-				release_autonomy = {
-					target = BLR
-					autonomy_state = autonomy_puppet
-					freedom_level = 0.5
-				}
-				BLR = {
-					add_ideas = {
-						SOV_system_decentralization_idea
-						SOV_the_local_soviets_idea
-					}
-				}
 			}
 		}
 	}
@@ -11628,23 +11584,12 @@ focus_tree = {
 		
 		available = { 
 			is_subject = no 
-			TAN = {
-				OR = {
-					is_in_faction_with = ROOT
-					is_subject_of = ROOT
-				}
-			}
+			always = no
 		}
 		
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-			TAN = {	
-				country_event = { 
-					id = soviet.14 
-					hours = 6
-				} 
-			}
 		}
 	}
 
@@ -11666,21 +11611,13 @@ focus_tree = {
 		}
 		
 		available = {
-			MON = {
-				is_in_faction_with = ROOT
-				has_full_control_of_state = 330
-				has_full_control_of_state = 819
-				has_full_control_of_state = 817
-				has_full_control_of_state = 818
-
-			}
+			always = no
 			is_subject = no
 		}
 		
 		search_filters = {}
 
 		completion_reward = {
-			MON = { country_event = { id = NSB_soviet_foreign_politics_events.12 hours = 2 random_hours = 1 } }
 			custom_effect_tooltip = if_they_accept
 			custom_effect_tooltip = SOV_fortify_mongolian_border_forts_tt
 		}
@@ -12044,22 +11981,12 @@ focus_tree = {
 		
 		available = {
 			is_subject = no
-			country_exists = SAU
-			NOT = { has_war_with = SAU }
+			always = no
 		}
 		
 		search_filters = {}
 
 		completion_reward = {
-			SAU = {
-				add_ideas = SOV_ambassador_karim_khakimov #adds +35 communism acceptance and -50 for other ideologies
-				add_opinion_modifier = { target = SOV modifier = SOV_cordial_relations_developed_by_soviet_diplomat } 
-				hidden_effect = {
-					country_event = { id = NSB_soviet_foreign_politics_events.211 hours = 8 random_hours = 4 }
-				}
-			}
-			activate_targeted_decision = { target = SAU decision = SOV_pressure_country_government_middle_east }
-			activate_targeted_decision = { target = SAU decision = SOV_promote_ideology_rallies_middle_east }
 		}
 	}
 
@@ -13351,14 +13278,6 @@ focus_tree = {
 				}
 			}
 			#Karelia
-			if = {
-				limit = {
-					country_exists = KAR
-				}
-				hidden_effect = {
-					country_event = { id = generic.1 }
-				}
-			}
 
 			custom_effect_tooltip = SOV_control_scandinavia_decisions_tt
 			hidden_effect = {
@@ -13978,10 +13897,7 @@ ai_will_do = {
 				
 		bypass = {
 			NOT = {
-				country_exists = IRQ
 				country_exists = PER
-				country_exists = AFG
-				country_exists = SAU
 			}
 		}
 
@@ -13994,75 +13910,9 @@ ai_will_do = {
 		completion_reward = {
 			if = {
 				limit = {
-					country_exists = IRQ
-				}
-				IRQ = {
-					if = {
-						limit = { ROOT = { has_government = fascism } }
-						add_timed_idea = { idea = fascist_influence_weak days = 1095 }
-					}
-					if = {
-						limit = { ROOT = { has_government = democratic } }
-						add_timed_idea = { idea = democratic_influence_weak days = 1095 }
-					}
-					if = {
-						limit = { ROOT = { has_government = communism } }
-						add_timed_idea = { idea = communist_influence_weak days = 1095 }
-					}
-					hidden_effect = {
-						country_event = { id = generic.1 }
-					}
-				}
-			}
-			if = {
-				limit = {
 					country_exists = PER
 				}
 				PER = {
-					if = {
-						limit = { ROOT = { has_government = fascism } }
-						add_timed_idea = { idea = fascist_influence_weak days = 1095 }
-					}
-					if = {
-						limit = { ROOT = { has_government = democratic } }
-						add_timed_idea = { idea = democratic_influence_weak days = 1095 }
-					}
-					if = {
-						limit = { ROOT = { has_government = communism } }
-						add_timed_idea = { idea = communist_influence_weak days = 1095 }
-					}
-					hidden_effect = {
-						country_event = { id = generic.1 }
-					}
-				}
-			}
-			if = {
-				limit = {
-					country_exists = AFG
-				}
-				AFG = {
-					if = {
-						limit = { ROOT = { has_government = fascism } }
-						add_timed_idea = { idea = fascist_influence_weak days = 1095 }
-					}
-					if = {
-						limit = { ROOT = { has_government = democratic } }
-						add_timed_idea = { idea = democratic_influence_weak days = 1095 }
-					}
-					if = {
-						limit = { ROOT = { has_government = communism } }
-						add_timed_idea = { idea = communist_influence_weak days = 1095 }
-					}
-					hidden_effect = {
-						country_event = { id = generic.1 }
-					}
-				}
-			}
-			if = {
-				limit = {
-					country_exists = SAU
-				}
-				SAU = {
 					if = {
 						limit = { ROOT = { has_government = fascism } }
 						add_timed_idea = { idea = fascist_influence_weak days = 1095 }
@@ -14119,29 +13969,10 @@ ai_will_do = {
 			}
 		}
 
-		bypass = {
-			PER = {
-				NOT = { owns_state = 419 }
-				NOT = { owns_state = 420 }
-				NOT = { owns_state = 266 }
-				NOT = { owns_state = 416 }
-			}
-			IRQ = {
-				NOT = { owns_state = 676 }
-				NOT = { owns_state = 291 }
-			}
-			AFG = {
-				NOT = { owns_state = 267 }
-				NOT = { owns_state = 415 }
-			}
-		}
 
 		available = {
 			OR = {
-				country_exists = IRQ
 				country_exists = PER
-				country_exists = AFG
-				country_exists = SAU
 			}
 			is_subject = no
 		}
@@ -14149,8 +13980,6 @@ ai_will_do = {
 		mutually_exclusive = { focus = SOV_support_afghan_ideology }
 		
 		will_lead_to_war_with = PER
-		will_lead_to_war_with = IRQ
-		will_lead_to_war_with = AFG
 		
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
@@ -14170,38 +13999,6 @@ ai_will_do = {
 					target = PER
 					expire = 0
 					generator = { 419 420 266 416}
-				}
-			}
-			if = {
-				limit = { 
-					IRQ = {
-						OR = {
-							owns_state = 676
-							owns_state = 291
-						}
-					} 
-				}			
-				create_wargoal = {
-					type = take_state_focus
-					target = IRQ
-					expire = 0
-					generator = { 676 291 }
-				}
-			}
-			if = {
-				limit = {
-					AFG = {
-						OR = {
-							owns_state = 267
-							owns_state = 415
-						}
-					} 
-				}			
-				create_wargoal = {
-					type = take_state_focus
-					target = AFG
-					expire = 0
-					generator = { 267 415 }
 				}
 			}
 			ENG = {
@@ -14236,19 +14033,15 @@ ai_will_do = {
 		mutually_exclusive = { focus = SOV_the_southern_thrust }
 		
 		bypass = {
-			NOT = { country_exists = AFG }
 		}
 
 		available = {
-			NOT = { has_war_with = AFG }
 			is_subject = no
 		}
 		
 		search_filters = {}
 
 		completion_reward = {
-			activate_targeted_decision = { target = AFG decision = SOV_pressure_country_government_middle_east }
-			activate_targeted_decision = { target = AFG decision = SOV_promote_ideology_rallies_middle_east }
 		}
 	}
 
@@ -14389,10 +14182,6 @@ ai_will_do = {
 				factor = 0
 				has_civil_war = yes
 			}	
-			modifier = {
-				factor = 10
-				has_subject = SIK 
-			}	
 		}
 		allow_branch = {
 			always = no
@@ -14411,11 +14200,6 @@ ai_will_do = {
 					controls_state = 617 #URUMQI
 					controls_state = 618 #DZUNGARIA
 				}
-				SIK = { #Relevant states under Sinkiang control
-					NOT = { has_war_with = ROOT }
-					controls_state = 617 #URUMQI
-					controls_state = 618 #DZUNGARIA
-				}
 			}
 
 			is_subject = no
@@ -14425,13 +14209,6 @@ ai_will_do = {
 		completion_reward = {
 			hidden_effect = { #Decrease SIK's desire to join Chinese faction (and other AI strategies)
 				SOV_approach_sinkiang_diplomacy_effect = yes
-				SIK = {
-					add_ai_strategy = { #This is added in Gobi Gambit + all 3 investment decisions
-						type = alliance
-						id = SOV		
-						value = 4
-					}
-				}
 			}
 			if = { #If SOV controls the relevant states (for whatever weird reason -.-), then insta-build
 				limit = {
@@ -14454,14 +14231,9 @@ ai_will_do = {
 				custom_effect_tooltip = SOV_sinkiang_decisions_available_tt
 			}
 			else = { #If SIK in control of them
-				SIK = { country_event = { id = NSB_soviet_foreign_politics_events.270 hours = 6 random_hours = 6 } }
 				# IF THEY ACCEPT
 				custom_effect_tooltip = if_they_accept_tt
 				effect_tooltip = {
-					add_opinion_modifier = {
-						target = SIK
-						modifier = SOV_complied_with_our_demands
-					}
 					
 					# Tashkent - Frunze - Alma-Ata - Urumqi
 					build_railway = {
@@ -14482,10 +14254,6 @@ ai_will_do = {
 				# IF THEY REFUSE
 				custom_effect_tooltip = if_they_refuse_tt
 				effect_tooltip = {
-					add_opinion_modifier = {
-						target = SIK
-						modifier = SOV_rejected_our_demands
-					}
 					# Tashkent - Frunze - Alma-Ata
 					build_railway = {
 						path = { 1459 10148 10366 12397 12340 12640 7706 12583 4224 1591 }
@@ -14521,13 +14289,6 @@ ai_will_do = {
 				factor = 0
 				has_civil_war = yes
 			}	
-			modifier = {
-				factor = 0
-				is_ally_with = SIK
-				NOT = {
-					is_ally_with = PRC
-				}
-			}
 		}
 		allow_branch = {
 			always = no
@@ -14535,41 +14296,16 @@ ai_will_do = {
 		mutually_exclusive = { focus = SOV_the_gobi_gambit focus = SOV_support_the_kuomintang }
 
 		bypass = {
-			OR = {
-				NOT = { country_exists = PRC }
-				owns_state = 622
-			}
 		}
 
 		available = {
 			has_government = communism
-			NOT = { has_war_with = PRC }
 			is_subject = no
 		}
 		
 		search_filters = {}
 
 		completion_reward = {
-			PRC = {
-				add_opinion_modifier = { #Good relations with Mao
-					target = ROOT
-					modifier = SOV_cooperating_with_us
-				}
-				add_relation_modifier = {
-					target = ROOT
-					modifier = SOV_soviet_chinese_relations
-				}
-				every_other_country = {
-					limit = {
-						SOV_is_free_chinese_tag = yes
-					}
-					add_opinion_modifier = { #Bad Relations with other Chinese tags
-						target = ROOT
-						modifier = SOV_cooperating_with_other
-					}
-				}
-			}
-			activate_targeted_decision = { target = PRC decision = SOV_send_infantry_equipment_asia }
 			custom_effect_tooltip = SOV_volunteers_allowed_mao_tt
 		}
 	}
@@ -14589,19 +14325,8 @@ ai_will_do = {
 				factor = 0
 				has_civil_war = yes
 			}	
-			modifier = {
-				factor = 0
-				is_ally_with = SIK
-				NOT = {
-					is_ally_with = CHI
-				}
-			}
 		}
 		historical_ai = { # Setting this so that they can actually go down the Gobi gambit if CHI doesn't exist.
-			OR = {
-				country_exists = CHI
-				NOT = { has_subject = SIK }
-			}
 		}
 		
 		mutually_exclusive = { focus = SOV_the_gobi_gambit focus = SOV_two_red_flags }
@@ -14689,16 +14414,7 @@ ai_will_do = {
 						NOT = { is_in_faction_with = ROOT }
 					}
 					if = {
-						limit = {
-							tag = SIK
-							ROOT = { has_completed_focus = SOV_the_gobi_gambit }
-						}
-					}
-					else_if = {
-						limit = {
-							tag = PRC
-							ROOT = { has_completed_focus = SOV_two_red_flags }
-						}
+						limit = { always = no }
 					}
 					else_if = {
 						limit = {
@@ -14714,18 +14430,6 @@ ai_will_do = {
 							}
 						}
 					}
-				}
-			}
-			if = {
-				limit = {
-					has_completed_focus = SOV_the_gobi_gambit
-					country_exists = SIK
-				}
-				every_state = { #Set cores for SIK
-					limit = {
-						is_core_of = CHI
-					}
-					add_core_of = SIK
 				}
 			}
 		}
@@ -14897,20 +14601,6 @@ ai_will_do = {
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			if = {
-				limit = {
-					is_in_faction_with = MON
-					612 = {
-						controller = {
-							NOT = { is_in_faction_with = ROOT }
-						}
-					}
-				}
-				MON = {
-					add_state_claim = 612 #Chahar
-					add_state_claim = 611 #South Chahar
-				}
-			}
 		}
 	}
 
@@ -15090,22 +14780,9 @@ ai_will_do = {
 
 		completion_reward = {
 			if = {
-				limit = {
-					SIK = { NOT = { has_government = ROOT } }
-				}
-				create_wargoal = {
-					type = puppet_wargoal_focus
-					target = SIK
-				} 
+				limit = { always = no }
 			}
 			else = {
-				SIK = { 
-					country_event = { 
-						id = NSB_soviet_foreign_politics_events.200 
-						hours = 6 
-						random_hours = 2 
-					} 
-				}
 			}
 		}
 	}
@@ -17019,28 +16696,15 @@ ai_will_do = {
 		}
 		available_if_capitulated = no
 
-		will_lead_to_war_with = MON
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		available = {
 			is_subject = no
-			MON = {
-				exists = yes
-				NOT = {
-					OR = {
-						is_in_faction_with = ROOT
-						is_subject_of = ROOT
-					}
-				}
-			}
+			always = no
 		}
 
 		completion_reward = {
-			create_wargoal = { 
-				type = annex_everything 
-				target = MON 
-			}		
 		}
 	}
 
@@ -17064,28 +16728,15 @@ ai_will_do = {
 		}
 		available_if_capitulated = no
 
-		will_lead_to_war_with = TAN
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		available = {
 			is_subject = no
-			TAN = {
-				exists = yes
-				NOT = {
-					OR = {
-						is_in_faction_with = ROOT
-						is_subject_of = ROOT
-					}
-				}
-			}
+			always = no
 		}
 
 		completion_reward = {
-			create_wargoal = { 
-				type = annex_everything 
-				target = TAN 
-			}		
 		}
 	}
 
@@ -18075,7 +17726,6 @@ ai_will_do = {
 			factor = 1
 		}
 
-		will_lead_to_war_with = AFG
 		will_lead_to_war_with = PER
 
 		available_if_capitulated = no
@@ -18087,10 +17737,6 @@ ai_will_do = {
 		}
 
 		completion_reward = {
-			create_wargoal = { 
-				type = annex_everything
-				target = AFG
-			}
 			create_wargoal = { 
 				type = annex_everything
 				target = PER
@@ -18110,11 +17756,9 @@ ai_will_do = {
 			factor = 1
 		}
 
-		will_lead_to_war_with = IRQ
 		will_lead_to_war_with = TUR
 		will_lead_to_war_with = FRA
 		will_lead_to_war_with = RAJ
-		will_lead_to_war_with = PAK
 
 		available_if_capitulated = no
 		
@@ -18125,10 +17769,6 @@ ai_will_do = {
 		}
 
 		completion_reward = {
-			create_wargoal = { 
-				type = annex_everything
-				target = IRQ
-			}
 			if = {
 				limit = {
 					NOT = {
@@ -18144,15 +17784,6 @@ ai_will_do = {
 				type = take_state_focus 
 				target = FRA
 				generator = { 553 554 677 680 799 }
-			}
-			if = {
-				limit = {
-					country_exists = PAK
-				}
-				create_wargoal = { 
-					type = annex_everything
-					target = PAK
-				}
 			}
 			create_wargoal = { 
 				type = annex_everything
@@ -18396,14 +18027,7 @@ ai_will_do = {
 				every_state = {
 					limit = {
 						OR = {
-							is_core_of = SIK
-							is_core_of = XSM
-							is_core_of = SHX
-							is_core_of = PRC
 							is_core_of = CHI
-							is_core_of = YUN
-							is_core_of = GXC
-							is_core_of = MEN
 							is_core_of = MAN
 						}
 					}

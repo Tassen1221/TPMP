@@ -77,7 +77,6 @@ debug_decisions = {
 				limit = {
 					is_on_continent = asia
 				}
-				TIB = { transfer_state = PREV }
 			}
 			every_state = {
 				limit = {
@@ -89,7 +88,6 @@ debug_decisions = {
 				limit = {
 					is_on_continent = middle_east
 				}
-				YEM = { transfer_state = PREV }
 			}
 			every_state = {
 				limit = {
@@ -101,7 +99,6 @@ debug_decisions = {
 				limit = {
 					is_on_continent = australia
 				}
-				NZL = { transfer_state = PREV }
 			}
 			every_state = {
 				limit = {
@@ -5531,7 +5528,7 @@ SOV_diplomacy_nordic_decision_category = {
 			}
 		}
 
-		targets = { FIN SWE NOR DEN KAR } #All Continental Nordic Countries
+		targets = { FIN SWE NOR DEN } #All Continental Nordic Countries
 
 		target_trigger = {
 			SOV_basic_pressure_government_triggers = yes
@@ -5607,7 +5604,7 @@ SOV_diplomacy_nordic_decision_category = {
 			}
 		}
 
-		targets = { FIN SWE NOR DEN KAR } #All Continental Nordic Countries
+		targets = { FIN SWE NOR DEN } #All Continental Nordic Countries
 
 		target_trigger = {
 			SOV_basic_promote_rallies_triggers = yes
@@ -5772,7 +5769,7 @@ SOV_diplomacy_balkan_decision_category = {
 			}
 		}
 
-		targets = { BUL GRE YUG ALB ROM TUR SLV BOS HRZ MAC SER CRO KOS MNT TRA } #These are all tags included in scripted trigger "BUL_is_balkan_nation = yes"
+		targets = { BUL GRE YUG ALB ROM TUR } #These are all tags included in scripted trigger "BUL_is_balkan_nation = yes"
 
 		target_trigger = {
 			SOV_basic_pressure_government_triggers = yes
@@ -5841,7 +5838,7 @@ SOV_diplomacy_balkan_decision_category = {
 			}
 		}
 
-		targets = { BUL GRE YUG ALB ROM TUR SLV BOS HRZ MAC SER CRO KOS MNT TRA } #These are all tags included in scripted trigger "BUL_is_balkan_nation = yes"
+		targets = { BUL GRE YUG ALB ROM TUR } #These are all tags included in scripted trigger "BUL_is_balkan_nation = yes"
 
 		target_trigger = {
 			SOV_basic_promote_rallies_triggers = yes
@@ -5908,7 +5905,7 @@ SOV_diplomacy_balkan_decision_category = {
 			}
 		}
 
-		targets = { BUL GRE YUG ALB ROM TUR SLV BOS HRZ MAC SER CRO KOS MNT TRA } #These are all tags included in scripted trigger "BUL_is_balkan_nation = yes"
+		targets = { BUL GRE YUG ALB ROM TUR } #These are all tags included in scripted trigger "BUL_is_balkan_nation = yes"
 
 		target_trigger = {
 			SOV_basic_ultimatum_triggers = yes
@@ -5979,7 +5976,7 @@ SOV_diplomacy_balkan_decision_category = {
 			}
 		}
 
-		targets = { BUL GRE YUG ALB ROM TUR SLV BOS HRZ MAC SER CRO KOS MNT TRA } #These are all tags included in scripted trigger "BUL_is_balkan_nation = yes"
+		targets = { BUL GRE YUG ALB ROM TUR } #These are all tags included in scripted trigger "BUL_is_balkan_nation = yes"
 
 		target_trigger = {
 			SOV_basic_fight_alongside_comrades_triggers = yes
@@ -6044,168 +6041,7 @@ SOV_diplomacy_balkan_decision_category = {
 ###################
 
 SOV_diplomacy_middle_east_decision_category = {
-	SOV_pressure_country_government_middle_east = {
-		priority = 50
 
-		icon = hol_attract_foreign_investors
-
-		ai_will_do = {
-			base = 0.8
-			modifier = {
-				factor = 2
-				has_political_power > 160
-			}
-			modifier = { #If ideological rallies happened, then it's better
-				factor = 4
-				FROM = { has_country_flag = SOV_ideological_rallies_promoted_flag }
-			}
-			modifier = { #Do it only once, don't spam
-				factor = 0
-				FROM = { has_country_flag = SOV_government_pressured_flag }
-			}
-		}
-
-		targets = { AFG SAU }
-
-		target_trigger = {
-			SOV_basic_pressure_government_triggers = yes
-			OR = {
-				AND = { #AFG
-					FROM = { tag = AFG }
-					has_completed_focus = SOV_support_afghan_ideology
-				}
-				AND = { #SAU
-					FROM = { tag = SAU }
-					has_completed_focus = SOV_the_khakimov_proposal
-				}
-			}
-		}
-
-		target_root_trigger = {
-			OR = {
-				has_completed_focus = SOV_support_afghan_ideology
-				has_completed_focus = SOV_the_khakimov_proposal
-			}
-			is_subject = no
-		}
-
-		allowed = {
-			original_tag = SOV
-		}
-
-		available = {
-			is_faction_leader = yes
-			FROM = {
-				has_opinion = {
-					target = ROOT
-					value > 49
-				}
-				#SOV_is_valid_subject = yes # The Soviet Union might not give a sh*t about their petty overlord ;) # -> THE USSR does indeed not care about their petty overlord, for now.
-				NOT = { has_war_with = ROOT }
-			}
-			NOT = { has_country_flag = SOV_pressure_government_active_flag }
-		}
-
-		visible = {
-		}
-
-		days_remove = SOV_pressure_government_days
-
-		days_re_enable = SOV_pressure_government_cd
-
-		cost = SOV_pressure_country_government_cost
-
-		modifier = {
-			political_power_gain = -0.25
-		}
-
-		complete_effect = {
-			set_country_flag = SOV_pressure_government_active_flag
-		}
-
-		remove_effect = {
-			FROM = {
-				country_event = { id = NSB_soviet_foreign_politics_events.1 hours = 4 random_hours = 2 }
-				set_country_flag = SOV_government_pressured_flag #For AI weights - don't spam
-			}
-			clr_country_flag = SOV_pressure_government_active_flag
-			custom_effect_tooltip = SOV_pressure_government_effects_tt
-			custom_effect_tooltip = SOV_pressure_government_cd_tt
-		}
-	}
-
-	SOV_promote_ideology_rallies_middle_east = {
-		priority = 50
-
-		icon = hol_attract_foreign_investors
-
-		ai_will_do = {
-			base = 1
-			modifier = {
-				factor = 2
-				has_political_power > 160
-			}
-		}
-
-		targets = { AFG SAU }
-
-		target_trigger = {
-			SOV_basic_promote_rallies_triggers = yes
-			OR = {
-				AND = { #AFG
-					FROM = { tag = AFG }
-					has_completed_focus = SOV_support_afghan_ideology
-				}
-				AND = { #SAU
-					FROM = { tag = SAU }
-					has_completed_focus = SOV_the_khakimov_proposal
-				}
-			}
-		}
-
-		target_root_trigger = {
-			OR = {
-				has_completed_focus = SOV_support_afghan_ideology
-				has_completed_focus = SOV_the_khakimov_proposal
-			}
-			is_subject = no
-		}
-
-		allowed = {
-			original_tag = SOV
-		}
-
-		available = {
-			FROM = {
-				#SOV_is_valid_subject = yes # The Soviet Union might not give a sh*t about their petty overlord ;) # -> THE USSR does indeed not care about their petty overlord, for now.
-				NOT = { has_war_with = ROOT }
-			}
-		}
-
-		visible = {
-		}
-
-		days_remove = SOV_ideological_rallies_days
-
-		fire_only_once = yes
-
-		cost = SOV_promote_ideology_rallies_cost
-
-		modifier = {
-			political_power_gain = -0.25
-		}
-
-		complete_effect = {
-		}
-
-		remove_effect = {
-			FROM = {
-				country_event = { id = NSB_soviet_foreign_politics_events.2 hours = 4 random_hours = 2 }
-			}
-			custom_effect_tooltip = SOV_promote_rallies_effects_tt
-			custom_effect_tooltip = SOV_promote_ideological_rallies_cd_tt
-		}
-	}
 
 	SOV_send_ultimatum_to_country_middle_east = {
 		priority = 50
@@ -6299,7 +6135,7 @@ SOV_diplomacy_middle_east_decision_category = {
 			}
 		}
 
-		targets = { IRQ PER AFG SAU }
+		targets = { PER }
 
 		target_trigger = {
 			SOV_basic_fight_alongside_comrades_triggers = yes
@@ -6598,7 +6434,7 @@ SOV_diplomacy_asia_decision_category = {
 			}
 		}
 
-		targets = { PRC CHI }
+		targets = { CHI }
 
 		target_trigger = {
 
@@ -6628,10 +6464,6 @@ SOV_diplomacy_asia_decision_category = {
 				SOV_is_valid_subject = yes
 			}
 			OR = {
-				AND = {
-					has_completed_focus = SOV_two_red_flags
-					FROM = { tag = PRC }
-				}
 				AND = {
 					has_completed_focus = SOV_support_the_kuomintang
 					FROM = { tag = CHI }
@@ -6850,865 +6682,10 @@ SOV_diplomacy_asia_decision_category = {
 		}
 	}
 
-	SOV_sinkiang_mineral_prospection_sik = {
-		priority = 50
 
-		icon = generic_construction
 
-		ai_will_do = {
-			base = 1
-		}
 
-		allowed = {
-			original_tag = SOV
-		}
 
-		available = {
-			SIK = {
-				SOV_is_valid_subject = yes
-				NOT = { has_war_with = ROOT }
-				has_full_control_of_state = 617 #URUMQI
-				has_full_control_of_state = 619 #YARKAND
-			}
-			num_of_civilian_factories_available_for_projects > 0
-			NOT = { has_country_flag = SOV_sinkiang_investment_ongoing_flag }
-		}
-
-		visible = {
-			has_completed_focus = SOV_the_gobi_gambit
-			SIK = { #Relevant states under Sinkiang control
-				SOV_is_valid_subject = yes
-				NOT = { has_war_with = ROOT }
-				has_full_control_of_state = 617 #URUMQI
-				has_full_control_of_state = 619 #YARKAND
-			}
-			is_subject = no
-			has_capitulated = no
-			NOT = { has_country_flag = SOV_sinkiang_prospection_rejected_flag }
-			NOT = { has_country_flag = SOV_sinkiang_prospection_flag } #Do not do this twice, one with SIK one without SIK
-		}
-
-		cancel_trigger = {
-			OR = {
-				SIK = { #Relevant states under Sinkiang control
-					OR = {
-						SOV_is_valid_subject = no
-						has_war_with = ROOT
-						NOT = { has_full_control_of_state = 617 } #URUMQI
-						NOT = { has_full_control_of_state = 619 } #YARKAND
-					}
-				}
-				is_subject = yes
-				has_capitulated = yes
-				has_country_flag = SOV_sinkiang_prospection_rejected_flag
-			}
-		}
-
-		cancel_effect = {
-			clr_country_flag = SOV_sinkiang_investment_ongoing_flag
-			hidden_effect = {
-				SIK = {
-					remove_mission = SOV_sinkiang_mineral_prospection_mission_dummy
-				}
-			}
-		}
-
-		days_remove = SOV_sinkiang_mineral_prospection_days
-
-		cost = SOV_sinkiang_proposal_cost
-
-		modifier = {
-			civilian_factory_use = 1
-		}
-
-		complete_effect = {
-			set_country_flag = SOV_sinkiang_investment_ongoing_flag
-			SIK = {
-				country_event = { id = NSB_soviet_foreign_politics_events.273 hours = 2 }
-			}
-			# IF THEY ACCEPT
-			custom_effect_tooltip = if_they_accept_tt
-			effect_tooltip = {
-				add_opinion_modifier = {
-					target = SIK
-					modifier = SOV_complied_with_our_demands
-				}
-				custom_effect_tooltip = SOV_sinikiang_influence_cg_tt_sov
-			}
-			# IF THEY REFUSE
-			custom_effect_tooltip = if_they_refuse_tt
-			effect_tooltip = {
-				add_opinion_modifier = {
-					target = SIK
-					modifier = SOV_rejected_our_demands
-				}
-				custom_effect_tooltip = SOV_sinikiang_influence_refuse_tt
-			}
-		}
-
-		remove_effect = {
-			hidden_effect = { #Decrease SIK's desire to join Chinese faction (and other AI strategies)
-				SOV_approach_sinkiang_diplomacy_effect = yes
-				SIK = {
-					add_ai_strategy = { #This is added in Gobi Gambit + all 3 investment decisions
-						type = alliance
-						id = SOV
-						value = 4
-					}
-				}
-			}
-			619 = { #YARKAND - Minerals and Infra
-				add_resource = {
-					type = aluminium
-					amount = 30
-				}
-				add_resource = {
-					type = chromium
-					amount = 30
-				}
-				if = {
-					limit = {
-						infrastructure < 5
-					}
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-			}
-			617 = { #URUMQI
-				if = {
-					limit = {
-						infrastructure < 5
-					}
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-			}
-			# Urumqi - Kashgar
-			build_railway = {
-				path = { 4709 4770 7702 4682 7949 2015 }
-			}
-
-			#Supply Hub in Kashgar
-			619 = {
-				add_building_construction = {
-					type = supply_node
-					level = 1
-					province = 2015
-					instant_build = yes
-				}
-			}
-
-			clr_country_flag = SOV_sinkiang_investment_ongoing_flag
-			set_country_flag = SOV_sinkiang_prospection_flag
-		}
-	}
-
-	SOV_sinkiang_oil_prospection_sik = {
-		priority = 50
-
-		icon = generic_construction
-
-		ai_will_do = {
-			base = 1
-		}
-
-		allowed = {
-			original_tag = SOV
-		}
-
-		available = {
-			SIK = {
-				SOV_is_valid_subject = yes
-				NOT = { has_war_with = ROOT }
-				has_full_control_of_state = 617 #URUMQI
-				has_full_control_of_state = 618 #DZUNGARIA
-			}
-			num_of_civilian_factories_available_for_projects > 1
-			NOT = { has_country_flag = SOV_sinkiang_investment_ongoing_flag }
-		}
-
-		visible = {
-			has_completed_focus = SOV_the_gobi_gambit
-			SIK = { #Relevant states under Sinkiang control
-				SOV_is_valid_subject = yes
-				NOT = { has_war_with = ROOT }
-				has_full_control_of_state = 617 #URUMQI
-				has_full_control_of_state = 618 #DZUNGARIA
-			}
-			is_subject = no
-			has_capitulated = no
-			NOT = { has_country_flag = SOV_sinkiang_oil_prospection_rejected_flag }
-			NOT = { has_country_flag = SOV_sinkiang_oil_prospection_flag } #Do not do this twice, one with SIK one without SIK
-		}
-
-		cancel_trigger = {
-			OR = {
-				SIK = { #Relevant states under Sinkiang control
-					OR = {
-						SOV_is_valid_subject = no
-						has_war_with = ROOT
-						NOT = { has_full_control_of_state = 617 } #URUMQI
-						NOT = { has_full_control_of_state = 618 } #DZUNGARIA
-					}
-				}
-				is_subject = yes
-				has_capitulated = yes
-				has_country_flag = SOV_sinkiang_oil_prospection_rejected_flag
-			}
-		}
-
-		cancel_effect = {
-			clr_country_flag = SOV_sinkiang_investment_ongoing_flag
-			hidden_effect = {
-				SIK = {
-					remove_mission = SOV_sinkiang_oil_prospection_mission_dummy
-				}
-			}
-		}
-
-		days_remove = SOV_sinkiang_oil_prospection_days
-
-		cost = SOV_sinkiang_proposal_cost
-
-		modifier = {
-			civilian_factory_use = 2
-		}
-
-		complete_effect = {
-			set_country_flag = SOV_sinkiang_investment_ongoing_flag
-			SIK = {
-				country_event = { id = NSB_soviet_foreign_politics_events.276 hours = 2 }
-			}
-			# IF THEY ACCEPT
-			custom_effect_tooltip = if_they_accept_tt
-			effect_tooltip = {
-				add_opinion_modifier = {
-					target = SIK
-					modifier = SOV_complied_with_our_demands
-				}
-				custom_effect_tooltip = SOV_sinikiang_influence_cg_tt_sov
-			}
-			# IF THEY REFUSE
-			custom_effect_tooltip = if_they_refuse_tt
-			effect_tooltip = {
-				add_opinion_modifier = {
-					target = SIK
-					modifier = SOV_rejected_our_demands
-				}
-				custom_effect_tooltip = SOV_sinikiang_influence_refuse_tt
-			}
-		}
-
-		remove_effect = {
-			hidden_effect = { #Decrease SIK's desire to join Chinese faction (and other AI strategies)
-				SOV_approach_sinkiang_diplomacy_effect = yes
-				SIK = {
-					add_ai_strategy = { #This is added in Gobi Gambit + all 3 investment decisions
-						type = alliance
-						id = SOV
-						value = 4
-					}
-				}
-			}
-			618 = { #DZUNGARIA - Minerals, oil and Infra
-				add_resource = {
-					type = aluminium
-					amount = 30
-				}
-				add_resource = {
-					type = tungsten
-					amount = 30
-				}
-				add_resource = {
-					type = oil
-					amount = 60
-				}
-				if = {
-					limit = {
-						infrastructure < 5
-					}
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-			}
-			SIK = { give_resource_rights = { receiver = SOV state = 618 } } # Grant Resource rights to SOV
-			617 = { #URUMQI - Infra
-				if = {
-					limit = {
-						infrastructure < 5
-					}
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-			}
-			# Urumqi - Altay
-			build_railway = {
-				path = { 4709 10674 1783 1844 12737 4823 }
-			}
-			#Supply Hub in Altay
-			618 = {
-				add_building_construction = {
-					type = supply_node
-					level = 1
-					province = 4823
-					instant_build = yes
-				}
-			}
-
-			SIK = { add_ideas = SOV_expanded_exploitation_of_gold_mines }
-
-			clr_country_flag = SOV_sinkiang_investment_ongoing_flag
-			set_country_flag = SOV_sinkiang_oil_prospection_flag
-		}
-	}
-
-	SOV_sinkiang_military_aid_sik = {
-		priority = 50
-
-		icon = generic_military
-
-		ai_will_do = {
-			base = 1
-		}
-
-		allowed = {
-			original_tag = SOV
-		}
-
-		available = {
-			SIK = {
-				SOV_is_valid_subject = yes
-				NOT = { has_war_with = ROOT }
-				has_full_control_of_state = 617 #URUMQI
-				has_full_control_of_state = 618 #DZUNGARIA
-			}
-			num_of_civilian_factories_available_for_projects > 0
-			has_equipment = { small_plane_airframe > 39 }
-			has_equipment = { infantry_equipment > 499 }
-			NOT = { has_country_flag = SOV_sinkiang_investment_ongoing_flag }
-		}
-
-		visible = {
-			has_completed_focus = SOV_the_gobi_gambit
-			SIK = { #Relevant states under Sinkiang control
-				SOV_is_valid_subject = yes
-				NOT = { has_war_with = ROOT }
-				has_full_control_of_state = 617 #URUMQI
-				has_full_control_of_state = 759 #KUNLUN SHAN
-			}
-			is_subject = no
-			has_capitulated = no
-			NOT = { has_country_flag = SOV_sinkiang_military_aid_rejected_flag }
-			NOT = { has_country_flag = SOV_sinkiang_military_aid_flag } #Do not do this twice, one with SIK one without SIK
-		}
-
-		cancel_trigger = {
-			OR = {
-				SIK = { #Relevant states under Sinkiang control
-					OR = {
-						SOV_is_valid_subject = no
-						has_war_with = ROOT
-						NOT = { has_full_control_of_state = 617 } #URUMQI
-						NOT = { has_full_control_of_state = 759 } #KUNLUN SHAN
-					}
-				}
-				is_subject = yes
-				has_capitulated = yes
-				has_country_flag = SOV_sinkiang_military_aid_rejected_flag
-			}
-		}
-
-		cancel_effect = {
-			clr_country_flag = SOV_sinkiang_investment_ongoing_flag
-			hidden_effect = {
-				SIK = {
-					remove_mission = SOV_sinkiang_military_aid_mission_dummy
-				}
-			}
-		}
-
-		days_remove = SOV_sinkiang_military_aid_days
-
-		cost = SOV_sinkiang_proposal_cost
-
-		modifier = {
-			civilian_factory_use = 1
-		}
-
-		complete_effect = {
-			set_country_flag = SOV_sinkiang_investment_ongoing_flag
-			SIK = {
-				country_event = { id = NSB_soviet_foreign_politics_events.278 hours = 2 }
-			}
-			# IF THEY ACCEPT
-			custom_effect_tooltip = if_they_accept_tt
-			effect_tooltip = {
-				add_opinion_modifier = {
-					target = SIK
-					modifier = SOV_complied_with_our_demands
-				}
-				custom_effect_tooltip = SOV_sinikiang_influence_cg_tt_sov
-
-				send_equipment = {
-					type = small_plane_airframe
-					amount = 40
-					target = SIK
-				}
-				send_equipment = {
-					type = infantry_equipment
-					amount = 500
-					target = SIK
-				}
-			}
-			# IF THEY REFUSE
-			custom_effect_tooltip = if_they_refuse_tt
-			effect_tooltip = {
-				add_opinion_modifier = {
-					target = SIK
-					modifier = SOV_rejected_our_demands
-				}
-				custom_effect_tooltip = SOV_sinikiang_influence_refuse_tt
-			}
-		}
-
-		remove_effect = {
-			hidden_effect = { #Decrease SIK's desire to join Chinese faction (and other AI strategies)
-				SOV_approach_sinkiang_diplomacy_effect = yes
-				SIK = {
-					add_ai_strategy = { #This is added in Gobi Gambit + all 3 investment decisions
-						type = alliance
-						id = SOV
-						value = 4
-					}
-				}
-			}
-			617 = { #URUMQI - Mil
-				if = {
-					limit = {
-						free_building_slots = {
-							building = arms_factory
-							size > 0
-							include_locked = yes
-						}
-					}
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = arms_factory
-						level = 1
-						instant_build = yes
-					}
-				}
-			}
-			759 = { #KUNLUN SHAN - Infra + Air base + Forts
-				if = {
-					limit = {
-						infrastructure < 5
-					}
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-				if = {
-					limit = {
-						air_base < 9
-					}
-					add_building_construction = {
-						type = air_base
-						level = 2
-						instant_build = yes
-					}
-				}
-				else_if = {
-					limit = {
-						air_base < 10
-					}
-					add_building_construction = {
-						type = air_base
-						level = 1
-						instant_build = yes
-					}
-				}
-				add_building_construction = {
-					type = bunker
-					level = 1
-					province = {
-						id = 10315
-						id = 2074
-						id = 1698
-						id = 4947
-					}
-					instant_build = yes
-				}
-			}
-			if = {  #DABANCHENG - Forts
-				limit = {
-					SIK = { has_full_control_of_state = 760 }
-				}
-				760 = {
-					add_building_construction = {
-						type = bunker
-						level = 1
-						province = {
-							id = 1838
-							id = 4843
-						}
-						instant_build = yes
-					}
-				}
-			}
-
-			SIK = {
-				add_tech_bonus = {
-					name = NSB_soviet_foreign_politics_events.278.t
-					bonus = 1
-					uses = 2
-					category = air_equipment
-				}
-				air_experience = 50
-				army_experience = 50
-			}
-
-			clr_country_flag = SOV_sinkiang_investment_ongoing_flag
-			set_country_flag = SOV_sinkiang_military_aid_flag
-		}
-	}
-
-	SOV_sinkiang_support_expansion_sik = {
-		priority = 50
-
-		icon = infiltrate_state
-
-		ai_will_do = {
-			base = 1
-		}
-
-		allowed = {
-			original_tag = SOV
-		}
-
-		available = {
-			SIK = {
-				SOV_is_valid_subject = yes
-				is_in_faction_with = ROOT
-				has_full_control_of_state = 604 #QINGHAI
-				has_full_control_of_state = 755 #HAIXI
-				has_full_control_of_state = 756 #JIUQUAN
-				has_full_control_of_state = 754 #GOLOG
-				has_full_control_of_state = 753 #GANNAN
-				has_full_control_of_state = 283 #GANSU
-				has_full_control_of_state = 616 #NINGXIA
-			}
-			num_of_civilian_factories_available_for_projects > 2
-			has_equipment = { motorized_equipment > 299 }
-			NOT = { has_country_flag = SOV_sinkiang_investment_ongoing_flag }
-		}
-
-		visible = {
-			has_completed_focus = SOV_the_gobi_gambit
-			SIK = { #Relevant states under Sinkiang control
-				SOV_is_valid_subject = yes
-				NOT = { has_war_with = ROOT }
-				has_full_control_of_state = 617 #URUMQI
-				has_full_control_of_state = 759 #KUNLUN SHAN
-			}
-			is_subject = no
-			has_capitulated = no
-			NOT = { has_country_flag = SOV_sinkiang_support_expansion_rejected_flag }
-			NOT = { has_country_flag = SOV_sinkiang_support_expansion_flag } #Do not do this twice, one with SIK one without SIK
-		}
-
-		cancel_trigger = {
-			OR = {
-				SIK = { #Relevant states under Sinkiang control
-					OR = {
-						SOV_is_valid_subject = no
-						has_war_with = ROOT
-						NOT = { is_in_faction_with = ROOT }
-						NOT = { has_full_control_of_state = 604 } #QINGHAI
-						NOT = { has_full_control_of_state = 755 } #HAIXI
-						NOT = { has_full_control_of_state = 756 } #JIUQUAN
-						NOT = { has_full_control_of_state = 754 } #GOLOG
-						NOT = { has_full_control_of_state = 753 } #GANNAN
-						NOT = { has_full_control_of_state = 283 } #GANSU
-						NOT = { has_full_control_of_state = 616 } #NINGXIA
-					}
-				}
-				is_subject = yes
-				has_capitulated = yes
-				has_country_flag = SOV_sinkiang_support_expansion_rejected_flag
-			}
-		}
-
-		cancel_effect = {
-			clr_country_flag = SOV_sinkiang_investment_ongoing_flag
-			hidden_effect = {
-				SIK = {
-					remove_mission = SOV_sinkiang_support_expansion_mission_dummy
-				}
-			}
-		}
-
-		days_remove = SOV_sinkiang_support_expansion_days
-
-		cost = SOV_sinkiang_proposal_cost
-
-		modifier = {
-			civilian_factory_use = 3
-		}
-
-		complete_effect = {
-			set_country_flag = SOV_sinkiang_investment_ongoing_flag
-			SIK = {
-				country_event = { id = NSB_soviet_foreign_politics_events.280 hours = 2 }
-			}
-			# IF THEY ACCEPT
-			custom_effect_tooltip = if_they_accept_tt
-			effect_tooltip = {
-				add_opinion_modifier = {
-					target = SIK
-					modifier = SOV_complied_with_our_demands
-				}
-				send_equipment = {
-					type = motorized_equipment
-					amount = 300
-					target = SIK
-				}
-				custom_effect_tooltip = SOV_sinikiang_influence_cg_tt_sov
-			}
-			# IF THEY REFUSE
-			custom_effect_tooltip = if_they_refuse_tt
-			effect_tooltip = {
-				add_opinion_modifier = {
-					target = SIK
-					modifier = SOV_rejected_our_demands
-				}
-				custom_effect_tooltip = SOV_sinikiang_influence_refuse_tt
-			}
-		}
-
-		remove_effect = {
-			hidden_effect = { #Decrease SIK's desire to join Chinese faction (and other AI strategies)
-				SOV_approach_sinkiang_diplomacy_effect = yes
-				SIK = {
-					add_ai_strategy = { #This is added in Gobi Gambit + all 3 investment decisions
-						type = alliance
-						id = SOV
-						value = 4
-					}
-				}
-			}
-			755 = { #HAIXI - Infra
-				if = {
-					limit = {
-						infrastructure < 5
-					}
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-			}
-			756 = { #JIUQUAN - Infra + Oil
-				if = {
-					limit = {
-						infrastructure < 5
-					}
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-				add_resource = {
-					type = oil
-					amount = 120
-				}
-			}
-			604 = { #QINGHAI (Golmud) - Infra
-				if = {
-					limit = {
-						infrastructure < 5
-					}
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-				add_building_construction = {
-					type = bunker
-					level = 1
-					province = {
-						id = 7940
-					}
-					instant_build = yes
-				}
-			}
-			754 = { #GOLOG (Lanzhou) - Infra
-				if = {
-					limit = {
-						infrastructure < 5
-					}
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-				add_building_construction = {
-					type = bunker
-					level = 1
-					province = {
-						id = 12732
-					}
-					instant_build = yes
-				}
-			}
-			283 = { #GANSU - Infra + Air Base + Fort
-				if = {
-					limit = {
-						infrastructure < 5
-					}
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-				if = {
-					limit = {
-						air_base < 9
-					}
-					add_building_construction = {
-						type = air_base
-						level = 2
-						instant_build = yes
-					}
-				}
-				else_if = {
-					limit = {
-						air_base < 10
-					}
-					add_building_construction = {
-						type = air_base
-						level = 1
-						instant_build = yes
-					}
-				}
-				add_building_construction = {
-					type = bunker
-					level = 1
-					province = {
-						id = 531
-					}
-					instant_build = yes
-				}
-			}
-
-			clr_country_flag = SOV_sinkiang_investment_ongoing_flag
-			set_country_flag = SOV_sinkiang_support_expansion_flag
-		}
-	}
-
-	SOV_formalize_of_the_soviet_republic_of_sinkiang = {
-		priority = 20
-
-		icon = generic_nationalism
-
-		ai_will_do = {
-			base = 0.8
-		}
-
-		fire_only_once = yes
-
-		allowed = {
-			original_tag = SOV
-		}
-
-		available = {
-			has_country_flag = SOV_sinkiang_prospection_flag
-			has_country_flag = SOV_sinkiang_oil_prospection_flag
-			has_country_flag = SOV_sinkiang_military_aid_flag
-			SIK = {
-				is_in_faction_with = ROOT
-				has_opinion = {
-					target = ROOT
-					value > 80
-				}
-				has_government = ROOT
-			}
-			has_country_flag = { flag = SOV_sinkiang_joined_comintern_counter_flag days > 730 }
-			custom_trigger_tooltip = {
-				tooltip = SOV_sinkiang_joined_comintern_days_tt
-				has_country_flag = {
-					flag = SOV_sinkiang_joined_comintern_counter_flag
-					days > 730
-				}
-			}
-			strength_ratio = {
-			    tag = SIK
-			    ratio > 2
-			}
-		}
-
-		visible = {
-			has_completed_focus = SOV_the_gobi_gambit
-			country_exists = SIK
-			SIK = {
-				is_subject = no
-			}
-			NOT = { has_war_with = SIK }
-		}
-
-		cost = 100
-
-		complete_effect = {
-			SIK = {
-				country_event = { id = NSB_soviet_foreign_politics_events.282 hours = 2 }
-			}
-			# IF THEY ACCEPT
-			custom_effect_tooltip = if_they_accept_tt
-			effect_tooltip = {
-				puppet = SIK
-				add_opinion_modifier = {
-					target = SIK
-					modifier = SOV_complied_with_our_demands
-				}
-				SIK = {
-					set_cosmetic_tag = SIK_ssr
-					set_party_name = {
-					    ideology = communism
-					    long_name = SIK_CPSU_communism_party_long
-					    name = SIK_CPSU_communism_party
-					}
-				}
-			}
-
-			# IF THEY REFUSE
-			custom_effect_tooltip = if_they_refuse_tt
-			add_opinion_modifier = {
-				target = ROOT
-				modifier = SOV_rejected_our_demands
-			}
-
-			custom_effect_tooltip = SOV_formalize_of_the_soviet_republic_of_sinkiang_only_once_tt
-		}
-	}
 }
 
 
@@ -9917,7 +8894,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		visible = {
 			has_completed_focus = SOV_national_academies_of_sciences
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_BLR_flag }
-			NOT = { country_exists = BLR }
 		}
 
 		fire_only_once = yes
@@ -9931,7 +8907,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			BLR = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_BLR_flag
 		}
 	}
@@ -10001,7 +8976,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		visible = {
 			has_completed_focus = SOV_national_academies_of_sciences
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_KAZ_flag }
-			NOT = { country_exists = KAZ }
 		}
 
 		fire_only_once = yes
@@ -10015,7 +8989,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			KAZ = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_KAZ_flag
 		}
 	}
@@ -10043,7 +9016,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		visible = {
 			has_completed_focus = SOV_national_academies_of_sciences
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_GEO_flag }
-			NOT = { country_exists = GEO }
 		}
 
 		fire_only_once = yes
@@ -10057,7 +9029,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			GEO = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_GEO_flag
 		}
 	}
@@ -10085,7 +9056,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		visible = {
 			has_completed_focus = SOV_national_academies_of_sciences
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_ARM_flag }
-			NOT = { country_exists = ARM }
 		}
 
 		fire_only_once = yes
@@ -10099,7 +9069,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			ARM = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_ARM_flag
 		}
 	}
@@ -10127,7 +9096,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		visible = {
 			has_completed_focus = SOV_national_academies_of_sciences
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_AZR_flag }
-			NOT = { country_exists = AZR }
 		}
 
 		fire_only_once = yes
@@ -10141,7 +9109,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			AZR = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_AZR_flag
 		}
 	}
@@ -10169,7 +9136,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		visible = {
 			has_completed_focus = SOV_national_academies_of_sciences
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_UZB_flag }
-			NOT = { country_exists = UZB }
 		}
 
 		fire_only_once = yes
@@ -10183,7 +9149,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			UZB = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_UZB_flag
 		}
 	}
@@ -10211,7 +9176,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		visible = {
 			has_completed_focus = SOV_national_academies_of_sciences
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_TMS_flag }
-			NOT = { country_exists = TMS }
 		}
 
 		fire_only_once = yes
@@ -10225,7 +9189,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			TMS = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_TMS_flag
 		}
 	}
@@ -10253,7 +9216,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		visible = {
 			has_completed_focus = SOV_national_academies_of_sciences
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_KYR_flag }
-			NOT = { country_exists = KYR }
 		}
 
 		fire_only_once = yes
@@ -10267,7 +9229,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			KYR = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_KYR_flag
 		}
 	}
@@ -10295,7 +9256,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		visible = {
 			has_completed_focus = SOV_national_academies_of_sciences
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_TAJ_flag }
-			NOT = { country_exists = TAJ }
 		}
 
 		fire_only_once = yes
@@ -10309,7 +9269,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			TAJ = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_TAJ_flag
 		}
 	}
@@ -10632,7 +9591,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		visible = {
 			has_completed_focus = SOV_national_academies_of_sciences
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_TAN_flag }
-			NOT = { country_exists = TAN }
 		}
 
 		fire_only_once = yes
@@ -10646,7 +9604,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			TAN = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_TAN_flag
 		}
 	}
@@ -10674,7 +9631,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		visible = {
 			has_completed_focus = SOV_national_academies_of_sciences
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_MON_flag }
-			NOT = { country_exists = MON }
 		}
 
 		fire_only_once = yes
@@ -10688,7 +9644,6 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			MON = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier // Done in this scope for tooltip reasons
 			set_country_flag = SOV_national_academy_of_sciences_built_MON_flag
 		}
 	}
@@ -12630,7 +11585,6 @@ SOV_great_patriotic_war = {
 		complete_effect = {
 			set_country_flag = SOV_scorched_earth
 			unlock_decision_tooltip = SOV_scorched_earth_baltics
-			unlock_decision_tooltip = SOV_scorched_earth_byelorussia
 			unlock_decision_tooltip = SOV_scorched_earth_ukraine
 			unlock_decision_tooltip = SOV_scorched_earth_stalingrad
 			unlock_decision_tooltip = SOV_scorched_earth_caucasus
@@ -12732,55 +11686,6 @@ SOV_great_patriotic_war = {
 		}
 	}
 
-	SOV_scorched_earth_byelorussia = {
-
-		icon = generic_scorched_earth
-		allowed = {
-			NOT = {
-				has_dlc = "No Step Back"
-			}
-		}
-		available = {
-			has_war = yes
-			has_country_flag = SOV_scorched_earth
-			has_equipment = {
-				support_equipment > 49
-			}
-			NOT = { has_country_flag = SOV_order_227_flag }
-		}
-
-		cost = 75
-		fire_only_once = yes
-		visible = {
-			has_country_flag = SOV_scorched_earth
-			NOT = { has_country_flag = SOV_order_227_flag }
-			any_of = {
-				array = BLR.core_states
-				var:v = { is_controlled_by = SOV }
-			}
-		}
-
-		complete_effect = {
-			add_equipment_to_stockpile = {
-				type = support_equipment_1
-				amount = -50
-			}
-			every_state = {
-				limit = {
-					is_core_of = BLR
-					is_controlled_by = SOV
-				}
-				damage_building = {
-					type = infrastructure
-					damage = 3
-				}
-			}
-		}
-
-		ai_will_do = {
-			base = 1
-		}
-	}
 
 	SOV_scorched_earth_ukraine = {
 
@@ -17562,57 +16467,6 @@ operations = {
 
 political_actions = {
 
-	SOV_return_manchuria = {
-
-		allowed = {
-			original_tag = SOV
-		}
-
-		available = {
-			OR = {
-				AND = {
-					owns_state = 610
-					owns_state = 716
-					owns_state = 328
-					owns_state = 715
-					owns_state = 714
-					owns_state = 717
-				}
-				AND = {
-					MAN = { is_puppet_of = SOV }
-					owns_state = 610
-					owns_state = 716
-					owns_state = 328
-					owns_state = 715
-					owns_state = 714
-					owns_state = 717
-				}
-			}
-		}
-		cost = 0
-		fire_only_once = yes
-		visible = {
-			JAP = { has_completed_focus = JAP_strengthen_civilian_government }
-			PRC = { exists = yes }
-		}
-
-		complete_effect = {
-			PRC = {
-				transfer_state = 609
-				transfer_state = 610
-				transfer_state = 716
-				transfer_state = 715
-				transfer_state = 328
-				transfer_state = 717
-				transfer_state = 714
-				country_event = { id = wtt_japan.125 }
-			}
-		}
-
-		ai_will_do = {
-			base = 1
-		}
-	}
 }
 
 political_actions = {
@@ -17670,7 +16524,7 @@ political_actions = {
 			}
 		}
 
-		targets = { CHI PRC GXC YUN SHX XSM SIK }
+		targets = { CHI }
 		targets_dynamic = yes
 
 		target_trigger = {
@@ -17716,7 +16570,7 @@ political_actions = {
 			FROM = { has_country_flag = WTT_support_from_soviet }
 		}
 
-		targets = { CHI PRC GXC YUN SHX XSM SIK }
+		targets = { CHI }
 		targets_dynamic = yes
 
 		target_trigger = {

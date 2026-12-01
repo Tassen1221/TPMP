@@ -4288,53 +4288,6 @@ political_actions = {
 			}
 		}
 	}
-	ROM_secure_the_carpathians = {
-		icon = GFX_decision_hol_draw_up_staff_plans
-		priority = 200
-		allowed = {
-			original_tag = ROM
-		}
-		visible = {
-			is_subject = no
-			RUT = {
-				exists = yes
-				is_subject = no
-				is_in_faction = no
-				is_neighbor_of = ROOT
-				NOT = {
-					has_war_with = ROOT
-					is_ally_with = ROOT
-				}
-			}
-			HUN = {
-				OR = {
-					exists = no
-					is_subject = yes
-				}
-			}
-			NOT = {
-				any_country = {
-					has_country_flag = CZE_pfot_rut_war_news_event_flag
-				}
-			}
-		}
-		fire_only_once = yes
-		custom_cost_trigger = {
-			command_power > 24
-			has_political_power > 24
-		}
-		custom_cost_text = decision_cost_CP_25_pp_25
-		complete_effect = {
-			hidden_effect = {
-				add_political_power = -25
-				add_command_power = -25
-			}
-			create_wargoal = {
-				target = RUT
-				type = puppet_wargoal_focus
-			}
-		}
-	}
 }
 
 ROM_diplomacy_category = {
@@ -7351,277 +7304,6 @@ ROM_the_war_in_the_east_category = {
 			}
 		}
 	}
-	ROM_creation_of_an_anti_russian_cossak_state = {
-
-		icon = ger_reichskommissariats
-
-		priority = 98
-
-		visible = {
-			has_completed_focus = ROM_create_a_provissional_cossak_state
-			DON = {
-				exists = no
-			}
-		}
-
-		fire_only_once = yes
-
-		available = {
-			is_subject = no
-			custom_trigger_tooltip = {
-				tooltip = GER_reichskommissariat_highlighted_required_states
-				218 = {
-					is_controlled_by_ROOT_or_subject = yes
-				}
-				245 = {
-					is_controlled_by_ROOT_or_subject = yes
-				}
-				238 = {
-					is_controlled_by_ROOT_or_subject = yes
-				}
-				234 = {
-					is_controlled_by_ROOT_or_subject = yes
-				}
-				233 = {
-					is_controlled_by_ROOT_or_subject = yes
-				}
-				235 = {
-					is_controlled_by_ROOT_or_subject = yes
-				}
-			}
-		}
-
-		highlight_states = {
-			highlight_state_targets = {
-				state = 218
-				state = 245
-				state = 238
-				state = 234
-				state = 233
-				state = 235
-			}
-		}
-
-		cost = 25
-
-		complete_effect = {
-			238 = {
-				transfer_state_to = DON
-			}
-			hidden_effect = {
-				218 = {
-					set_state_flag = ROM_provissional_cossak_state_flag
-				}
-				245 = {
-					set_state_flag = ROM_provissional_cossak_state_flag
-				}
-				234 = {
-					set_state_flag = ROM_provissional_cossak_state_flag
-				}
-				233 = {
-					set_state_flag = ROM_provissional_cossak_state_flag
-				}
-				235 = {
-					set_state_flag = ROM_provissional_cossak_state_flag
-				}
-
-				every_state = {
-					limit = {
-						has_state_flag = ROM_provissional_cossak_state_flag
-						NOT = {
-							OR = {
-								is_owned_and_controlled_by = ROOT
-								any_country = {
-									is_subject_of = ROOT
-									owns_state = PREV
-								}
-							}
-						}
-					}
-					add_contested_owner = DON
-					set_state_controller_to = DON
-					add_claim_by = DON
-					add_core_of = DON
-				}
-				DON = {
-					add_manpower = 35000
-					add_equipment_to_stockpile = { 
-						type = infantry_equipment
-						amount = 5000
-						producer = ROM
-					}	
-					add_equipment_to_stockpile = { 
-						type = support_equipment
-						amount = 500
-						producer = ROM
-					}	
-					inherit_technology = ROM
-					add_offsite_building = { type = arms_factory level = 3 }
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			set_autonomy = {
-				target = DON
-				autonomy_state = autonomy_integrated_puppet
-			}
-		}
-		
-	}
-	ROM_unite_the_caucasus_decision = {
-
-		icon = ger_reichskommissariats
-
-		priority = 98
-
-		visible = {
-			has_completed_focus = ROM_unite_the_caucasus
-			GEO = {
-				exists = no
-			}
-		}
-
-		fire_only_once = yes
-
-		available = {
-			is_subject = no
-			custom_trigger_tooltip = {
-				tooltip = GER_reichskommissariat_highlighted_required_states
-				229 = {
-					is_controlled_by_ROOT_or_subject = yes
-				}
-				230 = {
-					is_controlled_by_ROOT_or_subject = yes
-				}
-				231 = {
-					is_controlled_by_ROOT_or_subject = yes
-				}
-				826 = {
-					is_controlled_by_ROOT_or_subject = yes
-				}
-			}
-		}
-
-		highlight_states = {
-			highlight_state_targets = {
-				state = 229
-				state = 230
-				state = 231
-				state = 826
-			}
-		}
-
-		cost = 25
-
-		complete_effect = {
-			231 = {
-				transfer_state_to = GEO
-			}
-			hidden_effect = {
-				229 = {
-					set_state_flag = ROM_transcaucasia_state_flag
-				}
-				230 = {
-					set_state_flag = ROM_transcaucasia_state_flag
-				}
-				826 = {
-					set_state_flag = ROM_transcaucasia_state_flag
-				}
-				if = {
-					limit = {
-						229 = {
-							is_controlled_by = ROOT
-							OWNER = {
-								has_war_with = ROOT
-							}
-						}
-						230 = {
-							is_controlled_by = ROOT
-							OWNER = {
-								has_war_with = ROOT
-							}
-						}
-						826 = {
-							is_controlled_by = ROOT
-							OWNER = {
-								has_war_with = ROOT
-							}
-						}
-					}
-					229 = {
-						add_contested_owner = GEO
-						set_state_controller_to = GEO
-					}
-					230 = {
-						add_contested_owner = GEO
-						set_state_controller_to = GEO
-					}
-					826 = {
-						add_contested_owner = GEO
-						set_state_controller_to = GEO
-					}
-				}
-				else = {
-					every_state = {
-						limit = {
-							has_state_flag = ROM_transcaucasia_state_flag
-							is_owned_and_controlled_by = ROOT
-						}
-						transfer_state_to = GEO
-						add_claim_by = GEO
-					}
-				}
-				GEO = {
-					add_manpower = 35000
-					add_equipment_to_stockpile = { 
-						type = infantry_equipment
-						amount = 5000
-						producer = ROM
-					}	
-					add_equipment_to_stockpile = { 
-						type = support_equipment
-						amount = 500
-						producer = ROM
-					}	
-					inherit_technology = ROM
-					add_offsite_building = { type = arms_factory level = 3 }
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			set_autonomy = {
-				target = GEO
-				autonomy_state = autonomy_integrated_puppet
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			if = {
-				limit = {
-					has_dlc = "No Step Back"
-				}
-				GEO = {
-					activate_decision = form_transcaucasian_republic
-					give_resource_rights = { receiver = ROM state = 229 }	
-				}
-			}
-			else = {
-				229 = {
-					add_core_of = GEO
-				}
-				230 = {
-					add_core_of = GEO
-				}
-				231 = {
-					add_core_of = GEO
-				}
-				826 = {
-					add_core_of = GEO
-				}					
-				custom_effect_tooltip = generic_skip_one_line_tt
-				GEO = {
-					give_resource_rights = { receiver = ROM state = 229 }			
-				}
-			}
-		}
-		
-	}
 	ROM_encourage_purchases_of_war_bonds = {
 		priority = 90
 
@@ -8400,66 +8082,6 @@ ROM_a_legionary_balkan_state_category = {
 			factor = 200
 		}
 	}
-	ROM_establish_legionary_croatia = {
-
-		allowed = {
-			original_tag = ROM
-		}
-
-		fire_only_once = yes 
-
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = ROM_controls_rest_of_yugoslavia
-				controls_state = 102
-				controls_state = 103
-				controls_state = 104
-				controls_state = 105
-				controls_state = 109
-				controls_state = 804
-				controls_state = 853
-			}
-		}
-
-		on_map_mode = decision_view_only
-
-		highlight_states = {
-			highlight_state_targets = {
-				state = 102
-				state = 103
-				state = 104
-				state = 105
-				state = 109
-				state = 804
-				state = 853
-			}
-		}
-
-		complete_effect = {
-			release_autonomy = {
-				target = CRO
-				autonomy_state = autonomy_reichskommissariat
-			}
-			102 = {
-				transfer_state_to = CRO
-			}
-			104 = {
-				transfer_state_to = CRO
-			}
-			105 = {
-				transfer_state_to = CRO
-			}
-			804 = {
-				transfer_state_to = CRO
-			}
-			853 = {
-				transfer_state_to = CRO
-			}
-			CRO = {
-				set_cosmetic_tag = ROM_CRO_legionary_state
-			}
-		}
-	}
 	ROM_establish_legionary_greece = {
 
 		allowed = {
@@ -9096,7 +8718,7 @@ ROM_balkan_communism = {
 		target_root_trigger = {
 			has_completed_focus = ROM_build_communist_support_abroad
 		}
-		targets = { BUL GRE YUG ALB CZE TUR SLV BOS HRZ MAC SER CRO KOS MNT TRA HUN POL UKR BLR CRI GEO }	#Balkans + CZE + HUN + POL + Regional Soviet breakaways
+		targets = { BUL GRE YUG ALB CZE TUR HUN POL UKR }	#Balkans + CZE + HUN + POL + Regional Soviet breakaways
 		days_remove = 45
 		visible = {
 			FROM = {
@@ -9131,7 +8753,7 @@ ROM_balkan_communism = {
 		target_root_trigger = {
 			has_completed_focus = ROM_anti_fascist_cooperation
 		}
-		targets = { BUL GRE YUG ALB CZE TUR SLV BOS HRZ MAC SER CRO KOS MNT TRA HUN POL UKR BLR CRI GEO }	#Balkans + CZE + HUN + POL + Regional Soviet breakaways
+		targets = { BUL GRE YUG ALB CZE TUR HUN POL UKR }	#Balkans + CZE + HUN + POL + Regional Soviet breakaways
 		visible = {	#must refresh quickly if it stops being the case
 			is_faction_leader = yes
 			FROM = {
@@ -9173,7 +8795,7 @@ ROM_balkan_communism = {
 		target_root_trigger = {
 			has_completed_focus = ROM_accelerate_the_revolution
 		}
-		targets = { BUL GRE YUG ALB CZE TUR SLV BOS HRZ MAC SER CRO KOS MNT TRA HUN POL UKR BLR CRI GEO }	#Balkans + CZE + HUN + POL  + Regional Soviet breakaways
+		targets = { BUL GRE YUG ALB CZE TUR HUN POL UKR }	#Balkans + CZE + HUN + POL  + Regional Soviet breakaways
 		visible = {
 			FROM = {
 				NOT = {

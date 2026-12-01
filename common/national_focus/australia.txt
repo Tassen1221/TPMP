@@ -3207,29 +3207,10 @@
 		available = {
 			is_in_faction_with = ENG
 			ENG = { has_government = ROOT }
-			MAL = {
-				is_puppet_of = ENG
-			}
+			always = no
 		}
 		
 		bypass = {
-			OR = {
-				NOT = {
-					OR = {
-						336 = {
-							is_owned_by = MAL
-						}
-						333 = {
-							is_owned_by = MAL
-						}
-					}
-				}
-				NOT = {
-					MAL = {
-						is_puppet_of = ENG
-					}
-				}
-			}
 		}
 
 		cancel_if_invalid = yes
@@ -4282,15 +4263,6 @@
 			NOT = { has_country_flag = britain_enforced_our_loyalty }
 		}
 		
-		bypass = {
-			INS = {
-				OR = {
-					NOT = { is_puppet_of = HOL }
-					exists = no
-					has_capitulated = yes
-				}
-			}
-		}
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -4336,13 +4308,6 @@
 				template = faction_template_defensive_democratic
 				name = south_west_pacific_initiative
 				icon = GFX_faction_logo_generic_12
-			}
-			if = {
-				limit = {
-					has_completed_focus = AST_protect_the_dutch_colonies
-					INS = { is_puppet_of = AST }
-				}
-				set_country_flag = INS_is_a_puppet
 			}
 			if = {
 				limit = {
@@ -4583,8 +4548,8 @@
 		}
 
 		available = {
-			country_exists = INS
-			INS = { is_subject = yes }
+			always = no
+			always = no
 			ROOT = {
 				fascism > 0.15
 			}
@@ -4601,14 +4566,6 @@
 			}
 		}
 		
-		bypass = {
-			INS = {
-				OR = {
-					has_government = fascism
-					is_subject = no
-				}
-			}
-		}
 
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -4616,17 +4573,7 @@
 
 		completion_reward = {
 			#Boosts fascism in Indonesia
-			INS = {
-				add_timed_idea = { days = 730 idea = AST_indonesian_nationalists } 
-			}
 			hidden_effect = {
-				INS = { country_event = { id = tfv_australia.95 } }
-				every_country = {
-					limit = {
-						has_subject = INS
-					}
-					country_event = { id = tfv_australia.95 } 
-				}
 			}
 		}
 	}
@@ -4646,8 +4593,8 @@
 		}
 
 		available = {
-			country_exists = INS
-			INS = { is_subject = yes }
+			always = no
+			always = no
 			OR = {
 				is_subject = no
 				AND = {
@@ -4656,32 +4603,16 @@
 				}
 			}
 			fascism > 0.3
-			INS = {
-				fascism > 0.3
-			}
+			always = no
 			NOT = { has_country_flag = britain_enforced_our_loyalty }
 		}
 		
-		bypass = {
-			INS = {
-				OR = {
-					has_government = fascism
-					is_subject = no
-				}
-			}
-		}
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 
 		completion_reward = {
-			if = {
-				limit = {
-					INS = { has_civil_war = no }
-				}
-				INS = { country_event = { id = tfv_australia.96 } }
-			}
 			add_ideas = AST_support_indonesian_uprising
 		}
 	}
@@ -4706,7 +4637,6 @@
 				has_government = communism
 			}
 			NOT = { has_war_together_with = ENG }
-			NOT = { is_in_faction_with = NZL }
 			NOT = { has_country_flag = britain_enforced_our_loyalty }
 		}
 		
@@ -4730,9 +4660,6 @@
 					autonomy_state = autonomy_free
 				}
 			}
-			NZL = {
-				country_event = { id = tfv_australia.20 }
-			}
 		}
 	}
 
@@ -4752,12 +4679,8 @@
 
 		available = {
 			has_autonomy_state = autonomy_dominion
-			MAL = {
-				is_puppet_of = ENG
-			}
-			336 = {
-				is_fully_controlled_by = MAL
-			}
+			always = no
+			always = no
 			NOT = { has_country_flag = britain_enforced_our_loyalty }
 		}
 		
@@ -5132,7 +5055,6 @@
 			}
 			if = {
 				limit = {
-					NOT = { has_war_with = PRC }
 				}
 				add_opinion_modifier = {
 					target = event_target:WTT_communist_china
@@ -5190,14 +5112,6 @@
 			NOT = { has_country_flag = britain_enforced_our_loyalty }
 		}
 
-		bypass = {
-			PRC = {
-				OR = {
-					exists = no
-					is_puppet = yes
-				}
-			}
-		}
 		select_effect = {
 			send_equipment = {
 				target = event_target:WTT_communist_china
@@ -5383,10 +5297,6 @@
 
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				NZL = { has_government = democratic } 
-				factor = 10
-			}
 		}
 
 		available = {
@@ -5402,9 +5312,6 @@
 		available_if_capitulated = no
 
 		completion_reward = {
-			NZL = {
-				country_event = { id = tfv_australia.60 }
-			}
 		}
 	}
 

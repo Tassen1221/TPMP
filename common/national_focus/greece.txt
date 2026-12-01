@@ -2850,7 +2850,6 @@ focus_tree = {
 					}
 				}
 				AND = {
-					CYP = { exists = no }
 					ENG = { 
 						NOT = { 
 							owns_state = 183
@@ -2867,10 +2866,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
 			if = { 
-				limit = { 
-					CYP = { exists = yes }
-				}
-				CYP = { country_event = { id = bftb_greece.55 } }
+				limit = { always = no }
 			}
 			else = { 
 				ENG = { country_event = { id = bftb_greece.58 } }
@@ -4559,10 +4555,6 @@ focus_tree = {
 						183 = {
 							is_fully_controlled_by = ROOT
 						}
-						CYP = {
-							is_subject_of = ROOT
-							controls_state = 183
-						}
 					}
 				}		
 				183 = {
@@ -4638,19 +4630,6 @@ focus_tree = {
 						183 = { is_owned_by = GRE }
 						NOT = { 183 = { is_core_of = GRE } }
 					}
-					add_state_core = 183
-				}
-				if = {
-					limit = {
-						CYP = {
-							is_subject_of = ROOT
-							owns_state = 183
-						}
-					}
-					annex_country = {
-						target = CYP
-						transfer_troops = yes
-					}	
 					add_state_core = 183
 				}
 			}

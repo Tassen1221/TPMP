@@ -23,19 +23,6 @@ on_actions = {
 		}
 
 		effect = {
-			every_country = {
-				limit = {
-					OR = {
-						original_tag = MON
-						original_tag = TIB
-						original_tag = TAN
-					}
-				}
-
-				every_core_state = {
-					add_to_array = { CHI.mtac_core_states = THIS }
-				}
-			}
 		}
 	
 
@@ -84,9 +71,6 @@ on_actions = {
 				set_variable = { CHI_warlord_integration_pp_cost = 50 }
 			}
 
-			YUN = {
-				set_variable = { political_power_warlord_integration_cost = 100 }
-			}
 		}
 
 		effect = {
@@ -142,13 +126,6 @@ on_actions = {
 			IF = {
 				limit = {
 					date < "1936.2.2"
-				}
-				MON = {
-					# Our Troops Move on Tauran 
-					country_event = {
-						id = SEA_border_incidents_events.1
-						days = 61 
-					}	
 				}
 			}
 			
@@ -388,11 +365,6 @@ on_actions = {
 		}
 
 		effect = {
-			PRC = {
-				every_core_state = {
-					add_to_array = { global.PRC_starting_PRC_core_states = THIS }
-				}
-			}
 		}
 
 		effect = {
@@ -567,78 +539,9 @@ on_actions = {
 		}
 
 		effect = { # Trigger the han fuju flees event
-			IF = {
-				limit = {
-					FROM.FROM = {
-						state = 1038 #Jinan
-						is_owned_by = SND
-					}
-					ROOT = {
-						has_war_with = SND
-						has_war_with = CHI
-						OR = {
-							original_tag = JAP
-							AND = {
-								original_tag = RNG
-								is_ally_with = JAP
-							}
-							AND = {
-								original_tag = MAN
-								is_ally_with = JAP
-							}
-						}
-					}
-					FROM = {
-						original_tag = SND
-						is_subject = no
-						is_in_faction_with = CHI 
-						NOT = { 
-							has_country_flag = SND_han_fuju_stays 
-						}
-					}
-					NOT = { has_global_flag = jinan_has_fallen }
-				}
-				CHI = {
-					country_event = {
-						id = SEA_warlords.42
-						hours = 6
-					}
-				}
-			}
 		}
 
 		effect = { #BEL-inspired fall of Phillipines
-			IF = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-					FROM = {
-						original_tag = PHI
-						has_war = yes
-						has_civil_war = no
-
-						owns_state = 327
-						NOT = { controls_state = 327 }
-						OR = { # A faction leader holds out until it is close to capitulating
-							is_faction_leader = no
-							surrender_progress > 0.85
-						}
-					}
-					OR = {
-						FROM.FROM = {
-							state = 327
-						}
-						FROM = {
-							is_faction_leader = yes
-						}
-					}
-				}
-				FROM = {
-					country_event = {
-						id = SEA_PHI_political_events.54
-						hours = 6
-					}
-				}
-			}
 		}
 
 		#We need to switch out Guerilla Bases to Sabotage Operations because Guerillas only operate on non-core territory - but the fight doesn't stop just because the state changes hands!
@@ -648,7 +551,6 @@ on_actions = {
 					has_dlc = "No Compromise, No Surrender"
 					FROM.FROM = {
 						OR = {
-							is_core_of = PRC
 							is_core_of = CHI
 						}
 						is_core_of = ROOT
@@ -733,27 +635,7 @@ on_actions = {
 			IF = {
 				limit = {
 					ROOT = { tag = CHI }
-					FROM = { tag = PRC }
-					FROM.FROM = { state = 1035 }
-				}
-				1035 = {
-					remove_building = {
-						type = landmark_nanjing_presidential_palace_prc
-						level = 1
-						province = 11913
-					}
-					add_building_construction = {
-						type = landmark_nanjing_presidential_palace
-						level = 1
-						instant_build = yes
-						province = 11913
-					}
-				}
-			}
-			IF = {
-				limit = {
-					ROOT = { tag = CHI }
-					FROM = { NOT = { tag = PRC } }
+					FROM = { }
 					FROM.FROM = { state = 1035 }
 				}
 				1035 = {
@@ -772,71 +654,11 @@ on_actions = {
 			}
 
 			# New owner is PRC
-			IF = {
-				limit = {
-					ROOT = { tag = PRC }
-					FROM = { tag = CHI }
-					FROM.FROM = { state = 1035 }
-				}
-				1035 = {
-					remove_building = {
-						type = landmark_nanjing_presidential_palace
-						level = 1
-						province = 11913
-					}
-					add_building_construction = {
-						type = landmark_nanjing_presidential_palace_prc
-						level = 1
-						instant_build = yes
-						province = 11913
-					}
-				}
-			}
-			IF = {
-				limit = {
-					ROOT = { tag = PRC }
-					FROM = { NOT = { tag = CHI } }
-					FROM.FROM = { state = 1035 }
-				}
-				1035 = {
-					remove_building = {
-						type = landmark_nanjing_presidential_palace_gen
-						level = 1
-						province = 11913
-					}
-					add_building_construction = {
-						type = landmark_nanjing_presidential_palace_prc
-						level = 1
-						instant_build = yes
-						province = 11913
-					}
-				}
-			}
 
 			# New owner is anyone, but CHI and PRC
 			IF = {
 				limit = {
-					ROOT = { NOT = { tag = CHI } }
-					FROM = { tag = PRC }
-					FROM.FROM = { state = 1035 }
-				}
-				1035 = {
-					remove_building = {
-						type = landmark_nanjing_presidential_palace_prc
-						level = 1
-						province = 11913
-					}
-					add_building_construction = {
-						type = landmark_nanjing_presidential_palace_gen
-						level = 1
-						instant_build = yes
-						province = 11913
-					}
-				}
-			}
-			IF = {
-				limit = {
-					ROOT = { NOT = { tag = PRC } }
+					ROOT = { }
 					FROM = { tag = CHI }
 					FROM.FROM = { state = 1035 }
 				}
@@ -910,20 +732,6 @@ on_actions = {
 		}
 
 		effect = {
-			if = {
-				limit = {
-					ROOT = {
-						original_tag = PRC
-						has_completed_focus = PRC_asian_democratic_union
-					}
-				}
-				ROOT = {
-					PRC_increase_asian_democratic_union_modfier_strength = yes
-				}
-				FROM = {
-					add_ideas = PRC_asian_democratic_union_idea
-				}
-			}
 		}
 
 	}
@@ -978,20 +786,6 @@ on_actions = {
 			}
 		}
 		effect = {
-			if = {
-				limit = {
-					FROM = {
-						original_tag = PRC
-						has_completed_focus = PRC_asian_democratic_union
-					}
-				}
-				FROM = {
-					PRC_increase_asian_democratic_union_modfier_strength = yes
-				}
-				ROOT = {
-					add_ideas = PRC_asian_democratic_union_idea
-				}
-			}
 		}
 	}
 
@@ -1000,13 +794,6 @@ on_actions = {
 
 		### A beaten CCP loses its hold on the officers who defected to it.
 		effect = {
-			if = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-					original_tag = PRC
-				}
-				CHI_check_for_officers_to_reclaim_from_PRC_effect = yes
-			}
 		}
 
 		effect = {
@@ -1140,23 +927,6 @@ on_actions = {
 		}
 
 		effect = {
-			if = {
-				limit = {
-					FROM = {
-						original_tag = PRC
-						has_completed_focus = PRC_asian_democratic_union
-						NOT = {
-							is_in_faction_with = ROOT
-						}
-					}
-				}
-				FROM = {
-					PRC_increase_asian_democratic_union_modfier_strength = yes
-				}
-				ROOT = {
-					add_ideas = PRC_asian_democratic_union_idea
-				}
-			}
 		}
 
 		effect = {
@@ -1197,67 +967,12 @@ on_actions = {
 		}
 
 		effect = {	#PHI: return oil/advisors if no longer allied with USA/JAP
-			if = {
-				limit = {
-					original_tag = PHI
-				}
-				if = {
-					limit = {
-						has_resources_rights = {
-							state = 371
-						}
-						NOT = {
-							is_ally_with = USA
-						}
-					}
-					remove_resource_rights = 371
-				}
-				if = {
-					limit = {
-						has_character = JAP_kiyoshi_hasegawa
-						NOT = {
-							is_ally_with = JAP
-						}
-					}
-					set_nationality = {
-						target_country = JAP
-						character = JAP_kiyoshi_hasegawa
-					}
-				}
-			}
 		}
 
 		effect = {
-			if = {
-				limit = {
-					FROM = {
-						original_tag = PRC
-						has_completed_focus = PRC_asian_democratic_union
-					}
-				}
-				FROM = {
-					PRC_decrease_asian_democratic_union_modfier_strength = yes
-				}
-				ROOT = {
-					remove_ideas = PRC_asian_democratic_union_idea
-				}
-			}
 		}
 
 		effect = {
-			if = {
-				limit = {
-					original_tag = PHI
-					FROM = {
-						original_tag = USA
-					}
-				}
-				set_country_flag = {
-					flag = PHI_recently_broke_USA_alliance
-					days = 45
-					value = 1
-				}
-			}
 		}
 
 	}
@@ -1295,22 +1010,8 @@ on_actions = {
 				limit = {
 					original_tag = JAP 
 				}
-				PHI = {
-					if = {
-						limit = {
-							has_dynamic_modifier = { modifier = PHI_japan_aligned_ideology } 
-						}
-						PHI_check_japanese_ideology_and_adapt = yes
-					}
-				}
 			}
 
-			if = {
-				limit = {
-					original_tag = PHI
-				}
-				PHI_refresh_ruling_ideology_drift = yes
-			}
 		}
 
 		effect = {
@@ -1506,60 +1207,6 @@ on_actions = {
 
 		### Any war with the CCP pulls the dubiously loyal officers of the other side over to them.
 		effect = {
-			if = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-					OR = {
-						AND = {
-							ROOT = {
-								original_tag = PRC
-							}
-							FROM = {
-								is_literally_china = yes
-								NOT = {
-									original_tag = PRC
-								}
-							}
-						}
-						AND = {
-							FROM = {
-								original_tag = PRC
-							}
-							ROOT = {
-								is_literally_china = yes
-								NOT = {
-									original_tag = PRC
-								}
-							}
-						}
-					}
-				}
-				every_country = {
-					limit = {
-						is_literally_china = yes
-						exists = yes
-						OR = {
-							has_war_with = PRC
-							any_allied_country = {
-								has_war_with = PRC
-							}
-						}
-						NOT = {
-							original_tag = PRC
-							is_subject_of = PRC
-							is_in_faction_with = PRC
-						}
-						any_character = {
-							has_character_flag = can_flip_to_prc
-						}
-					}
-					country_event = {
-						id = SEA_PRC_political_events.19
-						hours = 2
-						random_hours = 3
-					}
-				}
-			}
 		}
 
 		effect = {
@@ -1829,19 +1476,7 @@ on_actions = {
 								is_on_continent = asia
 							}
 							OR = {
-								is_core_of = PHI
-								is_core_of = VIN
-								is_core_of = CAM
 								is_core_of = SIA
-								is_core_of = MAL
-								is_core_of = INS
-								is_core_of = PNG
-								is_core_of = TML
-								is_core_of = BRN
-								is_core_of = SAR
-								is_core_of = SAB
-								is_core_of = PLU
-								is_core_of = FOR
 							}
 						}
 					}
@@ -1857,332 +1492,15 @@ on_actions = {
 		}
 
 		effect = {
-			if = { #Give Communist China some penalties for not fighting against the invaders! 
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-					PRC = {
-						is_subject = no
-						NOT = {
-							has_country_flag = PRC_passive_revolutionaries_flag
-							has_idea = PRC_passive_revolutionaries_idea
-							has_active_mission = PRC_the_peoples_doubt
-						}
-					}
-					
-					FROM = { #China, but not PRC, is attacked by an occupier
-						is_literally_china_not_prc = yes
-					}
-					ROOT = {
-						is_literally_china = no
-					}
-					PRC = {
-						NOT = { has_war_with = ROOT }
-					}
-				}
-				ROOT = {
-					set_country_flag = PRC_invading_china_flag
-				}
-				PRC = {
-					set_country_flag = PRC_passive_revolutionaries_flag
-					country_event = { id = SEA_PRC_misc_events.101 days = 30 random_days = 10 }
-				}
-			}
 
 			#Flip the Communist Infiltrated States to PRC
 			if = {
-				limit = {
-					OR = {
-						AND = {
-							ROOT = {
-								original_tag = PRC
-							}
-							FROM = {
-								any_controlled_state = {
-									is_core_of = PRC
-									has_dynamic_modifier = {
-										modifier = PRC_infiltrated_state_3
-										scope = PRC 
-									}		
-								}
-							}
-						}
-						AND = {
-							FROM = {
-								original_tag = PRC
-							}
-							ROOT = {
-								any_controlled_state = {
-									is_core_of = PRC
-									has_dynamic_modifier = {
-										modifier = PRC_infiltrated_state_3
-										scope = PRC 
-									}	
-								}
-							}
-						}
-					}
-				}
+				limit = { always = no }
 				#log = "China at war!"
-				ROOT = {
-					division_template = {
-						name = "Mínbīng" # Represents militia units
-						division_names_group = PRC_MIL_02
-						template_counter = 118
-
-						regiments = {
-							militia = { x = 0 y = 0 }
-							militia = { x = 0 y = 1 }
-							militia = { x = 1 y = 0 }
-							militia = { x = 1 y = 1 }
-							militia = { x = 2 y = 0 }
-							militia = { x = 2 y = 1 }
-						}
-						priority = 1
-					}
-				}
 				
 
 				#ACHIEVEMENT CHECKS
-				if = {
-					limit = {
-						is_ironman = yes #This only applies if you can get achievements
-						PRC = {
-							NOT = {
-								any_enemy_country = {
-									is_literally_china_not_prc = yes
-									NOT = { tag = RNG }
-								}
-							}
-							all_controlled_state = {
-								OR = {
-									state = 1046 #Yulin
-									state = 622 #Shaanbei
-									state = 1032 #Yan'an
-								}
-							}
-							NOT = { has_country_flag = PRC_lock_master_infiltrator_flag } 
-						}
-					}
-					FROM = {
-						every_controlled_state = {
-							limit = {
-								is_core_of = PRC
-								has_dynamic_modifier = {
-									modifier = PRC_infiltrated_state_3
-									scope = PRC 
-								}	
-							}
-
-							add_to_temp_array = {
-								array = PRC.PRC_infiltrated_states_array
-								value = THIS
-							}
-						}
-					}
-					PRC = {
-						if = {
-							limit = {
-								check_variable = { PRC_infiltrated_states_array^num > 4 } 
-							}
-							set_global_flag = achievement_PRC_master_infiltrator
-						}
-						set_country_flag = PRC_lock_master_infiltrator_flag
-					}
-				}
 				
-				if = {
-					limit = {
-						FROM = {
-							NOT = {
-								original_tag = PRC
-							}
-							any_controlled_state = {
-								is_core_of = PRC
-								has_dynamic_modifier = {
-									modifier = PRC_infiltrated_state_3
-									scope = PRC 
-								}	
-							}
-						}
-					}
-					FROM = { ## Checks if all states are taken, fixes edge case with taking an entire nation resulting in not calling any allies
-						if = {
-							limit = {
-								all_controlled_state = {
-									is_core_of = PRC
-									has_dynamic_modifier = {
-										modifier = PRC_infiltrated_state_3
-										scope = PRC 
-									}	
-								}
-							}
-							every_allied_country = {
-								limit = {
-									NOT = {
-										has_war_with = PRC
-									}
-								}
-								add_to_war = {
-									targeted_alliance = PREV
-									enemy = PRC
-								}
-							}
-						}
-					}
-					#log = "PRC attacked!"
-					FROM = {
-						every_controlled_state = {
-							limit = {
-								is_core_of = PRC
-								has_dynamic_modifier = {
-									modifier = PRC_infiltrated_state_3
-									scope = PRC 
-								}	
-							}
-							transfer_state_to = ROOT
-							create_unit = {
-								division = "division_template = \"Mínbīng\" start_experience_factor = 0.5 start_equipment_factor = 0.5"
-								owner = ROOT
-								count = 2
-							}
-						}
-					}
-				}
-				else_if = {
-					limit = {
-						ROOT = {
-							NOT = {	
-								original_tag = PRC
-							}
-							any_controlled_state = {
-								is_core_of = PRC
-								has_dynamic_modifier = {
-									modifier = PRC_infiltrated_state_3
-									scope = PRC 
-								}	
-							}
-						}
-					}
-					FROM = { 
-						division_template = {
-							name = "Mínbīng" # Represents militia units
-							division_names_group = PRC_MIL_02
-							template_counter = 118
-
-							regiments = {
-								militia = { x = 0 y = 0 }
-								militia = { x = 0 y = 1 }
-								militia = { x = 1 y = 0 }
-								militia = { x = 1 y = 1 }
-								militia = { x = 2 y = 0 }
-								militia = { x = 2 y = 1 }
-							}
-							priority = 1
-						}
-					}
-					ROOT = { ## Checks if all states are taken, fixes edge case with taking an entire nation resulting in not calling any allies
-						if = {
-							limit = {
-								all_controlled_state = {
-									is_core_of = PRC
-									has_dynamic_modifier = {
-										modifier = PRC_infiltrated_state_3
-										scope = PRC 
-									}	
-								}
-							}
-							every_allied_country = {
-								limit = {
-									NOT = {
-										has_war_with = PRC
-									}
-								}
-								add_to_war = {
-									targeted_alliance = PREV
-									enemy = PRC
-								}
-							}
-						}
-					}
-					#log = "PRC defends!" 
-					ROOT = {
-						every_controlled_state = {
-							limit = {
-								is_core_of = PRC
-								has_dynamic_modifier = {
-									modifier = PRC_infiltrated_state_3
-									scope = PRC 
-								}	
-							}
-							transfer_state_to = FROM
-							create_unit = {
-								division = "division_template = \"Mínbīng\" start_experience_factor = 0.5 start_equipment_factor = 0.5"
-								owner = ROOT
-								count = 2
-							}
-						}
-					}
-				}
-			}
-			if = {				#Return McArthur for US civil war, which he can lead the CSA in
-				limit = {
-					OR = {
-						ROOT = {
-							original_tag = USA
-							has_civil_war = yes
-						}
-						FROM = {
-							original_tag = USA
-							has_civil_war = yes
-						}
-					}
-					PHI = {
-						has_character = USA_douglas_macarthur
-					}
-				}
-				USA = {
-					PHI_recall_macarthur_for_leadership = yes
-				}
-			}
-			if = {
-				limit = {
-					OR = {
-						FROM = {
-							original_tag = PHI
-						}
-						ROOT = {
-							original_tag = PHI
-						}
-					}
-					PHI = {
-						has_war_with = USA
-					}
-				}
-				PHI = {
-					if = {
-						limit = {
-							has_character = USA_douglas_macarthur
-							NOT = {		#for leadership he can be recalled automatically, but don't lose him as leader for military command
-								has_country_leader = {
-									character = USA_douglas_macarthur
-									ruling_only = yes
-								}
-							}
-						}
-						set_nationality = {
-							target_country = USA
-							character = USA_douglas_macarthur
-						}
-					}
-					if = {
-						limit = {
-							has_character = USA_dwight_d_eisenhower
-						}
-						USA = {
-							country_event = SEA_PHI_political_events.52
-						}
-					}
-				}
 			}
 		}
 
@@ -2196,13 +1514,11 @@ on_actions = {
 						AND = {
 							ROOT = {
 								OR = {
-									tag = PRC
 									tag = JAP
 								}
 							}
 							FROM = {
 								OR = {
-									tag = PRC
 									tag = JAP
 								}
 							}
@@ -2210,13 +1526,11 @@ on_actions = {
 						AND = {
 							ROOT = {
 								OR = {
-									tag = PRC
 									tag = CHI
 								}
 							}
 							FROM = {
 								OR = {
-									tag = PRC
 									tag = CHI
 								}
 							}
@@ -2225,42 +1539,8 @@ on_actions = {
 				}
 
 				if = {
-					limit = {
-						NOT = { has_global_flag = PRC_timed_window_for_war }
-						PRC = {
-							NOT = { has_country_flag = PRC_locK_timed_window_for_war }
-							OR = {
-								AND = {
-									has_war_with = CHI
-									NOT = { has_war_with = JAP }
-								}
-								AND = {
-									has_war_with = JAP
-									NOT = { has_war_with = CHI }
-								}
-							}
-						}
-					}
+					limit = { always = no }
 
-					set_global_flag = {
-						flag = PRC_timed_window_for_war
-						days = 90
-						value = 1
-					}
-					PRC = { set_country_flag = PRC_locK_timed_window_for_war } #Lock the possibility to do all of this again
-				}
-				else_if = {
-					limit = {
-						has_global_flag = {
-							flag = PRC_timed_window_for_war
-							days < 91
-						}
-						PRC = {
-							has_war_with = CHI	
-							has_war_with = JAP
-						}
-					}
-					set_global_flag = achievement_PRC_battle_royale
 				}
 			}
 		}
@@ -2269,15 +1549,6 @@ on_actions = {
 	on_annex = {
 		### A beaten CCP loses its hold on the officers who defected to it.
 		effect = {
-			if = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-					FROM = {
-						original_tag = PRC
-					}
-				}
-				CHI_check_for_officers_to_reclaim_from_PRC_effect = yes
-			}
 		}
 	}
 
@@ -3342,15 +2613,6 @@ on_actions = {
 
 		### A beaten CCP loses its hold on the officers who defected to it.
 		effect = {
-			if = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-					FROM = {
-						original_tag = PRC
-					}
-				}
-				CHI_check_for_officers_to_reclaim_from_PRC_effect = yes
-			}
 		}
 		effect = {
 			# Give Japan a celebratory event when the democratic side wins the civil war 
@@ -3375,40 +2637,6 @@ on_actions = {
 
 	on_civil_war_end_before_annexation = {
 		effect = {
-			if = {
-				limit = {
-					FROM = {
-						original_tag = SPR
-						has_volunteers_amount_from = {
-							tag = PHI
-							count > 0
-						}
-					}
-				}
-				PHI = {
-					set_country_flag = PHI_support_scw_faction_lost
-				}
-			}
-			if = {
-				limit = {
-					original_tag = SPR
-					has_volunteers_amount_from = {
-						tag = PHI
-						count > 0
-					}
-					NOT = {
-						any_other_country = {
-							original_tag = SPR
-							NOT = {
-								tag = FROM
-							}
-						}
-					}
-				}
-				PHI = {
-					set_country_flag = PHI_support_scw_faction_won
-				}
-			}
 		}
 	}
 
@@ -3416,99 +2644,16 @@ on_actions = {
 
 	on_capitulation = { # ROOT is capitulated country, FROM is winner
 		effect = { # Fallback for a faction leading Philippines that capitulated before the Fall of Manila event unlocked its resistance branch
-			if = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-					original_tag = PHI
-					is_faction_leader = yes # Still true here, faction leadership only passes on after on_capitulation
-					NOT = { has_completed_focus = PHI_subject_surrender }
-				}
-				country_event = {
-					id = SEA_PHI_political_events.54
-					hours = 6
-				}
-			}
 		}
 
 		### A beaten CCP loses its hold on the officers who defected to it.
 		effect = {
-			if = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-					original_tag = PRC
-				}
-				CHI_check_for_officers_to_reclaim_from_PRC_effect = yes
-			}
 		}
 
 		effect = {
 			#Yulbars Khan flees
 			IF = {
-				limit = {
-					ROOT = {
-						OR = {
-							original_tag = KUM
-							original_tag = KHM
-						}
-						has_character = KUM_yulbars_khan
-						has_war_with = SIK
-					}
-				}
-				IF = {
-					limit = {
-						original_tag = KUM
-						is_subject_of = KHM
-					}
-					IF = {
-						limit = {
-							KHM = {
-								has_capitulated = no
-							}
-						}
-						KHM = {
-							country_event = {
-								id = SEA_warlords.10
-								hours = 6
-							}
-						}
-					}
-					ELSE = {
-						IF = {
-							limit = {
-								CHI = {
-									exists = yes
-								}
-							}
-							CHI = {
-								country_event = {
-									id = SEA_warlords.11
-									hours = 6
-								}
-							}
-						}
-					}
-				}
-				ELSE_IF = {
-					limit = {
-						original_tag = KUM
-						NOT = {
-							is_subject_of = KHM
-						}
-					}
-					IF = {
-						limit = {
-							CHI = {
-								exists = yes
-							}
-						}
-						CHI = {
-							country_event = {
-								id = SEA_warlords.11
-								hours = 6
-							}
-						}
-					}
-				}
+				limit = { always = no }
 				ELSE = {
 					IF = {
 						limit = {
@@ -3531,51 +2676,7 @@ on_actions = {
 		effect = {
 
 			IF = {
-				limit = {
-					ROOT = {
-						original_tag = KHM
-						has_character = XSM_ma_hongbin
-					}
-				}
-				IF = {
-					limit = {
-						NXM = {
-							exists = yes
-						}
-					}
-					NXM = {
-						country_event = {
-							id = SEA_warlords.12
-							hours = 6
-						}
-					}
-				}
-				ELSE_IF = {
-					limit = {
-						XSM = {
-							exists = yes
-						}
-					}
-					XSM = {
-						country_event = {
-							id = SEA_warlords.12
-							hours = 6
-						}
-					}
-				}
-				ELSE_IF = {
-					limit = {
-						GSM = {
-							exists = yes
-						}
-					}
-					GSM = {
-						country_event = {
-							id = SEA_warlords.12
-							hours = 6
-						}
-					}
-				}
+				limit = { always = no }
 			}
 
 		}
@@ -3583,164 +2684,21 @@ on_actions = {
 		# Mahmut Muhiti offers to return to Sinkiangi service 
 		effect = {
 
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = KHM
-						has_character = KHM_mahmut_muhiti
-					}
-					FROM = {
-						original_tag = SIK
-					}
-				}
-				SIK = {
-					country_event = {
-						id = SEA_warlords.13
-						hours = 6
-					}
-				}
-			}
 		}
 
 		# Ma Hushan flees with gold to India 
 		effect = {
 
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = KHM
-						has_character = KHM_ma_hushan
-					}
-					FROM = {
-						original_tag = SIK
-					}
-					RAJ = {
-						exists = yes
-					}
-				}
-				RAJ = {
-					country_event = {
-						id = SEA_warlords.64
-						hours = 12
-					}
-				}
-			}
 		}
 
 		effect = {
-			if = {
-				limit = {
-					ROOT = {
-						original_tag = PHI
-					}
-				}
-				if = {
-					limit = {
-						has_character = USA_douglas_macarthur
-					}
-					set_nationality = {
-						target_country = USA
-						character = USA_douglas_macarthur
-					}
-				}
-				if = {
-					limit = {
-						has_character = USA_dwight_d_eisenhower
-						NOT = {
-							has_completed_focus = PHI_police_chief_eisenhower
-						}
-					}
-					USA = {
-						country_event = SEA_PHI_political_events.52
-					}
-				}
-			}
 		}
 
 		effect = { # Trigger the dissolutuion of the HBC event
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = HBC
-						is_ally_with = CHI
-					}
-
-					FROM = {
-						has_war_with = HBC
-						has_war_with = CHI
-						OR = {
-							original_tag = JAP
-							AND = {
-								original_tag = RNG
-								is_ally_with = JAP
-							}
-							AND = {
-								original_tag = MAN
-								is_ally_with = JAP
-							}
-							AND = {
-								original_tag = MEN
-								is_ally_with = JAP
-							}
-						}
-					}
-					
-					NOT = { has_global_flag = hbc_has_been_dissolved }
-				}
-				CHI = {
-					country_event = {
-						id = SEA_warlords.69 
-						hours = 6
-					}
-				}
-			}
 		}
 
 		#PRC capitulates
 		effect = {
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = PRC
-						owns_state = 1046
-					}
-					1046 = {
-						has_dynamic_modifier = { modifier = PRC_the_yulin_garrison }
-					}
-				}
-				1046 = {
-					remove_dynamic_modifier = { modifier = PRC_the_yulin_garrison }
-				}
-			}
-			IF = { #If PRC capitulates after having completed Burn the Paper tiger and is faction leader, then make China a major so they can continue the fight against Japan
-				limit = {
-					ROOT = {
-						original_tag = PRC
-						has_completed_focus = PRC_burn_the_paper_tigers
-						is_faction_leader = yes
-						is_in_faction_with = CHI
-					}
-					FROM = {
-						OR = {
-							original_tag = JAP
-							is_in_faction_with = JAP
-						}
-					}
-				}
-				if = {
-					limit = {
-						CHI = {
-							is_major = no
-							is_subject = no
-							exists = yes
-							has_capitulated = no
-						}
-					}
-					CHI = {
-						set_faction_leader = yes
-					}
-				}
-			}
 		}
 
 		# Three way civil war - demo Japan is defeated and should be annexed into com JAP 
@@ -3790,33 +2748,6 @@ on_actions = {
 			if = {
 				limit = {
 					is_ironman = yes #This only applies if you can get achievements
-					has_global_flag = achievement_PRC_battle_royale
-					FROM = {
-						tag = PRC #using tag here instead of original_tag because that's what the achievement needs
-					}
-					ROOT = {
-						OR = {
-							tag = CHI
-							tag = JAP
-						}
-					}
-				}
-				if = {
-					limit = {
-						ROOT = { tag = CHI}
-					}
-					FROM = { set_country_flag = PRC_capitulated_CHI }
-				}
-				if = {
-					limit = {
-						ROOT = { tag = JAP}
-					}
-					FROM = { set_country_flag = PRC_capitulated_JAP }
-				}
-			}
-			if = {
-				limit = {
-					is_ironman = yes #This only applies if you can get achievements
 					FROM = {
 						tag = JAP #using tag here instead of original_tag because that's what the achievement needs
 						has_government = democratic
@@ -3837,34 +2768,6 @@ on_actions = {
 
 	on_subject_autonomy_level_change = {
 		effect = {	#PHI: return oil/advisors if no longer allied with USA/JAP
-			if = {
-				limit = {
-					original_tag = PHI
-				}
-				if = {
-					limit = {
-						has_resources_rights = {
-							state = 371
-						}
-						NOT = {
-							is_ally_with = USA
-						}
-					}
-					remove_resource_rights = 371
-				}
-				if = {
-					limit = {
-						has_character = JAP_kiyoshi_hasegawa
-						NOT = {
-							is_ally_with = JAP
-						}
-					}
-					set_nationality = {
-						target_country = JAP
-						character = JAP_kiyoshi_hasegawa
-					}
-				}
-			}
 		}
 		effect = {	#JAP: lose US puppet cosmetic tag if no longer a US puppet 
 			IF = {
@@ -3879,73 +2782,27 @@ on_actions = {
 
 	on_war = {
 		effect = {
-			if = {
-				limit = {
-					original_tag = PHI
-				}
-				PHI_update_war_flag = yes
-			}
 			set_country_flag = guardians_of_peace_been_at_war_flag
 		}
 	}
 
 	on_peace = {
 		effect = {
-			if = {
-				limit = {
-					original_tag = PHI
-				}
-				PHI_update_war_flag = yes
-			}
 		}
 	}
 
 	on_new_term_election = {
 		effect = {
-			if = {
-				limit = {
-					original_tag = PHI
-					has_government = democratic
-					date < 1942.01.01
-				}
-				PHI = {
-					country_event = SEA_PHI_political_events.63
-				}
-			}
 		}
 	}
 
 	on_exile_government_reinstated = {
 		effect = {
-			if = {
-				limit = {
-					original_tag = PHI
-					has_government = democratic
-					date > 1943.1.1
-				}
-				set_country_flag = PHI_early_presidential_election
-				country_event = {
-					id = SEA_PHI_political_events.63
-					days = 250
-				}
-			}
 		}
 	}
 
 	on_uncapitulation = {
 		effect = {		#feel free to remove this same block in exile_government_reinstated if the two always coincide
-			if = {
-				limit = {
-					original_tag = PHI
-					has_government = democratic
-					date > 1943.1.1
-				}
-				set_country_flag = PHI_early_presidential_election
-				country_event = {
-					id = SEA_PHI_political_events.63
-					days = 250
-				}
-			}
 		}
 	}
 
@@ -4023,48 +2880,10 @@ on_actions = {
 
         # CHI has lost and RNG has been validated as an actual China 
         effect = {
-    		IF = {
-    			limit = {
-    				# The Reorganized National Government is a winner
-    				ROOT = {
-    					original_tag = RNG
-    				}
-    				# One of the losers if Nationalist China
-    				FROM = {
-    					original_tag = CHI 
-    	 			}
-    			}
-    			FROM = {
-    				every_core_state = {
-    					add_core_of = ROOT
-    				}
-    			}
-    		}
         }
 
         # Merging of Japanese puppet governments into one (ONLY WHEN JAPAN IS AN AI)
         effect = {
-        	IF = {
-        		limit = {
-        			# Japan is a winner and has the RNG as their puppet 
-        			ROOT = {
-        				original_tag = JAP
-        				is_ai = yes 
-        				has_subject = RNG
-        			}
-        			# One of the losers if Nationalist China and has been puppeted by Japan 
-        			FROM = {
-        				original_tag = CHI 
-        				is_subject_of = JAP
-         			}
-        		}
-        		RNG = {
-        			annex_country = {
-        				target = FROM
-        				transfer_troops = yes
-        			}	
-        		}
-        	}
         }
 
         # Merging of accidental leftover Japan into American Japanese puppet government if there is one, if Japan surrendered through the focus  
@@ -4102,28 +2921,6 @@ on_actions = {
 
         # Korean states left with a subject Japan go to the Korean subject of the same overlord
         effect = {
-        	IF = {
-        		limit = {
-        			KOR = {
-        				exists = yes
-        				is_subject_of = ROOT
-        			}
-        		}
-        		ROOT = {
-        			every_subject_country = {
-        				limit = {
-        					original_tag = JAP
-        				}
-        				every_owned_state = {
-        					limit = {
-        						is_core_of = KOR
-        						NOT = { is_core_of = PREV }
-        					}
-        					KOR = { transfer_state = PREV }
-        				}
-        			}
-        		}
-        	}
         }
 
         effect = {

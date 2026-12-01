@@ -23,19 +23,7 @@ country_event = {
 			modifier = {
 				factor = 0
 				OR = {
-					has_war_with = PRC
-					has_war_with = YUN
-					has_war_with = SIK
-					has_war_with = XSM
-					has_war_with = GXC
 					has_war_with = CHI
-					has_war_with = XIC
-					has_war_with = SND
-					has_war_with = KHM
-					has_war_with = GDC
-					has_war_with = NXM
-					has_war_with = GSM
-					has_war_with = SIC
 				}
 			}
 		}
@@ -119,14 +107,6 @@ country_event = {
 				tag = JAP
 				add = 80 #TODO_WTT_AI script modifiers for how likely people are to accept puppeting
 			}
-			modifier = {
-				tag = TIB
-				add = 30 #TODO_WTT_AI script modifiers for how likely people are to accept puppeting
-			}
-			modifier = {
-				tag = MON
-				add = 30 #TODO_WTT_AI script modifiers for how likely people are to accept puppeting
-			}
 		}
 		FROM = {
 			create_wargoal = {
@@ -190,7 +170,7 @@ country_event = {
 	trigger = {
 		tag = event_target:WTT_current_china_leader
 		any_other_country = {
-			has_completed_focus = PRC_infiltration
+			always = no
 			has_government = communism
 		}
 	}
@@ -525,7 +505,7 @@ country_event = {
 			}
 		}
 		any_other_country = {
-			has_completed_focus = PRC_anti_japanese_expedition
+			always = no
 			has_government = communism
 			not = { is_in_faction_with = ROOT }
 		}		
@@ -898,29 +878,16 @@ country_event = {
 				has_war_with = JAP
 			}
 			modifier = {
-				PRC = {
-					has_completed_focus = PRC_social_democracy_focus
-				}
-				factor = 2 #Commies being nice to us
-			}
-			modifier = {
 				CHI_is_on_historical_plan_trigger = yes
 				factor = 0
 			}
 		}
-		PRC = { country_event = wtt_xian_incident.5 }
 	}
 
 	option = {
 		name = wtt_xian_incident.4.b #disgree
 		ai_chance = {
 			base = 75
-			modifier = {
-				PRC = {
-					has_completed_focus = PRC_focus_on_china #commies being mean to us!
-				}
-				factor = 2
-			}
 			modifier = {
 				JAP = {
 					NOT = {
@@ -959,15 +926,6 @@ country_event = {
 						}
 					}
 				}
-				OR = {
-					PRC = {
-						has_completed_focus = PRC_the_unwilling_diarchy_focus
-						focus_progress = {
-							focus = PRC_the_unwilling_diarchy_focus
-							progress > 0
-						}
-					}
-				}
 			}		
 		}
 		name = wtt_xian_incident.5.a #accept the proposal
@@ -999,39 +957,18 @@ country_event = {
 					create_faction = chinese_united_front
 				}
 			}
-			CHI = { add_to_faction = PRC }
+			CHI = { }
 		}
 		if = {
 			limit = {
 				CHI = { is_faction_leader = yes }
 			}
-			CHI = { add_to_faction = PRC }
-			PRC = { 
-				add_ai_strategy = {
-					type = alliance
-					id = CHI
-					value = 200
-				}
-				set_rule = { can_join_factions = yes }
-			}
+			CHI = { }
 			every_country = {
 				limit = {
 					is_subject_of = CHI
 				}
 				CHI = { add_to_faction = PREV }
-			}
-		}
-		IF = {
-			limit = {
-				XIC = { 
-					has_completed_focus = XIC_invite_chiang_for_troop_inspections
-				}
-			}
-			XIC = { 
-				country_event = {
-					id = SEA_warlords.61
-					hours = 6
-				}	
 			}
 		}
 
@@ -1060,9 +997,6 @@ country_event = {
 		}
 
 		custom_effect_tooltip = reject_second_united_front_tt
-		PRC = {
-			set_country_flag = PRC_said_no_to_cuf
-		}
 		
 
 	}
@@ -1187,20 +1121,6 @@ country_event = {
 		}
 		event_target:CHI_xian_instigator = { clr_country_flag = CHI_xian_instigator_flag }
 		custom_effect_tooltip = reject_second_united_front_tt
-		PRC = {
-			set_country_flag = PRC_said_no_to_cuf
-		}
-		if = {
-			limit = {
-				PRC = {
-					has_country_flag = SOV_xian_refuse
-				}
-			}
-			add_opinion_modifier = {
-				target = SOV
-				modifier = protest_action
-			}
-		}
 	}
 	option = {
 		trigger = { ## Doesn't trigger for Guomao
@@ -1214,15 +1134,6 @@ country_event = {
 								rule = PRC_ai_behavior
 								option = ALTERNATE_2
 							}
-						}
-					}
-				}
-				OR = {
-					PRC = {
-						has_completed_focus = PRC_the_unwilling_diarchy_focus
-						focus_progress = {
-							focus = PRC_the_unwilling_diarchy_focus
-							progress > 0
 						}
 					}
 				}
@@ -1246,21 +1157,12 @@ country_event = {
 		hidden_effect = {
 			news_event = { id = wtt_news.33 days = 1 random_hours = 36 }
 		}
-		PRC = {
-			set_country_flag = PRC_said_no_to_cuf
-		}
 		
 	}
 	option = {
 		name = wtt_xian_incident.7.e #no deals with anyone
 		trigger = { ## Only available for Unwilling Diarchy
-			PRC = {
-				has_completed_focus = PRC_the_unwilling_diarchy_focus
-				focus_progress = {
-					focus = PRC_the_unwilling_diarchy_focus
-					progress > 0
-				}
-			}
+			always = no
 		}	
 		ai_chance = {
 			base = 100
@@ -1268,9 +1170,6 @@ country_event = {
 		custom_effect_tooltip = reject_second_united_front_tt
 		hidden_effect = {
 			news_event = { id = wtt_news.33 days = 1 random_hours = 36 }
-		}
-		PRC = {
-			set_country_flag = PRC_said_no_to_cuf
 		}
 		
 	}
@@ -1360,7 +1259,6 @@ country_event = {
 		trigger = {
 			NOT = { has_completed_focus = CHI_avoid_another_crisis }
 		}
-		PRC = { country_event = wtt_xian_incident.7 }
 	}
 }
 
@@ -1408,10 +1306,6 @@ country_event = {
 					}
 				}
 				CHI_kill_chiang_for_new_leader = yes
-			}
-			create_wargoal = {
-				target = PRC
-				type = annex_everything
 			}
 		}
 		event_target:CHI_xian_instigator = { clr_country_flag = CHI_xian_instigator_flag }
@@ -1474,42 +1368,18 @@ country_event = {
 					create_faction = chinese_united_front
 				}
 			}
-			CHI = { add_to_faction = PRC }
-			PRC = {
-				set_rule = { can_join_factions = yes }
-			}
+			CHI = { }
 		}
 		else_if = {
 			limit = {
 				CHI = { is_faction_leader = yes }
 			}
-			CHI = { add_to_faction = PRC }
-			PRC = { 
-				add_ai_strategy = {
-					type = alliance
-					id = "CHI"
-					value = 200
-				}
-				set_rule = { can_join_factions = yes }
-			}
+			CHI = { }
 			every_country = {
 				limit = {
 					is_subject_of = CHI
 				}
 				CHI = { add_to_faction = PREV }
-			}
-		}
-		IF = {
-			limit = {
-				XIC = { 
-					has_completed_focus = XIC_invite_chiang_for_troop_inspections
-				}
-			}
-			XIC = { 
-				country_event = {
-					id = SEA_warlords.61
-					hours = 6
-				}	
 			}
 		}
 		event_target:CHI_xian_instigator = { clr_country_flag = CHI_xian_instigator_flag }
@@ -1772,9 +1642,6 @@ country_event = {
 				NOT = {
 					has_dlc = "No Compromise, No Surrender"
 				}
-				PHI = {
-					has_completed_focus = PHI_appoint_macarthur
-				}
 			}
 		}
 		ai_chance = {
@@ -1804,9 +1671,6 @@ country_event = {
 			OR = {
 				NOT = {
 					has_dlc = "No Compromise, No Surrender"
-				}
-				PHI = {
-					has_completed_focus = PHI_bring_in_eisenhower
 				}
 			}
 		}

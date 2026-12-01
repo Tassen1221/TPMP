@@ -43,305 +43,7 @@ debug_decisions = {
 	}
 
 
-	DEBUG_MUN_become_SLO = { #as it says
-		priority = 998
-		allowed = {
-			tag = CZE
-		}
 
-		visible = {
-			is_ai = no
-			is_debug = yes
-		}
-
-		available = {
-			CZE = {
-				exists = yes
-			}
-		}
-
-		complete_effect = {
-			release = SLO
-			SLO = {
-				inherit_technology = CZE
-			}
-			SLO = { change_tag_from = ROOT }
-		}
-	}
-
-	DEBUG_MUN_become_the_second_rep = { #end product of second rep event chain
-		priority = 999
-		allowed = {
-			tag = CZE
-			has_dlc = "Peace For Our Time"
-		}
-
-		visible = {
-			is_ai = no
-			is_debug = yes
-		}
-
-		available = {
-			
-		}
-
-		complete_effect = {
-			if = {
-				limit = {
-					ROOT = { controls_state = 69 }
-				}
-				GER = {	
-					add_state_core = 69
-					transfer_state = 69
-				}	
-			}
-			if = {
-				limit = {
-					ROOT = { controls_state = 972 }
-				}
-				GER = {
-					add_state_core = 972
-					transfer_state = 972
-				}
-			}
-			if = {
-				limit = {
-					ROOT = { controls_state = 74 }
-				}
-				GER = {
-					add_state_core = 74
-					transfer_state = 74
-				}
-			}
-			if = {
-				limit = {
-					ROOT = { controls_state = 72 }
-				}
-				POL = {	
-					add_state_core = 72
-					transfer_state = 72
-				}	
-			}
-			if = {
-				limit = {
-					ROOT = { controls_state = 664 }
-				}
-				HUN = {	
-					add_state_core = 664
-					transfer_state = 664
-				}	
-			}
-			CZE_get_rid_of_the_auto_blok = yes
-			set_politics = {
-    			ruling_party = neutrality
-    			elections_allowed = no
-    			last_election = "1935.5.19"
-			}
-			set_popularities = {
-				democratic = 4
-				neutrality = 94
-				fascism = 0
-				communism = 2
-			}
-			CZE_emil_hacha = {
-	 			promote_character = yes
-			}
-			set_party_name = {
-				ideology = democratic
-				long_name = CZE_democratic_party_second_republic
-				name = CZE_democratic_party_second_republic #intentionally duplicate
-			}
-			CZE_antonin_hampl = {
-	 			promote_character = yes
-			}
-			set_cosmetic_tag = CZE_fall_of_the_republic
-			73 = {
-				add_core_of = RUT
-			}
-			release_autonomy = {
-    			target = RUT
-    			autonomy_state = autonomy_integrated_puppet
-    			freedom_level = 0.5
-			}
-			RUT = {
-				add_ideas = CZE_back_against_the_mountains_RUT #So you don't do anything silly
-				set_popularities = {
-					democratic = 76
-					fascism = 9
-					communism = 14
-					neutrality = 1
-				}
-				set_politics = {
-					ruling_party = democratic 
-				}
-				load_oob = "RUT_fall_of_the_republic"
-				if = {
-					limit = {
-						num_of_military_factories < 1
-					}
-					add_offsite_building = { type = arms_factory level = 1 }
-				}
-			}
-			release_autonomy = {
-    			target = SLO
-    			autonomy_state = autonomy_integrated_puppet
-    			freedom_level = 0.25
-			}
-			SLO = {
-				set_popularities = {
-					democratic = 5
-					fascism = 90
-					communism = 5
-				}
-				set_politics = {
-					ruling_party = fascism
-				}
-			}
-		}
-	}
-	DEBUG_MUN_second_rep_fate_czech_edge_case_test = { #test possible weridness with the fate of czech after fate of czechs if HUN isn't a thing and another tag gets the RUT war event
-		priority = 998
-		allowed = {
-			tag = CZE
-			has_dlc = "Peace For Our Time"
-		}
-
-		visible = {
-			is_ai = no
-			is_debug = yes
-		}
-
-		available = {
-			
-		}
-
-		complete_effect = {
-			if = {
-				limit = {
-					ROOT = { controls_state = 69 }
-				}
-				GER = {	
-					add_state_core = 69
-					transfer_state = 69
-				}	
-			}
-			if = {
-				limit = {
-					ROOT = { controls_state = 972 }
-				}
-				GER = {
-					add_state_core = 972
-					transfer_state = 972
-				}
-			}
-			if = {
-				limit = {
-					ROOT = { controls_state = 74 }
-				}
-				GER = {
-					add_state_core = 74
-					transfer_state = 74
-				}
-			}
-			if = {
-				limit = {
-					ROOT = { controls_state = 72 }
-				}
-				POL = {	
-					add_state_core = 72
-					transfer_state = 72
-				}	
-			}
-			if = {
-				limit = {
-					ROOT = { controls_state = 664 }
-				}
-				HUN = {	
-					add_state_core = 664
-					transfer_state = 664
-				}	
-			}
-			CZE_get_rid_of_the_auto_blok = yes
-			set_politics = {
-    			ruling_party = neutrality
-    			elections_allowed = no
-    			last_election = "1935.5.19"
-			}
-			set_popularities = {
-				democratic = 4
-				neutrality = 94
-				fascism = 0
-				communism = 2
-			}
-			CZE_emil_hacha = {
-	 			promote_character = yes
-			}
-			set_party_name = {
-				ideology = democratic
-				long_name = CZE_democratic_party_second_republic
-				name = CZE_democratic_party_second_republic #intentionally duplicate
-			}
-			CZE_antonin_hampl = {
-	 			promote_character = yes
-			}
-			set_cosmetic_tag = CZE_fall_of_the_republic
-			73 = {
-				add_core_of = RUT
-			}
-			release_autonomy = {
-    			target = RUT
-    			autonomy_state = autonomy_integrated_puppet
-    			freedom_level = 0.5
-			}
-			RUT = {
-				add_ideas = CZE_back_against_the_mountains_RUT #So you don't do anything silly
-				set_popularities = {
-					democratic = 76
-					fascism = 9
-					communism = 14
-					neutrality = 1
-				}
-				set_politics = {
-					ruling_party = democratic 
-				}
-				load_oob = "RUT_fall_of_the_republic"
-				if = {
-					limit = {
-						num_of_military_factories < 1
-					}
-					add_offsite_building = { type = arms_factory level = 1 }
-				}
-			}
-			release_autonomy = {
-    			target = SLO
-    			autonomy_state = autonomy_integrated_puppet
-    			freedom_level = 0.25
-			}
-			set_cosmetic_tag = CZE_fall_of_the_republic
-			SLO = {
-				set_popularities = {
-					democratic = 5
-					fascism = 90
-					communism = 5
-				}
-				set_politics = {
-					ruling_party = fascism
-				}
-			}
-			ROM = {
-				annex_country = {
-    				target = HUN
-				}
-			}
-			GER = { change_tag_from = ROOT } #we need to tag onto germany for test
-			GER = {
-				country_event = {
-					id = germany.55 #fate of czechs
-					hours = 1
-				}
-			}
-		}
-	}
 
 	DEBUG_MUN_give_GER_sudetenland_CZE = { #germany.50 effect without all the extra effects
 		priority = 997
@@ -3584,15 +3286,6 @@ CZE_crisis_in_the_sudentenland = {
 					modifier = CZE_sudetenland_paramilitaries_modifier
 					scope = ROOT
 				}
-				if = {
-					limit = {
-						FROM = {
-							is_core_of = SDL
-						}
-						
-					}
-					remove_core_of = SDL
-				}
 			}
 		}
 	}
@@ -6584,7 +6277,7 @@ CZE_spread_the_revolution_category = {
 				}
 			}
 		}
-		targets = { BUL GRE YUG ALB ROM TUR SLV BOS HRZ MAC SER CRO KOS MNT TRA AUS HUN } #These are all tags included in scripted trigger "BUL_is_balkan_nation = yes" + HUN + AUS
+		targets = { BUL GRE YUG ALB ROM TUR AUS HUN } #These are all tags included in scripted trigger "BUL_is_balkan_nation = yes" + HUN + AUS
 		fire_only_once = yes
 		remove_effect = {
 			FROM = {
@@ -6608,7 +6301,7 @@ CZE_spread_the_revolution_category = {
 				}
 			}
 		}
-		targets = { BUL GRE YUG ALB ROM TUR SLV BOS HRZ MAC SER CRO KOS MNT TRA HUN AUS } #These are all tags included in scripted trigger "BUL_is_balkan_nation = yes" + HUN + AUS
+		targets = { BUL GRE YUG ALB ROM TUR HUN AUS } #These are all tags included in scripted trigger "BUL_is_balkan_nation = yes" + HUN + AUS
 		available = {
 			any_neighbor_country = {
 				OR = {
@@ -6627,7 +6320,7 @@ CZE_spread_the_revolution_category = {
 		target_root_trigger = {
 			has_completed_focus = CZE_balkan_union
 		}
-		targets = { BUL GRE YUG ALB ROM TUR SLV BOS HRZ MAC SER CRO KOS MNT TRA HUN AUS SLO RUT } #These are all tags included in scripted trigger "BUL_is_balkan_nation = yes" + HUN + AUS + SLO + RUT
+		targets = { BUL GRE YUG ALB ROM TUR HUN AUS } #These are all tags included in scripted trigger "BUL_is_balkan_nation = yes" + HUN + AUS + SLO + RUT
 		target_trigger = {
 			FROM = {
 				is_subject_of = ROOT
@@ -6689,24 +6382,6 @@ CZE_autonomous_sentiment = {
 			add_stability = -0.10
 			add_war_support = -0.10
 
-			every_state = {
-				limit = {
-					is_owned_and_controlled_by = ROOT
-					is_core_of = SLO
-					OR = {
-						state = 70
-						state = 71
-						state = 664
-					}
-					NOT = {
-						state = 73
-					}
-				}
-				add_dynamic_modifier = { 
-					modifier = CZE_nationalist_protests
-					days = 1095
-				}
-			}
 		}
 	}
 

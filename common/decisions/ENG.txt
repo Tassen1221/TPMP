@@ -3451,257 +3451,8 @@ ENG_appeal_to_imperial_loyalists = {
 		}
 	}
 
-	ENG_support_imperialist_coup_in_new_zealand = {
 
-		icon = eng_support_imperialist_coup
 
-		allowed = {
-			tag = ENG
-		}
-
-		available = {
-			has_equipment = { infantry_equipment > 4999 }
-			has_equipment = { support_equipment > 99 }
-			has_equipment = { artillery_equipment > 249 }
-			OR = {
-				AND = {
-					has_government = neutrality
-					FROM = { NOT = { has_government = neutrality } }
-				}
-				AND = {
-					has_government = fascism
-					FROM = { NOT = { has_government = fascism } }
-				}
-			}
-		}
-
-		targets = { NZL }
-		targets_dynamic = yes
-
-		target_root_trigger = {
-			has_completed_focus = ENG_appeal_to_imperial_loyalists
-		}
-
-		target_trigger = {
-			FROM = {
-				tag = NZL
-				NOT = { is_subject_of = ROOT }
-				if = {
-					limit = {
-						ROOT = { has_government = neutrality }
-					}
-					NOT = { has_government = neutrality }
-				}
-				if = {
-					limit = {
-						ROOT = { has_government = fascism }
-					}
-					NOT = { has_government = fascism }
-				}
-			}
-		}
-
-		days_remove = 90
-
-		cost = 100
-
-		fire_only_once = yes
-
-		visible = {
-			has_completed_focus = ENG_appeal_to_imperial_loyalists
-			FROM = {
-				NOT = { is_in_faction_with = ROOT }
-				NOT = { is_subject_of = ROOT }
-				has_civil_war = no
-				NOT = { has_country_flag = ENG_imperialist_civil_war }
-				exists = yes
-			}
-			NOT = { has_country_flag = ENG_NZL_suppressed_coup }
-		}
-
-		cancel_if_not_visible = yes
-
-		complete_effect = {
-			custom_effect_tooltip = ENG_renew_support_for_imperialist_coup_in_new_zealand_tt
-			hidden_effect = { set_country_flag = ENG_prepare_coup_in_NZL }
-			FROM = {
-				activate_mission = ENG_support_imperialist_coup_in_new_zealand_mission_1
-				country_event = { id = mtg_britain.61 hours = 6 }
-			}
-		}
-
-		remove_effect = {
-			effect_tooltip = {
-				if = {
-					limit = {
-						ROOT = { has_government = neutrality }
-						FROM = { NOT = { has_government = neutrality } }
-					}
-					FROM = { start_civil_war = { ideology = neutrality size = 0.4 } }
-					random_other_country = {
-						limit = {
-							original_tag = NZL
-							has_government = neutrality
-						}
-						add_opinion_modifier = { target = ROOT modifier = ENG_imperial_loyalist }
-					}
-				}
-				if = {
-					limit = {
-						ROOT = { has_government = fascism }
-						FROM = { NOT = { has_government = fascism } }
-					}
-					FROM = { start_civil_war = { ideology = fascism size = 0.4 } }
-					random_other_country = {
-						limit = {
-							original_tag = NZL
-							has_government = fascism
-						}
-						add_opinion_modifier = { target = ROOT modifier = ENG_imperial_loyalist }
-					}
-				}
-			}
-		}
-
-		ai_will_do = {
-			factor = 100
-		}
-	}
-
-	ENG_support_imperialist_coup_in_new_zealand_mission_1 = { # warning for new_zealand
-
-		icon = eng_support_imperialist_coup
-		
-		available = {
-			ENG = { has_country_flag = ENG_NZL_suppressed_coup }
-		}
-
-		days_mission_timeout = 90
-		fire_only_once = no
-
-		activation = {
-			tag = NZL
-			ENG = { has_country_flag = ENG_prepare_coup_in_NZL }
-		}
-
-		visible = {
-			hidden_trigger = {
-				tag = NZL
-				ENG = { has_country_flag = ENG_prepare_coup_in_NZL }
-			}
-		}
-
-		cancel_if_not_visible = yes
-
-		is_good = no
-
-		complete_effect = {
-			
-		}
-
-		timeout_effect = {
-			if = {
-				limit = {
-					ENG = { has_government = neutrality }
-					NZL = { NOT = { has_government = neutrality } }
-				}
-				NZL = { start_civil_war = { ideology = neutrality size = 0.4 } }
-				random_other_country = {
-					limit = {
-						original_tag = NZL
-						has_government = neutrality
-					}
-					add_opinion_modifier = { target = ENG modifier = ENG_imperial_loyalist }
-					set_cosmetic_tag = ENG_imperialist_new_zealand
-				}
-				NZL = { hidden_effect = { news_event = { id = mtg_news.26 days = 1 } } }
-			}
-			if = {
-				limit = {
-					ENG = { has_government = fascism }
-					NZL = { NOT = { has_government = fascism } }
-				}
-				NZL = { start_civil_war = { ideology = fascism size = 0.4 } }
-				random_other_country = {
-					limit = {
-						original_tag = NZL
-						has_government = fascism
-					}
-					add_opinion_modifier = { target = ENG modifier = ENG_imperial_loyalist }
-					set_cosmetic_tag = ENG_imperialist_new_zealand
-				}
-				NZL = {
-					hidden_effect = { news_event = { id = mtg_news.26 days = 1 } }
-					set_country_flag = ENG_imperialist_civil_war
-				}
-			}
-			ENG = { clr_country_flag = ENG_prepare_coup_in_NZL }
-		}
-	}
-
-	ENG_suppress_imperialist_coup_in_new_zealand = {
-
-		icon = eng_support_imperialist_coup
-
-		allowed = {
-			tag = NZL
-		}
-
-		available = {
-			has_army_experience > 5
-		}
-
-		targets = { ENG }
-		targets_dynamic = yes
-
-		target_trigger = {
-			FROM = {
-				original_tag = ENG
-			}
-		}
-
-		days_remove = 90
-
-		cost = 50
-
-		fire_only_once = no
-
-		visible = {
-			hidden_trigger = {
-				OR = {
-					FROM = { has_country_flag = ENG_prepare_coup_in_NZL }
-					has_country_flag = NZL_suppressing_coup
-				}
-				NOT = { has_country_flag = ENG_prepare_coup_in_NZL_reset_flag }
-			}
-		}
-
-		cancel_if_not_visible = yes
-
-		complete_effect = {
-			add_stability = -0.05
-			army_experience = -5
-			hidden_effect = {
-				FROM = {
-					set_country_flag = ENG_NZL_suppressed_coup
-					clr_country_flag = ENG_prepare_coup_in_NZL
-					clr_country_flag = ENG_renewing_support_for_coup_NZL
-					set_country_flag = { flag = ENG_prepare_coup_in_NZL_reset_flag value = 1 days = 2 }
-				}
-				set_country_flag = NZL_suppressing_coup
-			}
-			custom_effect_tooltip = ENG_suppress_imperialist_coup_tt
-			FROM = { activate_mission = ENG_support_imperialist_coup_in_new_zealand_mission_2 }
-		}
-
-		remove_effect = {
-			custom_effect_tooltip = ENG_support_imperialist_coup_mission_2_tt
-		}
-
-		ai_will_do = {
-			factor = 0
-		}
-	}
 
 	ENG_support_imperialist_coup_in_new_zealand_mission_2 = { # warning for Britain
 
@@ -3736,113 +3487,9 @@ ENG_appeal_to_imperial_loyalists = {
 		timeout_effect = {
 			custom_effect_tooltip = ENG_support_imperialist_coup_mission_2_tt
 			clr_country_flag = ENG_NZL_suppressed_coup
-			NZL = { clr_country_flag = NZL_suppressing_coup }
 		}
 	}
 
-	ENG_renew_support_for_imperialist_coup_in_new_zealand = {
-
-		icon = eng_support_imperialist_coup
-
-		allowed = {
-			tag = ENG
-		}
-
-		available = {
-			has_equipment = { infantry_equipment > 2499 }
-			has_equipment = { support_equipment > 49 }
-			has_equipment = { artillery_equipment > 124 }
-			OR = {
-				AND = {
-					has_government = neutrality
-					NZL = { NOT = { has_government = neutrality } }
-				}
-				AND = {
-					has_government = fascism
-					NZL = { NOT = { has_government = fascism } }
-				}
-			}
-		}
-
-		targets = { NZL }
-		targets_dynamic = yes
-
-		target_root_trigger = {
-			has_completed_focus = ENG_appeal_to_imperial_loyalists
-		}
-
-		target_trigger = {
-			FROM = {
-				tag = NZL
-				if = {
-					limit = {
-						ROOT = { has_government = neutrality }
-					}
-					NOT = { has_government = neutrality }
-				}
-				if = {
-					limit = {
-						ROOT = { has_government = fascism }
-					}
-					NOT = { has_government = fascism }
-				}
-			}
-		}
-
-		days_remove = 90
-
-		cost = 50
-
-		fire_only_once = no
-
-		visible = {
-			has_completed_focus = ENG_appeal_to_imperial_loyalists
-			OR = {
-				has_country_flag = ENG_NZL_suppressed_coup
-				has_country_flag = ENG_renewing_support_for_coup_NZL
-			}
-			NOT = { has_country_flag = ENG_prepare_coup_in_NZL_reset_flag }
-		}
-
-		cancel_if_not_visible = yes
-
-		complete_effect = {
-			custom_effect_tooltip = ENG_renew_support_for_imperialist_coup_in_new_zealand_tt
-			hidden_effect = {
-				FROM = {
-					clr_country_flag = NZL_suppressing_coup
-					set_country_flag = { flag = ENG_prepare_coup_in_NZL_reset_flag value = 1 days = 2 }
-				}
-				clr_country_flag = ENG_NZL_suppressed_coup
-				set_country_flag = ENG_prepare_coup_in_NZL
-				set_country_flag = ENG_renewing_support_for_coup_NZL
-			}
-			FROM = { activate_mission = ENG_support_imperialist_coup_in_new_zealand_mission_1 }
-		}
-
-		remove_effect = {
-			effect_tooltip = {
-				if = {
-					limit = {
-						ROOT = { has_government = neutrality }
-						FROM = { NOT = { has_government = neutrality } }
-					}
-					FROM = { start_civil_war = { ideology = neutrality size = 0.5 } }
-				}
-				if = {
-					limit = {
-						ROOT = { has_government = fascism }
-						FROM = { NOT = { has_government = fascism } }
-					}
-					FROM = { start_civil_war = { ideology = fascism size = 0.5 } }
-				}
-			}
-		}
-
-		ai_will_do = {
-			factor = 10
-		}
-	}
 
 	ENG_ally_the_canadian_imperialist_uprising = {
 
@@ -4160,110 +3807,6 @@ ENG_appeal_to_imperial_loyalists = {
 		}
 	}
 
-	ENG_ally_the_new_zealand_imperialist_uprising = {
-
-		icon = eng_ally_imperialist_coup
-
-		allowed = {
-			tag = ENG
-		}
-
-		available = {
-			NZL = { has_civil_war = yes }
-			NOT = { is_in_faction_with = NZL }
-		}
-
-		targets_dynamic = yes
-
-		target_root_trigger = {
-			has_completed_focus = ENG_bring_the_dominions_back_into_the_fold
-		}
-
-		target_trigger = {
-			FROM = {
-				original_tag = NZL
-				has_civil_war = yes
-				if = {
-					limit = {
-						ROOT = { has_government = neutrality }
-					}
-					has_government = neutrality
-				}
-				if = {
-					limit = {
-						ROOT = { has_government = fascism }
-					}
-					has_government = fascism
-				}
-			}
-		}
-
-		fire_only_once = yes
-
-		visible = {
-			has_completed_focus = ENG_bring_the_dominions_back_into_the_fold
-			FROM = {
-				if = {
-					limit = {
-						ROOT = { has_government = neutrality }
-					}
-					has_government = neutrality
-				}
-				if = {
-					limit = {
-						ROOT = { has_government = fascism }
-					}
-					has_government = fascism
-				}
-			}
-		}
-
-		complete_effect = {
-			FROM = {
-				set_country_flag = britain_enforced_our_loyalty
-				ROOT = {
-					add_to_war = { targeted_alliance = PREV enemy = NZL hostility_reason = asked_to_join }
-					add_to_faction = PREV
-					if = {
-						limit = {
-							has_dlc = "Death or Dishonor"
-							has_government = fascism
-						}
-						set_autonomy = {
-							target = PREV
-							autonomy_state = autonomy_reichskommissariat
-						}
-					}
-					else_if = {
-						limit = {
-							has_dlc = "Together for Victory"
-						}
-						set_autonomy = {
-							target = PREV
-							autonomy_state = autonomy_integrated_puppet
-						}
-					}
-					else = {
-						puppet = PREV
-					}
-				}
-				hidden_effect = {
-					if = {
-						limit = {
-							has_dlc = "Together for Victory"
-						}
-						load_focus_tree = { tree = new_zealander_focus keep_completed = yes }
-						NZL_enforce_loyalty = yes
-					}
-				}
-				hidden_effect = { country_event = { id = mtg_britain.112 days = 1 } }
-			}
-		}
-
-		ai_will_do = {
-			factor = 100
-		}
-	}
 }
 
 ENG_concessions_to_the_trade_unions = {
@@ -7960,7 +7503,6 @@ ENG_move_to_secure_the_dominions = {
 		available = {
 			if = {
 				limit = {
-					NOT = { country_exists = PAK }
 				}
 				NOT = { army_manpower_in_state = { state = 442 amount < 9600 } }
 				NOT = { army_manpower_in_state = { state = 443 amount < 9600 } }
@@ -7982,7 +7524,6 @@ ENG_move_to_secure_the_dominions = {
 			NOT = { army_manpower_in_state = { state = 431 amount < 9600 } }
 			if = {
 				limit = {
-					NOT = { country_exists = BAN }
 				}
 				NOT = { army_manpower_in_state = { state = 430 amount < 9600 } }
 			}
@@ -7990,7 +7531,6 @@ ENG_move_to_secure_the_dominions = {
 			NOT = { army_manpower_in_state = { state = 434 amount < 9600 } }
 			if = {
 				limit = {
-					NOT = { country_exists = BRM }
 				}
 				NOT = { army_manpower_in_state = { state = 640 amount < 9600 } }
 				NOT = { army_manpower_in_state = { state = 288 amount < 9600 } }
@@ -8075,7 +7615,6 @@ ENG_move_to_secure_the_dominions = {
 		available = {
 			if = {
 				limit = {
-					NOT = { country_exists = PAK }
 				}
 				NOT = { army_manpower_in_state = { state = 442 amount < 9600 } }
 				NOT = { army_manpower_in_state = { state = 443 amount < 9600 } }
@@ -8097,7 +7636,6 @@ ENG_move_to_secure_the_dominions = {
 			NOT = { army_manpower_in_state = { state = 431 amount < 9600 } }
 			if = {
 				limit = {
-					NOT = { country_exists = BAN }
 				}
 				NOT = { army_manpower_in_state = { state = 430 amount < 9600 } }
 			}
@@ -8105,7 +7643,6 @@ ENG_move_to_secure_the_dominions = {
 			NOT = { army_manpower_in_state = { state = 434 amount < 9600 } }
 			if = {
 				limit = {
-					NOT = { country_exists = BRM }
 				}
 				NOT = { army_manpower_in_state = { state = 640 amount < 9600 } }
 				NOT = { army_manpower_in_state = { state = 288 amount < 9600 } }
@@ -8183,7 +7720,6 @@ ENG_move_to_secure_the_dominions = {
 		available = {
 			if = {
 				limit = {
-					NOT = { country_exists = PAK }
 				}
 				NOT = { army_manpower_in_state = { state = 442 amount < 9600 } }
 				NOT = { army_manpower_in_state = { state = 443 amount < 9600 } }
@@ -8205,7 +7741,6 @@ ENG_move_to_secure_the_dominions = {
 			NOT = { army_manpower_in_state = { state = 431 amount < 9600 } }
 			if = {
 				limit = {
-					NOT = { country_exists = BAN }
 				}
 				NOT = { army_manpower_in_state = { state = 430 amount < 9600 } }
 			}
@@ -8213,7 +7748,6 @@ ENG_move_to_secure_the_dominions = {
 			NOT = { army_manpower_in_state = { state = 434 amount < 9600 } }
 			if = {
 				limit = {
-					NOT = { country_exists = BRM }
 				}
 				NOT = { army_manpower_in_state = { state = 640 amount < 9600 } }
 				NOT = { army_manpower_in_state = { state = 288 amount < 9600 } }
@@ -8277,7 +7811,6 @@ ENG_move_to_secure_the_dominions = {
 		available = {
 			if = {
 				limit = {
-					NOT = { country_exists = PAK }
 				}
 				NOT = { army_manpower_in_state = { state = 442 amount < 9600 } }
 				NOT = { army_manpower_in_state = { state = 443 amount < 9600 } }
@@ -8299,7 +7832,6 @@ ENG_move_to_secure_the_dominions = {
 			NOT = { army_manpower_in_state = { state = 431 amount < 9600 } }
 			if = {
 				limit = {
-					NOT = { country_exists = BAN }
 				}
 				NOT = { army_manpower_in_state = { state = 430 amount < 9600 } }
 			}
@@ -8307,7 +7839,6 @@ ENG_move_to_secure_the_dominions = {
 			NOT = { army_manpower_in_state = { state = 434 amount < 9600 } }
 			if = {
 				limit = {
-					NOT = { country_exists = BRM }
 				}
 				NOT = { army_manpower_in_state = { state = 640 amount < 9600 } }
 				NOT = { army_manpower_in_state = { state = 288 amount < 9600 } }
@@ -8630,268 +8161,9 @@ ENG_move_to_secure_the_dominions = {
 		}
 	}
 
-	ENG_impose_martial_law_on_new_zealand = {
 
-		icon = generic_civil_support
 
-		allowed = {
-			tag = ENG
-		}
 
-		available = {
-			NOT = { army_manpower_in_state = { state = 723 amount < 9600 } }
-			NOT = { army_manpower_in_state = { state = 284 amount < 48000 } }
-		}
-
-		targets = { NZL }
-		targets_dynamic = yes
-
-		target_root_trigger = {
-			has_completed_focus = ENG_move_to_secure_the_dominions
-		}
-
-		target_trigger = {
-			FROM = {
-				original_tag = NZL
-			}
-		}
-
-		cost = 50
-
-		fire_only_once = yes
-
-		days_remove = 180
-
-		visible = {
-			OR = {
-				has_government = communism
-				has_government = fascism
-			}
-			has_completed_focus = ENG_move_to_secure_the_dominions
-			if = {
-				limit = {
-					has_government = communism
-				}
-				NOT = { FROM = { has_government = communism } }
-			}
-			if = {
-				limit = {
-					has_government = fascism
-				}
-				NOT = { FROM = { has_government = fascism } }
-			}
-			FROM = {
-				is_subject_of = ROOT
-				NOT = { has_country_flag = ENG_imperialist_civil_war }
-				NOT = { has_government = ROOT }
-			}
-		}
-
-		cancel_if_not_visible = yes
-
-		modifier = {
-			political_power_factor = -0.1
-		}
-
-		remove_effect = {
-		}
-
-		complete_effect = {
-			FROM = {
-				hidden_effect = { set_country_flag = { flag = ENG_cannot_leave_faction value = 1 days = 180 } }
-				custom_effect_tooltip = ENG_impose_martial_law_tt
-				country_event = { id = mtg_britain.63 }
-			}
-		}
-
-		ai_will_do = {
-			factor = 0
-		}
-	}
-
-	ENG_propaganda_campaigns_in_new_zealand = {
-
-		icon = eng_propaganda_campaigns
-
-		allowed = {
-			tag = ENG
-		}
-
-		available = {
-			NOT = { army_manpower_in_state = { state = 723 amount < 9600 } }
-			NOT = { army_manpower_in_state = { state = 284 amount < 48000 } }
-			FROM = { has_country_flag = ENG_cannot_leave_faction }
-		}
-
-		targets = { NZL }
-		targets_dynamic = yes
-
-		target_root_trigger = {
-			has_completed_focus = ENG_move_to_secure_the_dominions
-		}
-
-		target_trigger = {
-			FROM = {
-				original_tag = NZL
-			}
-		}
-
-		cost = 25
-
-		fire_only_once = yes
-
-		days_remove = 90
-
-		visible = {
-			OR = {
-				has_government = communism
-				has_government = fascism
-			}
-			has_completed_focus = ENG_move_to_secure_the_dominions
-			FROM = {
-				is_subject_of = ROOT
-				NOT = { has_country_flag = ENG_imperialist_civil_war }
-				NOT = { has_government = ROOT }
-			}
-		}
-
-		complete_effect = {
-			if = {
-				limit = {
-					has_government = fascism
-				}
-				FROM = { add_timed_idea = { idea = ENG_dominion_fascist_propaganda days = 90 } }
-			}
-			else_if = {
-				limit = {
-					has_government = communism
-				}
-				FROM = { add_timed_idea = { idea = ENG_dominion_communist_propaganda days = 90 } }
-			}
-			FROM = { country_event = { id = mtg_britain.64 } }
-		}
-
-		remove_effect = {
-		}
-
-		ai_will_do = {
-			factor = 0
-		}
-	}
-
-	ENG_replace_government_in_new_zealand_fascism = {
-
-		icon = eng_install_government
-
-		allowed = {
-			tag = ENG
-		}
-
-		available = {
-			NOT = { army_manpower_in_state = { state = 723 amount < 9600 } }
-			NOT = { army_manpower_in_state = { state = 284 amount < 48000 } }
-			FROM = {
-				has_country_flag = ENG_cannot_leave_faction
-				fascism > 0.2
-			}
-		}
-
-		targets = { NZL }
-		targets_dynamic = yes
-
-		target_root_trigger = {
-			has_completed_focus = ENG_move_to_secure_the_dominions
-		}
-
-		target_trigger = {
-			FROM = {
-				original_tag = NZL
-			}
-		}
-
-		cost = 50
-
-		fire_only_once = yes
-
-		visible = {
-			has_government = fascism
-			has_completed_focus = ENG_move_to_secure_the_dominions
-			FROM = {
-				is_subject_of = ROOT
-				NOT = { has_country_flag = ENG_imperialist_civil_war }
-				NOT = { has_government = ROOT }
-			}
-		}
-
-		complete_effect = {
-			FROM = {
-				country_event = {
-					id =  mtg_britain.200 hours = 1
-				}
-			}
-		}
-
-		ai_will_do = {
-			factor = 0
-		}
-	}
-
-	ENG_replace_government_in_new_zealand_communism = {
-
-		icon = eng_install_government
-
-		allowed = {
-			tag = ENG
-		}
-
-		available = {
-			NOT = { army_manpower_in_state = { state = 723 amount < 9600 } }
-			NOT = { army_manpower_in_state = { state = 284 amount < 48000 } }
-			FROM = {
-				has_country_flag = ENG_cannot_leave_faction
-				communism > 0.2
-			}
-		}
-
-		targets = { NZL }
-		targets_dynamic = yes
-
-		target_root_trigger = {
-			has_completed_focus = ENG_move_to_secure_the_dominions
-		}
-
-		target_trigger = {
-			FROM = {
-				original_tag = NZL
-			}
-		}
-
-		cost = 50
-
-		fire_only_once = yes
-
-		visible = {
-			has_government = communism
-			has_completed_focus = ENG_move_to_secure_the_dominions
-			FROM = {
-				is_subject_of = ROOT
-				NOT = { has_country_flag = ENG_imperialist_civil_war }
-				NOT = { has_government = ROOT }
-			}
-		}
-
-		complete_effect = {
-			FROM = {
-				country_event = {
-					id =  mtg_britain.200 hours = 1
-				}
-			}
-		}
-
-		ai_will_do = {
-			factor = 0
-		}
-	}
 
 }
 
@@ -8947,10 +8219,6 @@ ENG_imperial_conference_decision = {
 						AND = {
 							is_subject_of = ENG
 							tag = AST
-						}
-						AND = {
-							is_subject_of = ENG
-							tag = NZL
 						}
 					}
 				}
@@ -9103,7 +8371,6 @@ ENG_imperial_conference_decision = {
 				CAN = { exists = yes }
 				SAF = { exists = yes }
 				AST = { exists = yes }
-				NZL = { exists = yes }
 				AND = {
 					RAJ = { is_subject_of = ENG }
 					has_completed_focus = ENG_indian_autonomy
@@ -9348,55 +8615,6 @@ political_actions = {
 		}
 	}
 
-	macdonald_proposal = {
-	
-		allowed = {
-			tag = ENG
-		}
-		
-		available = {
-			tag = ENG
-			has_government = democratic
-			has_war_with = GER
-			NOT = {
-				has_war_with = IRE
-			}
-			IRE = { exists = yes }
-			NOT = { is_in_faction_with = IRE }
-			FRA = { has_capitulated = yes }
-			is_in_faction_with = FRA
-		}
-
-		cost = 50
-
-		fire_only_once = yes
-		
-		visible = {
-			tag = ENG
-			has_government = democratic
-			has_war_with = GER
-			IRE = { exists = yes }
-			NOT = { is_in_faction_with = IRE }
-		}
-		
-		complete_effect = {
-			IRE = { 
-				country_event = { 
-					id = wtt_britain.24 
-					hours = 6
-				} 
-			}
-			add_popularity = { 
-				ideology = democratic 
-				popularity = 0.03 
-			}
-			add_stability = -0.05
-		}
-
-		ai_will_do = {
-			base = 1
-		}
-	}
 
 	ENG_invoke_the_alliance_of_1373 = {
 
@@ -9845,64 +9063,6 @@ political_actions = {
 
 operations = {
 
-	operation_fork = {
-
-		icon = generic_operation
-	
-		allowed = {
-			tag = ENG
-		}
-		
-		available = {
-			tag = ENG
-			has_government = democratic
-			has_war_with = GER
-			ICE = { exists = yes }
-			IF = {
-				limit = {
-					NOR = { has_government = democratic }
-				}
-				NOR = { has_capitulated = yes }
-				is_in_faction_with = NOR
-			}
-			ELSE = {
-				any_country_with_original_tag = {
-					original_tag_to_check = NOR 
-					has_capitulated = yes
-					is_in_faction_with = ROOT 
-				}
-			}
-		}
-
-		cost = 35
-
-		fire_only_once = yes
-
-		ai_will_do = {
-			base = 1
-			modifier = {
-				factor = 200 
-				ICE = {
-					has_completed_focus = ICE_declare_absolute_neutrality
-				}	
-			}
-		}
-		
-		visible = {
-			tag = ENG
-			has_war_with = GER
-			ICE = { exists = yes }
-			NOT = { ICE = { is_in_faction_with = ROOT } }
-			ICE = {
-				NOT = { has_completed_focus = ICE_united_we_stand }
-			}
-		}
-		
-		complete_effect = {
-			ICE = { country_event = { id = britain.25 days = 1} }
-			add_popularity = { ideology = democratic popularity = -0.05 }
-		}
-	}
 
 	# the Occupation of the Faroes
 	ENG_operation_valentine = {
@@ -9938,13 +9098,6 @@ operations = {
 				factor = 2 	
 				GER = {
 					has_government = fascism
-				}
-			}
-			modifier = {
-				# Iceland has gone their own path, so we can consolidate the North Sea
-				factor = 2 	
-				ICE = {
-					has_completed_focus = ICE_declare_absolute_neutrality
 				}
 			}
 			modifier = {
@@ -10003,75 +9156,6 @@ operations = {
 		}
 	}
 	
-	invade_ireland = {
-
-		icon = generic_operation
-	
-		allowed = {
-			tag = ENG
-		}
-		
-		available = {
-			tag = ENG
-			has_government = democratic
-			has_war_with = GER
-			IRE = { exists = yes }
-			NOT = { is_in_faction_with = IRE }
-			IF = {
-				limit = {
-					NOR = { has_government = democratic }
-				}
-				NOR = { has_capitulated = yes }
-				is_in_faction_with = NOR
-			}
-			ELSE = {
-				any_country_with_original_tag = {
-					original_tag_to_check = NOR 
-					has_capitulated = yes
-					is_in_faction_with = ROOT
-				}
-			}
-			FRA = { has_capitulated = yes }
-			is_in_faction_with = FRA
-		}
-
-		cost = 75
-		
-		fire_only_once = yes
-
-		ai_will_do = {
-			base = 0
-			modifier = {
-				add = 100
-				any_enemy_country = {
-					has_attache_from = IRE
-				}
-			}
-			modifier = {
-				add = 1
-				has_opinion = { target = IRE value < -50 }
-			}
-			modifier = {
-				add = 1
-				IRE = { has_added_tension_amount > 0.05 }
-			}
-		}
-		
-		visible = {
-			tag = ENG
-			has_war_with = GER
-			IRE = { exists = yes }
-		}
-		
-		complete_effect = {
-			add_state_claim = 113
-			add_state_claim = 134
-			add_state_claim = 135
-			declare_war_on = { target = IRE type = annex_everything }
-			add_stability = -0.05
-			add_popularity = { ideology = democratic popularity = -0.03 }
-		}
-	}
 
 	mers_el_kebir_raid = {
 

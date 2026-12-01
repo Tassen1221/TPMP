@@ -499,26 +499,7 @@ focus_tree = {
 				set_autonomy = { target = MAN autonomy_state = autonomy_free } 
 			}
 
-			IF = {
-				limit = {
-					MEN = { is_subject_of = ROOT }
-				}
-				set_autonomy = { target = MEN autonomy_state = autonomy_free }
-				MAN = {
-					set_autonomy = { target = MEN autonomy_state = autonomy_integrated_puppet }
-				}
-			}
 
-			IF = {
-				limit = {
-					KOR = { is_subject_of = ROOT }
-				}
-				set_autonomy = { target = KOR autonomy_state = autonomy_free }
-				KOR = {
-					drop_cosmetic_tag = yes
-					retire_country_leader = yes
-				}
-			}
 
 			IF = {
 				limit = {
@@ -1011,10 +992,6 @@ focus_tree = {
 
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 0
-				PRC = { surrender_progress > 0 }
-			}
 		}
 
 		available = {
@@ -2061,14 +2038,6 @@ focus_tree = {
 					any_neighbor_state = {
 						OR = {
 							is_controlled_by = SOV
-							AND = {
-								is_controlled_by = MON
-								MON = { is_in_faction_with = SOV }
-							}
-							AND = {
-								is_controlled_by = SIK
-								SIK = { is_in_faction_with = SOV }
-							}
 						}
 					}
 				}
@@ -2084,20 +2053,6 @@ focus_tree = {
 						is_fully_controlled_by = MAN
 						is_owned_by = MAN
 						MAN = { is_puppet_of = JAP }
-					}
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-			}
-			MEN = {
-				every_owned_state = {
-					limit = {
-						is_fully_controlled_by = MEN
-						is_owned_by = MEN
-						MEN = { is_puppet_of = JAP }
 					}
 					add_building_construction = {
 						type = infrastructure
@@ -2443,39 +2398,7 @@ focus_tree = {
 			}
 
 			IF = {
-				limit = {
-					MEN = {
-						is_subject_of = ROOT
-					}
-				}
-				MEN = {
-					611 = {
-						IF = {
-							limit = { 
-								is_controlled_by = PREV 
-								any_province_building_level = {
-									province = {
-										id = 1137
-										id = 6904
-										id = 9776
-									}
-									building = bunker
-									level < 5
-								}
-							}
-							add_building_construction = {
-								type = bunker
-								level = 3
-								province = {
-									id = 1137
-									id = 6904
-									id = 9776
-								}
-								instant_build = yes
-							}
-						}
-					}
-				}
+				limit = { always = no }
 			}
 			ELSE_IF = {
 				limit = {
@@ -3082,39 +3005,15 @@ focus_tree = {
 				}
 				if = {
 					limit = {
-						KOR = { is_subject_of = ROOT }
-					}
-					set_autonomy = { target = KOR autonomy_state = autonomy_free }
-					KOR = {
-						retire_country_leader = yes
-					}
-				}
-				if = {
-					limit = {
 						MAN = { has_idea = MAN_kwantung_veto }
 					}
 					MAN = { remove_ideas = MAN_kwantung_veto }
-				}
-				if = {
-					limit = {
-						MEN = { is_subject_of = ROOT }
-					}
-					MAN = { puppet = MEN }
 				}
 				add_popularity = { ideology = democratic popularity = 0.1 }
 				start_civil_war = {
 					ruling_party = democratic
 					ideology = fascism
 					size = 0.5
-				}
-				if = {
-					limit = {
-						any_controlled_state = {
-							is_core_of = KOR
-						}
-					}
-					release = KOR
-					set_autonomy = { target = KOR autonomy_state = autonomy_free }
 				}
 			}
 
@@ -3394,7 +3293,6 @@ focus_tree = {
 				limit = { 
 					OR = {
 						is_major = yes 
-						original_tag = PRC
 					}
 					has_government = communism
 				}
@@ -3462,7 +3360,6 @@ focus_tree = {
 		}
 
 		available = {
-			NOT = { has_war_with = KOR }
 		}
 
 		bypass = {
@@ -3477,32 +3374,13 @@ focus_tree = {
 
 		completion_reward = {
 			IF = {
-				limit = {
-					country_exists = KOR
-					has_government = democratic
-				}
-				KOR = { 
-					country_event = {
-						id = generic.5
-						hours = 2 
-					}
-				}
-			}
-			ELSE_IF = {
-				limit = {
-					country_exists = KOR
-					NOT = { has_government = democratic }
-					is_subject = no
-				}
-				KOR = { add_timed_idea = { idea = democratic_influence days = 360 } }
+				limit = { always = no }
 			}
 			ELSE_IF = {
 				limit = {
 					has_full_control_of_state = 525
 					has_full_control_of_state = 527
-					KOR = { exists = no }
 				}
-				activate_mission_tooltip = JAP_release_korea
 				set_country_flag = JAP_release_korea_activate
 			}
 			ELSE_IF = {
@@ -3661,9 +3539,7 @@ focus_tree = {
 		}
 
 		available = {
-			PHI = {
-				is_subject = yes
-			}
+			always = no
 		}
 
 		bypass = {
@@ -3677,14 +3553,6 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			PHI = { 
-				OVERLORD = { 
-					country_event = { 
-						id = wtt_japan.104 
-						days = 1 
-					} 
-				} 
-			}
 		}
 	}
 
@@ -4947,10 +4815,6 @@ focus_tree = {
 
 		}
 
-		will_lead_to_war_with = SIK
-		will_lead_to_war_with = PRC
-		will_lead_to_war_with = MON
-		will_lead_to_war_with = TAN
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -5496,27 +5360,9 @@ focus_tree = {
 		}
 
 		available = {
-			OR = {
-				KOR = {
-					exists = yes
-					is_subject_of = ROOT
-				}
-				KOR = {
-					all_core_state = {
-						is_owned_by = ROOT
-					}
-				}
-			}
+			always = no
 		}
 
-		bypass = {
-			KOR = {
-				exists = yes
-				NOT = {
-					is_subject_of = ROOT
-				}
-			}
-		}
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -5527,35 +5373,7 @@ focus_tree = {
 		completion_reward = {
 				
 			IF = {
-				limit = {
-					KOR = {
-						exists = yes
-						is_ally_with = ROOT
-					}
-				}
-				KOR = {
-					country_event = {
-						id = SEA_japan_foreign_policy.76
-						hours = 12
-						random_hours = 24
-					}	
-				}
-			}
-			ELSE_IF = {
-				limit = {
-					KOR = {
-						all_core_state = {
-							is_owned_by = ROOT
-						}
-					}
-				}
-				every_controlled_state = {
-					limit = {
-						is_core_of = KOR
-					}
-					add_compliance = 25
-					add_extra_state_shared_building_slots = 1
-				}
+				limit = { always = no }
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -7720,13 +7538,7 @@ focus_tree = {
 					is_ally_with = ROOT
 				}
 			}
-			PRC = {
-				exists = yes
-				has_government = communism
-				NOT = {
-					is_ally_with = ROOT
-				}
-			}
+			always = no
 			SOV = {
 				exists = yes
 				has_government = communism
@@ -7740,12 +7552,6 @@ focus_tree = {
 			OR = {
 				has_war = yes
 				CHI = {
-					OR = {
-						exists = no
-						is_ally_with = ROOT
-					}
-				}
-				PRC = {
 					OR = {
 						exists = no
 						is_ally_with = ROOT
@@ -7846,7 +7652,6 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		will_lead_to_war_with = PRC
 
 		search_filters = {  }
 
@@ -7888,10 +7693,6 @@ focus_tree = {
 						}
 						add_opinion_modifier = { target = CHI modifier = sino_japanese_alliance_threat }
 					}
-					declare_war_on = {
-						target = PRC
-						type = annex_everything
-					}	
 				}
 				custom_effect_tooltip = generic_skip_one_line_tt
 				ROOT = {
@@ -8941,22 +8742,6 @@ focus_tree = {
 			add_to_variable = { JAP_showa_statism_fascism_drift = 0.05 tooltip = fascism_drift_tt }
 			add_to_variable = { JAP_showa_statism_stability_factor = 0.05 tooltip = stability_factor_tt }
 
-			IF = {
-				limit = {
-					has_subject = RNG
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				RNG = {
-					set_politics = {
-						ruling_party = fascism
-						elections_allowed = no
-					}	
-					add_popularity = {
-						ideology = fascism
-						popularity = 0.3
-					}	
-				}
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -9429,10 +9214,6 @@ focus_tree = {
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			unlock_decision_tooltip = {
-				decision = JAP_empower_the_yi_dynasty_decision 
-				show_effect_tooltip = no 
-			}	
 
 			hidden_effect = {
 				news_event = { 
@@ -11167,11 +10948,6 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
-			MEN = {
-				is_ally_with = ROOT
-			}
-		}
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -11203,17 +10979,8 @@ focus_tree = {
 		}
 
 		available = {
-			has_subject = MEN
-			SHX = {
-				exists = yes
-				is_in_faction = no
-				is_subject = no
-				has_war = no
-				AND = {
-					owns_state = 621
-					owns_state = 746
-				}
-			}
+			always = no
+			always = no
 		}
 
 		allow_branch = {
@@ -11224,7 +10991,6 @@ focus_tree = {
 
 		}
 
-		will_lead_to_war_with = SHX
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -11235,30 +11001,12 @@ focus_tree = {
 		completion_reward = {
 
 			custom_effect_tooltip = JAP_launch_the_suiyuan_campaign_tt
-			declare_war_on = {
-				target = SHX
-				type = take_state_focus
-			}	
-			MEN = {
-				add_to_war = {
-				    targeted_alliance = ROOT
-				    enemy = SHX
-				    hostility_reason = asked_to_join
-				}
-			}
 			add_named_threat = { threat = 1 name = JAP_began_the_suiyuan_campaign }
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			SHX = {
-				country_event = {
-					id = SEA_japan_foreign_policy.31
-					hours = 1
-				}	
-			}
 
 			hidden_effect = {
-				activate_mission = JAP_the_suiyuan_offensive_mission
 				set_country_flag = JAP_suiyuan_campaign_has_started_flag
 			}
 
@@ -11479,31 +11227,16 @@ focus_tree = {
 					608 = {
 						NOT = {
 							is_controlled_by = CHI
-							is_controlled_by = PRC
-							is_controlled_by = SHX
-							is_controlled_by = SND
-							is_controlled_by = HBC
-							is_controlled_by = XIC
 						}
 					}
 					597 = {
 						NOT = {
 							is_controlled_by = CHI
-							is_controlled_by = PRC
-							is_controlled_by = SHX
-							is_controlled_by = SND
-							is_controlled_by = HBC
-							is_controlled_by = XIC
 						}
 					}
 					614 = {
 						NOT = {
 							is_controlled_by = CHI
-							is_controlled_by = PRC
-							is_controlled_by = SHX
-							is_controlled_by = SND
-							is_controlled_by = HBC
-							is_controlled_by = XIC
 						}
 					}
 				}
@@ -11513,10 +11246,6 @@ focus_tree = {
 		}
 
 		will_lead_to_war_with = CHI
-		will_lead_to_war_with = SHX
-		will_lead_to_war_with = HBC
-		will_lead_to_war_with = SND
-		will_lead_to_war_with = XIC 
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -11608,76 +11337,6 @@ focus_tree = {
 						}	
 					}
 				}
-				ELSE_IF = {
-					limit = {
-						PRC = { #only fires the event for PRC if they control ALL of the states (to ensure that only one of them gets it, to avoid issues when one selects to turn over the states and the other doesn't)
-							AND = {
-								controls_state = 608
-								controls_state = 614
-							}
-						}
-					}
-					PRC = {
-						country_event = {
-							id = china.1
-							days = 1
-							random_days = 3
-						}	
-					}
-				}
-				ELSE_IF = {
-					limit = {
-						SHX = { #only fires the event for SHX if they control ALL of the states (to ensure that only one of them gets it, to avoid issues when one selects to turn over the states and the other doesn't)
-							AND = {
-								controls_state = 608
-								controls_state = 614
-							}
-						}
-					}
-					SHX = {
-						country_event = {
-							id = china.1
-							days = 1
-							random_days = 3
-						}	
-					}
-				}
-				ELSE_IF = {
-					limit = {
-						SND = { #only fires the event for SND if they control ALL of the states (to ensure that only one of them gets it, to avoid issues when one selects to turn over the states and the other doesn't)
-							AND = {
-								controls_state = 608
-								controls_state = 597
-								controls_state = 614
-							}
-						}
-					}
-					SND = {
-						country_event = {
-							id = china.1
-							days = 1
-							random_days = 3
-						}	
-					}
-				}
-				ELSE_IF = {
-					limit = {
-						XIC = { #only fires the event for XIC if they control ALL of the states (to ensure that only one of them gets it, to avoid issues when one selects to turn over the states and the other doesn't)
-							AND = {
-								controls_state = 608
-								controls_state = 1039 
-								controls_state = 614
-							}
-						}
-					}
-					XIC = {
-						country_event = {
-							id = china.1
-							days = 1
-							random_days = 3
-						}	
-					}
-				}
 				ELSE = {
 					608 = {
 						OWNER = {
@@ -11708,16 +11367,6 @@ focus_tree = {
 			add_ai_strategy = {
 				type = antagonize
 				id = CHI
-				value = 100
-			}
-			add_ai_strategy = {
-				type = antagonize
-				id = PRC
-				value = 100
-			}
-			add_ai_strategy = {
-				type = antagonize
-				id = SND
 				value = 100
 			}
 
@@ -11893,8 +11542,6 @@ focus_tree = {
 
 			# Establishes the Reorganized National Government
 			613 = {
-				add_core_of = RNG
-				transfer_state_to = RNG
 			}
 			hidden_effect = {
 				CHI = {
@@ -11906,21 +11553,6 @@ focus_tree = {
 
 			custom_effect_tooltip =  generic_skip_one_line_tt
 
-			set_autonomy = {
-				target = RNG
-				autonomous_state = autonomy_wtt_imperial_protectorate
-				end_wars = no
-				end_civil_wars = no
-			}
-			RNG = {
-				country_event = {
-					id = SEA_japan_foreign_policy.49
-					hours = 2
-				}
-				hidden_effect = {
-					inherit_technology = CHI 
-				}
-			}
 			IF = {
 				limit = {
 					OR = {
@@ -11947,16 +11579,6 @@ focus_tree = {
 				}
 			}
 
-			add_ai_strategy = {
-			    type = befriend
-			    id = RNG
-			    value = 100
-			}
-			add_ai_strategy = {
-			    type = protect
-			    id = RNG
-			    value = 50
-			}
 
 			custom_effect_tooltip =  generic_skip_one_line_tt
 
@@ -12002,19 +11624,10 @@ focus_tree = {
 							state = 591 # Hainan
 						}
 					}
-					add_core_of = RNG
-					transfer_state_to = RNG
 				}
 			}
 
 			hidden_effect = {
-				RNG = {
-					add_equipment_to_stockpile = { 
-						type = convoy_1
-						amount = 50
-						producer = JAP
-					}	
-				}
 			}
 
 		}
@@ -12300,33 +11913,17 @@ focus_tree = {
 		}
 
 		available = {
-			TIB = {
-				exists = yes
-				is_subject = no
-				NOT = {
-					is_in_faction_with = ROOT
-				}
-			}
+			always = no
 			OR = {
 				has_war_with = CHI
 				CHI = {
 					exists = no
 				}
 				has_subject = CHI
-				has_subject = RNG
 			}
 			JAP_army_faction_is_at_least_influential = yes
 		}
 
-		bypass = {
-			TIB = {
-				OR = {
-					exists = no
-					is_ally_with = ROOT
-					has_war_with = ROOT
-				}
-			}
-		}
 
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -12336,23 +11933,11 @@ focus_tree = {
 
 		completion_reward = {
 
-			TIB = {
-				country_event = {
-					id = SEA_japan_foreign_policy.22
-					days = 2
-					random_days = 4
-				}	
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
 			custom_effect_tooltip = JAP_an_expedition_to_tibet_tt
 			
-			add_ai_strategy = {
-				type = protect
-				id = TIB
-				value = 100
-			}
 			
 		}
 	}
@@ -12376,21 +11961,9 @@ focus_tree = {
 		available = {
 			is_subject = no
 			is_faction_leader = yes
-			BHU = {
-				exists = yes
-				is_subject = no
-				is_in_faction = no
-				NOT = {
-					has_war_with = ROOT
-				}
-			}
+			always = no
 		}
 
-		bypass = {
-			BHU = {
-				is_ally_with = ROOT
-			}
-		}
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -12400,17 +11973,9 @@ focus_tree = {
 
 		completion_reward = {
 
-			BHU = {
-				country_event = {
-					id = SEA_japan_foreign_policy.18
-					hours = 6
-					random_hours = 12
-				}	
-			}
 			custom_effect_tooltip = if_they_accept_tt
 			effect_tooltip = {
 				ROOT = {
-					add_to_faction = BHU
 				}
 			}
 			
@@ -12434,22 +11999,10 @@ focus_tree = {
 		}
 
 		available = {
-			BHU = {
-				exists = yes
-				NOT = {
-					has_war_with = ROOT
-					is_ally_with = ROOT
-				}
-			}
+			always = no
 		}
 
-		bypass = {
-			BHU = {
-				has_war_with = ROOT
-			}
-		}
 
-		will_lead_to_war_with = BHU
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -12459,25 +12012,9 @@ focus_tree = {
 
 		completion_reward = {
 
-			BHU = {
-				every_core_state = {
-					limit = {
-						NOT = {
-							is_core_of = ROOT
-							is_claimed_by = ROOT
-						}
-					}
-					add_claim_by = ROOT
-				}
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			create_wargoal = {
-				type = annex_everything
-				target = BHU
-				expire = 0
-			}	
 			
 		}
 	}
@@ -12501,21 +12038,9 @@ focus_tree = {
 		available = {
 			is_subject = no
 			is_faction_leader = yes
-			NEP = {
-				exists = yes
-				is_subject = no
-				is_in_faction = no
-				NOT = {
-					has_war_with = ROOT
-				}
-			}
+			always = no
 		}
 
-		bypass = {
-			NEP = {
-				is_ally_with = ROOT
-			}
-		}
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -12525,17 +12050,9 @@ focus_tree = {
 
 		completion_reward = {
 
-			NEP = {
-				country_event = {
-					id = SEA_japan_foreign_policy.18
-					hours = 6
-					random_hours = 12
-				}	
-			}
 			custom_effect_tooltip = if_they_accept_tt
 			effect_tooltip = {
 				ROOT = {
-					add_to_faction = NEP
 				}
 			}
 			
@@ -12559,22 +12076,10 @@ focus_tree = {
 		}
 
 		available = {
-			NEP = {
-				exists = yes
-				NOT = {
-					has_war_with = ROOT
-					is_ally_with = ROOT
-				}
-			}
+			always = no
 		}
 
-		bypass = {
-			NEP = {
-				has_war_with = ROOT
-			}
-		}
 
-		will_lead_to_war_with = NEP
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -12584,25 +12089,9 @@ focus_tree = {
 
 		completion_reward = {
 
-			NEP = {
-				every_core_state = {
-					limit = {
-						NOT = {
-							is_core_of = ROOT
-							is_claimed_by = ROOT
-						}
-					}
-					add_claim_by = ROOT
-				}
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			create_wargoal = {
-				type = annex_everything
-				target = NEP
-				expire = 0
-			}	
 			
 		}
 	}
@@ -12626,21 +12115,9 @@ focus_tree = {
 		available = {
 			is_subject = no
 			is_faction_leader = yes
-			AFG = {
-				exists = yes
-				is_subject = no
-				is_in_faction = no
-				NOT = {
-					has_war_with = ROOT
-				}
-			}
+			always = no
 		}
 
-		bypass = {
-			AFG = {
-				is_ally_with = ROOT
-			}
-		}
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -12650,17 +12127,9 @@ focus_tree = {
 
 		completion_reward = {
 
-			AFG = {
-				country_event = {
-					id = SEA_japan_foreign_policy.18
-					hours = 6
-					random_hours = 12
-				}	
-			}
 			custom_effect_tooltip = if_they_accept_tt
 			effect_tooltip = {
 				ROOT = {
-					add_to_faction = AFG
 				}
 			}
 			
@@ -12684,22 +12153,10 @@ focus_tree = {
 		}
 
 		available = {
-			AFG = {
-				exists = yes
-				NOT = {
-					has_war_with = ROOT
-					is_ally_with = ROOT
-				}
-			}
+			always = no
 		}
 
-		bypass = {
-			AFG = {
-				has_war_with = ROOT
-			}
-		}
 
-		will_lead_to_war_with = AFG
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -12709,25 +12166,9 @@ focus_tree = {
 
 		completion_reward = {
 
-			AFG = {
-				every_core_state = {
-					limit = {
-						NOT = {
-							is_core_of = ROOT
-							is_claimed_by = ROOT
-						}
-					}
-					add_claim_by = ROOT
-				}
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			create_wargoal = {
-				type = annex_everything
-				target = AFG
-				expire = 0
-			}	
 			
 		}
 	}
@@ -13197,8 +12638,6 @@ focus_tree = {
 		available_if_capitulated = no
 
 		will_lead_to_war_with = AST
-		will_lead_to_war_with = NZL
-		will_lead_to_war_with = PNG
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
@@ -13295,7 +12734,6 @@ focus_tree = {
 		}
 
 		will_lead_to_war_with = AST
-		will_lead_to_war_with = NZL
 
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -13356,18 +12794,8 @@ focus_tree = {
 				value = 100
 			}
 			add_ai_strategy = {
-				type = antagonize
-				id = NZL
-				value = 100
-			}
-			add_ai_strategy = {
 				type = conquer
 				id = AST
-				value = 50
-			}
-			add_ai_strategy = {
-				type = conquer
-				id = NZL
 				value = 50
 			}
 			
@@ -14155,51 +13583,10 @@ focus_tree = {
 			}
 		}
 
-		bypass = {
-			OR = {			
-				has_wargoal_against = INS
-				has_war_with = INS
-			}
-			OR = {
-				has_wargoal_against = MAL
-				has_war_with = MAL
-			}
-			OR = {
-				has_wargoal_against = PHI
-				has_war_with = PHI
-			}
-			OR = {
-				AND = {
-					671 = {
-						NOT = { is_controlled_by = FRA }
-					}
-					670 = {
-						NOT = { is_controlled_by = FRA }
-					}
-					286 = {
-						NOT = { is_controlled_by = FRA }
-					}
-					741 = {
-						NOT = { is_controlled_by = FRA }
-					}
-				}
-				has_wargoal_against = FRA
-				has_war_with = FRA
-			}
-		}
 
-		will_lead_to_war_with = PHI
-		will_lead_to_war_with = MAL
 		will_lead_to_war_with = ENG
 		will_lead_to_war_with = FRA
-		will_lead_to_war_with = SNG
-		will_lead_to_war_with = INS
 		will_lead_to_war_with = HOL
-		will_lead_to_war_with = SAR
-		will_lead_to_war_with = SAB
-		will_lead_to_war_with = BRN
-		will_lead_to_war_with = BRM
-		will_lead_to_war_with = WPG
 
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -14209,87 +13596,9 @@ focus_tree = {
 
 		completion_reward = {
 				
-			IF = {
-				limit = {
-					PHI = {
-						exists = yes
-						NOT = {
-							is_ally_with = ROOT
-							has_war_with = ROOT
-						}
-					}
-				}
-				create_wargoal = {
-					target = PHI
-					type = puppet_wargoal_focus
-					expire = 0
-				}
-				add_ai_strategy = {
-					type = conquer
-					id = PHI
-					value = 200
-				}
-			}
 
 			IF = {
 				limit = {
-					country_exists = INS
-					NOT = { 
-						has_wargoal_against = INS 
-						has_war_with = INS
-					}
-					IF = {
-						limit = {
-							INS = { is_subject_of = HOL }
-						}
-						OR = {
-							has_country_flag = HOL_declare_war_indies_allowed
-							HOL = { NOT = { has_completed_focus = HOL_placate_the_japanese } }
-						}
-					}
-				}
-				create_wargoal = {
-					target = INS
-					type = annex_everything
-					expire = 0
-				}
-				add_ai_strategy = {
-					type = conquer
-					id = INS
-					value = 200
-				}
-
-				IF = {
-					limit = {
-						INS = {
-							any_core_state = {
-								NOT = {
-									is_owned_and_controlled_by = INS
-								}
-							}
-						}
-					}
-
-					INS = { #I see what you are doing you cheeky exploiter
-						every_core_state = {
-							limit = {
-								NOT = { is_owned_and_controlled_by = PREV }
-							}
-
-							ROOT = {
-								create_wargoal = {
-									target = PREV.controller
-									type = annex_everything
-									expire = 0
-								}
-							}
-						}
-					}
-				}
-			}
-			IF = {
-				limit = {
-					INS = { exists = no }
 					335 = {
 						CONTROLLER = {
 							NOT = {
@@ -14331,24 +13640,6 @@ focus_tree = {
 			}
 			IF = {
 				limit = {
-					NOT = { has_wargoal_against = MAL }
-					NOT = { has_war_with = MAL }
-					country_exists = MAL
-				}
-				create_wargoal = {
-					target = MAL
-					type = annex_everything
-					expire = 0
-				}
-				add_ai_strategy = {
-					type = conquer
-					id = MAL
-					value = 200
-				}
-			}
-			IF = {
-				limit = {
-					MAL = { exists = no }
 					336 = {
 						CONTROLLER = {
 							NOT = {
@@ -14402,104 +13693,11 @@ focus_tree = {
 					generator = { 671 670 286 741 }
 				}
 			}
-			IF = {
-				limit = {
-					NOT = { has_wargoal_against = WPG }
-					NOT = { has_war_with = WPG }
-					country_exists = WPG
-				}
-				create_wargoal = {
-					target = WPG
-					type = annex_everything
-					expire = 0
-				}
-				add_ai_strategy = {
-					type = conquer
-					id = WPG
-					value = 200
-				}
-			}
-			IF = {
-				limit = {
-					NOT = { has_wargoal_against = SNG }
-					NOT = { has_war_with = SNG }
-					country_exists = SNG
-				}
-				create_wargoal = {
-					target = SNG
-					type = annex_everything
-					expire = 0
-				}
-				add_ai_strategy = {
-					type = conquer
-					id = SNG
-					value = 200
-				}
-			}
-			IF = {
-				limit = {
-					NOT = { has_wargoal_against = SAR }
-					NOT = { has_war_with = SAR }
-					country_exists = SAR
-				}
-				create_wargoal = {
-					target = SAR
-					type = annex_everything
-					expire = 0
-				}
-				add_ai_strategy = {
-					type = conquer
-					id = SAR
-					value = 200
-				}
-			}
-			IF = {
-				limit = {
-					NOT = { has_wargoal_against = SAB }
-					NOT = { has_war_with = SAB }
-					country_exists = SAB
-				}
-				create_wargoal = {
-					target = SAB
-					type = annex_everything
-					expire = 0
-				}
-				add_ai_strategy = {
-					type = conquer
-					id = SAB
-					value = 200
-				}
-			}
-			IF = {
-				limit = {
-					NOT = { has_wargoal_against = BRN }
-					NOT = { has_war_with = BRN }
-					country_exists = BRN
-				}
-				create_wargoal = {
-					target = BRN
-					type = annex_everything
-					expire = 0
-				}
-				add_ai_strategy = {
-					type = conquer
-					id = BRN
-					value = 200
-				}
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
 			unlock_decision_tooltip = {
-				decision = JAP_establish_the_state_of_burma_decision
-				show_effect_tooltip = no 
-			}
-			unlock_decision_tooltip = {
 				decision = JAP_establish_the_provisional_government_of_free_india_decision
-				show_effect_tooltip = no 
-			}	
-			unlock_decision_tooltip = {
-				decision = JAP_establish_the_second_philippine_republic_decision
 				show_effect_tooltip = no 
 			}	
 
@@ -14533,7 +13731,6 @@ focus_tree = {
 					has_war = no
 					OR = {
 						original_tag = POR
-						original_tag = TML
 					}
 					NOT = {
 						is_ally_with = ROOT
@@ -14548,7 +13745,6 @@ focus_tree = {
 		}
 
 		will_lead_to_war_with = POR
-		will_lead_to_war_with = TML
 
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -14559,16 +13755,7 @@ focus_tree = {
 		completion_reward = {
 			
 			IF = {
-				limit = {
-					721 = {
-						is_owned_by = TML
-					}
-				}
-				create_wargoal = {
-					type = puppet_wargoal_focus
-					target = TML
-					expire = 0
-				}	
+				limit = { always = no }
 			}
 			ELSE_IF = {
 				limit = {
@@ -14754,7 +13941,6 @@ focus_tree = {
 			OR = {
 				has_war_with = CHI
 				has_subject = CHI
-				has_subject = RNG
 				owns_state = 608 # Beijing
 			}
 		}
@@ -14889,39 +14075,7 @@ focus_tree = {
 			}
 
 			IF = {
-				limit = {
-					MEN = {
-						is_subject_of = ROOT
-					}
-				}
-				MEN = {
-					611 = {
-						IF = {
-							limit = { 
-								is_controlled_by = PREV 
-								any_province_building_level = {
-									province = {
-										id = 1137
-										id = 6904
-										id = 9776
-									}
-									building = bunker
-									level < 5
-								}
-							}
-							add_building_construction = {
-								type = bunker
-								level = 3
-								province = {
-									id = 1137
-									id = 6904
-									id = 9776
-								}
-								instant_build = yes
-							}
-						}
-					}
-				}
+				limit = { always = no }
 			}
 			ELSE_IF = {
 				limit = {
@@ -14978,11 +14132,7 @@ focus_tree = {
 			761 = {
 				state_is_fully_controlled_by_ROOT_subject_or_faction_member = yes
 			}
-			MON = {
-				NOT = {
-					is_ally_with = ROOT
-				}
-			}
+			always = no
 		}
 
 		bypass = {
@@ -15014,16 +14164,6 @@ focus_tree = {
 						add_ideas = JAP_mongolian_independence_army_reestablished_idea
 					}
 				}
-				IF = {
-					limit = {
-						MEN = {
-							is_ally_with = ROOT
-						}
-					}
-					MEN = {
-						add_ideas = JAP_mongolian_independence_army_reestablished_idea
-					}
-				}
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -15042,20 +14182,6 @@ focus_tree = {
 					MAN_urzhin_garmaev = { set_nationality = ROOT }
 				}
 			}
-			IF = {
-				limit = {
-					MEN = {
-						exists = no
-						611 = { # South Chahar
-							is_owned_and_controlled_by = ROOT
-						}
-					}
-				}
-				MEN = {
-					MEN_jodbajab = { set_nationality = ROOT }
-					MEN_li_shouxin = { set_nationality = ROOT }
-				}
-			}
 
 			hidden_effect = {
 
@@ -15066,7 +14192,6 @@ focus_tree = {
 
 				division_template = {
 					name = "Mongoru Dokuritsu-gun"
-					division_names_group = MON_INF_01
 					role = garrison
 					template_counter = 110
 					is_locked = no
@@ -15519,8 +14644,6 @@ focus_tree = {
 		}
 
 		will_lead_to_war_with = SOV
-		will_lead_to_war_with = MON
-		will_lead_to_war_with = TAN
 
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -15646,8 +14769,6 @@ focus_tree = {
 		}
 
 		will_lead_to_war_with = SOV
-		will_lead_to_war_with = MON
-		will_lead_to_war_with = TAN
 
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -18674,15 +17795,6 @@ focus_tree = {
 				id = SEA_japan_popup_events.34
 			}	
 			effect_tooltip = {
-				every_owned_state = {
-					limit = {
-						is_core_of = ANU
-					}
-					add_dynamic_modifier = {
-						modifier = JAP_ainu_revoluton_theory_implemented_dm
-						scope = ROOT
-					}	
-				}
 			}
 			
 		}
@@ -19194,43 +18306,10 @@ focus_tree = {
 		available = {
 			has_government = communism 
 			is_subject = no
-			OR = {
-				FOR = {
-					exists = yes
-					NOT = {
-						is_ally_with = ROOT
-						has_war_with = ROOT
-					}
-				}
-				PLU = {
-					exists = yes
-					NOT = {
-						is_ally_with = ROOT
-						has_war_with = ROOT
-					}
-				}
-			}
+			always = no
 		}
 
-		bypass = {
-			FOR = {
-				OR = {
-					exists = no
-					is_ally_with = ROOT
-					has_war_with = ROOT
-				}
-			}
-			PLU = {
-				OR = {
-					exists = no
-					is_ally_with = ROOT
-					has_war_with = ROOT
-				}
-			}
-		}
 
-		will_lead_to_war_with = FOR
-		will_lead_to_war_with = PLU
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -19240,66 +18319,14 @@ focus_tree = {
 
 		completion_reward = {
 				
-			IF = {
-				limit = {
-					FOR = {
-						exists = yes
-						NOT = {
-							is_ally_with = ROOT
-							has_war_with = ROOT
-						}
-					}
-				}
-				FOR = {
-					country_event = {
-						id = SEA_japan_foreign_policy.128
-						hours = 6
-					}	
-				} 
-			}
 
-			IF = {
-				limit = {
-					PLU = {
-						exists = yes
-						NOT = {
-							is_ally_with = ROOT
-							has_war_with = ROOT
-						}
-					}
-				}
-				PLU = {
-					country_event = {
-						id = SEA_japan_foreign_policy.128
-						hours = 6
-					}	
-				} 
-			}
 
 			IF = {
 				limit = {
 					AND = {
-						FOR = {
-							exists = no
-						}
-						PLU = {
-							exists = no
-						}
 					}
 				}
 				effect_tooltip = {
-					FOR = {
-						country_event = {
-							id = SEA_japan_foreign_policy.128
-							hours = 6
-						}	
-					} 
-					PLU = {
-						country_event = {
-							id = SEA_japan_foreign_policy.128
-							hours = 6
-						}	
-					} 
 				}
 			}
 			
@@ -19328,32 +18355,10 @@ focus_tree = {
 		available = {
 			has_government = communism 
 			is_subject = no
-			KOR = {
-				exists = yes
-				is_subject = no
-				has_civil_war = no
-				NOT = {
-					is_ally_with = ROOT
-					has_war_with = ROOT
-					has_government = communism
-				}
-			}
+			always = no
 		}
 
-		bypass = {
-			KOR = {
-				OR = {
-					exists = no
-					has_civil_war = yes
-					is_subject = yes 
-					is_ally_with = ROOT
-					has_war_with = ROOT
-					has_government = communism
-				}
-			}
-		}
 
-		will_lead_to_war_with = KOR
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -19363,12 +18368,6 @@ focus_tree = {
 
 		completion_reward = {
 				
-			KOR = {
-				country_event = {
-					id = SEA_japan_foreign_policy.131
-					hours = 6
-				}	
-			}
 			custom_effect_tooltip = JAP_ignite_the_korean_peninsula_tt
 			
 		}
@@ -19468,18 +18467,6 @@ focus_tree = {
 		}
 
 		will_lead_to_war_with = CHI
-		will_lead_to_war_with = SHX
-		will_lead_to_war_with = SND
-		will_lead_to_war_with = XSM
-		will_lead_to_war_with = GXC
-		will_lead_to_war_with = GDC
-		will_lead_to_war_with = XIC
-		will_lead_to_war_with = SIC
-		will_lead_to_war_with = KUM
-		will_lead_to_war_with = GSM
-		will_lead_to_war_with = NXM
-		will_lead_to_war_with = KHM
-		will_lead_to_war_with = HBC
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -19568,41 +18555,6 @@ focus_tree = {
 						has_war_with = ROOT
 					}
 				}
-				MEN = {
-					exists = yes
-					NOT = {
-						is_ally_with = ROOT
-						has_war_with = ROOT
-					}
-				}
-				MON = {
-					exists = yes
-					NOT = {
-						is_ally_with = ROOT
-						has_war_with = ROOT
-					}
-				}
-				TAN = {
-					exists = yes
-					NOT = {
-						is_ally_with = ROOT
-						has_war_with = ROOT
-					}
-				}
-				KUM = {
-					exists = yes
-					NOT = {
-						is_ally_with = ROOT
-						has_war_with = ROOT
-					}
-				}
-				BYA = {
-					exists = yes
-					NOT = {
-						is_ally_with = ROOT
-						has_war_with = ROOT
-					}
-				}
 			}
 		}
 
@@ -19610,11 +18562,6 @@ focus_tree = {
 
 		}
 
-		will_lead_to_war_with = MEN
-		will_lead_to_war_with = MON
-		will_lead_to_war_with = TAN
-		will_lead_to_war_with = KUM
-		will_lead_to_war_with = BYA
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -19624,29 +18571,6 @@ focus_tree = {
 
 		completion_reward = {
 
-			every_country = {
-				limit = {
-					OR = {
-						original_tag = MEN
-						original_tag = MON
-						original_tag = TAN
-						original_tag = KUM
-						original_tag = BYA
-					}
-					exists = yes
-					NOT = {
-						is_ally_with = ROOT
-						has_war_with = ROOT
-					}
-				}
-				ROOT = {
-					create_wargoal = {
-						type = puppet_wargoal_focus
-						target = PREV
-						expire = 0
-					}	
-				}
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 				
@@ -19688,24 +18612,9 @@ focus_tree = {
 
 		will_lead_to_war_with = ENG
 		will_lead_to_war_with = FRA
-		will_lead_to_war_with = MAL
-		will_lead_to_war_with = SNG
-		will_lead_to_war_with = BRM
-		will_lead_to_war_with = VIN
-		will_lead_to_war_with = CAM
-		will_lead_to_war_with = LAO
-		will_lead_to_war_with = CHM
 		will_lead_to_war_with = SIA
-		will_lead_to_war_with = PHI
-		will_lead_to_war_with = MAL
-		will_lead_to_war_with = SNG
-		will_lead_to_war_with = INS
 		will_lead_to_war_with = HOL
 		will_lead_to_war_with = AST
-		will_lead_to_war_with = NZL
-		will_lead_to_war_with = SAR
-		will_lead_to_war_with = SAB
-		will_lead_to_war_with = BRN
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -19718,23 +18627,8 @@ focus_tree = {
 			every_country = {
 				limit = {
 					OR = {
-						original_tag = MAL
-						original_tag = SNG
-						original_tag = BRM
-						original_tag = VIN
-						original_tag = CAM
-						original_tag = LAO
-						original_tag = CHM
 						original_tag = SIA
-						original_tag = PHI
-						original_tag = MAL
-						original_tag = SNG
-						original_tag = INS
 						original_tag = AST
-						original_tag = NZL
-						original_tag = SAR
-						original_tag = SAB
-						original_tag = BRN
 					}
 					is_subject = no
 					NOT = {
@@ -19765,20 +18659,8 @@ focus_tree = {
 			every_country = {
 				limit = {
 					OR = {
-						original_tag = MAL
-						original_tag = SNG
-						original_tag = BRM
-						original_tag = VIN
-						original_tag = CAM
-						original_tag = LAO
-						original_tag = CHM
 						original_tag = SIA
-						original_tag = PHI
-						original_tag = MAL
-						original_tag = SNG
-						original_tag = INS
 						original_tag = AST
-						original_tag = NZL
 					}
 					is_subject = yes
 					NOT = {
@@ -20471,60 +19353,10 @@ focus_tree = {
 		}
 
 		available = {
-			OR = {
-				PLU = {
-					exists = yes
-					NOT = {
-						has_war_with = ROOT
-						is_ally_with = ROOT
-					}
-				}
-				FOR = {
-					exists = yes
-					NOT = {
-						has_war_with = ROOT
-						is_ally_with = ROOT
-					}
-				}
-				KOR = {
-					exists = yes
-					NOT = {
-						has_war_with = ROOT
-						is_ally_with = ROOT
-					}
-				}
-			}	
+			always = no	
 		}
 
-		bypass = {
-			AND = {
-				PLU = {
-					OR = {
-						exists = no
-						has_war_with = ROOT
-						is_ally_with = ROOT
-					}
-				}
-				FOR = {
-					OR = {
-						exists = no
-						has_war_with = ROOT
-						is_ally_with = ROOT
-					}
-				}
-				KOR = {
-					OR = {
-						exists = no
-						has_war_with = ROOT
-						is_ally_with = ROOT
-					}
-				}
-			}
-		}
 
-		will_lead_to_war_with = FOR
-		will_lead_to_war_with = PLU
-		will_lead_to_war_with = KOR
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -20534,60 +19366,9 @@ focus_tree = {
 
 		completion_reward = {
 				
-			PLU = {
-				every_core_state = {
-					add_claim_by = ROOT
-				}
-			}
-			FOR = {
-				every_core_state = {
-					add_claim_by = ROOT
-				}
-			}
-			KOR = {
-				every_core_state = {
-					add_claim_by = ROOT
-				}
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			IF = {
-				limit = {
-					PLU = {
-						exists = yes
-					}
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = PLU
-					expire = 0
-				}	
-			}
-			IF = {
-				limit = {
-					FOR = {
-						exists = yes
-					}
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = FOR
-					expire = 0
-				}	
-			}
-			IF = {
-				limit = {
-					KOR = {
-						exists = yes
-					}
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = KOR
-					expire = 0
-				}	
-			}
 			
 		}
 
@@ -20684,18 +19465,6 @@ focus_tree = {
 		}
 
 		will_lead_to_war_with = CHI
-		will_lead_to_war_with = SHX
-		will_lead_to_war_with = SND
-		will_lead_to_war_with = XSM
-		will_lead_to_war_with = GXC
-		will_lead_to_war_with = GDC
-		will_lead_to_war_with = XIC
-		will_lead_to_war_with = SIC
-		will_lead_to_war_with = KUM
-		will_lead_to_war_with = GSM
-		will_lead_to_war_with = NXM
-		will_lead_to_war_with = KHM
-		will_lead_to_war_with = HBC
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -20915,13 +19684,6 @@ focus_tree = {
 
 		will_lead_to_war_with = ENG
 		will_lead_to_war_with = FRA
-		will_lead_to_war_with = MAL
-		will_lead_to_war_with = SNG
-		will_lead_to_war_with = BRM
-		will_lead_to_war_with = VIN
-		will_lead_to_war_with = CAM
-		will_lead_to_war_with = LAO
-		will_lead_to_war_with = CHM
 		will_lead_to_war_with = SIA
 
 		cancel_if_invalid = yes
@@ -21262,11 +20024,7 @@ focus_tree = {
 
 		}
 
-		will_lead_to_war_with = PHI
 		will_lead_to_war_with = ENG
-		will_lead_to_war_with = MAL
-		will_lead_to_war_with = SNG
-		will_lead_to_war_with = INS
 		will_lead_to_war_with = HOL
 
 		cancel_if_invalid = yes
@@ -21368,7 +20126,6 @@ focus_tree = {
 		}
 
 		will_lead_to_war_with = AST
-		will_lead_to_war_with = NZL
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -21633,35 +20390,9 @@ focus_tree = {
 			has_government = communism
 			is_faction_leader = yes
 			is_subject = no
-			MON = {
-				exists = yes
-				is_subject = no
-				has_government = communism
-				OR = {
-					is_in_faction = no
-					is_in_faction_with = SOV
-				}
-			}
+			always = no
 		}
 
-		bypass = {
-			MON = {
-				OR = {
-					exists = no
-					is_subject = yes
-					is_ally_with = ROOT
-					NOT = {
-						has_government = communism
-					}
-					AND = {
-						is_in_faction = yes
-						NOT = {
-							is_in_faction_with = SOV
-						}
-					}
-				}
-			}
-		}
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -21672,38 +20403,7 @@ focus_tree = {
 		completion_reward = {
 
 			IF = {
-				limit = {
-					MON = {
-						is_in_faction_with = SOV
-					}
-				}
-				MON = {
-					country_event = {
-						id = SEA_japan_foreign_policy.124
-						hours = 12
-					}	
-				}
-				custom_effect_tooltip = if_they_accept_tt
-				effect_tooltip = {
-					add_to_faction = MON
-				}
-			}
-			ELSE_IF = {
-				limit = {
-					MON = {
-						is_in_faction = no
-					}
-				}
-				MON = {
-					country_event = {
-						id = SEA_japan_foreign_policy.118
-						hours = 12
-					}	
-				}
-				custom_effect_tooltip = if_they_accept_tt
-				effect_tooltip = {
-					add_to_faction = MON
-				}
+				limit = { always = no }
 			}
 			
 		}
@@ -21730,15 +20430,7 @@ focus_tree = {
 			has_government = communism
 			is_faction_leader = yes
 			is_subject = no
-			TAN = {
-				exists = yes
-				is_subject = no
-				has_government = communism
-				OR = {
-					is_in_faction = no
-					is_in_faction_with = SOV
-				}
-			}
+			always = no
 		}
 
 		bypass = {
@@ -21754,38 +20446,7 @@ focus_tree = {
 		completion_reward = {
 				
 			IF = {
-				limit = {
-					TAN = {
-						is_in_faction_with = SOV
-					}
-				}
-				TAN = {
-					country_event = {
-						id = SEA_japan_foreign_policy.124
-						hours = 12
-					}	
-				}
-				custom_effect_tooltip = if_they_accept_tt
-				effect_tooltip = {
-					add_to_faction = TAN
-				}
-			}
-			ELSE_IF = {
-				limit = {
-					TAN = {
-						is_in_faction = no
-					}
-				}
-				TAN = {
-					country_event = {
-						id = SEA_japan_foreign_policy.118
-						hours = 12
-					}	
-				}
-				custom_effect_tooltip = if_they_accept_tt
-				effect_tooltip = {
-					add_to_faction = TAN
-				}
+				limit = { always = no }
 			}
 			
 		}
@@ -23311,14 +21972,7 @@ focus_tree = {
 		available = {
 			is_in_faction = yes
 			is_subject = no
-			PHI = {
-				exists = yes
-				is_subject = no
-				is_in_faction = no
-				NOT = {
-					has_war_with = ROOT
-				}
-			}
+			always = no
 		}
 
 		bypass = {
@@ -23333,13 +21987,6 @@ focus_tree = {
 
 		completion_reward = {
 
-			PHI = {
-				country_event = {
-					id = SEA_japan_foreign_policy.118
-					days = 2
-					random_days = 2
-				}	
-			}
 			#custom_effect_tooltip = if_they_accept_tt
 			#effect_tooltip = {
 			#	ROOT = {
@@ -23583,14 +22230,7 @@ focus_tree = {
 			ENG = {
 				is_in_faction_with = ROOT
 				OR = {
-					has_subject = MAL
-					has_subject = BRM
-					has_subject = SAR
-					has_subject = SAB
-					has_subject = BRN
-					has_subject = INS
 					has_subject = SIA
-					has_subject = PHI
 				}
 			}
 		}
@@ -26518,10 +25158,6 @@ focus_tree = {
 		available = {
 			OR = {
 				has_subject = MAN
-				has_subject = KOR
-				has_subject = MEN
-				has_subject = FOR
-				has_subject = PLU
 				524 = {
 					state_is_fully_controlled_by_ROOT_or_subject = yes
 				}
@@ -26546,20 +25182,12 @@ focus_tree = {
 				limit = {
 					OR = {
 						has_subject = MAN
-						has_subject = KOR
-						has_subject = MEN
-						has_subject = FOR
-						has_subject = PLU
 					}
 				}
 				random_subject_country = {
 					limit = {
 						OR = {
 							original_tag = MAN
-							original_tag = KOR
-							original_tag = MEN
-							original_tag = FOR
-							original_tag = PLU
 						}
 					}
 					random_core_state = {
@@ -26926,9 +25554,6 @@ focus_tree = {
 						state_is_fully_controlled_by_ROOT_or_subject = yes
 					}
 				}
-				KOR = {
-					is_ally_with = ROOT
-				}
 			}
 		}
 
@@ -27219,18 +25844,6 @@ focus_tree = {
 
 		completion_reward = {
 
-			IF = {
-				limit = {
-					has_subject = FOR
-				}
-				FOR = {				
-					add_stability = 0.1
-					add_war_support = 0.1
-					add_political_power = 100
-					add_ideas = MAN_hydroelectric_power
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
 
 			524 = {
 				add_building_construction = {
@@ -27348,17 +25961,6 @@ focus_tree = {
 				add_dynamic_modifier = { modifier = JAP_regional_development }
 			}
 
-			IF = {
-				limit = {
-					has_subject = PLU
-				}
-				PLU = {				
-					add_stability = 0.1
-					add_war_support = 0.1
-					add_political_power = 100
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
 
 			if = {
 				limit = {
@@ -27664,18 +26266,6 @@ focus_tree = {
 
 		completion_reward = {
 
-			IF = {
-				limit = {
-					KOR = {
-						exists = yes
-						is_ally_with = ROOT
-					}
-				}
-				KOR = {
-					add_ideas = MAN_hydroelectric_power
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
 			1029 = {
 				add_building_construction = {
 					type = dam
@@ -27715,15 +26305,6 @@ focus_tree = {
 			OR = {
 				controls_state = 527
 				controls_state = 1028
-				AND = {
-					has_subject = KOR
-					KOR = {
-						OR = {
-							controls_state = 527
-							controls_state = 1028
-						}
-					}
-				}
 			}
 		}
 
@@ -27739,15 +26320,6 @@ focus_tree = {
 
 		completion_reward = {
 
-			IF = {
-				limit = {
-					has_subject = KOR
-				}
-				KOR = {				
-					add_war_support = 0.15
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
 
 			IF = {
 				limit = {
@@ -27868,7 +26440,6 @@ focus_tree = {
 		available = {
 			OR = {
 				controls_state = 525
-				has_subject = KOR
 			}
 		}
 
@@ -27885,19 +26456,7 @@ focus_tree = {
 		completion_reward = {
 
 			IF = {
-				limit = {
-					has_subject = KOR
-				}
-				KOR = {
-					add_war_support = 0.1
-					add_manpower = 25000
-					add_equipment_to_stockpile = { 
-						type = infantry_equipment
-						amount = 15000 
-						producer = ROOT
-					}	
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
+				limit = { always = no }
 			}
 			ELSE = {
 				add_manpower = 30000

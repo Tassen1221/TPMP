@@ -5748,7 +5748,6 @@ focus_tree = {
 					limit = {
 						OR = {
 							is_core_of = UKR
-							is_core_of = BLR
 							AND = {
 								NOT = { has_global_flag = LIT_gets_vilnius }
 								state = 784 #Vilnius
@@ -7494,13 +7493,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			LIB = {
-				country_event = { id = NSB_poland_events.6 days = 1 }
-			}
 			custom_effect_tooltip = if_they_accept_tt
-			effect_tooltip = {
-				puppet = LIB
-			}
 		}
 	}
 
@@ -8144,7 +8137,6 @@ focus_tree = {
 					limit = {
 						OR = {
 							is_core_of = CZE
-							is_core_of = SLO
 						}
 					}
 					add_core_of = POL
@@ -9096,16 +9088,6 @@ focus_tree = {
 			has_army_manpower = { size > 499999 }	
 			OR = {
 				AND = {
-					SLO = {
-						exists = yes
-						is_subject = no
-						has_war = no
-						NOT = {
-							is_in_faction_with = ROOT
-						}
-					}
-				}
-				AND = {
 					CZE = {
 						exists = yes
 						is_subject = no
@@ -9128,7 +9110,6 @@ focus_tree = {
 		bypass = {
 			OR = {
 				AND = {
-					SLO = { exists = no }
 					CZE = { exists = no }
 				}
 				ROOT = {
@@ -9161,12 +9142,7 @@ focus_tree = {
 				add_claim_by = POL
 			}
 			if = {
-				limit = {
-					SLO = { exists = yes }
-				}
-				SLO = {
-					country_event = NSB_poland_events.1
-				}
+				limit = { always = no }
 			}
 			else_if = {
 				limit = {
@@ -9648,14 +9624,6 @@ focus_tree = {
 				all_state = {
 					OR = { 
 						NOT = { is_core_of = SOV }
-						is_core_of = AZR
-						is_core_of = GEO
-						is_core_of = ARM
-						is_core_of = TMS
-						is_core_of = UZB
-						is_core_of = KAZ
-						is_core_of = TAJ
-						is_core_of = KYR
 						controller = { tag = ROOT }
 					}
 				}
@@ -9723,29 +9691,13 @@ focus_tree = {
 				limit = {
 					OR = {
 						is_core_of = POL
-						is_core_of = SIL
-						is_core_of = KSH
 						is_core_of = UKR
-						is_core_of = BLR
 						AND = {
 							is_core_of = SOV
-							NOT = {
-								OR = {
-									is_core_of = AZR
-									is_core_of = GEO
-									is_core_of = ARM
-									is_core_of = TMS
-									is_core_of = UZB
-									is_core_of = KAZ
-									is_core_of = TAJ
-									is_core_of = KYR
-								}
-							}
 						}
 						is_core_of = YUG
 						is_core_of = BUL
 						is_core_of = CZE
-						is_core_of = SLO
 						state = 5
 						state = 68
 						state = 763
@@ -10678,7 +10630,6 @@ focus_tree = {
 				limit = {
 					OR = {
 						is_core_of = LIT
-						is_core_of = KSH
 						is_core_of = UKR
 						state = 96
 						state = 95
@@ -11101,16 +11052,6 @@ focus_tree = {
 			has_army_manpower = { size > 499999 }	
 			OR = {
 				AND = {
-					SLO = {
-						exists = yes
-						is_subject = no
-						has_war = no
-						NOT = {
-							is_in_faction_with = ROOT
-						}
-					}
-				}
-				AND = {
 					CZE = {
 						exists = yes
 						is_subject = no
@@ -11133,7 +11074,6 @@ focus_tree = {
 		bypass = {
 			OR = {
 				AND = {
-					SLO = { exists = no }
 					CZE = { exists = no }
 				}
 				
@@ -11167,12 +11107,7 @@ focus_tree = {
 				add_claim_by = POL
 			}
 			if = {
-				limit = {
-					SLO = { exists = yes }
-				}
-				SLO = {
-					country_event = NSB_poland_events.1
-				}
+				limit = { always = no }
 			}
 			else_if = {
 				limit = {
@@ -11228,20 +11163,12 @@ focus_tree = {
 				}
 				HUN = { country_event = NSB_poland_events.2 }
 				custom_effect_tooltip = POL_restore_poland_hungary_tt
-				every_state = {
-					limit = {
-						is_core_of = TRA
-						NOT = { is_core_of = YUG }
-					}
-					add_claim_by = POL
-				}
 			}
 			else = {
 				every_state = {
 					limit = {
 						OR = {
 							is_core_of = HUN
-							is_core_of = TRA
 						}
 						NOT = { is_core_of = CZE }
 						NOT = { is_core_of = YUG }
@@ -15157,12 +15084,6 @@ focus_tree = {
 				add_dynamic_modifier = {
 					modifier = international_city_2
 				}
-				force_enable_resistance = { 
-					clear = no
-					occupier = POL
-					occupied = DNZ
-				}
-				start_resistance = DNZ
 				set_resistance = 40
 				set_compliance = 30
 				add_resistance_target = { 
@@ -15275,13 +15196,6 @@ focus_tree = {
 			owns_state = 85
 			controls_state = 85
 			85 = {
-				OR = {
-					AND = {
-						compliance > 80
-						resistance < 50
-					}
-					NOT = { is_core_of = DNZ }
-				}
 			}
 		}
 		
@@ -15301,11 +15215,6 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			85 = {
-				force_enable_resistance = { 
-					clear = yes
-					occupier = POL
-					occupied = DNZ
-				}
 				POL_remove_danzig_effect = yes
 				set_state_name = "Gdańsk"
 			}

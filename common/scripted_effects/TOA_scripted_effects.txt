@@ -81,34 +81,13 @@ JUNO_set_shared_military_branch_defaults = {
 
 JUNO_pick_navy_modifier_tt = {
 	IF = {
-		limit = {
-			original_tag = CHL
-		}
-		custom_effect_tooltip = CHL_modify_chilean_navy_ns_intro
+		limit = { always = no }
 	}
 	ELSE_IF = {
 		limit = {
 			original_tag = BRA
 		}
 		custom_effect_tooltip = BRA_modify_brazilian_navy_ns_intro
-	}
-	ELSE_IF = {
-		limit = {
-			original_tag = ARG
-		}
-		custom_effect_tooltip = ARG_modify_argentine_navy_ns_intro			
-	}
-	ELSE_IF = {
-		limit = {
-			original_tag = PAR
-		}
-		custom_effect_tooltip = PAR_modify_paraguayan_navy_ns_intro			
-	}
-	ELSE_IF = {
-		limit = {
-			original_tag = URG
-		}
-		custom_effect_tooltip = URG_modify_uruguayan_navy_ns_intro			
 	}
 	ELSE = {
 		custom_effect_tooltip = JUNO_modify_south_american_navy_ns_intro			
@@ -1071,14 +1050,7 @@ CHL_set_up_american_resistance_states = {
 							is_on_continent = north_america
 						}	
 						has_resistance = yes
-						NOT = { # no point adding if already in there
-							is_in_array = {
-								array = CHL.american_colonial_states_array
-								value = THIS 
-							}
-						}
 					}
-					add_to_array = { CHL.american_colonial_states_array = THIS }
 				}
 			}
 			
@@ -1094,7 +1066,7 @@ JUNO_create_rosita_serrano_operative = { #INITIAL
 		traits = { operative_linguist operative_seducer operative_well_groomed }
 		bypass_recruitment = no
 		available_to_spy_master = yes
-		nationalities = { CHL SPR GER }
+		nationalities = { SPR GER }
 	}
 }
 
@@ -1105,7 +1077,7 @@ JUNO_create_osmar_hellmuth_operative = { #INITIAL
 		traits = { operative_infiltrator operative_natural_orator operative_well_groomed }
 		bypass_recruitment = no
 		available_to_spy_master = yes
-		nationalities = { ARG GER }
+		nationalities = { GER }
 	}
 }
 
@@ -1239,8 +1211,6 @@ USA_add_monroe_doctrine_to_target = {
 					capital_scope = { is_on_continent = south_america }
 					capital_scope = { is_on_continent = north_america }
 					tag = CUB
-					tag = DOM
-					tag = HAI
 				}
 			}
 		}

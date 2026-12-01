@@ -315,15 +315,6 @@
 			OR = {
 				num_of_factories > 50
 				all_state = {
-					OR = {
-						NOT = { is_core_of = CHI }
-						NOT = { is_core_of = PRC }
-						OR = {
-							is_controlled_by = ROOT
-							CONTROLLER = { is_in_faction_with = ROOT }
-							CONTROLLER = { is_subject_of = ROOT }
-						}
-					}
 				}
 			}
 		}
@@ -1171,23 +1162,9 @@
 		available = {
 			is_subject_of = JAP
 			NOT = { has_war_with = JAP }
-			NOT = { has_war_with = MEN }
-			MEN = {
-				exists = yes
-				is_subject_of = JAP
-			}
+			always = no
 		}
 
-		bypass = {
-			MEN = {
-				OR = {
-					exists = no
-					NOT = {
-						is_subject_of = JAP
-					}
-				}
-			}
-		}
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -1197,7 +1174,6 @@
 		
 
 		completion_reward = {
-			annex_country = { target = MEN transfer_troops = yes }
 		}
 	}
 
