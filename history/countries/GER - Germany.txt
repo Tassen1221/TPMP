@@ -130,13 +130,10 @@ if = {
 		basic_submarine = 1
 		early_destroyer = 1
 		basic_destroyer = 1
-		early_light_cruiser = 1
-		basic_light_cruiser = 1
 		early_heavy_cruiser = 1
 		basic_heavy_cruiser = 1
 		early_battleship = 1
 		basic_battleship = 1
-		early_battlecruiser = 1
 		transport = 1
 	}
 	set_naval_oob = "GER_1936_naval"
@@ -154,8 +151,6 @@ if = {
 		basic_ship_hull_cruiser = 1
 		early_ship_hull_heavy = 1
 		basic_ship_hull_heavy = 1
-		panzerschiffe = 1
-		pre_dreadnoughts = 1
 		early_ship_hull_submarine = 1
 		basic_ship_hull_submarine = 1
 		mtg_transport = 1
@@ -227,8 +222,6 @@ set_variable = { GER_wunderwaffen_sp_nuclear_bomb_speed_factor = 0 }
 set_variable = { GER_wunderwaffen_sp_nuclear_reactor_speed_factor = 0 }
 set_variable = { GER_wunderwaffen_sp_nuclear_warheads_speed_factor = 0 }
 set_variable = { GER_wunderwaffen_sp_tag_artillery_speed_factor = 0 }
-set_variable = { GER_wunderwaffen_sp_naval_modern_battleship_speed_factor = 0 }
-set_variable = { GER_wunderwaffen_sp_naval_modern_carrier_speed_factor = 0 }
 set_variable = { GER_wunderwaffen_production_speed_nuclear_reactor_factor = 0 }
 set_variable = { GER_wunderwaffen_production_speed_nuclear_facility_factor = 0 }
 set_variable = { GER_wunderwaffen_production_speed_facility_factor = 0 }
@@ -677,11 +670,6 @@ set_war_support = 0.3
 
 	# Special Prjects already completed by ww2
 
-	complete_special_project = {
-		project = sp:sp_naval_midget_submarine
-		scientist = GER_hellmuth_walter
-		state = 56
-	}
 
 	IF = {
 		limit = {
@@ -1044,7 +1032,7 @@ if = {
 	# Light Cruisers #
 	create_equipment_variant = {
 		name = "Königsberg"
-		type = light_cruiser_1
+		type = heavy_cruiser_1
 		parent_version = 0
 		upgrades = {
 			ship_reliability_upgrade = 2
@@ -1169,17 +1157,16 @@ if = {
 	limit = { has_dlc = "Man the Guns" }
 	create_equipment_variant = {
 		name = "Deutschland"
-		type = ship_hull_cruiser_panzerschiff
+		type = ship_hull_cruiser_1
 		name_group = GER_PZ_HISTORICAL
 		parent_version = 0
 		modules = {
         	fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_battery_slot = ship_heavy_battery_2
+			fixed_ship_battery_slot = ship_medium_battery_2
 			fixed_ship_secondaries_slot = ship_secondaries_1
 			fixed_ship_armor_slot = ship_armor_cruiser_1
 			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
 			fixed_ship_engine_slot = cruiser_ship_engine_2
-			rear_1_custom_slot = ship_torpedo_1
 			mid_1_custom_slot = ship_airplane_launcher_1
     	}
 	}
@@ -1356,7 +1343,7 @@ if = {
 			fixed_ship_radar_slot = empty
 			fixed_ship_engine_slot = heavy_ship_engine_2
 			fixed_ship_secondaries_slot = ship_secondaries_1
-			fixed_ship_armor_slot = ship_armor_bc_1
+			fixed_ship_armor_slot = ship_armor_bb_1
 			front_1_custom_slot = ship_anti_air_1
 			mid_1_custom_slot = empty
 			mid_2_custom_slot = ship_secondaries_1
@@ -1365,7 +1352,7 @@ if = {
 	}
 	create_equipment_variant = {
 		name = "Deutschland"
-		type = ship_hull_pre_dreadnought
+		type = ship_hull_heavy_1
 		name_group = GER_PZ_HISTORICAL
 		parent_version = 0
 		modules = {

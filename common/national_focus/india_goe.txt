@@ -4844,7 +4844,7 @@ focus_tree = {
                 }
                 has_navy_size = {
                     size > 2 # Use < or >
-                    unit = light_cruiser# optional
+                    unit = heavy_cruiser# optional
                 }
             }
         }
@@ -4995,7 +4995,7 @@ focus_tree = {
                 has_tech = improved_ship_hull_heavy
             }
             else = {
-                has_tech = basic_battlecruiser
+                has_tech = improved_battleship
             }
         }
 
@@ -5042,7 +5042,7 @@ focus_tree = {
             else = { #NON MTG
                 create_equipment_variant = {
                     name = "Varuna"
-                    type = battle_cruiser_2
+                    type = battleship_3
                     parent_version = 0
                     modules = {
                         fixed_ship_battery_slot = ship_heavy_battery_3
@@ -5051,7 +5051,7 @@ focus_tree = {
                         fixed_ship_radar_slot = ship_radar_2
                         fixed_ship_engine_slot = heavy_ship_engine_4
                         fixed_ship_secondaries_slot = dp_ship_secondaries_3
-                        fixed_ship_armor_slot = ship_armor_bc_3
+                        fixed_ship_armor_slot = ship_armor_bb_3
                         front_1_custom_slot = ship_heavy_battery_2
                         mid_1_custom_slot = ship_anti_air_3
                         mid_2_custom_slot = dp_ship_secondaries_2
@@ -5060,7 +5060,7 @@ focus_tree = {
                 }
                 add_equipment_production = {
                     equipment = {
-                        type = battle_cruiser_2
+                        type = battleship_3
                         creator = RAJ
                         version_name = "Varuna"
                     }
@@ -19489,7 +19489,7 @@ focus = {
 	completion_reward = {
 		if = { 
 			limit = { has_dlc = "Man the Guns" }
-			set_technology = { coastal_defense_ships = 1 } 
+			set_technology = { early_ship_hull_cruiser = 1 }
 		}
 		add_tech_bonus = {
 			name = RAJ_assume_eastern_naval_responsibilities
@@ -19656,18 +19656,18 @@ focus = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			if = {
 				limit = {
-					NOT = { has_tech = early_light_cruiser }
+					NOT = { has_tech = early_heavy_cruiser }
 				}
 				hidden_effect = {
 					set_technology = {
-						early_light_cruiser = 1
+						early_heavy_cruiser = 1
 					}
 				}
 			}
 			# CRUISER
 			create_equipment_variant = { #Made-up
 				name = "Refitted Cruiser Class"
-				type = light_cruiser_1
+				type = heavy_cruiser_1
 				upgrades = {
 					ship_reliability_upgrade = 0
 					ship_engine_upgrade = 0
@@ -19679,7 +19679,7 @@ focus = {
 			#Line Production
 			add_equipment_production = {
 				equipment = {
-					type = light_cruiser_1
+					type = heavy_cruiser_1
 					creator = "RAJ"
 					version_name = "Refitted Cruiser Class"
 				}
@@ -19698,12 +19698,11 @@ focus = {
 			}
 			create_equipment_variant = { #Made-up
 				name = "Refitted Coastal Defense Ship"
-				type = ship_hull_cruiser_coastal_defense_ship
+				type = ship_hull_cruiser_1
 				name_group = RAJ_BC_HISTORICAL
 				parent_version = 0
 				allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
 				modules = {
-					front_1_custom_slot = ship_anti_air_1
 					mid_1_custom_slot = ship_anti_air_1
 					#mid_2_custom_slot = ship_anti_air_1
 					rear_1_custom_slot = ship_light_medium_battery_1
@@ -19719,7 +19718,7 @@ focus = {
 			#Line Production
 			add_equipment_production = {
 				equipment = {
-					type = ship_hull_cruiser_coastal_defense_ship
+					type = ship_hull_cruiser_1
 					creator = "RAJ"
 					version_name = "Refitted Coastal Defense Ship"
 				}
@@ -25650,7 +25649,7 @@ focus = {
                     has_tech = basic_ship_hull_cruiser
                 }
                 else = {
-                    has_tech = basic_light_cruiser
+                    has_tech = basic_heavy_cruiser
                 }
             }
         }
@@ -25663,7 +25662,7 @@ focus = {
                         has_tech = basic_ship_hull_cruiser
                     }
                     else = {
-                        has_tech = basic_light_cruiser
+                        has_tech = basic_heavy_cruiser
                     }
                 }
             }

@@ -7021,15 +7021,6 @@ focus_tree = {
 				category = ss_tech
 			}
 			
-			if = {
-				limit = {
-					NOT = { is_special_project_completed = sp:sp_naval_cruiser_submarine }
-				}
-				complete_special_project = {
-					project = sp:sp_naval_cruiser_submarine
-					scientist = ITA_curio_bernardis
-				}
-			}
 
 			random_owned_controlled_state = {
 				limit = {
@@ -7079,15 +7070,6 @@ focus_tree = {
 				category = ss_tech
 			}
 
-			if = {
-				limit = {
-					NOT = { is_special_project_completed = sp:sp_naval_midget_submarine }
-				}
-				complete_special_project = {
-					project = sp:sp_naval_midget_submarine
-					scientist = ITA_curio_bernardis
-				}
-			}
 
 			random_owned_controlled_state = {
 				limit = {
@@ -7828,7 +7810,7 @@ focus_tree = {
 				has_tech = basic_ship_hull_cruiser
 			}
 			else = {
-				has_tech = basic_light_cruiser
+				has_tech = basic_heavy_cruiser
 			}
 		}
 
@@ -8088,11 +8070,11 @@ focus_tree = {
 			else = {
 				if = {
 					limit = {
-						has_tech = improved_light_cruiser
+						has_tech = improved_heavy_cruiser
 					}
 					create_equipment_variant = {
 						name = "Costanzo Ciano Class"
-						type = light_cruiser_3
+						type = heavy_cruiser_3
 						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 						upgrades = {
 							ship_reliability_upgrade = 2
@@ -8103,7 +8085,7 @@ focus_tree = {
 					}
 					add_equipment_production = {
 						equipment = {
-							type = light_cruiser_3
+							type = heavy_cruiser_3
 							creator = "ITA"
 							version_name = "Costanzo Ciano Class"
 						}
@@ -8113,7 +8095,7 @@ focus_tree = {
 					}
 					add_equipment_production = {
 						equipment = {
-							type = light_cruiser_3
+							type = heavy_cruiser_3
 							creator = "ITA"
 							version_name = "Costanzo Ciano Class"
 						}
@@ -8125,7 +8107,7 @@ focus_tree = {
 				else = {
 					create_equipment_variant = {
 						name = "Costanzo Ciano Class"
-						type = light_cruiser_2
+						type = heavy_cruiser_2
 						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 						upgrades = {
 							ship_reliability_upgrade = 2
@@ -8136,7 +8118,7 @@ focus_tree = {
 					}
 					add_equipment_production = {
 						equipment = {
-							type = light_cruiser_2
+							type = heavy_cruiser_2
 							creator = "ITA"
 							version_name = "Costanzo Ciano Class"
 						}
@@ -8146,7 +8128,7 @@ focus_tree = {
 					}
 					add_equipment_production = {
 						equipment = {
-							type = light_cruiser_2
+							type = heavy_cruiser_2
 							creator = "ITA"
 							version_name = "Costanzo Ciano Class"
 						}
@@ -12712,13 +12694,11 @@ focus_tree = {
 				limit = {
 					has_dlc = "Man the Guns"
 				}
-				set_technology = { coastal_defense_ships = 1 popup = no }
-				set_technology = { pre_dreadnoughts = 1 popup = no }
 
 				#QUARTO and LIBIA - Pre-Dreadnoughts
 				create_equipment_variant = {
 					name = "Vecchio Esploratore Class"
-					type = ship_hull_pre_dreadnought
+					type = ship_hull_heavy_1
 					name_group = ITA_BC_HISTORICAL
 					parent_version = 0
 					allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
@@ -12738,7 +12718,7 @@ focus_tree = {
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_pre_dreadnought
+						type = ship_hull_heavy_1
 						creator = "ITA"
 						version_name = "Vecchio Esploratore Class"
 					}
@@ -12749,7 +12729,7 @@ focus_tree = {
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_pre_dreadnought
+						type = ship_hull_heavy_1
 						creator = "ITA"
 						version_name = "Vecchio Esploratore Class"
 					}
@@ -12777,6 +12757,8 @@ focus_tree = {
 						fixed_ship_engine_slot = light_ship_engine_1
 					}
 				}
+				set_technology = { early_ship_hull_cruiser = 1 popup = no }
+				set_technology = { early_ship_hull_heavy = 1 popup = no }
 				add_equipment_production = {
 					equipment = {
 						type = ship_hull_light_1
@@ -12803,12 +12785,11 @@ focus_tree = {
 				#ERITREA - Coastal Defense Ship
 				create_equipment_variant = {
 					name = "Eritrea Class"
-					type = ship_hull_cruiser_coastal_defense_ship
+					type = ship_hull_cruiser_1
 					name_group = ITA_BC_HISTORICAL
 					parent_version = 0
 					allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
 					modules = {
-						front_1_custom_slot = ship_anti_air_1
 						mid_1_custom_slot = ship_secondaries_1
 						rear_1_custom_slot = empty
 						fixed_ship_battery_slot = ship_medium_battery_1
@@ -12822,7 +12803,7 @@ focus_tree = {
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_cruiser_coastal_defense_ship
+						type = ship_hull_cruiser_1
 						creator = "ITA"
 						version_name = "Eritrea Class"
 					}
@@ -14197,7 +14178,6 @@ focus_tree = {
 		relative_position_id = ITA_all_roads_lead_to_rome
 		cost = 5
 		available = {
-			is_special_project_completed = sp:sp_naval_super_heavy_battleship
 			#if = {
 				#limit = {
 					#has_dlc = "Man the Guns"
@@ -14238,7 +14218,6 @@ focus_tree = {
 					bonus = 1.0
 					uses = 1
 					category = bb_tech
-					category = bc_tech
 					category = cat_ship_heavy_battery
 				}
 				custom_effect_tooltip = ITA_caligulas_pride_military_industry_dm_tt
@@ -14248,32 +14227,30 @@ focus_tree = {
 
 				create_equipment_variant = {
 					name = "Neptunus Class"
-					type = ship_hull_super_heavy_1
+					type = ship_hull_heavy_3
 					name_group = ITA_BB_HISTORICAL
 					parent_version = 0
 					allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 					modules = {
 						front_1_custom_slot = ship_anti_air_2
-						front_2_custom_slot = ship_super_heavy_battery_1
 						mid_1_custom_slot = ship_secondaries_2
 						mid_2_custom_slot = ship_secondaries_2
 						mid_3_custom_slot = ship_anti_air_2
-						rear_1_custom_slot = ship_super_heavy_battery_1
-						rear_2_custom_slot = ship_airplane_launcher_2
-						fixed_ship_battery_slot = ship_super_heavy_battery_1
+						rear_1_custom_slot = ship_heavy_battery_3
+						fixed_ship_battery_slot = ship_heavy_battery_3
 						fixed_ship_anti_air_slot = ship_anti_air_2
 						fixed_ship_fire_control_system_slot = ship_fire_control_system_1
 						fixed_ship_radar_slot = ship_radar_1
 						fixed_ship_engine_slot = heavy_ship_engine_3
 						fixed_ship_secondaries_slot = dp_ship_secondaries_2
-						fixed_ship_armor_slot = ship_armor_shbb
+						fixed_ship_armor_slot = ship_armor_bb_3
 					}
 				}
 
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_super_heavy_1
+						type = ship_hull_heavy_3
 						creator = "ITA"
 						version_name = "Neptunus Class"
 					}
@@ -14286,20 +14263,20 @@ focus_tree = {
 			else = {
 				if = {
 					limit = {
-						NOT = { has_tech = heavy_battleship2 }
+						NOT = { has_tech = advanced_battleship }
 					}
 					add_tech_bonus = {
 						name = ITA_caligulas_pride
 						ahead_reduction = 2
 						bonus = 1.0
 						uses = 1
-						category = shbb_tech
+						category = bb_tech
 					}
 				}
 
 				create_equipment_variant = {
 					name = "Neptunus Class"
-					type = SH_battleship_1
+					type = battleship_3
 					allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 					upgrades = {
 						ship_reliability_upgrade = 2
@@ -14312,7 +14289,7 @@ focus_tree = {
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = SH_battleship_1
+						type = battleship_3
 						creator = "ITA"
 						version_name = "Neptunus Class"
 					}
@@ -14333,16 +14310,6 @@ focus_tree = {
 			if = {
 				limit = {
 					has_dlc = "Gotterdammerung"
-				}
-				if = {
-					limit = {
-						NOT = { is_special_project_completed = sp:sp_naval_ice_carrier }
-					}
-					custom_effect_tooltip = ITA_modify_regia_marina_dynamic_modifier_ns_intro
-					add_to_variable = { 
-						ITA_rm_sp_naval_ice_carrier_speed_factor = 0.2
-						tooltip = sp_naval_ice_carrier_speed_factor_tt
-					}
 				}
 			}
 		}

@@ -321,7 +321,6 @@ set_variable = { ITA_rm_sub_retreat_speed = 0 }
 set_variable = { ITA_rm_decryption_factor = 0 }
 set_variable = { ITA_rm_navy_intel_factor = 0 }
 set_variable = { ITA_rm_naval_invasion_prep_speed = 0 }
-set_variable = { ITA_rm_sp_naval_ice_carrier_speed_factor = 0 }
 
 add_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
 
@@ -410,11 +409,9 @@ if = {
 		set_technology = {
 		early_submarine = 1
 		early_destroyer = 1
-		early_light_cruiser = 1
 		early_heavy_cruiser = 1
 		early_battleship = 1
 		basic_battleship = 1
-		early_battlecruiser = 1
 		transport = 1
 	}
 	set_naval_oob = "ITA_1936_naval_legacy"
@@ -440,7 +437,6 @@ if = {
 		early_ship_hull_heavy = 1
 		basic_ship_hull_heavy = 1
 		mtg_transport = 1
-		coastal_defense_ships = 1
 	}
 	set_naval_oob = "TPMP_ITA_1936_naval"
 }
@@ -572,11 +568,6 @@ add_ideas = {
 	complete_national_focus = ITA_expand_naval_facilities #35
 	complete_national_focus = ITA_stockpile_fuel #35
 
-	complete_special_project = {
-		project = sp:sp_naval_midget_submarine
-		scientist = ITA_filippo_bonfiglietti
-		state = 158
-	}
 
 	# Effects from The New Emperor of Ethiopia
 
@@ -721,7 +712,7 @@ set_grand_doctrine = new_operational_integrity
 			basic_submarine = 1
 			basic_destroyer = 1
 			improved_destroyer = 1
-			basic_light_cruiser = 1
+			basic_heavy_cruiser = 1
 			basic_battleship = 1
 			improved_battleship = 1
 		}
@@ -1196,7 +1187,7 @@ if = {
 
 	create_equipment_variant = {
 		name = "Giussano Class"
-		type = light_cruiser_1
+		type = heavy_cruiser_1
 		upgrades = {
 			ship_reliability_upgrade = 1
 			ship_engine_upgrade = 1
@@ -1208,7 +1199,7 @@ if = {
 
 	create_equipment_variant = {
 		name = "Montecuccoli Class"
-		type = light_cruiser_1
+		type = heavy_cruiser_1
 		upgrades = {
 			ship_reliability_upgrade = 3
 			ship_engine_upgrade = 3
@@ -1273,7 +1264,7 @@ if = {
 	### Heavy Cruiser Variants	
 	create_equipment_variant = {
 		name = "San Giorgio Class"
-		type = ship_hull_cruiser_coastal_defense_ship
+		type = ship_hull_cruiser_1
 		name_group = ITA_CA_HISTORICAL
 		parent_version = 0
 		modules = {
@@ -1284,10 +1275,8 @@ if = {
 			fixed_ship_engine_slot = cruiser_ship_engine_1
 			fixed_ship_armor_slot = ship_armor_cruiser_2
 			fixed_ship_secondaries_slot = ship_secondaries_1
-			front_1_custom_slot = ship_anti_air_1
 			mid_1_custom_slot = ship_secondaries_1
 			mid_2_custom_slot = empty
-			rear_1_custom_slot = ship_torpedo_1
 		}
 		obsolete = yes
 	}

@@ -3627,7 +3627,7 @@ focus_tree = {
 					fixed_ship_fire_control_system_slot = ship_fire_control_system_1
 					fixed_ship_engine_slot = heavy_ship_engine_2
 					fixed_ship_secondaries_slot = ship_secondaries_2
-					fixed_ship_armor_slot = ship_armor_bc_2
+					fixed_ship_armor_slot = ship_armor_bb_2
 					front_1_custom_slot = ship_heavy_battery_1
 					mid_1_custom_slot = ship_heavy_battery_1
 					mid_2_custom_slot = ship_anti_air_1
@@ -3745,40 +3745,9 @@ focus_tree = {
 		y = 1
 		relative_position_id = TPMP_USA_new_fast_battleships
 		cost = 5
-		bypass = {
-			OR = {
-				is_special_project_completed = sp:sp_naval_super_heavy_battleship
-				is_special_project_being_researched = sp:sp_naval_super_heavy_battleship
-			}
-		}
 		completion_reward = {
-			complete_special_project = {
-				project = sp:sp_naval_super_heavy_battleship
-				show_modifiers = yes
-			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			add_equipment_bonus = {
-				name = sp_super_heavy_battleship_eq_bonus_speed
-				bonus = {
-					ship_hull_super_heavy_1 = {
-						naval_speed = 0.1
-						surface_detection = 0.15
-						surface_visibility = -0.05
-						instant = yes
-					}
-				}
-			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			add_equipment_bonus = {
-				name = sp_super_heavy_battleship_eq_bonus_armor
-				bonus = {
-					ship_hull_super_heavy_1 = {
-						armor_value = 0.1
-						max_strength = 0.1
-						instant = yes
-					}
-				}
-			}
 			hidden_effect = {
 				add_to_variable = { TPMP_USA_navy_focus_var = 1 }
 			}
@@ -3960,12 +3929,6 @@ focus_tree = {
 		y = 1
 		relative_position_id = TPMP_USA_forgo_prize_rules
 		cost = 5
-		bypass = {
-			OR = {
-				is_special_project_completed = sp:sp_naval_cruiser_submarine
-				is_special_project_being_researched = sp:sp_naval_cruiser_submarine
-			}
-		}
 		completion_reward = {
 			add_tech_bonus = {
 				bonus = 1.0
@@ -3973,10 +3936,6 @@ focus_tree = {
 				category = ss_tech
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			complete_special_project = {
-				project = sp:sp_naval_cruiser_submarine
-				show_modifiers = yes
-			}
 			hidden_effect = {
 				add_to_variable = { TPMP_USA_navy_focus_var = 1 }
 			}
@@ -4162,7 +4121,6 @@ focus_tree = {
 						mid_1_custom_slot = ship_anti_air_3
 						mid_2_custom_slot = dp_ship_secondaries_2
 						rear_1_custom_slot = ship_medium_battery_3
-						rear_2_custom_slot = dp_ship_secondaries_2
 					}
 				}
 				create_equipment_variant = {
@@ -4191,24 +4149,22 @@ focus_tree = {
 					create_equipment_variant = {
 						name = "Montana Class"
 						allow_without_tech = yes
-						type = ship_hull_super_heavy_1
+						type = ship_hull_heavy_3
 						name_group = USA_BB_HISTORICAL
 						parent_version = 0
 						modules = {
-							fixed_ship_battery_slot = ship_super_heavy_battery_1
+							fixed_ship_battery_slot = ship_heavy_battery_3
 							fixed_ship_anti_air_slot = ship_anti_air_3
 							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
 							fixed_ship_radar_slot = ship_radar_3
 							fixed_ship_engine_slot = heavy_ship_engine_4
 							fixed_ship_secondaries_slot = dp_ship_secondaries_2
-							fixed_ship_armor_slot = ship_armor_shbb
-							front_1_custom_slot = ship_super_heavy_battery_1
-							front_2_custom_slot = ship_anti_air_3
+							fixed_ship_armor_slot = ship_armor_bb_3
+							front_1_custom_slot = ship_heavy_battery_3
 							mid_1_custom_slot = dp_ship_secondaries_2
 							mid_2_custom_slot = dp_ship_secondaries_2
 							mid_3_custom_slot = ship_airplane_launcher_1
-							rear_1_custom_slot = ship_super_heavy_battery_1
-							rear_2_custom_slot = ship_super_heavy_battery_1
+							rear_1_custom_slot = ship_heavy_battery_3
 						}
 					}
 				}
@@ -4243,8 +4199,8 @@ focus_tree = {
 				limit = {
 					has_completed_focus = TPMP_USA_abandon_the_panamax_standard
 				}
-				create_ship = { type = ship_hull_super_heavy_1 equipment_variant = "Montana Class" creator = USA }
-				create_ship = { type = ship_hull_super_heavy_1 equipment_variant = "Montana Class" creator = USA }
+				create_ship = { type = ship_hull_heavy_3 equipment_variant = "Montana Class" creator = USA }
+				create_ship = { type = ship_hull_heavy_3 equipment_variant = "Montana Class" creator = USA }
 			}
 			ELSE = {
 				create_ship = { type = ship_hull_heavy_3 equipment_variant = "Iowa Class" creator = USA }
@@ -4278,39 +4234,9 @@ focus_tree = {
 		available = {
 			has_tech = advanced_ship_hull_carrier
 		}
-		bypass = {
-			OR = {
-				is_special_project_completed = sp:sp_naval_modern_carrier
-				is_special_project_being_researched = sp:sp_naval_modern_carrier
-			}
-		}
 		completion_reward = {
-			complete_special_project = {
-				project = sp:sp_naval_modern_carrier
-				show_modifiers = yes
-			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			add_equipment_bonus = {
-				name = sp_modern_carrier_eq_bonus_speed
-				bonus = {
-					ship_hull_carrier_modern = {
-						naval_speed = 0.1
-						naval_weather_penalty_factor = -0.25
-						instant = yes
-					}
-				}
-			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			add_equipment_bonus = {
-				name = sp_modern_carrier_eq_bonus_anti_air
-				bonus = {
-					ship_hull_carrier_modern = {
-						anti_air_attack = 0.25
-						reliability = 0.07
-						instant = yes
-					}
-				}
-			}
 			hidden_effect = {
 				add_to_variable = { TPMP_USA_navy_focus_var = 1 }
 			}

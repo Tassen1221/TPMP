@@ -12537,7 +12537,7 @@ sst_design_ship = {
 							fixed_ship_radar_slot = empty
 							fixed_ship_engine_slot = heavy_ship_engine_2 
 							fixed_ship_secondaries_slot = ship_secondaries_2
-							fixed_ship_armor_slot = ship_armor_bc_2 
+							fixed_ship_armor_slot = ship_armor_bb_2 
 							front_1_custom_slot = ship_anti_air_1
 							mid_1_custom_slot = ship_secondaries_2
 							mid_2_custom_slot = empty
@@ -12812,37 +12812,31 @@ sst_spawn_ship = {
 					}
 					if = {
 						limit = {
-							NOT = { has_tech = early_light_cruiser }
+							NOT = { has_tech = early_heavy_cruiser }
 						}
 						set_technology = {
-							early_light_cruiser = 1
+							early_heavy_cruiser = 1
 						}
 					}
 					if = {
 						limit = {
-							NOT = { has_tech = basic_light_cruiser }
+							NOT = { has_tech = basic_heavy_cruiser }
 							has_global_flag = sst_y2_enabled
 						}
-						set_technology = {
-							basic_light_cruiser = 1
-						}
 					}
 					if = {
 						limit = {
-							NOT = { has_tech = improved_light_cruiser }
+							NOT = { has_tech = improved_heavy_cruiser }
 							has_global_flag = sst_y3_enabled
 						}
 						set_technology = {
-							improved_light_cruiser = 1
+							basic_heavy_cruiser = 1
 						}
 					}
 					if = {
 						limit = {
-							NOT = { has_tech = advanced_light_cruiser }
+							NOT = { has_tech = advanced_heavy_cruiser }
 							has_global_flag = sst_y4_enabled
-						}
-						set_technology = {
-							advanced_light_cruiser = 1
 						}
 					}
 					if = {
@@ -12851,9 +12845,12 @@ sst_spawn_ship = {
 								has_country_flag = toolpack_has_lcruiser_design_[EQ_LEVEL]
 							}
 						}
+						set_technology = {
+							improved_heavy_cruiser = 1
+						}
 						create_equipment_variant = {
 							name = "Toolpack Light Cruiser [EQ_LEVEL]"
-							type = light_cruiser_[EQ_LEVEL]
+							type = heavy_cruiser_[EQ_LEVEL]
 							upgrades = {
 								ship_reliability_upgrade = 1
 								ship_engine_upgrade = 1
@@ -12864,7 +12861,7 @@ sst_spawn_ship = {
 						set_country_flag = toolpack_has_lcruiser_design_[EQ_LEVEL]
 					}
 					create_ship = {
-						type = light_cruiser_[EQ_LEVEL]
+						type = heavy_cruiser_[EQ_LEVEL]
 						equipment_variant = "Toolpack Light Cruiser [EQ_LEVEL]"
 					}
 				}
@@ -12875,6 +12872,9 @@ sst_spawn_ship = {
 					if = {
 						limit = {
 							NOT = { has_tech = early_heavy_cruiser }
+						}
+						set_technology = {
+							advanced_heavy_cruiser = 1
 						}
 						set_technology = {
 							early_heavy_cruiser = 1
@@ -12936,22 +12936,16 @@ sst_spawn_ship = {
 					}
 					if = {
 						limit = {
-							NOT = { has_tech = early_battlecruiser }
-						}
-						set_technology = {
-							early_battlecruiser = 1
+							NOT = { has_tech = early_battleship }
 						}
 					}
 					if = {
 						limit = {
-							NOT = { has_tech = basic_battlecruiser }
+							NOT = { has_tech = improved_battleship }
 							OR = {
 								has_global_flag = sst_y3_enabled
 								has_global_flag = sst_y4_enabled
 							}
-						}
-						set_technology = {
-							basic_battlecruiser = 1
 						}
 					}
 					if = {	#battlecruiser has just 2 tiers
@@ -12969,7 +12963,7 @@ sst_spawn_ship = {
 							}
 							create_equipment_variant = {
 								name = "Toolpack Battlecruiser 2"
-								type = battle_cruiser_2
+								type = battleship_3
 								upgrades = {
 									ship_reliability_upgrade = 1
 									ship_engine_upgrade = 1
@@ -12980,8 +12974,11 @@ sst_spawn_ship = {
 							set_country_flag = toolpack_has_bcruiser_design_2
 						}
 						create_ship = {
-							type = battle_cruiser_2
+							type = battleship_3
 							equipment_variant = "Toolpack Battlecruiser 2"
+						}
+						set_technology = {
+							early_battleship = 1
 						}
 					}
 					else = {
@@ -12993,7 +12990,7 @@ sst_spawn_ship = {
 							}
 							create_equipment_variant = {
 								name = "Toolpack Battlecruiser 1"
-								type = battle_cruiser_1
+								type = battleship_1
 								upgrades = {
 									ship_reliability_upgrade = 1
 									ship_engine_upgrade = 1
@@ -13004,8 +13001,11 @@ sst_spawn_ship = {
 							set_country_flag = toolpack_has_bcruiser_design_1
 						}
 						create_ship = {
-							type = battle_cruiser_1
+							type = battleship_1
 							equipment_variant = "Toolpack Battlecruiser 1"
+						}
+						set_technology = {
+							improved_battleship = 1
 						}
 					}
 				}
@@ -13454,7 +13454,7 @@ sst_spawn_ship = {
 								fixed_ship_radar_slot = empty
 								fixed_ship_engine_slot = heavy_ship_engine_2 
 								fixed_ship_secondaries_slot = ship_secondaries_2
-								fixed_ship_armor_slot = ship_armor_bc_2 
+								fixed_ship_armor_slot = ship_armor_bb_2 
 								front_1_custom_slot = ship_anti_air_1
 								mid_1_custom_slot = ship_secondaries_2
 								mid_2_custom_slot = empty
