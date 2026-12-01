@@ -15,102 +15,6 @@ focus_tree = {
 	##
 	### POLITICAL TREE
 	##
-	
-	### HOLDOMOR
-
-	focus = {
-		id = ukr_holdomor_0
-		icon = GFX_focus_hol_abandon_the_gold_standard
-		x = 0
-		y = 0
-		cost = 10
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_holdomor_idea
-				add_idea = TPMP_UKR_holdomor_idea_1
-			}
-		}
-		offset = {
-			x = 9
-			y = 0
-			trigger = {
-				OR = {
-					has_completed_focus = ukr_under_the_guidance_of_stalin
-				}
-			}
-		}
-		offset = {
-			x = 30
-			y = 0
-			trigger = {
-				OR = {
-					has_completed_focus = ukr_truly_independent
-				}
-			}
-		}					
-	}
-
-	focus = {
-		id = ukr_holdomor_1
-		icon = GFX_SOV_collectivist_propaganda_ccp_2d_sov_compatibility
-		relative_position_id = ukr_holdomor_0
-		x = 0
-		y = 1
-		cost = 10
-		prerequisite = {
-			focus = ukr_holdomor_0
-		}
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_holdomor_idea_1
-				add_idea = TPMP_UKR_holdomor_idea_2
-			}
-		}
-	}
-
-	focus = {
-		id = ukr_holdomor_2
-		icon = GFX_SOV_reverse_the_collectivization_process_ccp_2d_sov_compatibility
-		relative_position_id = ukr_holdomor_1
-		x = -1
-		y = 1
-		cost = 10
-		prerequisite = {
-			focus = ukr_holdomor_1
-		}
-		mutually_exclusive = {
-			focus = ukr_holdomor_3
-		}
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_holdomor_idea_2
-				add_idea = TPMP_UKR_holdomor_idea_3
-			}
-		}
-	}
-
-	focus = {
-		id = ukr_holdomor_3
-		icon = GFX_focus_generic_farmland
-		relative_position_id = ukr_holdomor_1
-		x = 1
-		y = 1
-		cost = 5
-		prerequisite = {
-			focus = ukr_holdomor_1
-		}
-		mutually_exclusive = {
-			focus = ukr_holdomor_2
-		}
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_holdomor_idea_2
-				add_idea = TPMP_UKR_holdomor_idea_4
-			}
-		}
-	}
-
-
 
 	### UTGOS
 
@@ -131,14 +35,14 @@ focus_tree = {
 				has_completed_focus = ukr_under_the_guidance_of_stalin
 			}
 		}
-		mutually_exclusive = {
-			focus = ukr_truly_independent
-		}
-		allow_branch = {
-			NOT = {
-				has_completed_focus = ukr_truly_independent
-			}
-		}
+		# mutually_exclusive = {
+		# 	focus = ukr_truly_independent
+		# }
+		# allow_branch = {
+		# 	NOT = {
+		# 		has_completed_focus = ukr_truly_independent
+		# 	}
+		# }
 	}
 
 	### Left Side
@@ -1564,1279 +1468,676 @@ focus_tree = {
 
 	### Truly independent
 
-	focus = {
-		id = ukr_truly_independent
-		icon = GFX_SOV_socialist_realism_ccp_2d_sov_compatibility
+	# focus = {
+	# 	id = ukr_truly_independent
+	# 	icon = GFX_SOV_socialist_realism_ccp_2d_sov_compatibility
 		
-		x = 38
-		y = 0
-		cost = 10
-		completion_reward = {
-			add_ideas = TPMP_UKR_truly_independent_idea_0
-			add_political_power = 100
-			mark_focus_tree_layout_dirty  = yes
+	# 	x = 38
+	# 	y = 0
+	# 	cost = 10
+	# 	completion_reward = {
+	# 		add_ideas = TPMP_UKR_truly_independent_idea_0
+	# 		add_political_power = 100
+	# 		mark_focus_tree_layout_dirty  = yes
 
-			custom_effect_tooltip = generic_skip_one_line_tt
+	# 		custom_effect_tooltip = generic_skip_one_line_tt
 
-			UKR = {
-				add_state_core = 137
-				set_state_owner = 137
-				transfer_state = 137
-			}
+	# 		UKR = {
+	# 			add_state_core = 137
+	# 			set_state_owner = 137
+	# 			transfer_state = 137
+	# 		}
 
-			137 = {
-				add_building_construction = {
-					type = industrial_complex
-					level = 5
-					instant_build = yes
-				}	
-			}
+	# 		137 = {
+	# 			add_building_construction = {
+	# 				type = industrial_complex
+	# 				level = 5
+	# 				instant_build = yes
+	# 			}	
+	# 		}
 
-			custom_effect_tooltip = generic_skip_one_line_tt
+	# 		custom_effect_tooltip = generic_skip_one_line_tt
 
-			SOV = {
-				add_stability = -0.05
-				add_political_power = -50
-			}
-		}		
-		mutually_exclusive = {
-			focus = ukr_under_the_guidance_of_stalin
-		}
-		allow_branch = {
-			NOT = {
-				has_completed_focus = ukr_under_the_guidance_of_stalin
-			}
-		}		
-	}
+	# 		SOV = {
+	# 			add_stability = -0.05
+	# 			add_political_power = -50
+	# 		}
+	# 	}		
+	# 	mutually_exclusive = {
+	# 		focus = ukr_under_the_guidance_of_stalin
+	# 	}
+	# 	allow_branch = {
+	# 		NOT = {
+	# 			has_completed_focus = ukr_under_the_guidance_of_stalin
+	# 		}
+	# 	}		
+	# }
 
-	focus = {
-		id = ukr_reform_the_government_1
-		icon = GFX_focus_generic_soviet_politics
-		relative_position_id = ukr_truly_independent
-		x = -1
-		y = 1
+	# focus = {
+	# 	id = ukr_reform_the_government_1
+	# 	icon = GFX_focus_generic_soviet_politics
+	# 	relative_position_id = ukr_truly_independent
+	# 	x = -1
+	# 	y = 1
 		
-		cost = 5
-		completion_reward = {
-			if = {
-				limit = {
-					ROOT = {
-						has_completed_focus = ukr_reform_the_buerocracy
-					}
-				}
-				swap_ideas = {
-					remove_idea = TPMP_UKR_truly_independent_idea_2
-					add_idea = TPMP_UKR_truly_independent_idea_3
-				}
-			}
-			else = {
-				swap_ideas = {
-					remove_idea = TPMP_UKR_truly_independent_idea_0
-					add_idea = TPMP_UKR_truly_independent_idea_1
-				}
-			}
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		if = {
+	# 			limit = {
+	# 				ROOT = {
+	# 					has_completed_focus = ukr_reform_the_buerocracy
+	# 				}
+	# 			}
+	# 			swap_ideas = {
+	# 				remove_idea = TPMP_UKR_truly_independent_idea_2
+	# 				add_idea = TPMP_UKR_truly_independent_idea_3
+	# 			}
+	# 		}
+	# 		else = {
+	# 			swap_ideas = {
+	# 				remove_idea = TPMP_UKR_truly_independent_idea_0
+	# 				add_idea = TPMP_UKR_truly_independent_idea_1
+	# 			}
+	# 		}
 
-			#Mission gets deleted, so should the variables
-			TPMP_UKR_five_year_plan_mission_deletion_scripted_effect = yes
-		}
-		prerequisite = {
-			focus = ukr_truly_independent
-		}
-	}
+	# 		#Mission gets deleted, so should the variables
+	# 		TPMP_UKR_five_year_plan_mission_deletion_scripted_effect = yes
+	# 	}
+	# 	prerequisite = {
+	# 		focus = ukr_truly_independent
+	# 	}
+	# }
 
-	focus = {
-		id = ukr_reform_the_buerocracy
-		icon = GFX_focus_generic_treaty
-		relative_position_id = ukr_truly_independent
-		x = 1
-		y = 1
-		cost = 5
-		completion_reward = {
-			if = {
-				limit = {
-					ROOT = {
-						has_completed_focus = ukr_reform_the_government_1
-					}
-				}
-				swap_ideas = {
-					remove_idea = TPMP_UKR_truly_independent_idea_1
-					add_idea = TPMP_UKR_truly_independent_idea_3
-				}
-			}
-			else = {
-				swap_ideas = {
-					remove_idea = TPMP_UKR_truly_independent_idea_0
-					add_idea = TPMP_UKR_truly_independent_idea_2
-				}
-			}
-		}
-		prerequisite = {
-			focus = ukr_truly_independent
-		}
-	}
+	# focus = {
+	# 	id = ukr_reform_the_buerocracy
+	# 	icon = GFX_focus_generic_treaty
+	# 	relative_position_id = ukr_truly_independent
+	# 	x = 1
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		if = {
+	# 			limit = {
+	# 				ROOT = {
+	# 					has_completed_focus = ukr_reform_the_government_1
+	# 				}
+	# 			}
+	# 			swap_ideas = {
+	# 				remove_idea = TPMP_UKR_truly_independent_idea_1
+	# 				add_idea = TPMP_UKR_truly_independent_idea_3
+	# 			}
+	# 		}
+	# 		else = {
+	# 			swap_ideas = {
+	# 				remove_idea = TPMP_UKR_truly_independent_idea_0
+	# 				add_idea = TPMP_UKR_truly_independent_idea_2
+	# 			}
+	# 		}
+	# 	}
+	# 	prerequisite = {
+	# 		focus = ukr_truly_independent
+	# 	}
+	# }
 
-	focus = {
-		id = ukr_independent_at_last
-		icon = GFX_focus_spr_torchbearers_of_tomorrow
-		relative_position_id = ukr_reform_the_buerocracy
-		x = -1
-		y = 1
-		cost = 10
-		completion_reward = {
-			add_political_power = 150
-			swap_ideas = {
-				remove_idea = TPMP_UKR_truly_independent_idea_3
-				add_idea = TPMP_UKR_truly_independent_idea_4
-			}
-		}			
-		prerequisite = {
-			focus = ukr_reform_the_government_1
-		}
-		prerequisite = {
-			focus = ukr_reform_the_buerocracy
-		}
-	}
+	# focus = {
+	# 	id = ukr_independent_at_last
+	# 	icon = GFX_focus_spr_torchbearers_of_tomorrow
+	# 	relative_position_id = ukr_reform_the_buerocracy
+	# 	x = -1
+	# 	y = 1
+	# 	cost = 10
+	# 	completion_reward = {
+	# 		add_political_power = 150
+	# 		swap_ideas = {
+	# 			remove_idea = TPMP_UKR_truly_independent_idea_3
+	# 			add_idea = TPMP_UKR_truly_independent_idea_4
+	# 		}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_reform_the_government_1
+	# 	}
+	# 	prerequisite = {
+	# 		focus = ukr_reform_the_buerocracy
+	# 	}
+	# }
 
-	focus = {
-		id = ukr_our_own_agency
-		icon = GFX_focus_generic_secret_service_agency
-		relative_position_id = ukr_independent_at_last
-		x = -4
-		y = 1
-		cost = 10
-		completion_reward = {
-			add_ideas = TPMP_UKR_best_spies_idea_0
-		}			
-		prerequisite = {
-			focus = ukr_independent_at_last
-		}
-	}
+	# focus = {
+	# 	id = ukr_our_own_agency
+	# 	icon = GFX_focus_generic_secret_service_agency
+	# 	relative_position_id = ukr_independent_at_last
+	# 	x = -4
+	# 	y = 1
+	# 	cost = 10
+	# 	completion_reward = {
+	# 		add_ideas = TPMP_UKR_best_spies_idea_0
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_independent_at_last
+	# 	}
+	# }
 
-	focus = {
-		id = ukr_set_example_among_spies
-		icon = GFX_SOV_smersh_ccp_2d_sov_compatibility
-		relative_position_id = ukr_our_own_agency
-		x = 0
-		y = 1
-		cost = 5
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_best_spies_idea_0
-				add_idea = TPMP_UKR_best_spies_idea_1
-			}
-		}			
-		prerequisite = {
-			focus = ukr_our_own_agency
-		}
-	}
+	# focus = {
+	# 	id = ukr_set_example_among_spies
+	# 	icon = GFX_SOV_smersh_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_our_own_agency
+	# 	x = 0
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		swap_ideas = {
+	# 			remove_idea = TPMP_UKR_best_spies_idea_0
+	# 			add_idea = TPMP_UKR_best_spies_idea_1
+	# 		}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_our_own_agency
+	# 	}
+	# }
 
-	focus = {
-		id = ukr_every_citizen_an_asset
-		icon = GFX_SOV_the_new_soviet_woman_ccp_2d_sov_compatibility
-		relative_position_id = ukr_set_example_among_spies
-		x = 0
-		y = 1
-		cost = 5
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_best_spies_idea_1
-				add_idea = TPMP_UKR_best_spies_idea_2
-			}
-		}			
-		prerequisite = {
-			focus = ukr_set_example_among_spies
-		}
-	}
+	# focus = {
+	# 	id = ukr_every_citizen_an_asset
+	# 	icon = GFX_SOV_the_new_soviet_woman_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_set_example_among_spies
+	# 	x = 0
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		swap_ideas = {
+	# 			remove_idea = TPMP_UKR_best_spies_idea_1
+	# 			add_idea = TPMP_UKR_best_spies_idea_2
+	# 		}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_set_example_among_spies
+	# 	}
+	# }
 
-	focus = {
-		id = ukr_redirect_tank_research
-		icon = GFX_SOV_superior_war_machines_ccp_2d_sov_compatibility
-		relative_position_id = ukr_independent_at_last
-		x = 0
-		y = 1
-		cost = 10
-		completion_reward = {
-			add_ideas = TPMP_UKR_fuck_tanks_idea
-			#add_tech_bonus = { I WYYYYYYYYSSSHHHHHHH!!!!! it worked
-			#	name = ukr_tank_debuff
-			#	bonus = -1
-			#	uses = 2
-			#	category = cat_armour_tech
-			#}
-		}			
-		prerequisite = {
-			focus = ukr_independent_at_last
-		}
-	}
+	# focus = {
+	# 	id = ukr_redirect_tank_research
+	# 	icon = GFX_SOV_superior_war_machines_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_independent_at_last
+	# 	x = 0
+	# 	y = 1
+	# 	cost = 10
+	# 	completion_reward = {
+	# 		add_ideas = TPMP_UKR_fuck_tanks_idea
+	# 		#add_tech_bonus = { I WYYYYYYYYSSSHHHHHHH!!!!! it worked
+	# 		#	name = ukr_tank_debuff
+	# 		#	bonus = -1
+	# 		#	uses = 2
+	# 		#	category = cat_armour_tech
+	# 		#}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_independent_at_last
+	# 	}
+	# }
 
-	focus = {
-		id = ukr_develop_own_industry
-		icon = GFX_SOV_restoration_and_development_ccp_2d_sov_compatibility
-		relative_position_id = ukr_redirect_tank_research
-		x = -2
-		y = 1
-		cost = 10
-		completion_reward = {
-			add_offsite_building = { 
-				type = industrial_complex
-				level = 5 
-			}
-		}			
-		prerequisite = {
-			focus = ukr_redirect_tank_research
-		}
-	}
+	# focus = {
+	# 	id = ukr_develop_own_industry
+	# 	icon = GFX_SOV_restoration_and_development_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_redirect_tank_research
+	# 	x = -2
+	# 	y = 1
+	# 	cost = 10
+	# 	completion_reward = {
+	# 		add_offsite_building = { 
+	# 			type = industrial_complex
+	# 			level = 5 
+	# 		}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_redirect_tank_research
+	# 	}
+	# }
 
-	focus = {
-		id = ukr_mobilize_the_people
-		icon = GFX_SOV_war_measures_in_the_east_ccp_2d_sov_compatibility
-		relative_position_id = ukr_redirect_tank_research
-		x = 0
-		y = 1
-		cost = 5
-		completion_reward = {
-			add_ideas = war_economy
-		}			
-		prerequisite = {
-			focus = ukr_redirect_tank_research
-		}
-	}
+	# focus = {
+	# 	id = ukr_mobilize_the_people
+	# 	icon = GFX_SOV_war_measures_in_the_east_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_redirect_tank_research
+	# 	x = 0
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		add_ideas = war_economy
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_redirect_tank_research
+	# 	}
+	# }
 	
-	focus = {
-		id = ukr_arm_plants_must_be_ready
-		icon = GFX_SOV_expand_the_aircraft_industry_ccp_2d_sov_compatibility
-		relative_position_id = ukr_redirect_tank_research
-		x = 2
-		y = 1
-		cost = 10
-		completion_reward = {
-			add_offsite_building = { 
-				type = arms_factory
-				level = 5
-			}
-		}			
-		prerequisite = {
-			focus = ukr_redirect_tank_research
-		}
-	}	
+	# focus = {
+	# 	id = ukr_arm_plants_must_be_ready
+	# 	icon = GFX_SOV_expand_the_aircraft_industry_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_redirect_tank_research
+	# 	x = 2
+	# 	y = 1
+	# 	cost = 10
+	# 	completion_reward = {
+	# 		add_offsite_building = { 
+	# 			type = arms_factory
+	# 			level = 5
+	# 		}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_redirect_tank_research
+	# 	}
+	# }	
 
-	focus = {
-		id = ukr_acknowledge_the_western_threat
-		icon = GFX_focus_attack_germany
-		relative_position_id = ukr_arm_plants_must_be_ready
-		x = -2
-		y = 1
-		cost = 5
-		completion_reward = {
-			add_war_support = 0.2
-		}			
-		prerequisite = {
-			focus = ukr_arm_plants_must_be_ready
-			focus = ukr_develop_own_industry
-		}
-	}		
+	# focus = {
+	# 	id = ukr_acknowledge_the_western_threat
+	# 	icon = GFX_focus_attack_germany
+	# 	relative_position_id = ukr_arm_plants_must_be_ready
+	# 	x = -2
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		add_war_support = 0.2
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_arm_plants_must_be_ready
+	# 		focus = ukr_develop_own_industry
+	# 	}
+	# }		
 
-	focus = {
-		id = ukr_workers_in_the_fields
-		icon = GFX_SOV_reverse_the_collectivization_process_ccp_2d_sov_compatibility
-		relative_position_id = ukr_independent_at_last
-		x = 4
-		y = 1
-		cost = 5
-		completion_reward = {
-			add_ideas = TPMP_UKR_workers_idea_0
-		}			
-		prerequisite = {
-			focus = ukr_independent_at_last
-		}
-	}
+	# focus = {
+	# 	id = ukr_workers_in_the_fields
+	# 	icon = GFX_SOV_reverse_the_collectivization_process_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_independent_at_last
+	# 	x = 4
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		add_ideas = TPMP_UKR_workers_idea_0
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_independent_at_last
+	# 	}
+	# }
 	
-	focus = {
-		id = ukr_employ_factory_workers
-		icon = GFX_SOV_national_specialists_ccp_2d_sov_compatibility
-		relative_position_id = ukr_workers_in_the_fields
-		x = 0
-		y = 1
-		cost = 5
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_workers_idea_0
-				add_idea = TPMP_UKR_workers_idea_1
-			}
-		}			
-		prerequisite = {
-			focus = ukr_workers_in_the_fields
-		}
-	}
+	# focus = {
+	# 	id = ukr_employ_factory_workers
+	# 	icon = GFX_SOV_national_specialists_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_workers_in_the_fields
+	# 	x = 0
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		swap_ideas = {
+	# 			remove_idea = TPMP_UKR_workers_idea_0
+	# 			add_idea = TPMP_UKR_workers_idea_1
+	# 		}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_workers_in_the_fields
+	# 	}
+	# }
 	
-	focus = {
-		id = ukr_support_of_the_people_for_the_army
-		icon = GFX_focus_SOV_organization_centralization_discipline
-		relative_position_id = ukr_employ_factory_workers
-		x = 0
-		y = 1
-		cost = 5
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_workers_idea_1
-				add_idea = TPMP_UKR_workers_idea_2
-			}
-		}			
-		prerequisite = {
-			focus = ukr_employ_factory_workers
-		}
-	}
+	# focus = {
+	# 	id = ukr_support_of_the_people_for_the_army
+	# 	icon = GFX_focus_SOV_organization_centralization_discipline
+	# 	relative_position_id = ukr_employ_factory_workers
+	# 	x = 0
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		swap_ideas = {
+	# 			remove_idea = TPMP_UKR_workers_idea_1
+	# 			add_idea = TPMP_UKR_workers_idea_2
+	# 		}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_employ_factory_workers
+	# 	}
+	# }
 	
-	focus = {
-		id = ukr_ukrainian_will_to_fight_0
-		icon = GFX_SOV_positive_heroism_ccp_2d_sov_compatibility
-		relative_position_id = ukr_acknowledge_the_western_threat
-		x = 0
-		y = 1
-		cost = 5
-		completion_reward = {
-			add_ideas = TPMP_UKR_will_to_fight_idea_0
-		}			
-		prerequisite = {
-			focus = ukr_acknowledge_the_western_threat
-		}
-	}
+	# focus = {
+	# 	id = ukr_ukrainian_will_to_fight_0
+	# 	icon = GFX_SOV_positive_heroism_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_acknowledge_the_western_threat
+	# 	x = 0
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		add_ideas = TPMP_UKR_will_to_fight_idea_0
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_acknowledge_the_western_threat
+	# 	}
+	# }
 
-	focus = {
-		id = ukr_ukrainian_will_to_fight_1
-		icon = GFX_SOV_the_means_to_wage_war_ccp_2d_sov_compatibility
-		relative_position_id = ukr_ukrainian_will_to_fight_0
-		x = -1
-		y = 1
-		cost = 5
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_will_to_fight_idea_0
-				add_idea = TPMP_UKR_will_to_fight_idea_1
-			}
-		}			
-		prerequisite = {
-			focus = ukr_ukrainian_will_to_fight_0
-		}
-		mutually_exclusive = {
-			focus = ukr_ukrainian_will_to_fight_3
-		}
-	}
+	# focus = {
+	# 	id = ukr_ukrainian_will_to_fight_1
+	# 	icon = GFX_SOV_the_means_to_wage_war_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_ukrainian_will_to_fight_0
+	# 	x = -1
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		swap_ideas = {
+	# 			remove_idea = TPMP_UKR_will_to_fight_idea_0
+	# 			add_idea = TPMP_UKR_will_to_fight_idea_1
+	# 		}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_ukrainian_will_to_fight_0
+	# 	}
+	# 	mutually_exclusive = {
+	# 		focus = ukr_ukrainian_will_to_fight_3
+	# 	}
+	# }
 	
-	focus = {
-		id = ukr_ukrainian_will_to_fight_2
-		icon = GFX_goal_generic_allies_build_infantry
-		relative_position_id = ukr_ukrainian_will_to_fight_1
-		x = 0
-		y = 1
-		cost = 5
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_will_to_fight_idea_1
-				add_idea = TPMP_UKR_will_to_fight_idea_2
-			}
-		}			
-		prerequisite = {
-			focus = ukr_ukrainian_will_to_fight_1
-		}
-	}
+	# focus = {
+	# 	id = ukr_ukrainian_will_to_fight_2
+	# 	icon = GFX_goal_generic_allies_build_infantry
+	# 	relative_position_id = ukr_ukrainian_will_to_fight_1
+	# 	x = 0
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		swap_ideas = {
+	# 			remove_idea = TPMP_UKR_will_to_fight_idea_1
+	# 			add_idea = TPMP_UKR_will_to_fight_idea_2
+	# 		}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_ukrainian_will_to_fight_1
+	# 	}
+	# }
 
-	focus = {
-		id = ukr_ukrainian_will_to_fight_3
-		icon = GFX_SOV_soviet_artillery_ccp_2d_sov_compatibility
-		relative_position_id = ukr_ukrainian_will_to_fight_0
-		x = 1
-		y = 1
-		cost = 5
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_will_to_fight_idea_0
-				add_idea = TPMP_UKR_will_to_fight_idea_3
-			}
-		}			
-		prerequisite = {
-			focus = ukr_ukrainian_will_to_fight_0
-		}
-		mutually_exclusive = {
-			focus = ukr_ukrainian_will_to_fight_1
-		}
-	}
+	# focus = {
+	# 	id = ukr_ukrainian_will_to_fight_3
+	# 	icon = GFX_SOV_soviet_artillery_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_ukrainian_will_to_fight_0
+	# 	x = 1
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		swap_ideas = {
+	# 			remove_idea = TPMP_UKR_will_to_fight_idea_0
+	# 			add_idea = TPMP_UKR_will_to_fight_idea_3
+	# 		}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_ukrainian_will_to_fight_0
+	# 	}
+	# 	mutually_exclusive = {
+	# 		focus = ukr_ukrainian_will_to_fight_1
+	# 	}
+	# }
 	
-	focus = {
-		id = ukr_ukrainian_will_to_fight_4
-		icon = GFX_goal_generic_army_artillery2
-		relative_position_id = ukr_ukrainian_will_to_fight_3
-		x = 0
-		y = 1
-		cost = 5
-		completion_reward = {
-			hidden_effect = {
-				set_technology = {
-    				TPMP_survivability_of_artillerymen_tech = 1
-					popup = no
-				}
-			}
-			custom_effect_tooltip = TPMP_survivability_of_artillerymen_bonus_tt
-		}			
-		prerequisite = {
-			focus = ukr_ukrainian_will_to_fight_3
-		}
-	}
+	# focus = {
+	# 	id = ukr_ukrainian_will_to_fight_4
+	# 	icon = GFX_goal_generic_army_artillery2
+	# 	relative_position_id = ukr_ukrainian_will_to_fight_3
+	# 	x = 0
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		hidden_effect = {
+	# 			set_technology = {
+    # 				TPMP_survivability_of_artillerymen_tech = 1
+	# 				popup = no
+	# 			}
+	# 		}
+	# 		custom_effect_tooltip = TPMP_survivability_of_artillerymen_bonus_tt
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_ukrainian_will_to_fight_3
+	# 	}
+	# }
 
-	focus = {
-		id = ukr_secure_loans
-		icon = GFX_SOV_funds_for_the_cause_ccp_2d_sov_compatibility
-		relative_position_id = ukr_acknowledge_the_western_threat
-		x = -4
-		y = 1
-		cost = 5
-		completion_reward = {
-			add_timed_idea = {
-				idea = TPMP_UKR_secure_loans_idea
-				days = 720
-			}
-		}			
-		prerequisite = {
-			focus = ukr_acknowledge_the_western_threat
-		}
-	}
+	# focus = {
+	# 	id = ukr_secure_loans
+	# 	icon = GFX_SOV_funds_for_the_cause_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_acknowledge_the_western_threat
+	# 	x = -4
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		add_timed_idea = {
+	# 			idea = TPMP_UKR_secure_loans_idea
+	# 			days = 720
+	# 		}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_acknowledge_the_western_threat
+	# 	}
+	# }
 
-	focus = {
-		id = ukr_fund_arms_plants
-		icon = GFX_SOV_optimize_production_lines_ccp_2d_sov_compatibility
-		relative_position_id = ukr_secure_loans
-		x = -1
-		y = 1
-		cost = 5
-		completion_reward = {
-			add_offsite_building = { 
-				type = arms_factory
-				level = 3
-			}
-		}			
-		prerequisite = {
-			focus = ukr_secure_loans
-		}
-	}
+	# focus = {
+	# 	id = ukr_fund_arms_plants
+	# 	icon = GFX_SOV_optimize_production_lines_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_secure_loans
+	# 	x = -1
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		add_offsite_building = { 
+	# 			type = arms_factory
+	# 			level = 3
+	# 		}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_secure_loans
+	# 	}
+	# }
 
-	focus = {
-		id = ukr_put_money_into_civilian_sector
-		icon = GFX_SOV_reorganize_the_pc_of_heavy_industry_ccp_2d_sov_compatibility
-		relative_position_id = ukr_secure_loans
-		x = 1
-		y = 1
-		cost = 5
-		completion_reward = {
-			add_offsite_building = { 
-				type = industrial_complex
-				level = 3 
-			}
-		}			
-		prerequisite = {
-			focus = ukr_secure_loans
-		}
-	}
+	# focus = {
+	# 	id = ukr_put_money_into_civilian_sector
+	# 	icon = GFX_SOV_reorganize_the_pc_of_heavy_industry_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_secure_loans
+	# 	x = 1
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		add_offsite_building = { 
+	# 			type = industrial_complex
+	# 			level = 3 
+	# 		}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_secure_loans
+	# 	}
+	# }
 
-	focus = {
-		id = ukr_apprenticeship_programs
-		icon = GFX_SOV_socialist_emulation_ccp_2d_sov_compatibility
-		relative_position_id = ukr_put_money_into_civilian_sector
-		x = -1
-		y = 1
-		cost = 5
-		completion_reward = {
-			add_ideas = TPMP_UKR_apprenticeship_programs_idea
-		}			
-		prerequisite = {
-			focus = ukr_put_money_into_civilian_sector
-		}
-		prerequisite = {
-			focus = ukr_fund_arms_plants
-		}	
-	}	
+	# focus = {
+	# 	id = ukr_apprenticeship_programs
+	# 	icon = GFX_SOV_socialist_emulation_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_put_money_into_civilian_sector
+	# 	x = -1
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		add_ideas = TPMP_UKR_apprenticeship_programs_idea
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_put_money_into_civilian_sector
+	# 	}
+	# 	prerequisite = {
+	# 		focus = ukr_fund_arms_plants
+	# 	}	
+	# }	
 
-	focus = {
-		id = ukr_our_own_professional_army
-		icon = GFX_focus_SOV_builder_of_the_red_army
-		relative_position_id = ukr_support_of_the_people_for_the_army
-		x = 0
-		y = 1
-		cost = 5
-		completion_reward = {
-			add_ideas = professional_army
-			custom_effect_tooltip = generic_skip_one_line_tt
-			army_experience = 50
-		}			
-		prerequisite = {
-			focus = ukr_acknowledge_the_western_threat
-		}
-		prerequisite = {
-			focus = ukr_support_of_the_people_for_the_army
-		}				
-	}
+	# focus = {
+	# 	id = ukr_our_own_professional_army
+	# 	icon = GFX_focus_SOV_builder_of_the_red_army
+	# 	relative_position_id = ukr_support_of_the_people_for_the_army
+	# 	x = 0
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		add_ideas = professional_army
+	# 		custom_effect_tooltip = generic_skip_one_line_tt
+	# 		army_experience = 50
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_acknowledge_the_western_threat
+	# 	}
+	# 	prerequisite = {
+	# 		focus = ukr_support_of_the_people_for_the_army
+	# 	}				
+	# }
 
-	focus = {
-		id = ukr_eastern_front_logistics
-		icon = GFX_focus_SOV_the_road_of_life
-		relative_position_id = ukr_our_own_professional_army
-		x = -1
-		y = 1
-		cost = 5
-		completion_reward = {
-			add_ideas = TPMP_UKR_training_idea_0
-		}			
-		prerequisite = {
-			focus = ukr_our_own_professional_army
-		}				
-	}	
+	# focus = {
+	# 	id = ukr_eastern_front_logistics
+	# 	icon = GFX_focus_SOV_the_road_of_life
+	# 	relative_position_id = ukr_our_own_professional_army
+	# 	x = -1
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		add_ideas = TPMP_UKR_training_idea_0
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_our_own_professional_army
+	# 	}				
+	# }	
 
-	focus = {
-		id = ukr_instill_communist_spirit
-		icon = GFX_focus_por_workers_of_iberia
-		relative_position_id = ukr_our_own_professional_army
-		x = 1
-		y = 1
-		cost = 5
-		completion_reward = {
-			add_popularity = {
-    			ideology = communism
-   				popularity = 0.2
-			}
-			add_ideas = TPMP_UKR_training_idea_1			
-		}			
-		prerequisite = {
-			focus = ukr_our_own_professional_army
-		}				
-	}
+	# focus = {
+	# 	id = ukr_instill_communist_spirit
+	# 	icon = GFX_focus_por_workers_of_iberia
+	# 	relative_position_id = ukr_our_own_professional_army
+	# 	x = 1
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		add_popularity = {
+    # 			ideology = communism
+   	# 			popularity = 0.2
+	# 		}
+	# 		add_ideas = TPMP_UKR_training_idea_1			
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_our_own_professional_army
+	# 	}				
+	# }
 	
-	focus = {
-		id = ukr_rigorous_training
-		icon = GFX_focus_SOV_restore_cossack_units
-		relative_position_id = ukr_our_own_professional_army
-		x = 3
-		y = 1
-		cost = 5
-		completion_reward = {
-			add_ideas = TPMP_UKR_training_idea_2		
-		}			
-		prerequisite = {
-			focus = ukr_our_own_professional_army
-		}				
-	}
+	# focus = {
+	# 	id = ukr_rigorous_training
+	# 	icon = GFX_focus_SOV_restore_cossack_units
+	# 	relative_position_id = ukr_our_own_professional_army
+	# 	x = 3
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 		add_ideas = TPMP_UKR_training_idea_2		
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_our_own_professional_army
+	# 	}				
+	# }
 
-	focus = {
-		id = ukr_harshest_conditions_are_our_allies
-		icon = GFX_SOV_lessons_of_war_ccp_2d_sov_compatibility
-		relative_position_id = ukr_instill_communist_spirit
-		x = 0
-		y = 1
-		cost = 5
-		completion_reward = {
-				hidden_effect = {
-					remove_ideas = TPMP_UKR_training_idea_0
-					remove_ideas = TPMP_UKR_training_idea_1
-					remove_ideas = TPMP_UKR_training_idea_2
-					set_technology = {
-    					TPMP_harshest_conditions_are_our_allies_tech = 1
-						popup = no
-					}
-				}
-				add_ideas = TPMP_UKR_harshest_conditions_are_our_allies_idea
+	# focus = {
+	# 	id = ukr_harshest_conditions_are_our_allies
+	# 	icon = GFX_SOV_lessons_of_war_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_instill_communist_spirit
+	# 	x = 0
+	# 	y = 1
+	# 	cost = 5
+	# 	completion_reward = {
+	# 			hidden_effect = {
+	# 				remove_ideas = TPMP_UKR_training_idea_0
+	# 				remove_ideas = TPMP_UKR_training_idea_1
+	# 				remove_ideas = TPMP_UKR_training_idea_2
+	# 				set_technology = {
+    # 					TPMP_harshest_conditions_are_our_allies_tech = 1
+	# 					popup = no
+	# 				}
+	# 			}
+	# 			add_ideas = TPMP_UKR_harshest_conditions_are_our_allies_idea
 
-				custom_effect_tooltip = generic_skip_one_line_tt
-				custom_effect_tooltip = TPMP_harshest_conditions_are_our_allies_bonus_tt
+	# 			custom_effect_tooltip = generic_skip_one_line_tt
+	# 			custom_effect_tooltip = TPMP_harshest_conditions_are_our_allies_bonus_tt
 				
-		}			
-		prerequisite = {
-			focus = ukr_instill_communist_spirit
-		}
-		prerequisite = {
-			focus = ukr_rigorous_training
-		}	
-		prerequisite = {
-			focus = ukr_eastern_front_logistics
-		}					
-	}
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_instill_communist_spirit
+	# 	}
+	# 	prerequisite = {
+	# 		focus = ukr_rigorous_training
+	# 	}	
+	# 	prerequisite = {
+	# 		focus = ukr_eastern_front_logistics
+	# 	}					
+	# }
 
-	focus = {
-		id = ukr_total_mobilization_of_ukraine
-		icon = GFX_SOV_the_workers_dictatorship_ccp_2d_sov_compatibility
-		relative_position_id = ukr_ukrainian_will_to_fight_2
-		x = 1
-		y = 1
-		cost = 10
-		completion_reward = {
-			add_ideas = tot_economic_mobilisation
-		}			
-		prerequisite = {
-			focus = ukr_ukrainian_will_to_fight_2
-			focus = ukr_ukrainian_will_to_fight_4
-		}			
-		prerequisite = {
-			focus = ukr_harshest_conditions_are_our_allies
-		}
-		prerequisite = {
-			focus = ukr_apprenticeship_programs
-		}					
-	}
+	# focus = {
+	# 	id = ukr_total_mobilization_of_ukraine
+	# 	icon = GFX_SOV_the_workers_dictatorship_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_ukrainian_will_to_fight_2
+	# 	x = 1
+	# 	y = 1
+	# 	cost = 10
+	# 	completion_reward = {
+	# 		add_ideas = tot_economic_mobilisation
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_ukrainian_will_to_fight_2
+	# 		focus = ukr_ukrainian_will_to_fight_4
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_harshest_conditions_are_our_allies
+	# 	}
+	# 	prerequisite = {
+	# 		focus = ukr_apprenticeship_programs
+	# 	}					
+	# }
 
-	focus = {
-		id = ukr_oil_the_cogs_of_war_machine
-		icon = GFX_focus_generic_mass_production
-		relative_position_id = ukr_total_mobilization_of_ukraine
-		x = 0
-		y = 1
-		cost = 10
-		available = {
-			date > 1943.06.01
-		}
-		completion_reward = {
-			add_ideas = TPMP_UKR_oil_the_cogs_of_war_machine_idea
+	# focus = {
+	# 	id = ukr_oil_the_cogs_of_war_machine
+	# 	icon = GFX_focus_generic_mass_production
+	# 	relative_position_id = ukr_total_mobilization_of_ukraine
+	# 	x = 0
+	# 	y = 1
+	# 	cost = 10
+	# 	available = {
+	# 		date > 1943.06.01
+	# 	}
+	# 	completion_reward = {
+	# 		add_ideas = TPMP_UKR_oil_the_cogs_of_war_machine_idea
 
-			add_offsite_building = { 
-				type = arms_factory
-				level = 12
-			}		
-		}			
-		prerequisite = {
-			focus = ukr_total_mobilization_of_ukraine
-		}					
-	}
+	# 		add_offsite_building = { 
+	# 			type = arms_factory
+	# 			level = 12
+	# 		}		
+	# 	}			
+	# 	prerequisite = {
+	# 		focus = ukr_total_mobilization_of_ukraine
+	# 	}					
+	# }
 
-	focus = {
-		id = ukr_the_new_generation
-		icon = GFX_SOV_leader_of_the_party_and_the_people_ccp_2d_sov_compatibility
-		relative_position_id = ukr_oil_the_cogs_of_war_machine
-		x = 0
-		y = 1
-		cost = 10
-		available = {
-			date > 1944.01.01
-		}
-		completion_reward = {
-			add_ideas = TPMP_UKR_the_new_generation_idea
-		}		
-		prerequisite = {
-			focus = ukr_oil_the_cogs_of_war_machine
-		}
-	}	
+	# focus = {
+	# 	id = ukr_the_new_generation
+	# 	icon = GFX_SOV_leader_of_the_party_and_the_people_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_oil_the_cogs_of_war_machine
+	# 	x = 0
+	# 	y = 1
+	# 	cost = 10
+	# 	available = {
+	# 		date > 1944.01.01
+	# 	}
+	# 	completion_reward = {
+	# 		add_ideas = TPMP_UKR_the_new_generation_idea
+	# 	}		
+	# 	prerequisite = {
+	# 		focus = ukr_oil_the_cogs_of_war_machine
+	# 	}
+	# }	
 
 	##
 	### INDUSTRY TREE
 	##
 
 	focus = {
-		id = ukr_root_out_tsarist_ideas
-		icon = GFX_focus_SOV_the_true_tsars
-		x = 52
-		y = 0
-		cost = 10
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_tsar_heritage_idea
-				add_idea = TPMP_UKR_tsar_heritage_idea_1
-			}
-		}
-	}
-	
-	focus = {
-		id = ukr_root_out_tsarist_ideas_left
-		icon = GFX_SOV_industrial_modernization_ccp_2d_sov_compatibility
-		relative_position_id = ukr_root_out_tsarist_ideas
-		x = -1
-		y = 1
-		prerequisite = {
-			focus = ukr_root_out_tsarist_ideas
-		}
-		mutually_exclusive = {
-			focus = ukr_root_out_tsarist_ideas_right
-		}
-		
-		
-		cost = 5
-		
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_tsar_heritage_idea_1
-				add_idea = TPMP_UKR_tsar_heritage_idea_2_left
-			}			
-		}
-		
-	}
-	
-	focus = {
-		id = ukr_root_out_tsarist_ideas_right
-		icon = GFX_SOV_war_economy_ccp_2d_sov_compatibility
-		relative_position_id = ukr_root_out_tsarist_ideas
-		x = 1
-		y = 1
-		prerequisite = {
-			focus = ukr_root_out_tsarist_ideas
-		}
-		mutually_exclusive = {
-			focus = ukr_root_out_tsarist_ideas_left
-		}
-		
-		
-		cost = 5
-		
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_tsar_heritage_idea_1
-				add_idea = TPMP_UKR_tsar_heritage_idea_2_right
-			}			
-		}
-	}
-
-
-	focus = {
-		id = ukr_regional_development
-		icon = GFX_SOV_develop_the_urals_ccp_2d_sov_compatibility
-		relative_position_id = ukr_root_out_tsarist_ideas_right
-		x = 4
-		y = 1
-		available = {
-			OR = {
-				has_completed_focus = ukr_under_the_guidance_of_stalin_left
-				has_completed_focus = ukr_truly_independent
-			}
-		}
-
-		prerequisite = {
-			focus = ukr_root_out_tsarist_ideas_right
-			focus = ukr_root_out_tsarist_ideas_left
-		}
-		mutually_exclusive = {
-			focus = ukr_the_great_militarization_effort
-		}			
-		
-		cost = 10
-		
-		completion_reward = {
-			add_political_power = 150
-			add_stability = 0.1
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			#Right Left split system
-			if = {
-				limit = {
-					has_idea = TPMP_UKR_tsar_heritage_idea_2_left
-				}
-				swap_ideas = {
-					remove_idea = TPMP_UKR_tsar_heritage_idea_2_left
-					add_idea = TPMP_UKR_tsar_heritage_idea_3_LL
-				}	
-			}
-			else = {
-				swap_ideas = {
-					remove_idea = TPMP_UKR_tsar_heritage_idea_2_right
-					add_idea = TPMP_UKR_tsar_heritage_idea_3_RL
-				}
-			}		
-		}
-	}
-
-	focus = {
-		id = ukr_regional_development_1
-		icon = GFX_focus_generic_low_cost_housing
-		relative_position_id = ukr_regional_development
-		x = -2
-		y = 1
-		prerequisite = {
-			focus = ukr_regional_development
-		}
-
-		cost = 5
-		
-		completion_reward = {
-			226 = {
-				add_extra_state_shared_building_slots = 3
-				increase_state_category = yes
-			}
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			#Right Left split system
-			if = {
-				limit = {
-					has_idea = TPMP_UKR_tsar_heritage_idea_3_LL
-				}
-				swap_ideas = {
-					remove_idea = TPMP_UKR_tsar_heritage_idea_3_LL
-					add_idea = TPMP_UKR_tsar_heritage_idea_4_LL
-				}	
-			}
-			else = {
-				swap_ideas = {
-					remove_idea = TPMP_UKR_tsar_heritage_idea_3_RL
-					add_idea = TPMP_UKR_tsar_heritage_idea_4_RL
-				}
-			}
-		}	
-	}
-
-	focus = {
-		id = ukr_regional_development_2
-		icon = GFX_SOV_pc_of_the_ussr_navy_ccp_2d_sov_compatibility
-		relative_position_id = ukr_regional_development
-		x = 0
-		y = 1
-		prerequisite = {
-			focus = ukr_regional_development
-		}
-
-		cost = 5
-		
-		completion_reward = {
-			192 = {
-				
-				add_extra_state_shared_building_slots = 5
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-
-				add_building_construction = {
-					type = dockyard
-					level = 4
-					instant_build = yes
-				}
-
-				build_railway = {				
-					start_state = ROOT.capital
-					target_state = 192
-					build_only_on_allied = no
-
-					level = 5
-				}				
-			}
-		}
-	}
-
-	focus = {
-		id = ukr_regional_development_3
-		icon = GFX_SOV_restoration_and_development_ccp_2d_sov_compatibility
-		relative_position_id = ukr_regional_development
-		x = 2
-		y = 1
-		prerequisite = {
-			focus = ukr_regional_development
-		}
-
-		cost = 5
-		
-		completion_reward = {
-			200 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = industrial_complex
-					level = 3
-					instant_build = yes
-				}		
-			}
-		}
-	}
-	
-	focus = {
-		id = ukr_the_capitol_of_ssr
-		icon = GFX_SOV_patriarch_of_all_russia_ccp_2d_sov_compatibility
-		relative_position_id = ukr_regional_development_2
-		x = 0
-		y = 1
-		prerequisite = {
-			focus = ukr_regional_development_1
-		}
-		prerequisite = {
-			focus = ukr_regional_development_2
-		}	
-		prerequisite = {
-			focus = ukr_regional_development_3
-		}		
-
-		cost = 5
-		
-		completion_reward = {
-			202 = {
-				increase_state_category = yes
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = industrial_complex
-					level = 5
-					instant_build = yes
-				}
-
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}				
-			}
-		}
-	}	
-
-	focus = {
-		id = ukr_the_great_militarization_effort
-		icon = GFX_SOV_national_unification_ccp_2d_sov_compatibility
-		relative_position_id = ukr_root_out_tsarist_ideas_right
-		x = 8
-		y = 1
-		available = {
-			OR = {
-				has_completed_focus = ukr_under_the_guidance_of_stalin_right
-				has_completed_focus = ukr_truly_independent
-			}
-		}
-		prerequisite = {
-			focus = ukr_root_out_tsarist_ideas_right
-			focus = ukr_root_out_tsarist_ideas_left
-		}
-		prerequisite = {
-			focus = ukr_reorganize_the_arms_industry
-		}		
-		mutually_exclusive = {
-			focus = ukr_regional_development
-		}	
-		cost = 5
-		
-		completion_reward = {
-			add_political_power = 150
-			add_war_support = 0.1
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			#Right Left split system
-			if = {
-				limit = {
-					has_idea = TPMP_UKR_tsar_heritage_idea_2_left
-				}
-				swap_ideas = {
-					remove_idea = TPMP_UKR_tsar_heritage_idea_2_left
-					add_idea = TPMP_UKR_tsar_heritage_idea_3_LR
-				}	
-			}
-			else = {
-				swap_ideas = {
-					remove_idea = TPMP_UKR_tsar_heritage_idea_2_right
-					add_idea = TPMP_UKR_tsar_heritage_idea_3_RR
-				}
-			}		
-		}
-	}	
-
-	focus = {
-		id = ukr_develop_donetsk
-		icon = GFX_SOV_modernize_aircraft_facilities_ccp_2d_sov_compatibility
-		relative_position_id = ukr_the_great_militarization_effort
-		x = 0
-		y = 1
-		prerequisite = {
-			focus = ukr_the_great_militarization_effort
-		}
-
-		cost = 5
-		
-		completion_reward = {
-			227 = {
-				add_extra_state_shared_building_slots = 4
-				
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}	
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-			
-			
-			#Right Left split system
-			if = {
-				limit = {
-					has_idea = TPMP_UKR_tsar_heritage_idea_3_LR
-				}
-				swap_ideas = {
-					remove_idea = TPMP_UKR_tsar_heritage_idea_3_LR
-					add_idea = TPMP_UKR_tsar_heritage_idea_4_LR
-				}	
-			}
-			else = {
-				swap_ideas = {
-					remove_idea = TPMP_UKR_tsar_heritage_idea_3_RR
-					add_idea = TPMP_UKR_tsar_heritage_idea_4_RR
-				}
-			}		
-		}
-	}
-
-	focus = {
-
-		id = ukr_kharkiv_tractor_plant
-		icon = GFX_SOV_infrastructure_effort_nsb_ccp_2d_sov_compatibility
-		relative_position_id = ukr_develop_donetsk
-		x = 0
-		y = 1
-		prerequisite = {
-			focus = ukr_develop_donetsk
-		}
-		
-		cost = 5
-		
-		completion_reward = {
-			221 = {
-				add_extra_state_shared_building_slots = 8
-				
-				add_building_construction = {
-					type = arms_factory
-					level = 5
-					instant_build = yes
-				}
-			}	
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			#Right Left split system
-			if = {
-				limit = {
-					has_idea = TPMP_UKR_tsar_heritage_idea_4_LR
-				}
-				swap_ideas = {
-					remove_idea = TPMP_UKR_tsar_heritage_idea_4_LR
-					add_idea = TPMP_UKR_tsar_heritage_idea_5_LR
-				}	
-			}
-			else = {
-				swap_ideas = {
-					remove_idea = TPMP_UKR_tsar_heritage_idea_4_RR
-					add_idea = TPMP_UKR_tsar_heritage_idea_5_RR
-				}
-			}		
-		}
-	}	
-
-	focus = {
-
-		id = ukr_wind_of_change
-		icon = GFX_focus_ger_great_red_menace
-		relative_position_id = ukr_kharkiv_tractor_plant
-		x = -2
-		y = 1
-		prerequisite = {
-			focus = ukr_kharkiv_tractor_plant
-			focus = ukr_the_capitol_of_ssr
-		}
-		
-		cost = 5
-		
-		completion_reward = {
-			#Right Left split system
-			if = { # Left Left
-				limit = {
-					has_idea = TPMP_UKR_tsar_heritage_idea_4_LL
-				}
-				swap_ideas = {
-					remove_idea = TPMP_UKR_tsar_heritage_idea_4_LL
-					add_idea = TPMP_UKR_tsar_heritage_idea_5_LL
-				}	
-			}
-			else_if = { # Right Left
-				limit = {
-					has_idea = TPMP_UKR_tsar_heritage_idea_4_RL
-				}
-				swap_ideas = {
-					remove_idea = TPMP_UKR_tsar_heritage_idea_4_RL
-					add_idea = TPMP_UKR_tsar_heritage_idea_5_RL
-				}	
-			}
-			else_if = {
-				limit = { # Left Right
-					has_idea = TPMP_UKR_tsar_heritage_idea_5_LR
-				}
-				swap_ideas = {
-					remove_idea = TPMP_UKR_tsar_heritage_idea_5_LR
-					add_idea = TPMP_UKR_tsar_heritage_idea_6_LR
-				}	
-			}
-			else = { # Right Right
-				swap_ideas = {
-					remove_idea = TPMP_UKR_tsar_heritage_idea_5_RR
-					add_idea = TPMP_UKR_tsar_heritage_idea_6_RR
-				}
-			}		
-		}
-	}
-
-	focus = {
-
-		id = ukr_factory_management
-		icon = GFX_focus_SOV_merge_plants
-		relative_position_id = ukr_root_out_tsarist_ideas_right
-		x = -1
-		y = 1
-		prerequisite = {
-			focus = ukr_root_out_tsarist_ideas_right
-			focus = ukr_root_out_tsarist_ideas_left
-		}
-		
-		cost = 5
-		
-		completion_reward = {
-			#TODO Decision System #DONE Additional: Add tooltips
-
-			#Initialize Variables
-
-			set_variable = { var_factory_management_duration = 120 }
-			set_variable = { var_factory_management_reset_time = 180 }
-			set_variable = { var_factory_management_pp_cost = 50 }
-			set_variable = { var_factory_management_cost_steel = 500 }
-			set_variable = { var_factory_management_cost_tungsten = 100 }
-			set_variable = { var_factory_management_cost_chromium = 100 }
-
-			custom_effect_tooltip = ukr_factory_management_tt
-		}
-	}
-
-	focus = {
-
-		id = ukr_new_ways_of_thinking_0
-		icon = GFX_focus_generic_socialist_science
-		relative_position_id = ukr_factory_management
-		x = -1
-		y = 1
-		prerequisite = {
-			focus = ukr_factory_management
-		}
-		mutually_exclusive = {
-			focus = ukr_stakhanovite_movement_0
-		}
-		
-		cost = 5
-		
-		completion_reward = {
-			add_ideas = TPMP_UKR_new_ways_of_thinking_idea_0
-		}
-	}	
-
-	focus = {
-
-		id = ukr_new_ways_of_thinking_1
-		icon = GFX_focus_SOV_organize_wreckers
-		relative_position_id = ukr_new_ways_of_thinking_0
-		x = 0
-		y = 1
-		prerequisite = {
-			focus = ukr_new_ways_of_thinking_0
-		}
-		
-		cost = 5
-		
-		completion_reward = {
-			add_tech_bonus = {
-				name = ukr_new_ways_of_thinking_bonus
-				bonus = 1
-				uses = 1
-				category = cat_production
-			}
-		}
-	}	
-
-	focus = {
-
-		id = ukr_new_ways_of_thinking_2
-		icon = GFX_SOV_optimize_production_lines_ccp_2d_sov_compatibility
-		relative_position_id = ukr_new_ways_of_thinking_1
-		x = 0
-		y = 1
-		prerequisite = {
-			focus = ukr_new_ways_of_thinking_1
-		}
-		
-		cost = 5
-		
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_new_ways_of_thinking_idea_0
-				add_idea = TPMP_UKR_new_ways_of_thinking_idea_1
-			}			
-		}
-	}	
-
-	focus = {
-
-		id = ukr_stakhanovite_movement_0
-		icon = GFX_SOV_revive_the_stakhanovite_movement_ccp_2d_sov_compatibility
-		relative_position_id = ukr_factory_management
-		x = 1
-		y = 1
-		prerequisite = {
-			focus = ukr_factory_management
-		}
-		mutually_exclusive = {
-			focus = ukr_new_ways_of_thinking_0
-		}
-		
-		cost = 5
-		
-		completion_reward = {
-			add_ideas = TPMP_UKR_stakhanovite_movement_idea_0
-		}
-	}	
-
-	focus = {
-
-		id = ukr_stakhanovite_movement_1
-		icon = GFX_SOV_pc_of_mechanical_engineering_ccp_2d_sov_compatibility
-		relative_position_id = ukr_stakhanovite_movement_0
-		x = 0
-		y = 1
-		prerequisite = {
-			focus = ukr_stakhanovite_movement_0
-		}
-
-		cost = 5
-		
-		completion_reward = {
-			add_tech_bonus = {
-				name = ukr_stakhanovite_movement_bonus
-				bonus = 1
-				uses = 1
-				category = concentrated_industry_category
-			}
-		}
-	}	
-
-	focus = {
-
-		id = ukr_stakhanovite_movement_2
-		icon = GFX_SOV_the_workers_dictatorship_ccp_2d_sov_compatibility
-		relative_position_id = ukr_stakhanovite_movement_1
-		x = 0
-		y = 1
-		prerequisite = {
-			focus = ukr_stakhanovite_movement_1
-		}
-		
-		cost = 5
-		
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_UKR_stakhanovite_movement_idea_0
-				add_idea = TPMP_UKR_stakhanovite_movement_idea_1
-			}
-		}
-	}
-
-	focus = {
 
 		id = ukr_feed_the_giant
 		icon = GFX_focus_SOV_socialism_in_one_country
-		relative_position_id = ukr_root_out_tsarist_ideas_left
+		relative_position_id = ukr_reorganize_the_arms_industry
 		x = -3
 		y = 1
 		prerequisite = {
-			focus = ukr_root_out_tsarist_ideas_left
-			focus = ukr_root_out_tsarist_ideas_right
+			focus = ukr_reorganize_the_arms_industry
 		}
 		
 		cost = 5
@@ -2935,12 +2236,11 @@ focus_tree = {
 
 		id = ukr_kyiv_aluminium_reserves
 		icon = GFX_focus_generic_aluminum
-		relative_position_id = ukr_root_out_tsarist_ideas_left
+		relative_position_id = ukr_reorganize_the_arms_industry
 		x = -5
 		y = 1
 		prerequisite = {
-			focus = ukr_root_out_tsarist_ideas_left
-			focus = ukr_root_out_tsarist_ideas_right
+			focus = ukr_reorganize_the_arms_industry
 		}
 		
 		cost = 5
@@ -3014,12 +2314,11 @@ focus_tree = {
 
 		id = ukr_promote_soviet_ways_of_thinking
 		icon = GFX_focus_SOV_the_path_of_marxism_leninism
-		relative_position_id = ukr_root_out_tsarist_ideas_left
+		relative_position_id = ukr_reorganize_the_arms_industry
 		x = -7
 		y = 1
 		prerequisite = {
-			focus = ukr_root_out_tsarist_ideas_left
-			focus = ukr_root_out_tsarist_ideas_right
+			focus = ukr_reorganize_the_arms_industry
 		}
 		cost = 5
 		
@@ -3060,7 +2359,7 @@ focus_tree = {
 
 		id = ukr_reorganize_the_army
 		icon = GFX_SOV_military_reorganization_ccp_2d_sov_compatibility
-		x = 67
+		x = 50
 		y = 0
 		prerequisite = {
 			
@@ -3199,78 +2498,78 @@ focus_tree = {
 		}
 	}
 
-	focus = {
+	# focus = {
 
-		id = ukr_slava_krasnoy_armii
-		icon = GFX_focus_SOV_builder_of_the_red_army
-		relative_position_id = ukr_reorganize_the_army
-		x = -3
-		y = 1
-		prerequisite = {
-			focus = ukr_reorganize_the_army
-		}
-		available = {
-			date > 1944.05.01
-			has_completed_focus = ukr_truly_independent
-		}
-		cost = 10
+	# 	id = ukr_slava_krasnoy_armii
+	# 	icon = GFX_focus_SOV_builder_of_the_red_army
+	# 	relative_position_id = ukr_reorganize_the_army
+	# 	x = -3
+	# 	y = 1
+	# 	prerequisite = {
+	# 		focus = ukr_reorganize_the_army
+	# 	}
+	# 	available = {
+	# 		date > 1944.05.01
+	# 		has_completed_focus = ukr_truly_independent
+	# 	}
+	# 	cost = 10
 		
-		completion_reward = {
-			add_ideas = TPMP_slava_krasnoy_armii
-		}
-	}	
+	# 	completion_reward = {
+	# 		add_ideas = TPMP_slava_krasnoy_armii
+	# 	}
+	# }	
 
-	focus = {
+	# focus = {
 
-		id = ukr_slava_krasnoy_armii_1
-		icon = GFX_SOV_the_molotov_line_ccp_2d_sov_compatibility
-		relative_position_id = ukr_slava_krasnoy_armii
-		x = -1
-		y = 1
-		prerequisite = {
-			focus = ukr_slava_krasnoy_armii
-		}
-		available = {
-			date > 1944.10.22
-		}	
+	# 	id = ukr_slava_krasnoy_armii_1
+	# 	icon = GFX_SOV_the_molotov_line_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_slava_krasnoy_armii
+	# 	x = -1
+	# 	y = 1
+	# 	prerequisite = {
+	# 		focus = ukr_slava_krasnoy_armii
+	# 	}
+	# 	available = {
+	# 		date > 1944.10.22
+	# 	}	
 
-		cost = 10
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_slava_krasnoy_armii
-				add_idea = TPMP_slava_krasnoy_armii_1
-			}
-		}
-		mutually_exclusive = {
-			focus = ukr_slava_krasnoy_armii_2
-		}
-	}
+	# 	cost = 10
+	# 	completion_reward = {
+	# 		swap_ideas = {
+	# 			remove_idea = TPMP_slava_krasnoy_armii
+	# 			add_idea = TPMP_slava_krasnoy_armii_1
+	# 		}
+	# 	}
+	# 	mutually_exclusive = {
+	# 		focus = ukr_slava_krasnoy_armii_2
+	# 	}
+	# }
 
-	focus = {
+	# focus = {
 
-		id = ukr_slava_krasnoy_armii_2
-		icon = GFX_SOV_improve_the_stalin_line_ccp_2d_sov_compatibility
-		relative_position_id = ukr_slava_krasnoy_armii
-		x = 1
-		y = 1
-		prerequisite = {
-			focus = ukr_slava_krasnoy_armii
-		}
-		available = {
-			date > 1943.09.01
-		}
+	# 	id = ukr_slava_krasnoy_armii_2
+	# 	icon = GFX_SOV_improve_the_stalin_line_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_slava_krasnoy_armii
+	# 	x = 1
+	# 	y = 1
+	# 	prerequisite = {
+	# 		focus = ukr_slava_krasnoy_armii
+	# 	}
+	# 	available = {
+	# 		date > 1943.09.01
+	# 	}
 
-		cost = 10		
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = TPMP_slava_krasnoy_armii
-				add_idea = TPMP_slava_krasnoy_armii_2
-			}
-		}
-		mutually_exclusive = {
-			focus = ukr_slava_krasnoy_armii_1
-		}
-	}
+	# 	cost = 10		
+	# 	completion_reward = {
+	# 		swap_ideas = {
+	# 			remove_idea = TPMP_slava_krasnoy_armii
+	# 			add_idea = TPMP_slava_krasnoy_armii_2
+	# 		}
+	# 	}
+	# 	mutually_exclusive = {
+	# 		focus = ukr_slava_krasnoy_armii_1
+	# 	}
+	# }
 
 	### STATE OF THE ARMY
 
@@ -3307,7 +2606,7 @@ focus_tree = {
 		id = ukr_will_be_quick #F2 P1
 		icon = GFX_focus_SOV_penal_battalions
 		relative_position_id = ukr_state_of_the_reorganization
-		x = -2
+		x = -1
 		y = 1
 		prerequisite = {
 			focus = ukr_state_of_the_reorganization
@@ -3350,7 +2649,7 @@ focus_tree = {
 		id = ukr_will_take_time #F2 P2
 		icon = GFX_SOV_rehabilitated_military_ccp_2d_sov_compatibility
 		relative_position_id = ukr_state_of_the_reorganization
-		x = 0
+		x = 1
 		y = 1
 		prerequisite = {
 			focus = ukr_state_of_the_reorganization
@@ -3377,35 +2676,35 @@ focus_tree = {
 	}	
 
 
-	focus = {
+	# focus = {
 
-		id = ukr_pride_of_ukrainian_ssr #F2 P3
-		icon = GFX_SOV_the_glory_of_the_red_army_ccp_2d_sov_compatibility
-		relative_position_id = ukr_state_of_the_reorganization
-		x = 2
-		y = 1
-		prerequisite = {
-			focus = ukr_state_of_the_reorganization
-		}
-		mutually_exclusive = {
-			focus = ukr_will_be_quick
-			focus = ukr_will_take_time
-		}
-		available = {
-			has_completed_focus = ukr_truly_independent	
-		}		
-		cost = 10
+	# 	id = ukr_pride_of_ukrainian_ssr #F2 P3
+	# 	icon = GFX_SOV_the_glory_of_the_red_army_ccp_2d_sov_compatibility
+	# 	relative_position_id = ukr_state_of_the_reorganization
+	# 	x = 2
+	# 	y = 1
+	# 	prerequisite = {
+	# 		focus = ukr_state_of_the_reorganization
+	# 	}
+	# 	mutually_exclusive = {
+	# 		focus = ukr_will_be_quick
+	# 		focus = ukr_will_take_time
+	# 	}
+	# 	available = {
+	# 		has_completed_focus = ukr_truly_independent	
+	# 	}		
+	# 	cost = 10
 		
-		completion_reward = {
-			set_variable = { var_ukr_tpmp_experience_gain_army = -0.15 }
-			set_variable = { var_ukr_tpmp_offence = -0.15 }
-			set_variable = { var_ukr_tpmp_defence = -0.15 }
+	# 	completion_reward = {
+	# 		set_variable = { var_ukr_tpmp_experience_gain_army = -0.15 }
+	# 		set_variable = { var_ukr_tpmp_offence = -0.15 }
+	# 		set_variable = { var_ukr_tpmp_defence = -0.15 }
 
-			set_variable = { var_ukr_tpmp_incremental_improvement_value = 0.05 }
+	# 		set_variable = { var_ukr_tpmp_incremental_improvement_value = 0.05 }
 
-			custom_effect_tooltip = ukr_pride_of_ukrainian_ssr_tt
-		}
-	}	
+	# 		custom_effect_tooltip = ukr_pride_of_ukrainian_ssr_tt
+	# 	}
+	# }	
 
 	#Doctrinal buffs
 
@@ -4212,7 +3511,7 @@ focus_tree = {
 		id = ukr_reorganize_the_arms_industry
 		icon = GFX_SOV_found_the_pcdi_ccp_2d_sov_compatibility
 		relative_position_id = ukr_reorganize_the_army
-		x = -6
+		x = -10
 		y = 1
 
 		prerequisite = {
@@ -4222,11 +3521,17 @@ focus_tree = {
 		
 		completion_reward = {
 			329 = {
-				add_extra_state_shared_building_slots = 5
+				add_extra_state_shared_building_slots = 10
 				
 				add_building_construction = {
 					type = arms_factory
-					level = 3
+					level = 5
+					instant_build = yes
+				}
+				
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
 					instant_build = yes
 				}				
 			}
