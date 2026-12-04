@@ -294,31 +294,6 @@ technologies = {
 		industrial_capacity_factory = 0.15
 		industrial_capacity_dockyard = 0.15
 		global_building_slots_factor = 0.2
-
-		on_research_complete = {
-			hidden_effect = {
-				IF = {
-					limit = { has_idea = TPMP_railway_gun_fix_idea_0 }
-					remove_ideas = TPMP_railway_gun_fix_idea_0
-				}
-				ELSE_IF = {
-					limit = { has_idea = TPMP_railway_gun_fix_idea_1 }
-					remove_ideas = TPMP_railway_gun_fix_idea_1
-				}
-				ELSE_IF = {
-					limit = { has_idea = TPMP_railway_gun_fix_idea_2 }
-					remove_ideas = TPMP_railway_gun_fix_idea_2
-				}
-				ELSE_IF = {
-					limit = { has_idea = TPMP_railway_gun_fix_idea_3 }
-					remove_ideas = TPMP_railway_gun_fix_idea_3
-				}
-				ELSE_IF = {
-					limit = { has_idea = TPMP_railway_gun_fix_idea_4 }
-					remove_ideas = TPMP_railway_gun_fix_idea_4
-				}
-			}	
-		}
 		
 		path = {
 			leads_to_tech = concentrated_industry2 
@@ -559,6 +534,12 @@ technologies = {
 	factoryoptimization1_tech = {
 		line_change_production_efficiency_factor = 0.05
 		production_factory_start_efficiency_factor = 0.05
+
+		on_research_complete = {
+			hidden_effect = {
+				add_ideas = TPMP_railway_gun_fix_idea_0
+			}
+		}
 	
 		path = {
 			leads_to_tech = factoryoptimization2_tech
@@ -582,6 +563,15 @@ technologies = {
 	factoryoptimization2_tech = {
 		line_change_production_efficiency_factor = 0.05
 		production_factory_start_efficiency_factor = 0.05
+
+		on_research_complete = {
+			hidden_effect = {
+				swap_ideas = {
+					add_idea = TPMP_railway_gun_fix_idea_1
+					remove_idea = TPMP_railway_gun_fix_idea_0
+				}
+			}
+		}
 	
 		path = {
 			leads_to_tech = factoryoptimization3_tech
@@ -605,6 +595,15 @@ technologies = {
 	factoryoptimization3_tech = {
 		line_change_production_efficiency_factor = 0.05
 		production_factory_start_efficiency_factor = 0.05
+
+		on_research_complete = {
+			hidden_effect = {
+				swap_ideas = {
+					add_idea = TPMP_railway_gun_fix_idea_2
+					remove_idea = TPMP_railway_gun_fix_idea_1
+				}
+			}
+		}
 	
 		path = {
 			leads_to_tech = factoryoptimization4_tech
@@ -628,6 +627,15 @@ technologies = {
 	factoryoptimization4_tech = {
 		line_change_production_efficiency_factor = 0.05
 		production_factory_start_efficiency_factor = 0.05
+
+		on_research_complete = {
+			hidden_effect = {
+				swap_ideas = {
+					add_idea = TPMP_railway_gun_fix_idea_3
+					remove_idea = TPMP_railway_gun_fix_idea_2
+				}
+			}
+		}
 	
 		research_cost = 2
 		start_year = 1943
@@ -648,12 +656,6 @@ technologies = {
 		industrial_capacity_dockyard = 0.15
 		industry_air_damage_factor = -0.10
 		global_building_slots_factor = 0.2
-
-		on_research_complete = {
-			hidden_effect = {
-				add_ideas = TPMP_railway_gun_fix_idea_0
-			}	
-		}
 		
 		path = {
 			leads_to_tech = dispersed_industry2 
@@ -735,15 +737,6 @@ technologies = {
 		industrial_capacity_dockyard = 0.12
 		industry_air_damage_factor = -0.10
 		global_building_slots_factor = 0.2
-
-		on_research_complete = {
-			hidden_effect = {
-				swap_ideas = {
-					add_idea = TPMP_railway_gun_fix_idea_1
-					remove_idea = TPMP_railway_gun_fix_idea_0
-				}
-			}	
-		}
 		
 		path = {
 			leads_to_tech = dispersed_industry3 
@@ -787,12 +780,6 @@ technologies = {
 			unlock_mio_policy_tooltip = {
 				policy = mio_policy_expanded_facilities
 			}
-			hidden_effect = {
-				swap_ideas = {
-					add_idea = TPMP_railway_gun_fix_idea_2
-					remove_idea = TPMP_railway_gun_fix_idea_1
-				}
-			}	
 		}
 		
 		path = {
@@ -832,15 +819,6 @@ technologies = {
 		industrial_capacity_dockyard = 0.06
 		industry_air_damage_factor = -0.10
 		global_building_slots_factor = 0.2
-
-		on_research_complete = {
-			hidden_effect = {
-				swap_ideas = {
-					add_idea = TPMP_railway_gun_fix_idea_3
-					remove_idea = TPMP_railway_gun_fix_idea_2
-				}
-			}	
-		}
 		
 		path = {
 			leads_to_tech = dispersed_industry5 
@@ -884,12 +862,6 @@ technologies = {
 			unlock_mio_policy_tooltip = {
 				policy = mio_policy_corporate_subsidization
 			}
-			hidden_effect = {
-				swap_ideas = {
-					add_idea = TPMP_railway_gun_fix_idea_4
-					remove_idea = TPMP_railway_gun_fix_idea_3
-				}
-			}	
 		}
 		
 		research_cost = 2
