@@ -277,6 +277,7 @@ UKR_stalin_mission_cat = { #TODO Add decisions(lengthen the plan, lower factory 
 			complete_effect = {
 				TPMP_UKR_five_year_plan_mission_left_initialization_scripted_effect = yes
 				TPMP_UKR_five_year_plan_mission_both_initialization_scripted_effect = yes
+				TPMP_UKR_five_year_plan_mission_right_initialization_scripted_effect = yes
 			}
 
 			remove_effect = {
@@ -833,7 +834,444 @@ UKR_stalin_mission_cat = { #TODO Add decisions(lengthen the plan, lower factory 
 		}
 	}
 
+	UKR_five_year_plan_mission_right_mio_1 = {
+		activation = {
+			always = no
+		}
+		available = {
+			tag = UKR
+			OR = {
+				mio:UKR_morozov_design_bureau_organization = {
+					has_mio_size > 0
+				}	
+				mio:UKR_okmo_organization = {
+					has_mio_size > 0
+				}
+				mio:UKR_stalingrad_tractor_factory_organization = {
+					has_mio_size > 0
+				}
+				mio:UKR_kirov_plant_organization = {
+					has_mio_size > 0
+				}
+				mio:UKR_izhmash_arms_plant_organization = {
+					has_mio_size > 0
+				}
+				mio:UKR_tula_arms_plant_organization = {
+					has_mio_size > 0
+				}				
+			}
+			
+		}
+		cancel_trigger = {
+			has_completed_focus = ukr_finish_second_five_year_plan
+		}
 
+		icon = GFX_decision_generic_factory
+		is_good = no
+		days_mission_timeout = 912
+   		selectable_mission = no
+
+		complete_effect = { ## Win 
+			
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = UKR_five_year_plan_mission_right_mio_1_tt
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			
+			if = {
+				limit = {
+					mio:UKR_morozov_design_bureau_organization = {
+						has_mio_size > 0
+					}						
+				}
+
+				mio:UKR_morozov_design_bureau_organization = {
+					add_mio_size = 1
+				}				
+			}
+
+			if = {
+				limit = {
+					mio:UKR_okmo_organization = {
+						has_mio_size > 0
+					}						
+				}
+
+				mio:UKR_okmo_organization = {
+					add_mio_size = 1
+				}				
+			}
+
+			if = {
+				limit = {
+					mio:UKR_stalingrad_tractor_factory_organization = {
+						has_mio_size > 0
+					}						
+				}
+
+				mio:UKR_stalingrad_tractor_factory_organization = {
+					add_mio_size = 1
+				}				
+			}
+
+			if = {
+				limit = {
+					mio:UKR_kirov_plant_organization = {
+						has_mio_size > 0
+					}						
+				}
+
+				mio:UKR_kirov_plant_organization = {
+					add_mio_size = 1
+				}				
+			}
+			
+			if = {
+				limit = {
+					mio:UKR_izhmash_arms_plant_organization = {
+						has_mio_size > 0
+					}						
+				}
+
+				mio:UKR_izhmash_arms_plant_organization = {
+					add_mio_size = 1
+				}				
+			}			
+
+			if = {
+				limit = {
+					mio:UKR_tula_arms_plant_organization = {
+						has_mio_size > 0
+					}						
+				}
+
+				mio:UKR_tula_arms_plant_organization = {
+					add_mio_size = 1
+				}				
+			}
+
+			activate_mission = UKR_five_year_plan_mission_right_mio_2
+		}
+	}
+
+	UKR_five_year_plan_mission_right_mio_2 = {
+		activation = {
+			always = no
+		}
+		available = {
+			tag = UKR
+			OR = {
+				mio:UKR_morozov_design_bureau_organization = {
+					has_mio_size > 3
+				}	
+				mio:UKR_okmo_organization = {
+					has_mio_size > 3
+				}
+				mio:UKR_stalingrad_tractor_factory_organization = {
+					has_mio_size > 3
+				}
+				mio:UKR_kirov_plant_organization = {
+					has_mio_size > 3
+				}
+				mio:UKR_izhmash_arms_plant_organization = {
+					has_mio_size > 3
+				}
+				mio:UKR_tula_arms_plant_organization = {
+					has_mio_size > 3
+				}				
+			}
+			
+		}
+		cancel_trigger = {
+			has_completed_focus = ukr_finish_second_five_year_plan
+		}
+
+		icon = GFX_decision_generic_factory
+		is_good = no
+		days_mission_timeout = 912
+   		selectable_mission = no
+
+		complete_effect = { ## Win 
+			
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = UKR_five_year_plan_mission_right_mio_2_tt
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			if = {
+				limit = {
+					mio:UKR_morozov_design_bureau_organization = {
+						has_mio_size > 3
+					}						
+				}
+
+				mio:UKR_morozov_design_bureau_organization = {
+					add_mio_size = 2
+				}				
+			}
+
+			if = {
+				limit = {
+					mio:UKR_okmo_organization = {
+						has_mio_size > 3
+					}						
+				}
+
+				mio:UKR_okmo_organization = {
+					add_mio_size = 2
+				}				
+			}
+
+			if = {
+				limit = {
+					mio:UKR_stalingrad_tractor_factory_organization = {
+						has_mio_size > 3
+					}						
+				}
+
+				mio:UKR_stalingrad_tractor_factory_organization = {
+					add_mio_size = 2
+				}				
+			}
+
+			if = {
+				limit = {
+					mio:UKR_kirov_plant_organization = {
+						has_mio_size > 3
+					}						
+				}
+
+				mio:UKR_kirov_plant_organization = {
+					add_mio_size = 2
+				}				
+			}
+			
+			if = {
+				limit = {
+					mio:UKR_izhmash_arms_plant_organization = {
+						has_mio_size > 3
+					}						
+				}
+
+				mio:UKR_izhmash_arms_plant_organization = {
+					add_mio_size = 2
+				}				
+			}			
+
+			if = {
+				limit = {
+					mio:UKR_tula_arms_plant_organization = {
+						has_mio_size > 3
+					}						
+				}
+
+				mio:UKR_tula_arms_plant_organization = {
+					add_mio_size = 2
+				}				
+			}
+		}
+	}
+
+	UKR_five_year_plan_mission_right_forts_1 = {
+		activation = {
+			always = no
+		}
+		available = {
+			tag = UKR
+
+			custom_trigger_tooltip = {
+				tooltip = UKR_five_year_plan_mission_right_forts_1_trigger_tt
+				202 = {
+					any_province_building_level = {
+						province = {
+							id = 525
+							#limit_to_border = yes
+						}
+						building = bunker
+						level > 6
+					}
+				}
+			}
+
+		}
+		cancel_trigger = {
+			has_completed_focus = ukr_finish_second_five_year_plan
+		}
+
+		icon = GFX_decision_generic_factory
+		is_good = no
+		days_mission_timeout = 912
+   		selectable_mission = no
+
+		complete_effect = { ## Win 
+			
+		custom_effect_tooltip = generic_skip_one_line_tt
+		
+		custom_effect_tooltip = UKR_five_year_plan_mission_right_forts_1_tt
+
+			hidden_effect = {
+				every_core_state = {
+					set_building_level = {
+						province = {
+							id = 489
+							id = 3494
+							id = 11454
+							id = 11530
+							id = 9491
+							id = 6495
+							id = 6507
+							id = 9463
+							id = 11437
+							id = 11405
+							id = 737
+							id = 3573
+							id = 588
+							id = 721
+						}
+						type = bunker
+						level = 5
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	UKR_five_year_plan_mission_right_land_facility_1 = {
+		activation = {
+			always = no
+		}
+		available = {
+			tag = UKR
+
+			land_facility > 0
+		}
+		cancel_trigger = {
+			has_completed_focus = ukr_finish_second_five_year_plan
+		}
+
+		icon = GFX_decision_generic_factory
+		is_good = no
+		days_mission_timeout = 912
+   		selectable_mission = no
+
+		complete_effect = { ## Win 
+			
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			set_country_flag = first_five_year_plan_right_industry_1_flag
+
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}			
+		}
+	}	
+
+	UKR_five_year_plan_mission_right_advisor_1 = {
+		activation = {
+			always = no
+		}
+		available = {
+			tag = UKR
+
+
+			TPMP_UKR_Ivan_Alexandrov = {
+				is_hired_as_advisor = yes
+			}
+		}
+		cancel_trigger = {
+			has_completed_focus = ukr_finish_second_five_year_plan
+		}
+
+		icon = GFX_decision_generic_factory
+		is_good = no
+		days_mission_timeout = 912
+   		selectable_mission = no
+
+		complete_effect = { ## Win 
+			
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_timed_idea = {
+				idea = TPMP_1st_FYP_mil_speed_idea
+				days = 365
+			}
+		}
+	}
+
+	UKR_five_year_plan_mission_right_sp_research_1 = {
+		activation = {
+			always = no
+		}
+		available = {
+			tag = UKR
+
+			has_tech = railway_gun
+		}
+		cancel_trigger = {
+			has_completed_focus = ukr_finish_second_five_year_plan
+		}
+
+		icon = GFX_decision_generic_factory
+		is_good = no
+		days_mission_timeout = 912
+   		selectable_mission = no
+
+		complete_effect = { ## Win 
+			
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			create_railway_gun = {
+				equipment = railway_gun_equipment_1
+				name = "Slava Ukraini Railway Gun"
+				location = 525
+			}
+
+			add_timed_idea = {
+				idea = TPMP_1st_FYP_sp_project_speed_idea
+				days = 365
+			}
+
+			activate_mission = UKR_five_year_plan_mission_right_sp_research_2
+		}
+	}
+
+	UKR_five_year_plan_mission_right_sp_research_2 = {
+		activation = {
+			always = no
+		}
+		available = {
+			tag = UKR
+
+			is_special_project_completed = sp:sp_land_super_heavy_railway_gun
+		}
+		cancel_trigger = {
+			has_completed_focus = ukr_finish_second_five_year_plan
+		}
+
+		icon = GFX_decision_generic_factory
+		is_good = no
+		days_mission_timeout = 912
+   		selectable_mission = no
+
+		complete_effect = { ## Win 
+			
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			create_railway_gun = {
+				equipment = super_heavy_railway_gun_equipment_1
+				name = "Slava Ukraini Big Railway Gun"
+				location = 525
+			}
+		}
+	}
 
 		#Missions Both		
 
@@ -1041,6 +1479,31 @@ UKR_stalin_mission_cat = { #TODO Add decisions(lengthen the plan, lower factory 
 		}
 	}
 
+	UKR_five_year_plan_mission_both_party_support_1 = {
+		activation = {
+			always = no
+		}
+		available = {
+			tag = UKR
+
+			communism > 0.8
+		}
+		cancel_trigger = {
+			has_completed_focus = ukr_finish_second_five_year_plan
+		}
+
+		icon = GFX_decision_generic_factory
+		is_good = no
+		days_mission_timeout = 912
+   		selectable_mission = no
+
+		complete_effect = { ## Win 
+			
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_political_power = 150
+		}
+	}
 
 		#Decizion!! La decisiona!!!
 
@@ -1453,7 +1916,7 @@ UKR_stalin_mission_cat = { #TODO Add decisions(lengthen the plan, lower factory 
 		}
 	}
 
-UKR_2nd_five_year_plan_decision_2 = { #Increasing the deadline
+	UKR_2nd_five_year_plan_decision_2 = { #Increasing the deadline
 
 		available = {
 			tag = UKR
@@ -1968,9 +2431,4 @@ UKR_state_of_the_army_cat = {
 # 			}			
 # 		}
 # 	}
-
-
-
-
-
-# }
+#}
