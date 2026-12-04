@@ -8286,103 +8286,103 @@ focus_tree = {
 			}
 		}
 
-		available = {
-			CAN = {
-				OR = {
-					AND = {
-						is_subject_of = ENG
-						has_government = ROOT
-					}
-					exists = no
-				}
-			}
-			SAF = {
-				OR = {
-					AND = {
-						is_subject_of = ENG
-						has_government = ROOT
-					}
-					exists = no
-				}
-			}
-			AST = {
-				OR = {
-					AND = {
-						is_subject_of = ENG
-						has_government = ROOT
-					}
-					exists = no
-				}
-			}
-			NZL = {
-				OR = {
-					AND = {
-						is_subject_of = ENG
-						has_government = ROOT
-					}
-					exists = no
-				}
-			}
-			NOT = {
-				any_state = {
-					OR = {
-						is_core_of = ENG
-						is_core_of = CAN
-						is_core_of = SAF
-						is_core_of = AST
-						is_core_of = NZL
-					}
-					NOT = { state = 331 }
-					OWNER = {
-						NOT = {
-							OR = {
-								tag = ENG
-								tag = CAN
-								tag = SAF
-								tag = AST
-								tag = NZL
-							}
-						}
-					}
-				}
-			}
+		#available = {
+		#	CAN = {
+		#		OR = {
+		#			AND = {
+		#				is_subject_of = ENG
+		#				has_government = ROOT
+		#			}
+		#			exists = no
+		#		}
+		#	}
+		#	SAF = {
+		#		OR = {
+		#			AND = {
+		#				is_subject_of = ENG
+		#				has_government = ROOT
+		#			}
+		#			exists = no
+		#		}
+		#	}
+		#	AST = {
+		#		OR = {
+		#			AND = {
+		#				is_subject_of = ENG
+		#				has_government = ROOT
+		#			}
+		#			exists = no
+		#		}
+		#	}
+		#	NZL = {
+		#		OR = {
+		#			AND = {
+		#				is_subject_of = ENG
+		#				has_government = ROOT
+		#			}
+		#			exists = no
+		#		}
+		#	}
+		#	NOT = {
+		#		any_state = {
+		#			OR = {
+		#				is_core_of = ENG
+		#				is_core_of = CAN
+		#				is_core_of = SAF
+		#				is_core_of = AST
+		#				is_core_of = NZL
+		#			}
+		#			NOT = { state = 331 }
+		#			OWNER = {
+		#				NOT = {
+		#					OR = {
+		#						tag = ENG
+		#						tag = CAN
+		#						tag = SAF
+		#						tag = AST
+		#						tag = NZL
+		#					}
+		#				}
+		#			}
+		#		}
+		#	}
 
-		}
+		#}
 
-		bypass = {
-			CAN = {
-				exists = no
-			}
-			SAF = {
-				exists = no
-			}
-			RAJ = {
-				OR = {
-					exists = no
-					NOT = { is_subject_of = ENG }
-				}
-			}
-			AST = {
-				exists = no
-			}
-			NZL = {
-				exists = no
-			}
-			NOT = {
-				any_state = {
-					OR = {
-						is_core_of = ENG
-						is_core_of = CAN
-						is_core_of = SAF
-						is_core_of = AST
-						is_core_of = NZL
-					}
-					OWNER = {
-						NOT = { tag = ENG }
-					}
-				}
-			}
-		}
+		#bypass = {
+		#	CAN = {
+		#		exists = no
+		#	}
+		#	SAF = {
+		#		exists = no
+		#	}
+		#	RAJ = {
+		#		OR = {
+		#			exists = no
+		#			NOT = { is_subject_of = ENG }
+		#		}
+		#	}
+		#	AST = {
+		#		exists = no
+		#	}
+		#	NZL = {
+		#		exists = no
+		#	}
+		#	NOT = {
+		#		any_state = {
+		#			OR = {
+		#				is_core_of = ENG
+		#				is_core_of = CAN
+		#				is_core_of = SAF
+		#				is_core_of = AST
+		#				is_core_of = NZL
+		#			}
+		#			OWNER = {
+		#				NOT = { tag = ENG }
+		#			}
+		#		}
+		#	}
+		#}
 
 		continue_if_invalid = no
 
@@ -8400,39 +8400,29 @@ focus_tree = {
 		}
 		search_filters = {FOCUS_FILTER_POLITICAL}	
 		completion_reward = {
-			add_political_power = 120
+			add_political_power = -80
+			add_war_support = 0.12
+			add_timed_idea = { idea = ENG_imperial_conference_defense_4 days = 730 }
+			add_timed_idea = { idea = ENG_imperial_conference_economy_4 days = 730 }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			every_country = {
 				limit = {
+					is_subject_of = ENG
 					OR = {
-						tag = ENG
-						AND = {
-							is_subject_of = ENG
-							tag = CAN
-						}
-						AND = {
-							is_subject_of = ENG
-							tag = SAF
-						}
-						AND = {
-							is_subject_of = ENG
-							tag = RAJ
-						}
-						AND = {
-							is_subject_of = ENG
-							tag = AST
-						}
-						AND = {
-							is_subject_of = ENG
-							tag = NZL
-						}
+						tag = CAN
+						tag = SAF
+						tag = RAJ
+						tag = AST
 					}
 				}
-				country_event = { id = mtg_britain.82 hours = 6 }
+				add_political_power = -75
+				add_war_support = 0.1
+				add_timed_idea = { idea = ENG_imperial_conference_defense_dominion days = 730 }
+				add_timed_idea = { idea = ENG_imperial_conference_economy_dominion days = 730 }
+				add_ideas = imperial_free_trade
+				reverse_add_opinion_modifier = { target = ENG modifier = ENG_imperial_trade }
 			}
 			hidden_effect = { news_event = { id = mtg_news.13 days = 1 } }
-			custom_effect_tooltip = ENG_imperial_conference_tt
-			custom_effect_tooltip = ENG_indian_autonomy_tt
 		}
 	}
 
