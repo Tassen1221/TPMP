@@ -349,7 +349,7 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 6
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 
@@ -373,7 +373,7 @@ focus_tree = {
 					add_extra_state_shared_building_slots = 6
 					add_building_construction = {
 						type = industrial_complex
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 
@@ -746,7 +746,7 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 
@@ -770,7 +770,7 @@ focus_tree = {
 					add_extra_state_shared_building_slots = 4
 					add_building_construction = {
 						type = arms_factory
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 
@@ -2109,7 +2109,7 @@ focus_tree = {
 
 		id = ukr_reorganize_the_army
 		icon = GFX_SOV_military_reorganization_ccp_2d_sov_compatibility
-		x = 50
+		x = 56
 		y = 0
 		prerequisite = {
 			
@@ -2197,56 +2197,6 @@ focus_tree = {
 		}
 	}	
 
-	focus = {
-
-		id = ukr_mio_subsidities
-		icon = GFX_focus_generic_reorient_production
-		relative_position_id = ukr_reorganize_the_army
-		x = 7
-		y = 1
-		prerequisite = {
-			focus = ukr_reorganize_the_army
-		}
-		cost = 5
-
-		mutually_exclusive = {
-			focus = ukr_mio_development_fund
-		}		
-		completion_reward = {
-			custom_effect_tooltip = ukr_mio_subsidities_tt																	
-			hidden_effect = {
-				every_military_industrial_organization = {
-					limit = { NOT = { has_mio_equipment_type = TPMP_cat_eq_all_equipment } } #never the industry designer
-					add_mio_funds = 2000
-				}
-			}
-		}
-	}
-
-	focus = {
-
-		id = ukr_mio_development_fund
-		icon = GFX_focus_generic_full_employment
-		relative_position_id = ukr_mio_subsidities
-		x = 2
-		y = 0
-		prerequisite = {
-			focus = ukr_reorganize_the_army
-		}
-		cost = 5
-		mutually_exclusive = {
-			focus = ukr_mio_subsidities
-		}
-		completion_reward = {
-			custom_effect_tooltip = ukr_mio_development_fund_tt																
-			hidden_effect = {
-				every_military_industrial_organization = {
-					limit = { NOT = { has_mio_equipment_type = TPMP_cat_eq_all_equipment } } #never the industry designer
-					add_mio_size = 1
-				}
-			}
-		}
-	}
 
 	# focus = {
 
@@ -2328,8 +2278,8 @@ focus_tree = {
 		id = ukr_state_of_the_reorganization #F1
 		icon = GFX_SOV_desperate_measures_ccp_2d_sov_compatibility
 		relative_position_id = ukr_reorganize_the_army
-		x = 0
-		y = 2
+		x = -3
+		y = 1
 		prerequisite = {
 			focus = ukr_reorganize_the_army
 		}
@@ -2459,11 +2409,13 @@ focus_tree = {
 
 		id = ukr_doctrine_considerations
 		icon = GFX_SOV_cohesion_first_ccp_2d_sov_compatibility
-		relative_position_id = ukr_reorganize_the_army
-		x = 14
+		relative_position_id = ukr_employ_military_advisors
+		#x = 14
+		#y = 1
+		x = 0
 		y = 1
 		prerequisite = {
-			focus = ukr_reorganize_the_army
+			focus = ukr_employ_military_advisors
 		}
 
 		cost = 5
@@ -2719,7 +2671,7 @@ focus_tree = {
 
 		icon = GFX_SOV_soviet_artillery_ccp_2d_sov_compatibility
 		relative_position_id = ukr_doctrine_considerations
-		x = 0
+		x = 3
 		y = 1
 		prerequisite = {
 			focus = ukr_doctrine_considerations
@@ -2751,7 +2703,7 @@ focus_tree = {
 
 		icon = GFX_goal_generic_army_artillery2
 		relative_position_id = ukr_strength_in_firepower
-		x = -2
+		x = -1
 		y = 1
 		prerequisite = {
 			focus = ukr_strength_in_firepower
@@ -2883,7 +2835,7 @@ focus_tree = {
 
 		icon = GFX_focus_generic_military_academy
 		relative_position_id = ukr_strength_in_firepower
-		x = 0
+		x = 1
 		y = 1
 		prerequisite = {
 			focus = ukr_strength_in_firepower
@@ -2960,7 +2912,7 @@ focus_tree = {
 
 		icon = GFX_focus_SOV_restore_cossack_units
 		relative_position_id = ukr_doctrine_considerations
-		x = 8
+		x = 10
 		y = 1
 		prerequisite = {
 			focus = ukr_doctrine_considerations
@@ -3181,38 +3133,15 @@ focus_tree = {
 		}
 	}		
 
-	focus = {
-
-		id = ukr_weapon_modernization
-
-		icon = GFX_goal_generic_military_sphere
-		relative_position_id = ukr_strength_in_numbers
-		x = -2
-		y = 1
-		prerequisite = {
-			focus = ukr_strength_in_numbers
-			focus = ukr_strength_in_firepower
-		}
-
-		cost = 5
-		
-		completion_reward = {
-			add_tech_bonus = {
-				name = ukr_weapon_modernization_bonus
-				bonus = 0.75
-				uses = 2
-				category = cat_infantry_tech		
-			}
-		}
-	}
+	
 
 	focus = {
 
 		id = ukr_artillery_research_institute
 
 		icon = GFX_goal_generic_army_artillery
-		relative_position_id = ukr_strength_in_firepower
-		x = 4
+		relative_position_id = ukr_strength_in_numbers
+		x = -4
 		y = 1
 		prerequisite = {
 			focus = ukr_strength_in_numbers
@@ -3234,7 +3163,7 @@ focus_tree = {
 
 		icon = GFX_goal_generic_small_arms
 		relative_position_id = ukr_strength_in_numbers
-		x = -6
+		x = -2
 		y = 1
 		prerequisite = {
 			focus = ukr_strength_in_numbers
@@ -3251,34 +3180,254 @@ focus_tree = {
 		}
 	}
 
+	focus = {
+
+		id = ukr_weapon_modernization
+
+		icon = GFX_goal_generic_military_sphere
+		relative_position_id = ukr_weapon_research_institute
+		x = -1
+		y = 1
+		prerequisite = {
+			focus = ukr_weapon_research_institute
+			focus = ukr_artillery_research_institute
+		}
+
+		cost = 5
+		
+		completion_reward = {
+			add_tech_bonus = {
+				name = ukr_weapon_modernization_bonus
+				bonus = 0.75
+				uses = 2
+				category = cat_infantry_tech		
+			}
+		}
+	}
+
+	#Motorized
+
+	focus = {
+
+		id = ukr_mass_motorization
+
+		icon = GFX_goal_generic_army_motorized
+		relative_position_id = ukr_doctrine_considerations
+		x = -2
+		y = 1
+		prerequisite = {
+			focus = ukr_doctrine_considerations
+		}
+		# mutually_exclusive = {
+		# 	focus = ukr_wave_of_steel
+		# 	focus = ukr_strength_in_numbers
+		# }
+
+		cost = 5
+		
+		completion_reward = {
+			add_ideas = TPMP_mass_motorization_idea_0
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_daily_mastery = {
+				name = TPMP_UKR_mastery_gain_01
+				track = mobile
+				amount = 0.5
+				days = 400
+			}			
+		}
+	}	
+
+	focus = {
+
+		id = ukr_mobile_infantry_drills
+
+		icon = GFX_focus_CHL_departemento_de_las_tropas_nacistas_de_asalto
+		relative_position_id = ukr_mass_motorization
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = ukr_mass_motorization
+		}
+		# mutually_exclusive = {
+		# 	focus = ukr_wave_of_steel
+		# 	focus = ukr_strength_in_numbers
+		# }
+
+		cost = 5
+		
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = TPMP_mass_motorization_idea_0
+				add_idea = TPMP_mass_motorization_idea_1
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+		
+		}
+	}
+
+	focus = {
+
+		id = ukr_mobile_redeployment
+
+		icon = GFX_focus_generic_truck
+		relative_position_id = ukr_mobile_infantry_drills
+		x = -1
+		y = 1
+		prerequisite = {
+			focus = ukr_mobile_infantry_drills
+		}
+		mutually_exclusive = {
+			focus = ukr_armored_troop_carriers
+		}
+
+		cost = 5
+		
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = TPMP_mass_motorization_idea_1
+				add_idea = TPMP_mass_motorization_idea_L2
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+		
+		}
+	}
+
+	focus = {
+
+		id = ukr_armored_troop_carriers
+
+		icon = GFX_focus_generic_mechanized
+		relative_position_id = ukr_mobile_infantry_drills
+		x = 1
+		y = 1
+		prerequisite = {
+			focus = ukr_mobile_infantry_drills
+		}
+		mutually_exclusive = {
+			focus = ukr_mobile_redeployment
+		}
+
+		cost = 5
+		
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = TPMP_mass_motorization_idea_1
+				add_idea = TPMP_mass_motorization_idea_R2
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+		
+		}
+	}	
+
+	focus = {
+
+		id = ukr_innovative_warfare
+
+		icon = GFX_SOV_national_academies_of_sciences_ccp_2d_sov_compatibility
+		relative_position_id = ukr_mobile_infantry_drills
+		x = 0
+		y = 2
+		prerequisite = {
+			focus = ukr_mobile_redeployment
+			focus = ukr_armored_troop_carriers
+		}
+
+		cost = 5
+		
+		completion_reward = {
+
+			if = {
+				limit = {
+					has_idea = TPMP_mass_motorization_idea_L2
+				}
+				swap_ideas = {
+					remove_idea = TPMP_mass_motorization_idea_L2
+					add_idea = TPMP_mass_motorization_idea_L3
+				}
+			}
+			else = {
+				swap_ideas = {
+					remove_idea = TPMP_mass_motorization_idea_R2
+					add_idea = TPMP_mass_motorization_idea_R3
+				}				
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+		
+		}
+	}
+
+	focus = {
+
+		id = ukr_truck_simplification
+
+		icon = GFX_goal_generic_production2
+		relative_position_id = ukr_innovative_warfare
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = ukr_innovative_warfare
+		}
+
+		cost = 5
+		
+		completion_reward = {
+
+			if = {
+				limit = {
+					has_idea = TPMP_mass_motorization_idea_L3
+				}
+				swap_ideas = {
+					remove_idea = TPMP_mass_motorization_idea_L3
+					add_idea = TPMP_mass_motorization_idea_L4
+				}
+			}
+			else = {
+				swap_ideas = {
+					remove_idea = TPMP_mass_motorization_idea_R3
+					add_idea = TPMP_mass_motorization_idea_R4
+				}				
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+		
+		}
+	}
+
+
 	#Army Industry
 
 	focus = {
 
 		id = ukr_reorganize_the_arms_industry
 		icon = GFX_SOV_found_the_pcdi_ccp_2d_sov_compatibility
-		relative_position_id = ukr_reorganize_the_army
-		x = -10
-		y = 1
+		# relative_position_id = ukr_reorganize_the_army
+		x = 40
+		y = 0
 
-		prerequisite = {
-			focus = ukr_reorganize_the_army
-		}
+		# prerequisite = {
+		# 	focus = ukr_reorganize_the_army
+		# }
 		cost = 5
 		
 		completion_reward = {
 			329 = {
-				add_extra_state_shared_building_slots = 10
+				add_extra_state_shared_building_slots = 4
 				
 				add_building_construction = {
 					type = arms_factory
-					level = 5
+					level = 3
 					instant_build = yes
 				}
 				
 				add_building_construction = {
 					type = industrial_complex
-					level = 5
+					level = 1
 					instant_build = yes
 				}				
 			}
@@ -3288,6 +3437,57 @@ focus_tree = {
 	##
 	### INDUSTRY TREE
 	##
+
+	focus = {
+
+		id = ukr_mio_subsidities
+		icon = GFX_focus_generic_reorient_production
+		relative_position_id = ukr_reorganize_the_arms_industry
+		x = 4
+		y = 1
+		prerequisite = {
+			focus = ukr_reorganize_the_arms_industry
+		}
+		cost = 5
+
+		mutually_exclusive = {
+			focus = ukr_mio_development_fund
+		}		
+		completion_reward = {
+			custom_effect_tooltip = ukr_mio_subsidities_tt																	
+			hidden_effect = {
+				every_military_industrial_organization = {
+					limit = { NOT = { has_mio_equipment_type = TPMP_cat_eq_all_equipment } } #never the industry designer
+					add_mio_funds = 2000
+				}
+			}
+		}
+	}
+
+	focus = {
+
+		id = ukr_mio_development_fund
+		icon = GFX_focus_generic_full_employment
+		relative_position_id = ukr_reorganize_the_arms_industry
+		x = 2
+		y = 1
+		prerequisite = {
+			focus = ukr_reorganize_the_arms_industry
+		}
+		cost = 5
+		mutually_exclusive = {
+			focus = ukr_mio_subsidities
+		}
+		completion_reward = {
+			custom_effect_tooltip = ukr_mio_development_fund_tt																
+			hidden_effect = {
+				every_military_industrial_organization = {
+					limit = { NOT = { has_mio_equipment_type = TPMP_cat_eq_all_equipment } } #never the industry designer
+					add_mio_size = 1
+				}
+			}
+		}
+	}
 
 	focus = {
 
@@ -3516,146 +3716,146 @@ focus_tree = {
 ### War Tree
 ###
 
-	focus = {
+	# focus = {
 
-		id = ukr_facists_at_our_doorstep
-		icon = GFX_focus_GER_create_asian_reichskommissariat
-		x = 52
-		y = 8
+	# 	id = ukr_facists_at_our_doorstep
+	# 	icon = GFX_focus_GER_create_asian_reichskommissariat
+	# 	x = 52
+	# 	y = 12
 
-		cost = 5
+	# 	cost = 5
 
-		available = {
-			has_war_with = GER
-		}
+	# 	available = {
+	# 		has_war_with = GER
+	# 	}
 		
-		completion_reward = {
-			add_timed_idea = {
-				idea = TPMP_facists_are_coming_idea
-				days = 90				
-			}
-		}
-	}
+	# 	completion_reward = {
+	# 		add_timed_idea = {
+	# 			idea = TPMP_facists_are_coming_idea
+	# 			days = 90				
+	# 		}
+	# 	}
+	# }
 
-	focus = {
+	# focus = {
 
-		id = ukr_logistical_miracle
-		icon = GFX_SOV_move_industry_to_the_urals_ccp_2d_sov_compatibility
-		x = 0
-		y = 1
-		relative_position_id = ukr_facists_at_our_doorstep
-		prerequisite = {
-			focus = ukr_facists_at_our_doorstep
-		}
+	# 	id = ukr_logistical_miracle
+	# 	icon = GFX_SOV_move_industry_to_the_urals_ccp_2d_sov_compatibility
+	# 	x = 0
+	# 	y = 1
+	# 	relative_position_id = ukr_facists_at_our_doorstep
+	# 	prerequisite = {
+	# 		focus = ukr_facists_at_our_doorstep
+	# 	}
 
-		cost = 5
+	# 	cost = 5
 
-		available = {
-			custom_trigger_tooltip = {
-				is_evacuating_UKR = yes
-				tooltip = ukr_is_evacuating_tt
-			}
+	# 	available = {
+	# 		custom_trigger_tooltip = {
+	# 			is_evacuating_UKR = yes
+	# 			tooltip = ukr_is_evacuating_tt
+	# 		}
 
-			TPMP_UKR_Anastas_Mikoyan = {
-				is_hired_as_advisor = yes
-			}
-		}
+	# 		TPMP_UKR_Anastas_Mikoyan = {
+	# 			is_hired_as_advisor = yes
+	# 		}
+	# 	}
 		
-		completion_reward = {
-			add_to_variable = { global.var_tpmp_EvacStateAmount = 1 }
-			custom_effect_tooltip = ukr_logistical_miracle_tt
-		}
-	}
+	# 	completion_reward = {
+	# 		add_to_variable = { global.var_tpmp_EvacStateAmount = 1 }
+	# 		custom_effect_tooltip = ukr_logistical_miracle_tt
+	# 	}
+	# }
 
-	focus = {
+	# focus = {
 
-		id = ukr_every_civilian_helps_the_cause
-		icon = GFX_SOV_positive_heroism_ccp_2d_sov_compatibility
-		x = 0
-		y = 1
-		relative_position_id = ukr_logistical_miracle
-		prerequisite = {
-			focus = ukr_logistical_miracle
-		}
+	# 	id = ukr_every_civilian_helps_the_cause
+	# 	icon = GFX_SOV_positive_heroism_ccp_2d_sov_compatibility
+	# 	x = 0
+	# 	y = 1
+	# 	relative_position_id = ukr_logistical_miracle
+	# 	prerequisite = {
+	# 		focus = ukr_logistical_miracle
+	# 	}
 
-		available = {
-			custom_trigger_tooltip = {
-				is_evacuating_UKR = yes
-				tooltip = ukr_is_evacuating_tt
-			}
-		}
+	# 	available = {
+	# 		custom_trigger_tooltip = {
+	# 			is_evacuating_UKR = yes
+	# 			tooltip = ukr_is_evacuating_tt
+	# 		}
+	# 	}
 
-		cost = 5
+	# 	cost = 5
 		
-		completion_reward = {
+	# 	completion_reward = {
 
-			divide_variable = { global.var_tpmp_EvacStateDuration = 2 }
-			round_variable = global.var_tpmp_EvacStateDuration
+	# 		divide_variable = { global.var_tpmp_EvacStateDuration = 2 }
+	# 		round_variable = global.var_tpmp_EvacStateDuration
 
-			#Cutting current mission time in half
+	# 		#Cutting current mission time in half
 
-			UKR = {
-				set_temp_variable = { var_temp_tpmp_halven_mission_days = global.var_tpmp_EvacStateDuration }
-				divide_temp_variable = { var_temp_tpmp_halven_mission_days = -2 }
-				round_temp_variable = var_temp_tpmp_halven_mission_days
+	# 		UKR = {
+	# 			set_temp_variable = { var_temp_tpmp_halven_mission_days = global.var_tpmp_EvacStateDuration }
+	# 			divide_temp_variable = { var_temp_tpmp_halven_mission_days = -2 }
+	# 			round_temp_variable = var_temp_tpmp_halven_mission_days
 
-				if = {
-					limit = {
-						has_active_mission = TPMP_EvacState_00_mission
-					}
-					add_days_mission_timeout = {
-						mission = TPMP_EvacState_00_mission
-						days = var:var_temp_tpmp_halven_mission_days
-					}				
-				}
-				else_if = {
-					limit = {
-						has_active_mission = TPMP_EvacState_01_mission
-					}
-					add_days_mission_timeout = {
-						mission = TPMP_EvacState_01_mission
-						days = var:var_temp_tpmp_halven_mission_days
-					}				
-				}
-				else_if = {
-					limit = {
-						has_active_mission = TPMP_EvacState_02_mission
-					}
-					add_days_mission_timeout = {
-						mission = TPMP_EvacState_02_mission
-						days = var:var_temp_tpmp_halven_mission_days
-					}				
-				}
-				else_if = {
-					limit = {
-						has_active_mission = TPMP_EvacState_03_mission
-					}
-					add_days_mission_timeout = {
-						mission = TPMP_EvacState_03_mission
-						days = var:var_temp_tpmp_halven_mission_days
-					}				
-				}
-				else_if = {
-					limit = {
-						has_active_mission = TPMP_EvacState_04_mission
-					}
-					add_days_mission_timeout = {
-						mission = TPMP_EvacState_04_mission
-						days = var:var_temp_tpmp_halven_mission_days
-					}				
-				}
-				else_if = {
-					limit = {
-						has_active_mission = TPMP_EvacState_05_mission
-					}
-					add_days_mission_timeout = {
-						mission = TPMP_EvacState_05_mission
-						days = var:var_temp_tpmp_halven_mission_days
-					}				
-				}				
-			}
-			custom_effect_tooltip = ukr_every_civilian_helps_the_cause_tt
-		}
-	}
+	# 			if = {
+	# 				limit = {
+	# 					has_active_mission = TPMP_EvacState_00_mission
+	# 				}
+	# 				add_days_mission_timeout = {
+	# 					mission = TPMP_EvacState_00_mission
+	# 					days = var:var_temp_tpmp_halven_mission_days
+	# 				}				
+	# 			}
+	# 			else_if = {
+	# 				limit = {
+	# 					has_active_mission = TPMP_EvacState_01_mission
+	# 				}
+	# 				add_days_mission_timeout = {
+	# 					mission = TPMP_EvacState_01_mission
+	# 					days = var:var_temp_tpmp_halven_mission_days
+	# 				}				
+	# 			}
+	# 			else_if = {
+	# 				limit = {
+	# 					has_active_mission = TPMP_EvacState_02_mission
+	# 				}
+	# 				add_days_mission_timeout = {
+	# 					mission = TPMP_EvacState_02_mission
+	# 					days = var:var_temp_tpmp_halven_mission_days
+	# 				}				
+	# 			}
+	# 			else_if = {
+	# 				limit = {
+	# 					has_active_mission = TPMP_EvacState_03_mission
+	# 				}
+	# 				add_days_mission_timeout = {
+	# 					mission = TPMP_EvacState_03_mission
+	# 					days = var:var_temp_tpmp_halven_mission_days
+	# 				}				
+	# 			}
+	# 			else_if = {
+	# 				limit = {
+	# 					has_active_mission = TPMP_EvacState_04_mission
+	# 				}
+	# 				add_days_mission_timeout = {
+	# 					mission = TPMP_EvacState_04_mission
+	# 					days = var:var_temp_tpmp_halven_mission_days
+	# 				}				
+	# 			}
+	# 			else_if = {
+	# 				limit = {
+	# 					has_active_mission = TPMP_EvacState_05_mission
+	# 				}
+	# 				add_days_mission_timeout = {
+	# 					mission = TPMP_EvacState_05_mission
+	# 					days = var:var_temp_tpmp_halven_mission_days
+	# 				}				
+	# 			}				
+	# 		}
+	# 		custom_effect_tooltip = ukr_every_civilian_helps_the_cause_tt
+	# 	}
+	# }
 
 }
