@@ -3552,7 +3552,7 @@ focus_tree = {
 	focus = {
 
 		id = ukr_weapons_procurement
-		icon = GFX_focus_generic_full_employment
+		icon = GFX_focus_focus_fra_maquis
 		relative_position_id = ukr_reorganize_the_arms_industry
 		x = 5
 		y = 1
@@ -3576,7 +3576,7 @@ focus_tree = {
 	focus = {
 
 		id = ukr_weapons_procurement_1
-		icon = GFX_focus_generic_full_employment
+		icon = GFX_goal_generic_army_tanks
 		relative_position_id = ukr_weapons_procurement
 		x = -2
 		y = 1
@@ -3609,7 +3609,7 @@ focus_tree = {
 	focus = {
 
 		id = ukr_weapons_procurement_2
-		icon = GFX_focus_generic_full_employment
+		icon = GFX_focus_generic_truck
 		relative_position_id = ukr_weapons_procurement
 		x = 0
 		y = 1
@@ -3638,7 +3638,7 @@ focus_tree = {
 	focus = {
 
 		id = ukr_weapons_procurement_3
-		icon = GFX_focus_generic_full_employment
+		icon = GFX_focus_generic_army_tanks2
 		relative_position_id = ukr_weapons_procurement
 		x = 2
 		y = 1
@@ -3667,7 +3667,7 @@ focus_tree = {
 	focus = {
 
 		id = ukr_weapons_procurement_4
-		icon = GFX_focus_generic_full_employment
+		icon = GFX_goal_generic_allies_build_infantry
 		relative_position_id = ukr_weapons_procurement
 		x = -1
 		y = 2
@@ -3700,7 +3700,7 @@ focus_tree = {
 	focus = {
 
 		id = ukr_weapons_procurement_5
-		icon = GFX_focus_generic_full_employment
+		icon = GFX_goal_generic_army_artillery2
 		relative_position_id = ukr_weapons_procurement
 		x = 1
 		y = 2
@@ -3745,7 +3745,7 @@ focus_tree = {
 	focus = {
 
 		id = ukr_our_own_industry_0
-		icon = GFX_focus_generic_full_employment
+		icon = GFX_goal_generic_construction
 		relative_position_id = ukr_reorganize_the_arms_industry
 		x = 9
 		y = 1
@@ -3758,13 +3758,78 @@ focus_tree = {
 		}
 		completion_reward = {
 
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			activate_advisor = TPMP_UKR_Iosif_Langbard_token
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = ukr_our_own_industry_0_tt
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			if = {
+				limit = {
+					has_tech = construction1
+					NOT = {
+						has_tech = construction2
+						has_tech = construction3
+						has_tech = construction4
+						has_tech = construction5						
+					}
+				}
+				set_technology = {
+    				construction2  = 1
+				}
+			}
+			else_if = {
+				limit = {
+					has_tech = construction2
+					NOT = {
+						has_tech = construction3
+						has_tech = construction4
+						has_tech = construction5						
+					}					
+				}
+				set_technology = {
+    				construction3  = 1
+				}				
+			}
+			else_if = {
+				limit = {
+					has_tech = construction3
+					NOT = {
+						has_tech = construction4
+						has_tech = construction5						
+					}	
+				}
+				set_technology = {
+    				construction4  = 1
+				}				
+			}
+			else_if = {
+				limit = {
+					has_tech = construction4
+					NOT = {
+						has_tech = construction5						
+					}	
+				}
+				set_technology = {
+    				construction5  = 1
+				}				
+			}
+			else = {
+				set_technology = {
+    				construction1  = 1
+				}				
+			}						
 		}
 	}
 
 	focus = {
 
 		id = ukr_our_own_industry_1
-		icon = GFX_focus_generic_full_employment
+		icon = GFX_SOV_military_engineering_university_ccp_2d_sov_compatibility
 		relative_position_id = ukr_our_own_industry_0
 		x = 0
 		y = 1
@@ -3772,18 +3837,183 @@ focus_tree = {
 			focus = ukr_our_own_industry_0
 		}
 		cost = 5
+		available = {
+			OR = {
+				has_tech = concentrated_industry
+				has_tech = dispersed_industry
+			}
+		}
 		mutually_exclusive = {
 			focus = ukr_weapons_procurement
 		}
 		completion_reward = {
+			custom_effect_tooltip = ukr_our_own_industry_1_tt
 
-		}
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			#conc
+
+			if = {
+				limit = {
+					has_tech = concentrated_industry
+					NOT = {
+						has_tech = concentrated_industry2
+						has_tech = concentrated_industry3
+						has_tech = concentrated_industry4
+						has_tech = concentrated_industry5						
+					}
+				}
+				set_technology = {
+    				concentrated_industry2  = 1
+				}
+			}
+			else_if = {
+				limit = {
+					has_tech = concentrated_industry2
+					NOT = {
+						has_tech = concentrated_industry3
+						has_tech = concentrated_industry4
+						has_tech = concentrated_industry5						
+					}					
+				}
+				set_technology = {
+    				concentrated_industry3  = 1
+				}				
+			}
+			else_if = {
+				limit = {
+					has_tech = concentrated_industry3
+					NOT = {
+						has_tech = concentrated_industry4
+						has_tech = concentrated_industry5						
+					}	
+				}
+				set_technology = {
+    				concentrated_industry4  = 1
+				}				
+			}
+			else_if = {
+				limit = {
+					has_tech = concentrated_industry4
+					NOT = {
+						has_tech = concentrated_industry5						
+					}	
+				}
+				set_technology = {
+    				concentrated_industry5  = 1
+				}				
+			}
+
+			#dispersed
+
+			if = {
+				limit = {
+					has_tech = dispersed_industry
+					NOT = {
+						has_tech = dispersed_industry2
+						has_tech = dispersed_industry3
+						has_tech = dispersed_industry4
+						has_tech = dispersed_industry5						
+					}
+				}
+				set_technology = {
+    				dispersed_industry2  = 1
+				}
+			}
+			else_if = {
+				limit = {
+					has_tech = dispersed_industry2
+					NOT = {
+						has_tech = dispersed_industry3
+						has_tech = dispersed_industry4
+						has_tech = dispersed_industry5						
+					}					
+				}
+				set_technology = {
+    				dispersed_industry3  = 1
+				}				
+			}
+			else_if = {
+				limit = {
+					has_tech = dispersed_industry3
+					NOT = {
+						has_tech = dispersed_industry4
+						has_tech = dispersed_industry5						
+					}	
+				}
+				set_technology = {
+    				dispersed_industry4  = 1
+				}				
+			}
+			else_if = {
+				limit = {
+					has_tech = dispersed_industry4
+					NOT = {
+						has_tech = dispersed_industry5						
+					}	
+				}
+				set_technology = {
+    				dispersed_industry5  = 1
+				}				
+			}	
+
+			#tassen indu tech
+
+			if = {
+				limit = {
+					has_tech = factoryoptimization1_tech
+					NOT = {
+						has_tech = factoryoptimization2_tech
+						has_tech = factoryoptimization3_tech
+						has_tech = factoryoptimization4_tech						
+					}
+				}
+				set_technology = {
+    				factoryoptimization2_tech  = 1
+				}
+			}
+			else_if = {
+				limit = {
+					has_tech = factoryoptimization2_tech
+					NOT = {
+						has_tech = factoryoptimization3_tech
+						has_tech = factoryoptimization4_tech						
+					}					
+				}
+				set_technology = {
+    				factoryoptimization3_tech  = 1
+				}				
+			}
+			else_if = {
+				limit = {
+					has_tech = factoryoptimization3_tech
+					NOT = {
+						has_tech = factoryoptimization4_tech				
+					}	
+				}
+				set_technology = {
+    				factoryoptimization4_tech  = 1
+				}				
+			}
+			else = {
+				set_technology = {
+    				factoryoptimization1_tech  = 1
+				}				
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt			
+
+			add_timed_idea = {
+				idea = TPMP_UKR_fast_industrialization_idea_0
+				days = 365
+			} 		
+		}		
 	}
 
 	focus = {
 
 		id = ukr_our_own_industry_2
-		icon = GFX_focus_generic_full_employment
+		icon = GFX_SOV_funds_for_the_cause_ccp_2d_sov_compatibility
 		relative_position_id = ukr_our_own_industry_1
 		x = 0
 		y = 1
@@ -3795,7 +4025,10 @@ focus_tree = {
 			focus = ukr_our_own_industry_1
 		}
 		completion_reward = {
-
+			add_timed_idea = {
+				idea = TPMP_UKR_fast_industrialization_idea_1
+				days = 365
+			} 
 		}
 	}	
 
