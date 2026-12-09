@@ -7728,7 +7728,16 @@ focus_tree = {
             add_to_variable = { RAJ_resistance_activity_independence_movement = 0.1 tooltip =  resistance_activity_tt }
             add_to_variable = { RAJ_resistance_target_independence_movement = 0.1 tooltip =  resistance_target_tt }
             custom_effect_tooltip = generic_skip_one_line_tt
-            try_build_civ_in_core_otherwise_build_in_controlled = yes
+            random_core_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    impassable = no
+                    free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+                }
+                prioritize = { 323 }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+            }
             
             custom_effect_tooltip = generic_skip_one_line_tt
             custom_effect_tooltip = available_political_advisor
@@ -7842,7 +7851,16 @@ focus_tree = {
                 value = 0.03
                 localization = RAJ_khadi_movement
             }
-            try_build_civ_in_core_otherwise_build_in_controlled = yes
+            random_core_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    impassable = no
+                    free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+                }
+                prioritize = { 323 }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+            }
         }
     }
 
@@ -8087,17 +8105,20 @@ focus_tree = {
         completion_reward = {
             random_core_state = {
                 limit = { is_controlled_by = ROOT }
-                add_extra_state_shared_building_slots = 1  
+                prioritize = { 439 }
+                add_extra_state_shared_building_slots = 1
             }
 
             random_core_state = {
                 limit = { is_controlled_by = ROOT }
-                add_extra_state_shared_building_slots = 1  
+                prioritize = { 429 }
+                add_extra_state_shared_building_slots = 1
             }
 
             random_core_state = {
                 limit = { is_controlled_by = ROOT }
-                add_extra_state_shared_building_slots = 1  
+                prioritize = { 443 }
+                add_extra_state_shared_building_slots = 1
             }
 
             add_tech_bonus = {
@@ -8423,7 +8444,16 @@ focus_tree = {
                 value = 0.05 
                 localization = RAJ_cottage_industries
             }
-            try_build_civ_in_core_otherwise_build_in_controlled = yes
+            random_core_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    impassable = no
+                    free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+                }
+                prioritize = { 439 }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+            }
         }
     }
 
@@ -8686,7 +8716,16 @@ focus_tree = {
                 localization = RAJ_handloom_weaving
             }
 
-            try_build_civ_in_core_otherwise_build_in_controlled = yes
+            random_core_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    impassable = no
+                    free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+                }
+                prioritize = { 439 }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+            }
             add_tech_bonus = {
                 name = RAJ_handloom_weaving
                 bonus = 0.35
@@ -16549,8 +16588,26 @@ focus_tree = {
         search_filters = {FOCUS_FILTER_INDUSTRY}
 
         completion_reward = {
-            try_build_civ_in_core_otherwise_build_in_controlled_2_civs = yes
-            try_build_mil_in_core_otherwise_build_in_controlled = yes
+            random_core_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    impassable = no
+                    free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
+                }
+                prioritize = { 439 }
+                add_extra_state_shared_building_slots = 2
+                add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+            }
+            random_core_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    impassable = no
+                    free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+                }
+                prioritize = { 438 }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+            }
         }
     }
 
@@ -16936,23 +16993,20 @@ focus_tree = {
 
         completion_reward = {
             random_core_state = {
-                limit = {
-                    is_controlled_by = ROOT
-                }
-                add_extra_state_shared_building_slots = 1   
+                limit = { is_controlled_by = ROOT }
+                prioritize = { 438 }
+                add_extra_state_shared_building_slots = 1
             }
 
             random_core_state = {
-                limit = {
-                    is_controlled_by = ROOT
-                }
-                add_extra_state_shared_building_slots = 1 
+                limit = { is_controlled_by = ROOT }
+                prioritize = { 440 }
+                add_extra_state_shared_building_slots = 1
             }
             random_core_state = {
-                limit = {
-                    is_controlled_by = ROOT
-                }
-                add_extra_state_shared_building_slots = 1   
+                limit = { is_controlled_by = ROOT }
+                prioritize = { 427 }
+                add_extra_state_shared_building_slots = 1
             }
 
         }
@@ -17035,10 +17089,46 @@ focus_tree = {
 
         completion_reward = {
            add_research_slot = 1
-           try_build_civ_in_core_otherwise_build_in_controlled_2_civs = yes
-           try_build_civ_in_core_otherwise_build_in_controlled_2_civs = yes
-           try_build_mil_in_core_otherwise_build_in_controlled_2_mil = yes
-           try_build_mil_in_core_otherwise_build_in_controlled_2_mil = yes
+           random_core_state = {
+               limit = {
+                   is_controlled_by = ROOT
+                   impassable = no
+                   free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
+               }
+               prioritize = { 439 }
+               add_extra_state_shared_building_slots = 2
+               add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+           }
+           random_core_state = {
+               limit = {
+                   is_controlled_by = ROOT
+                   impassable = no
+                   free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
+               }
+               prioritize = { 429 }
+               add_extra_state_shared_building_slots = 2
+               add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+           }
+           random_core_state = {
+               limit = {
+                   is_controlled_by = ROOT
+                   impassable = no
+                   free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+               }
+               prioritize = { 443 }
+               add_extra_state_shared_building_slots = 2
+               add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+           }
+           random_core_state = {
+               limit = {
+                   is_controlled_by = ROOT
+                   impassable = no
+                   free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+               }
+               prioritize = { 440 }
+               add_extra_state_shared_building_slots = 2
+               add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+           }
         }
     }
 
@@ -23830,7 +23920,16 @@ focus = {
                 category = cat_engineers_tech # optional 
                 # technology  = technology_id # optional
             }
-           try_build_mil_in_core_otherwise_build_in_controlled_2_mil = yes
+           random_core_state = {
+               limit = {
+                   is_controlled_by = ROOT
+                   impassable = no
+                   free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+               }
+               prioritize = { 443 }
+               add_extra_state_shared_building_slots = 2
+               add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+           }
         }
     }
     
@@ -23876,7 +23975,16 @@ focus = {
                 upgrade_ordance_factories_art_no_aat = yes
             }
 
-            try_build_mil_in_core_otherwise_build_in_controlled = yes
+            random_core_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    impassable = no
+                    free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+                }
+                prioritize = { 991 }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+            }
         }
     }
     
@@ -23920,7 +24028,16 @@ focus = {
             else = {
                 upgrade_ordance_factories_no_aat = yes
             }
-            try_build_mil_in_core_otherwise_build_in_controlled = yes
+            random_core_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    impassable = no
+                    free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+                }
+                prioritize = { 433 }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+            }
         }
     }
 
@@ -23971,7 +24088,16 @@ focus = {
                 upgrade_ordance_factories_art_no_aat = yes
             }
 
-            try_build_mil_in_core_otherwise_build_in_controlled = yes
+            random_core_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    impassable = no
+                    free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+                }
+                prioritize = { 438 }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+            }
         }
     }
 
@@ -24022,7 +24148,16 @@ focus = {
                 }
 
             }
-            try_build_mil_in_core_otherwise_build_in_controlled = yes
+            random_core_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    impassable = no
+                    free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+                }
+                prioritize = { 427 }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+            }
         }
     }
 
@@ -24095,7 +24230,16 @@ focus = {
                 }
             }
 
-            try_build_mil_in_core_otherwise_build_in_controlled = yes
+            random_core_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    impassable = no
+                    free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+                }
+                prioritize = { 982 }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+            }
         }
     }
     
@@ -24184,7 +24328,16 @@ focus = {
                 upgrade_ordance_factories_art_no_aat = yes
             }
 
-             try_build_mil_in_core_otherwise_build_in_controlled = yes
+             random_core_state = {
+                 limit = {
+                     is_controlled_by = ROOT
+                     impassable = no
+                     free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+                 }
+                 prioritize = { 425 }
+                 add_extra_state_shared_building_slots = 1
+                 add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+             }
         }
     }
     
@@ -24579,7 +24732,16 @@ focus = {
             }
 
              
-             try_build_mil_in_core_otherwise_build_in_controlled = yes
+             random_core_state = {
+                 limit = {
+                     is_controlled_by = ROOT
+                     impassable = no
+                     free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+                 }
+                 prioritize = { 437 }
+                 add_extra_state_shared_building_slots = 1
+                 add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+             }
         }
     }
     
@@ -24909,11 +25071,38 @@ focus = {
                 }
             }
             else = {
-                try_build_mil_in_core_otherwise_build_in_controlled_2_mil = yes
+                random_core_state = {
+                    limit = {
+                        is_controlled_by = ROOT
+                        impassable = no
+                        free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+                    }
+                    prioritize = { 986 }
+                    add_extra_state_shared_building_slots = 2
+                    add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+                }
             }
 
-            try_build_mil_in_core_otherwise_build_in_controlled_2_mil = yes
-            try_build_mil_in_core_otherwise_build_in_controlled = yes
+            random_core_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    impassable = no
+                    free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+                }
+                prioritize = { 440 }
+                add_extra_state_shared_building_slots = 2
+                add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+            }
+            random_core_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    impassable = no
+                    free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+                }
+                prioritize = { 986 }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+            }
         }
     }
     
