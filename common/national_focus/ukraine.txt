@@ -2171,6 +2171,11 @@ focus_tree = {
 				value = 0.05
 			}
 
+			add_timed_idea = {
+				idea = TPMP_professional_officers_idea_0
+				days = 365
+			}
+
 			custom_effect_tooltip = ukr_employ_professional_training_officers_tt
 		}
 	}
@@ -3443,7 +3448,7 @@ focus_tree = {
 		id = ukr_mio_subsidities
 		icon = GFX_focus_generic_reorient_production
 		relative_position_id = ukr_reorganize_the_arms_industry
-		x = 4
+		x = 1
 		y = 1
 		prerequisite = {
 			focus = ukr_reorganize_the_arms_industry
@@ -3469,7 +3474,7 @@ focus_tree = {
 		id = ukr_mio_development_fund
 		icon = GFX_focus_generic_full_employment
 		relative_position_id = ukr_reorganize_the_arms_industry
-		x = 2
+		x = -1
 		y = 1
 		prerequisite = {
 			focus = ukr_reorganize_the_arms_industry
@@ -3491,10 +3496,317 @@ focus_tree = {
 
 	focus = {
 
+		id = ukr_mio_subsidities_2
+		icon = GFX_focus_generic_reorient_production
+		relative_position_id = ukr_mio_subsidities
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = ukr_mio_subsidities
+			focus = ukr_mio_development_fund
+		}
+		cost = 5
+
+		mutually_exclusive = {
+			focus = ukr_mio_development_fund_2
+		}		
+		completion_reward = {
+			custom_effect_tooltip = ukr_mio_subsidities_2_tt																	
+			hidden_effect = {
+				every_military_industrial_organization = {
+					limit = { NOT = { has_mio_equipment_type = TPMP_cat_eq_all_equipment } } #never the industry designer
+					add_mio_funds = 3000
+				}
+			}
+		}
+	}
+
+	focus = {
+
+		id = ukr_mio_development_fund_2
+		icon = GFX_focus_generic_full_employment
+		relative_position_id = ukr_mio_development_fund
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = ukr_mio_subsidities
+			focus = ukr_mio_development_fund
+		}
+		cost = 5
+		mutually_exclusive = {
+			focus = ukr_mio_subsidities_2
+		}
+		completion_reward = {
+			custom_effect_tooltip = ukr_mio_development_fund_tt																
+			hidden_effect = {
+				every_military_industrial_organization = {
+					limit = { NOT = { has_mio_equipment_type = TPMP_cat_eq_all_equipment } } #never the industry designer
+					add_mio_size = 1
+				}
+			}
+		}
+	}
+
+		#Weapon procurement
+
+	focus = {
+
+		id = ukr_weapons_procurement
+		icon = GFX_focus_generic_full_employment
+		relative_position_id = ukr_reorganize_the_arms_industry
+		x = 5
+		y = 1
+		prerequisite = {
+			focus = ukr_reorganize_the_arms_industry
+		}
+		cost = 5
+		mutually_exclusive = {
+			focus = ukr_our_own_industry_0
+		}
+		completion_reward = {
+			UKR = { country_event = { id = UKR_weapon_procurement_event.1 days = 1 } }
+
+			add_timed_idea = {
+				idea = TPMP_UKR_weapon_procurement_idea_0
+				days = 365
+			}
+		}
+	}
+
+	focus = {
+
+		id = ukr_weapons_procurement_1
+		icon = GFX_focus_generic_full_employment
+		relative_position_id = ukr_weapons_procurement
+		x = -2
+		y = 1
+		prerequisite = {
+			focus = ukr_weapons_procurement
+		}
+		cost = 5
+		# mutually_exclusive = {
+
+		# }
+		available = {
+			always = no
+		}
+		completion_reward = { #medium_tank_chassis
+			add_equipment_to_stockpile = {
+				type = medium_tank_chassis
+				amount = 2000
+			}
+			add_equipment_to_stockpile = {
+				type = mechanized_equipment
+				amount = 500
+			}
+			add_equipment_to_stockpile = {
+				type = anti_air_mechanized_equipment
+				amount = 500
+			}					
+		}
+	}
+
+	focus = {
+
+		id = ukr_weapons_procurement_2
+		icon = GFX_focus_generic_full_employment
+		relative_position_id = ukr_weapons_procurement
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = ukr_weapons_procurement
+		}
+		cost = 5
+		# mutually_exclusive = {
+
+		# }
+		available = {
+			always = no
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = motorized_rocket_equipment
+				amount = 5000
+			}
+			add_equipment_to_stockpile = {
+				type = mobile_infantry_equipment
+				amount = 3000
+			}														
+		}
+	}
+
+	focus = {
+
+		id = ukr_weapons_procurement_3
+		icon = GFX_focus_generic_full_employment
+		relative_position_id = ukr_weapons_procurement
+		x = 2
+		y = 1
+		prerequisite = {
+			focus = ukr_weapons_procurement
+		}
+		cost = 5
+		# mutually_exclusive = {
+
+		# }
+		available = {
+			always = no
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = heavy_tank_chassis
+				amount = 1000
+			}
+			add_equipment_to_stockpile = {
+				type = mobile_infantry_equipment
+				amount = 3000
+			}					
+		}
+	}
+
+	focus = {
+
+		id = ukr_weapons_procurement_4
+		icon = GFX_focus_generic_full_employment
+		relative_position_id = ukr_weapons_procurement
+		x = -1
+		y = 2
+		prerequisite = {
+			focus = ukr_weapons_procurement
+		}
+		cost = 5
+		# mutually_exclusive = {
+
+		# }
+		available = {
+			always = no
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 25000
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 5000
+			}	
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 500
+			}						
+		}
+	}
+
+	focus = {
+
+		id = ukr_weapons_procurement_5
+		icon = GFX_focus_generic_full_employment
+		relative_position_id = ukr_weapons_procurement
+		x = 1
+		y = 2
+		prerequisite = {
+			focus = ukr_weapons_procurement
+		}
+		cost = 5
+		# mutually_exclusive = {
+
+		# }
+		available = {
+			always = no
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 2000
+			}
+			add_equipment_to_stockpile = {
+				type = heavy_artillery_equipment
+				amount = 1000
+			}			
+			add_equipment_to_stockpile = {
+				type = anti_air_equipment
+				amount = 3000
+			}
+			add_equipment_to_stockpile = {
+				type = heavy_anti_air_equipment
+				amount = 1000
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment
+				amount = 3000
+			}
+			add_equipment_to_stockpile = {
+				type = heavy_anti_tank_equipment
+				amount = 1000
+			}				
+		}
+	}
+
+	focus = {
+
+		id = ukr_our_own_industry_0
+		icon = GFX_focus_generic_full_employment
+		relative_position_id = ukr_reorganize_the_arms_industry
+		x = 9
+		y = 1
+		prerequisite = {
+			focus = ukr_reorganize_the_arms_industry
+		}
+		cost = 5
+		mutually_exclusive = {
+			focus = ukr_weapons_procurement
+		}
+		completion_reward = {
+
+		}
+	}
+
+	focus = {
+
+		id = ukr_our_own_industry_1
+		icon = GFX_focus_generic_full_employment
+		relative_position_id = ukr_our_own_industry_0
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = ukr_our_own_industry_0
+		}
+		cost = 5
+		mutually_exclusive = {
+			focus = ukr_weapons_procurement
+		}
+		completion_reward = {
+
+		}
+	}
+
+	focus = {
+
+		id = ukr_our_own_industry_2
+		icon = GFX_focus_generic_full_employment
+		relative_position_id = ukr_our_own_industry_1
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = ukr_our_own_industry_1
+		}
+		cost = 5
+		mutually_exclusive = {
+			focus = ukr_our_own_industry_1
+		}
+		completion_reward = {
+
+		}
+	}	
+
+	#INDUSTRY LEFT SIDE
+
+	focus = {
+
 		id = ukr_feed_the_giant
 		icon = GFX_focus_SOV_socialism_in_one_country
 		relative_position_id = ukr_reorganize_the_arms_industry
-		x = -3
+		x = -4
 		y = 1
 		prerequisite = {
 			focus = ukr_reorganize_the_arms_industry
@@ -3597,7 +3909,7 @@ focus_tree = {
 		id = ukr_kyiv_aluminium_reserves
 		icon = GFX_focus_generic_aluminum
 		relative_position_id = ukr_reorganize_the_arms_industry
-		x = -5
+		x = -6
 		y = 1
 		prerequisite = {
 			focus = ukr_reorganize_the_arms_industry
@@ -3655,7 +3967,7 @@ focus_tree = {
 			focus = ukr_efficient_resource_management
 		}
 		available = {
-			date > 1941.06.01
+			date > 1941.01.01
 		}
 
 		cost = 5
@@ -3675,7 +3987,7 @@ focus_tree = {
 		id = ukr_promote_soviet_ways_of_thinking
 		icon = GFX_focus_SOV_the_path_of_marxism_leninism
 		relative_position_id = ukr_reorganize_the_arms_industry
-		x = -7
+		x = -8
 		y = 1
 		prerequisite = {
 			focus = ukr_reorganize_the_arms_industry
