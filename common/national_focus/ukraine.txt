@@ -502,18 +502,18 @@ focus_tree = {
 		cost = 5
 		completion_reward = {
 			226 = { #Dnipropetrovsk
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 3
+					level = 1
 					instant_build = yes
 				}
 			}
 			219 = { #Moscow
-				add_extra_state_shared_building_slots = 5			
+				add_extra_state_shared_building_slots = 2			
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -801,25 +801,25 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 2	
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 1
 					instant_build = yes
 				}
 
 			}
 			226 = { #Dnipropetrovsk
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 3
+					level = 1
 					instant_build = yes
 				}
 
 			}
 			219 = { #Moscow
-				add_extra_state_shared_building_slots = 5
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -985,7 +985,7 @@ focus_tree = {
 		cost = 5
 		completion_reward = {
 			add_war_support = 0.05
-			add_political_power = 100
+			add_political_power = 50
 		}
 		prerequisite = {
 			focus = ukr_under_the_guidance_of_stalin_left
@@ -1002,7 +1002,7 @@ focus_tree = {
 		cost = 5
 		completion_reward = {
 			add_stability = 0.1
-			add_political_power = 100
+			add_political_power = 50
 		}
 		prerequisite = {
 			focus = ukr_under_the_guidance_of_stalin_left
@@ -1429,6 +1429,8 @@ focus_tree = {
 		completion_reward = {
 			upgrade_economy_law = yes
 			add_war_support = 0.10
+
+			add_ideas = TPMP_UKR_fuck_greedy_people_idea_0
 		}
 		prerequisite = {
 			focus = ukr_show_people_what_we_have_accomplished
@@ -3752,6 +3754,18 @@ focus_tree = {
 		prerequisite = {
 			focus = ukr_reorganize_the_arms_industry
 		}
+		cancel_if_invalid = yes
+		available = {
+			NOT = {
+				OR = {
+					is_researching_technology = construction1
+					is_researching_technology = construction2
+					is_researching_technology = construction3
+					is_researching_technology = construction4
+					is_researching_technology = construction5
+				}
+			}
+		}
 		cost = 5
 		mutually_exclusive = {
 			focus = ukr_weapons_procurement
@@ -3837,11 +3851,26 @@ focus_tree = {
 			focus = ukr_our_own_industry_0
 		}
 		cost = 5
+		cancel_if_invalid = yes
 		available = {
 			OR = {
 				has_tech = concentrated_industry
 				has_tech = dispersed_industry
 			}
+			NOT = {
+				OR = {
+					is_researching_technology = dispersed_industry2
+					is_researching_technology = dispersed_industry3
+					is_researching_technology = dispersed_industry4
+					is_researching_technology = dispersed_industry5
+
+					is_researching_technology = concentrated_industry2
+					is_researching_technology = concentrated_industry3
+					is_researching_technology = concentrated_industry4
+					is_researching_technology = concentrated_industry5
+				}
+			}				
+
 		}
 		#mutually_exclusive = {
 		#
