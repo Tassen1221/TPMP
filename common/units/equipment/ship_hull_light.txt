@@ -1,7 +1,7 @@
 equipments = {
 
 	ship_hull_light = {
-		year = 1922
+		year = 1936
 
 		can_be_produced = {
 			if = {
@@ -34,52 +34,62 @@ equipments = {
 		}
 
 		module_slots = {
-			fixed_ship_battery_slot = {
+			fixed_ship_main_weapon_slot = {
 				required = yes
-				allowed_module_categories = { ship_light_battery dp_light_battery}
+				allowed_module_categories = { ship_light_battery dp_light_battery }
 			}
-			fixed_ship_anti_air_slot = {
+			fixed_ship_fire_control_slot = {
 				required = no
-				allowed_module_categories = { ship_anti_air }
+				allowed_module_categories = { basic_ship_fire_control_system improved_ship_fire_control_system ship_torpedo_control_system }
 			}
-			fixed_ship_fire_control_system_slot = {
+			fixed_ship_special_slot_1 = {
 				required = no
-				allowed_module_categories = { ship_fire_control_system ship_sonar }
+				allowed_module_categories = { ship_special_module ship_surface_special_module ship_destroyer_special_module }
 			}
-			fixed_ship_radar_slot = {
+			fixed_ship_depth_charge_slot = {
 				required = no
-				allowed_module_categories = { ship_radar ship_sonar }
-			}
-			fixed_ship_torpedo_slot = {
-				required = no
-				allowed_module_categories = { ship_torpedo }
+				allowed_module_categories = { ship_depth_charge }
 			}
 			fixed_ship_engine_slot = {
 				required = yes
-				allowed_module_categories = { light_ship_engine }
+				allowed_module_categories = { ship_engine }
 			}
-
-			mid_1_custom_slot = {
+			fixed_ship_special_slot_2 = {
 				required = no
-				allowed_module_categories = {
-					ship_torpedo
-					ship_mine_warfare
-					ship_mine_layer
-					ship_anti_air
-					ship_depth_charge
-					ship_seaplane_tender
-				}
+				allowed_module_categories = { ship_special_module ship_surface_special_module ship_destroyer_special_module }
 			}
-			rear_1_custom_slot = {
+			fixed_ship_special_slot_3 = {
 				required = no
-				allowed_module_categories = {
-					ship_torpedo
-					ship_mine_warfare
-					ship_mine_layer
-					ship_anti_air
-					ship_depth_charge
-				}
-			}			
+				allowed_module_categories = { ship_special_module ship_surface_special_module ship_destroyer_special_module }
+			}
+			ship_additional_weapon_slot_1 = {
+				required = no
+				allowed_module_categories = { ship_light_battery dp_light_battery ship_torpedo ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_additional_weapon_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_light_battery dp_light_battery ship_torpedo ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_additional_weapon_slot_3 = {
+				required = no
+				allowed_module_categories = { ship_light_battery dp_light_battery ship_torpedo ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_utility_slot_1 = {
+				required = no
+				allowed_module_categories = { ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_utility_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_utility_slot_3 = {
+				required = no
+				allowed_module_categories = { ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_utility_slot_4 = {
+				required = no
+				allowed_module_categories = { ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
 		}
 		
 		module_count_limit = {
@@ -93,14 +103,7 @@ equipments = {
 		}
 		
 		default_modules = {
-			fixed_ship_battery_slot = empty
-			fixed_ship_anti_air_slot = empty
-			fixed_ship_fire_control_system_slot = empty
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = light_ship_engine_1
-			fixed_ship_torpedo_slot = empty
-			mid_1_custom_slot = empty
-			rear_1_custom_slot = empty
+			fixed_ship_engine_slot = ship_engine_1
 		}
 		
 		lg_armor_piercing = 0
@@ -116,7 +119,6 @@ equipments = {
 		
 		armor_value = 0
 
-		
 		surface_detection = 20
 		sub_detection = 2.5
 		surface_visibility = 10
@@ -126,7 +128,6 @@ equipments = {
 		naval_range = 1500
 		
 		max_strength = 25
-		
 
 		fuel_consumption = 0
 		
@@ -142,69 +143,59 @@ equipments = {
 		# change this from 1 at your own risk		
 	}
 
-	ship_hull_light_1 = {
-		abbreviation = "hdb"
-		year = 1922
-
+	ship_hull_light_1930 = {
+		abbreviation = "dd30"
+		year = 1930
 		archetype = ship_hull_light
 		priority = 2000
-		#alias = destroyer_1
-		
-		module_slots = inherit
-		naval_dominance_factor = 24
-	}
 
-	ship_hull_light_2 = {
-		abbreviation = "hdc"
-		year = 1936
-
-		archetype = ship_hull_light
-		priority = 2000
-		parent = ship_hull_light_1
-		#alias = destroyer_2
-		
 		module_slots = {
-			fixed_ship_battery_slot = inherit
-			fixed_ship_anti_air_slot = inherit
-			fixed_ship_fire_control_system_slot = inherit
-			fixed_ship_radar_slot = inherit
-			fixed_ship_torpedo_slot = inherit
+			fixed_ship_main_weapon_slot = inherit
+			fixed_ship_fire_control_slot = inherit
+			fixed_ship_special_slot_1 = inherit
+			fixed_ship_depth_charge_slot = inherit
 			fixed_ship_engine_slot = inherit
-
-			mid_1_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_torpedo
-					ship_mine_warfare
-					ship_mine_layer
-					ship_depth_charge
-					ship_anti_air
-					ship_light_battery
-					dp_light_battery
-					ship_seaplane_tender
-				}
-			}
-			rear_1_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_torpedo
-					ship_mine_warfare
-					ship_mine_layer
-					ship_depth_charge
-					ship_anti_air
-					ship_light_battery
-					dp_light_battery
-					ship_seaplane_tender
-				}
-			}			
+			ship_additional_weapon_slot_1 = inherit
+			ship_additional_weapon_slot_2 = inherit
+			ship_utility_slot_1 = inherit
+			ship_utility_slot_2 = inherit
 		}
 
 		default_modules = {
-			mid_1_custom_slot = empty
-			rear_1_custom_slot = empty
-			fixed_ship_engine_slot = light_ship_engine_2
+			fixed_ship_engine_slot = ship_engine_1
+		}
+	}
+
+	ship_hull_light_1936 = {
+		abbreviation = "dd36"
+		year = 1936
+		archetype = ship_hull_light
+		priority = 2000
+		parent = ship_hull_light_1930
+
+		module_slots = {
+			fixed_ship_main_weapon_slot = inherit
+			fixed_ship_fire_control_slot = inherit
+			fixed_ship_special_slot_1 = inherit
+			fixed_ship_depth_charge_slot = inherit
+			fixed_ship_engine_slot = inherit
+			fixed_ship_special_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_special_module ship_surface_special_module ship_destroyer_special_module }
+			}
+			ship_additional_weapon_slot_1 = inherit
+			ship_additional_weapon_slot_2 = inherit
+			ship_utility_slot_1 = inherit
+			ship_utility_slot_2 = inherit
+			ship_utility_slot_3 = {
+				required = no
+				allowed_module_categories = { ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
 		}
 
+		default_modules = {
+			fixed_ship_engine_slot = ship_engine_2
+		}
 
 		reliability = 0.85
 		naval_range = 1800
@@ -218,60 +209,35 @@ equipments = {
 		naval_dominance_factor = 30
 	}
 
-	ship_hull_light_3 = {
-		abbreviation = "hdd"
-		year = 1940
-
+	ship_hull_light_1939 = {
+		abbreviation = "dd39"
+		year = 1939
 		archetype = ship_hull_light
 		priority = 2000
-		parent = ship_hull_light_2
-		#alias = destroyer_3
+		parent = ship_hull_light_1936
 
 		module_slots = {
-			fixed_ship_battery_slot = inherit
-			fixed_ship_anti_air_slot = inherit
-			fixed_ship_fire_control_system_slot = inherit
-			fixed_ship_radar_slot = inherit
-			fixed_ship_torpedo_slot = inherit
+			fixed_ship_main_weapon_slot = inherit
+			fixed_ship_fire_control_slot = inherit
+			fixed_ship_special_slot_1 = inherit
+			fixed_ship_depth_charge_slot = inherit
 			fixed_ship_engine_slot = inherit
-
-			front_1_custom_slot = {
+			fixed_ship_special_slot_2 = inherit
+			ship_additional_weapon_slot_1 = inherit
+			ship_additional_weapon_slot_2 = inherit
+			ship_additional_weapon_slot_3 = {
 				required = no
-				allowed_module_categories = {
-					ship_depth_charge
-					ship_anti_air
-					ship_light_battery
-					dp_light_battery
-				}
+				allowed_module_categories = { ship_light_battery dp_light_battery ship_torpedo ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
 			}
-			mid_1_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_torpedo
-					ship_mine_warfare
-					ship_mine_layer
-					ship_depth_charge
-					ship_anti_air
-					ship_light_battery
-					dp_light_battery
-					ship_seaplane_tender
-				}
-			}
-			rear_1_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_torpedo
-					ship_mine_warfare
-					ship_mine_layer
-					ship_depth_charge
-					ship_anti_air
-					ship_light_battery
-					dp_light_battery
-				}
-			}
+			ship_utility_slot_1 = inherit
+			ship_utility_slot_2 = inherit
+			ship_utility_slot_3 = inherit
 		}
 
-		
+		default_modules = {
+			fixed_ship_engine_slot = ship_engine_3
+		}
+
 		resources = {
 			steel = 12
 		}
@@ -284,75 +250,35 @@ equipments = {
 		build_cost_ic = 550
 		manpower = 400
 		naval_dominance_factor = 36
-
-		default_modules = {
-			mid_1_custom_slot = empty
-			rear_1_custom_slot = empty
-			fixed_ship_engine_slot = light_ship_engine_3
-		}
 	}
 
-	ship_hull_light_4 = {
-		abbreviation = "hde"
-		year = 1944
-
+	ship_hull_light_1942 = {
+		abbreviation = "dd42"
+		year = 1942
 		archetype = ship_hull_light
 		priority = 2000
-		parent = ship_hull_light_3
-		#alias = destroyer_4
-		
+		parent = ship_hull_light_1939
+
 		module_slots = {
-			fixed_ship_battery_slot = inherit
-			fixed_ship_anti_air_slot = inherit
-			fixed_ship_fire_control_system_slot = inherit
-			fixed_ship_radar_slot = inherit
-			fixed_ship_torpedo_slot = inherit
+			fixed_ship_main_weapon_slot = inherit
+			fixed_ship_fire_control_slot = inherit
+			fixed_ship_special_slot_1 = inherit
+			fixed_ship_depth_charge_slot = inherit
 			fixed_ship_engine_slot = inherit
-			front_1_custom_slot = {
+			fixed_ship_special_slot_2 = inherit
+			fixed_ship_special_slot_3 = {
 				required = no
-				allowed_module_categories = {
-					ship_depth_charge
-					ship_anti_air
-					ship_light_battery
-					dp_light_battery
-				}
+				allowed_module_categories = { ship_special_module ship_surface_special_module ship_destroyer_special_module }
 			}
-			mid_1_custom_slot = {
+			ship_additional_weapon_slot_1 = inherit
+			ship_additional_weapon_slot_2 = inherit
+			ship_additional_weapon_slot_3 = inherit
+			ship_utility_slot_1 = inherit
+			ship_utility_slot_2 = inherit
+			ship_utility_slot_3 = inherit
+			ship_utility_slot_4 = {
 				required = no
-				allowed_module_categories = {
-					ship_torpedo
-					ship_mine_warfare
-					ship_mine_layer
-					ship_depth_charge
-					ship_anti_air
-					ship_light_battery
-					dp_light_battery
-					ship_seaplane_tender
-				}
-			}
-			mid_2_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_torpedo
-					ship_mine_warfare
-					ship_mine_layer
-					ship_depth_charge
-					ship_anti_air
-					ship_light_battery
-					dp_light_battery
-				}
-			}
-			rear_1_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_torpedo
-					ship_mine_warfare
-					ship_mine_layer
-					ship_depth_charge
-					ship_anti_air
-					ship_light_battery
-					dp_light_battery
-				}
+				allowed_module_categories = { ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
 			}
 		}
 
@@ -366,209 +292,6 @@ equipments = {
 		resources = {
 			steel = 14
 		}
-		manpower = 500
-	}
-	destroyer_1 = {
-		year = 1922
-
-		archetype = ship_hull_light
-		priority = 2000
-		module_slots = inherit
-		default_modules = {
-			fixed_ship_battery_slot = ship_light_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = light_ship_engine_1
-			fixed_ship_torpedo_slot = ship_torpedo_1
-			mid_1_custom_slot = empty
-			rear_1_custom_slot = ship_depth_charge_1
-		}
-		lg_armor_piercing = 0
-		lg_attack = 0
-		
-		torpedo_attack = 0
-		sub_attack = 1
-		
-		anti_air_attack = 0
-		
-		armor_value = 0
-
-		
-		surface_detection = 20
-		sub_detection = 5
-		surface_visibility = 10
-		naval_speed = 30
-		reliability = 0.80
-		
-		naval_range = 1500
-		
-		max_strength = 25
-		
-
-		fuel_consumption = 7
-		
-		build_cost_ic = 400
-		resources = {
-			#oil = 1
-			steel = 2
-		}
-		
-		manpower = 250
-	}
-	destroyer_2 = {
-		year = 1936
-
-		archetype = ship_hull_light
-		priority = 2000
-		parent = destroyer_1
-		module_slots = inherit
-		default_modules = {
-			fixed_ship_battery_slot = ship_light_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = light_ship_engine_2
-			fixed_ship_torpedo_slot = ship_torpedo_2
-			mid_1_custom_slot = empty
-			rear_1_custom_slot = ship_depth_charge_2
-		}
-		lg_armor_piercing = 0
-		lg_attack = 0
-		torpedo_attack = 0
-		sub_attack = 1
-		
-		anti_air_attack = 0
-		
-		armor_value = 0
-
-		
-		surface_detection = 25
-		sub_detection = 10
-		surface_visibility = 10
-		naval_speed = 30
-		reliability = 0.85
-
-		naval_range = 1800
-		
-		max_strength = 40
-		
-
-		
-		type = { 
-			screen_ship
-			anti_air
-		}
-
-		build_cost_ic = 500
-		resources = {
-			#oil = 1
-			steel = 3
-		}		
-		manpower = 325
-	}
-	
-	destroyer_3 = {
-		year = 1940
-
-		archetype = ship_hull_light
-		priority = 2000
-		parent = destroyer_2
-		module_slots = inherit
-		default_modules = {
-			fixed_ship_battery_slot = ship_light_battery_3
-			fixed_ship_anti_air_slot = ship_anti_air_3
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = light_ship_engine_3
-			fixed_ship_torpedo_slot = ship_torpedo_3
-			mid_1_custom_slot = empty
-			rear_1_custom_slot = ship_depth_charge_3
-		}
-		lg_armor_piercing = 0
-		lg_attack = 0
-		torpedo_attack = 0
-		sub_attack = 1
-		
-		anti_air_attack = 0
-		
-		armor_value = 0
-
-		
-		surface_detection = 40
-		sub_detection = 10
-		surface_visibility = 10
-		naval_speed = 30
-		reliability = 0.90
-
-		naval_range = 2000
-		
-		max_strength = 50
-		
-
-		
-		type = { 
-			screen_ship
-			anti_air
-		}
-		build_cost_ic = 500
-		resources = {
-			#oil = 2
-			steel = 3
-		}
-		manpower = 400
-	}
-	
-	destroyer_4 = {
-		year = 1944
-
-		archetype = ship_hull_light
-		priority = 2000
-		parent = destroyer_3
-		module_slots = inherit
-		default_modules = {
-			fixed_ship_battery_slot = ship_light_battery_4
-			fixed_ship_anti_air_slot = ship_anti_air_4
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = light_ship_engine_4
-			fixed_ship_torpedo_slot = ship_torpedo_4
-			mid_1_custom_slot = empty
-			rear_1_custom_slot = ship_depth_charge_4
-		}
-		lg_armor_piercing = 0
-		lg_attack = 0
-		torpedo_attack = 0
-		sub_attack = 1
-		
-		anti_air_attack = 5
-		
-		armor_value = 0
-
-		
-		surface_detection = 40
-		sub_detection = 10
-		surface_visibility = 10
-		naval_speed = 30
-		reliability = 0.92
-
-		naval_range = 2500
-		
-		max_strength = 60
-		
-
-		
-		type = { 
-			screen_ship
-			anti_air
-		}
-
-		build_cost_ic = 500
-		resources = {
-			#oil = 2
-			steel = 4
-			chromium = 1
-		}		
 		manpower = 500
 	}
 }
