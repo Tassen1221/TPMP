@@ -1,81 +1,59 @@
 equipments = {
-
 	ship_hull_heavy = {
 		year = 1936
-
-		can_be_produced = {
-			if = {
-				limit = {
-					has_dlc = "Arms Against Tyranny"
-				}
-				NOT = {
-					has_idea = BUL_army_restrictions_aat
-				}
-			}
-			else = {
-				NOT = {
-					has_idea = BUL_army_restrictions
-				}
-			}
-		}
-
 		is_archetype = yes
 		is_buildable = no
 		type = support_ship
 		interface_category = interface_category_capital_ships
 		priority = 1500
 
-		upgrades = {
-			ship_reliability_upgrade
-			ship_engine_upgrade
-			ship_armor_upgrade
-			ship_gun_upgrade
-		}
-
 		module_slots = {
-			fixed_ship_main_weapon_slot = {
+			ship_main_weapon_slot = {
 				required = yes
 				allowed_module_categories = { ship_heavy_battery }
+				gfx = fixed_ship_battery_slot
 			}
-			fixed_ship_fire_control_slot = {
+			ship_fire_control_slot = {
 				required = yes
-				allowed_module_categories = { basic_ship_fire_control_system improved_ship_fire_control_system }
+				allowed_module_categories = { ship_fire_control_system }
+				gfx = fixed_ship_fire_control_system_slot
 			}
-			fixed_ship_special_slot_1 = {
+			ship_special_slot_1 = {
 				required = no
 				allowed_module_categories = { ship_special_module ship_surface_special_module ship_battleship_cruiser_special_module ship_shell_module }
 			}
-			fixed_ship_armor_slot = {
+			ship_armor_slot = {
 				required = yes
 				allowed_module_categories = { ship_heavy_armor }
+				gfx = fixed_ship_armor_slot
 			}
-			fixed_ship_engine_slot = {
+			ship_engine_slot = {
 				required = yes
 				allowed_module_categories = { ship_engine }
-			}
-			fixed_ship_special_slot_2 = {
-				required = no
-				allowed_module_categories = { ship_special_module ship_surface_special_module ship_battleship_cruiser_special_module ship_shell_module }
-			}
-			fixed_ship_special_slot_3 = {
-				required = no
-				allowed_module_categories = { ship_special_module ship_surface_special_module ship_battleship_cruiser_special_module ship_shell_module }
+				gfx = fixed_ship_engine_slot
 			}
 			ship_additional_weapon_slot_1 = {
 				required = no
 				allowed_module_categories = { ship_heavy_battery ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+				gfx = fixed_ship_battery_slot
 			}
 			ship_additional_weapon_slot_2 = {
 				required = no
 				allowed_module_categories = { ship_heavy_battery ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+				gfx = fixed_ship_battery_slot
 			}
 			ship_additional_weapon_slot_3 = {
 				required = no
 				allowed_module_categories = { ship_heavy_battery ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+				gfx = fixed_ship_battery_slot
 			}
 			ship_utility_slot_1 = {
 				required = no
 				allowed_module_categories = { ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_special_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_special_module ship_surface_special_module ship_battleship_cruiser_special_module ship_shell_module }
 			}
 			ship_utility_slot_2 = {
 				required = no
@@ -84,6 +62,10 @@ equipments = {
 			ship_utility_slot_3 = {
 				required = no
 				allowed_module_categories = { ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_special_slot_3 = {
+				required = no
+				allowed_module_categories = { ship_special_module ship_surface_special_module ship_battleship_cruiser_special_module ship_shell_module }
 			}
 			ship_utility_slot_4 = {
 				required = no
@@ -102,46 +84,29 @@ equipments = {
 		}
 		
 		default_modules = {
-			fixed_ship_engine_slot = ship_engine_1
+			ship_engine_slot = ship_engine_1
 		}
 		
-		lg_armor_piercing = 0
-		lg_attack = 0
-		
-		hg_armor_piercing = 0
-		hg_attack = 0
-		
-		torpedo_attack = 0
-		sub_attack = 0
-		
-		anti_air_attack = 0
-		
-		armor_value = 0
+		max_strength = 500	
 
 		surface_detection = 20
 		sub_detection = 1
-		surface_visibility = 20
-		naval_speed = 20
-		reliability = 0.80
-		
+		surface_visibility = 30
+
+		naval_speed = 24
+		reliability = 0.8
 		naval_range = 3000
+		fuel_consumption = 40
 		
-		max_strength = 350
-
-		fuel_consumption = 67
-		
-		build_cost_ic = 3500
+		manpower = 2000
+		build_cost_ic = 6000
 		resources = {
-			steel = 22
-			chromium = 8
+			steel = 10
+			chromium = 10
 		}
-
-		manpower = 4000
-
-		naval_dominance_factor = 300
-		naval_weather_penalty_factor = 1 #this value gets -1 before its used so 1.5 will increase the effects of weather penalties by 0.5. this is base value is required for MIO stat modifiers
-		#MIO stat modifers will factory by the unmodified stat value so here a 0.5 mio stat modifier would make this ships naval_weather_penalty_factor stat 1.5.
-		# change this from 1 at your own risk
+	
+		naval_dominance_factor = 100
+		naval_weather_penalty_factor = 1
 	}
 	ship_hull_heavy_1930 = {
 		abbreviation = "bb30"
@@ -150,19 +115,52 @@ equipments = {
 		priority = 1500
 
 		module_slots = {
-			fixed_ship_main_weapon_slot = inherit
-			fixed_ship_fire_control_slot = inherit
-			fixed_ship_special_slot_1 = inherit
-			fixed_ship_armor_slot = inherit
-			fixed_ship_engine_slot = inherit
-			ship_additional_weapon_slot_1 = inherit
-			ship_additional_weapon_slot_2 = inherit
-			ship_utility_slot_1 = inherit
-			ship_utility_slot_2 = inherit
+			ship_main_weapon_slot = {
+				required = yes
+				allowed_module_categories = { ship_heavy_battery }
+				gfx = fixed_ship_battery_slot
+			}
+			ship_fire_control_slot = {
+				required = yes
+				allowed_module_categories = { ship_fire_control_system }
+				gfx = fixed_ship_fire_control_system_slot
+			}
+			ship_special_slot_1 = {
+				required = no
+				allowed_module_categories = { ship_special_module ship_surface_special_module ship_battleship_cruiser_special_module ship_shell_module }
+			}
+			ship_armor_slot = {
+				required = yes
+				allowed_module_categories = { ship_heavy_armor }
+				gfx = fixed_ship_armor_slot
+			}
+			ship_engine_slot = {
+				required = yes
+				allowed_module_categories = { ship_engine }
+				gfx = fixed_ship_engine_slot
+			}
+			ship_additional_weapon_slot_1 = {
+				required = no
+				allowed_module_categories = { ship_heavy_battery ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+				gfx = fixed_ship_battery_slot
+			}
+			ship_additional_weapon_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_heavy_battery ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+				gfx = fixed_ship_battery_slot
+			}
+			ship_utility_slot_1 = {
+				required = no
+				allowed_module_categories = { ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_utility_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
 		}
 
 		default_modules = {
-			fixed_ship_engine_slot = ship_engine_1
+			ship_engine_slot = ship_engine_1
 		}
 	}
 
@@ -174,19 +172,52 @@ equipments = {
 		parent = ship_hull_heavy_1930
 
 		module_slots = {
-			fixed_ship_main_weapon_slot = inherit
-			fixed_ship_fire_control_slot = inherit
-			fixed_ship_special_slot_1 = inherit
-			fixed_ship_armor_slot = inherit
-			fixed_ship_engine_slot = inherit
-			fixed_ship_special_slot_2 = {
+			ship_main_weapon_slot = {
+				required = yes
+				allowed_module_categories = { ship_heavy_battery }
+				gfx = fixed_ship_battery_slot
+			}
+			ship_fire_control_slot = {
+				required = yes
+				allowed_module_categories = { ship_fire_control_system }
+				gfx = fixed_ship_fire_control_system_slot
+			}
+			ship_special_slot_1 = {
 				required = no
 				allowed_module_categories = { ship_special_module ship_surface_special_module ship_battleship_cruiser_special_module ship_shell_module }
 			}
-			ship_additional_weapon_slot_1 = inherit
-			ship_additional_weapon_slot_2 = inherit
-			ship_utility_slot_1 = inherit
-			ship_utility_slot_2 = inherit
+			ship_armor_slot = {
+				required = yes
+				allowed_module_categories = { ship_heavy_armor }
+				gfx = fixed_ship_armor_slot
+			}
+			ship_engine_slot = {
+				required = yes
+				allowed_module_categories = { ship_engine }
+				gfx = fixed_ship_engine_slot
+			}
+			ship_additional_weapon_slot_1 = {
+				required = no
+				allowed_module_categories = { ship_heavy_battery ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+				gfx = fixed_ship_battery_slot
+			}
+			ship_additional_weapon_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_heavy_battery ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+				gfx = fixed_ship_battery_slot
+			}
+			ship_utility_slot_1 = {
+				required = no
+				allowed_module_categories = { ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_utility_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_special_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_special_module ship_surface_special_module ship_battleship_cruiser_special_module ship_shell_module }
+			}
 			ship_utility_slot_3 = {
 				required = no
 				allowed_module_categories = { ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
@@ -194,23 +225,31 @@ equipments = {
 		}
 
 		default_modules = {
-			fixed_ship_engine_slot = ship_engine_2
+			ship_engine_slot = ship_engine_2
 		}
 
 		visual_level = 1
-		naval_range = 3500
-		naval_dominance_factor = 350
-		max_strength = 370
-		reliability = 0.85
-		fuel_consumption = 67
-		naval_speed = 24
-		build_cost_ic = 3000
+
+		max_strength = 600
+
+		surface_detection = 20
+		sub_detection = 1
+		surface_visibility = 30
+
+		naval_speed = 27
+		reliability = 0.8
+		naval_range = 3600
+		fuel_consumption = 40
+		
+		manpower = 2000
+		build_cost_ic = 6600
 		resources = {
-			#oil = 1
-			steel = 24
-			chromium = 8
+			steel = 11
+			chromium = 11
 		}
-		manpower = 5200
+	
+		naval_dominance_factor = 120
+		naval_weather_penalty_factor = 1
 	}
 
 	ship_hull_heavy_1939 = {
@@ -221,36 +260,85 @@ equipments = {
 		parent = ship_hull_heavy_1936
 
 		module_slots = {
-			fixed_ship_main_weapon_slot = inherit
-			fixed_ship_fire_control_slot = inherit
-			fixed_ship_special_slot_1 = inherit
-			fixed_ship_armor_slot = inherit
-			fixed_ship_engine_slot = inherit
-			fixed_ship_special_slot_2 = inherit
-			ship_additional_weapon_slot_1 = inherit
-			ship_additional_weapon_slot_2 = inherit
+			ship_main_weapon_slot = {
+				required = yes
+				allowed_module_categories = { ship_heavy_battery }
+				gfx = fixed_ship_battery_slot
+			}
+			ship_fire_control_slot = {
+				required = yes
+				allowed_module_categories = { ship_fire_control_system }
+				gfx = fixed_ship_fire_control_system_slot
+			}
+			ship_special_slot_1 = {
+				required = no
+				allowed_module_categories = { ship_special_module ship_surface_special_module ship_battleship_cruiser_special_module ship_shell_module }
+			}
+			ship_armor_slot = {
+				required = yes
+				allowed_module_categories = { ship_heavy_armor }
+				gfx = fixed_ship_armor_slot
+			}
+			ship_engine_slot = {
+				required = yes
+				allowed_module_categories = { ship_engine }
+				gfx = fixed_ship_engine_slot
+			}
+			ship_additional_weapon_slot_1 = {
+				required = no
+				allowed_module_categories = { ship_heavy_battery ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+				gfx = fixed_ship_battery_slot
+			}
+			ship_additional_weapon_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_heavy_battery ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+				gfx = fixed_ship_battery_slot
+			}
 			ship_additional_weapon_slot_3 = {
 				required = no
 				allowed_module_categories = { ship_heavy_battery ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+				gfx = fixed_ship_battery_slot
 			}
-			ship_utility_slot_1 = inherit
-			ship_utility_slot_2 = inherit
-			ship_utility_slot_3 = inherit
+			ship_utility_slot_1 = {
+				required = no
+				allowed_module_categories = { ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_special_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_special_module ship_surface_special_module ship_battleship_cruiser_special_module ship_shell_module }
+			}
+			ship_utility_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_utility_slot_3 = {
+				required = no
+				allowed_module_categories = { ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
 		}
 
 		visual_level = 1
-		naval_range = 4000
-		naval_speed = 25
-		max_strength = 400
-		reliability = 0.9
-		fuel_consumption = 67
-		naval_dominance_factor = 375
-		build_cost_ic = 3200
+		
+		max_strength = 700
+
+		surface_detection = 20
+		sub_detection = 1
+		surface_visibility = 30
+
+		naval_speed = 30
+		reliability = 0.8
+		naval_range = 4200
+		fuel_consumption = 40
+		
+		manpower = 2000
+		build_cost_ic = 7200
 		resources = {
-			steel = 26
-			chromium = 9
+			steel = 12
+			chromium = 12
 		}
-		manpower = 6000
+	
+		naval_dominance_factor = 140
+		naval_weather_penalty_factor = 1
 	}
 
 	ship_hull_heavy_1942 = {
@@ -261,22 +349,65 @@ equipments = {
 		parent = ship_hull_heavy_1939
 
 		module_slots = {
-			fixed_ship_main_weapon_slot = inherit
-			fixed_ship_fire_control_slot = inherit
-			fixed_ship_special_slot_1 = inherit
-			fixed_ship_armor_slot = inherit
-			fixed_ship_engine_slot = inherit
-			fixed_ship_special_slot_2 = inherit
-			fixed_ship_special_slot_3 = {
+			ship_main_weapon_slot = {
+				required = yes
+				allowed_module_categories = { ship_heavy_battery }
+				gfx = fixed_ship_battery_slot
+			}
+			ship_fire_control_slot = {
+				required = yes
+				allowed_module_categories = { ship_fire_control_system }
+				gfx = fixed_ship_fire_control_system_slot
+			}
+			ship_special_slot_1 = {
 				required = no
 				allowed_module_categories = { ship_special_module ship_surface_special_module ship_battleship_cruiser_special_module ship_shell_module }
 			}
-			ship_additional_weapon_slot_1 = inherit
-			ship_additional_weapon_slot_2 = inherit
-			ship_additional_weapon_slot_3 = inherit
-			ship_utility_slot_1 = inherit
-			ship_utility_slot_2 = inherit
-			ship_utility_slot_3 = inherit
+			ship_armor_slot = {
+				required = yes
+				allowed_module_categories = { ship_heavy_armor }
+				gfx = fixed_ship_armor_slot
+			}
+			ship_engine_slot = {
+				required = yes
+				allowed_module_categories = { ship_engine }
+				gfx = fixed_ship_engine_slot
+			}
+			ship_additional_weapon_slot_1 = {
+				required = no
+				allowed_module_categories = { ship_heavy_battery ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+				gfx = fixed_ship_battery_slot
+			}
+			ship_additional_weapon_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_heavy_battery ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+				gfx = fixed_ship_battery_slot
+			}
+			ship_additional_weapon_slot_3 = {
+				required = no
+				allowed_module_categories = { ship_heavy_battery ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+				gfx = fixed_ship_battery_slot
+			}
+			ship_utility_slot_1 = {
+				required = no
+				allowed_module_categories = { ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_special_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_special_module ship_surface_special_module ship_battleship_cruiser_special_module ship_shell_module }
+			}
+			ship_utility_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_utility_slot_3 = {
+				required = no
+				allowed_module_categories = { ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
+			}
+			ship_special_slot_3 = {
+				required = no
+				allowed_module_categories = { ship_special_module ship_surface_special_module ship_battleship_cruiser_special_module ship_shell_module }
+			}
 			ship_utility_slot_4 = {
 				required = no
 				allowed_module_categories = { ship_secondaries ship_anti_air ship_radar ship_sonar ship_airplane_launcher ship_utility_module }
@@ -284,17 +415,26 @@ equipments = {
 		}
 
 		visual_level = 1
-		naval_range = 4500
-		naval_dominance_factor = 400
-		max_strength = 450
-		naval_speed = 26
-		fuel_consumption = 67
-		reliability = 0.95
-		build_cost_ic = 3400
+		
+		max_strength = 800
+
+		surface_detection = 20
+		sub_detection = 1
+		surface_visibility = 30
+
+		naval_speed = 33
+		reliability = 0.8
+		naval_range = 4800
+		fuel_consumption = 40
+		
+		manpower = 2000
+		build_cost_ic = 7800
 		resources = {
-			steel = 28
-			chromium = 9
+			steel = 13
+			chromium = 13
 		}
-		manpower = 6000
+	
+		naval_dominance_factor = 160
+		naval_weather_penalty_factor = 1
 	}
 }
