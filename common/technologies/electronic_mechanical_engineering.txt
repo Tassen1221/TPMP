@@ -3,7 +3,6 @@ technologies = {
 	@radio = -3
 	@radar = -1
 	@computing = 3
-	@firecontrol = 4
 	@encryption_x = 1
 	@decryption_x = 5
 	@rockets_1940 = 0
@@ -34,10 +33,6 @@ technologies = {
 		
 
 
-		enable_equipment_modules = { 
-			ship_fire_control_system_0
-		}
-		
 		research_cost = 1
 		start_year = 1936
 		folder = {
@@ -268,11 +263,6 @@ technologies = {
 		coordination_bonus = 0.01
 		research_cost = 1.25
 		start_year = 1938
-		enable_equipment_modules = { 
-			ship_radar_2
-			
-		}
-		
 		folder = {
 			name = electronics_folder
 			position = { x = @radar y = 6 }
@@ -428,7 +418,6 @@ technologies = {
 		coordination_bonus = 0.01
 		enable_equipment_modules = {
 			air_air_radar_2
-			ship_radar_3
 		}
 
 		special_project_specialization = { specialization_air specialization_nuclear }
@@ -483,7 +472,6 @@ technologies = {
 		}
 		coordination_bonus = 0.01
 		enable_equipment_modules = { 
-			ship_radar_4
 			air_ground_radar_2
 			
 		}
@@ -526,10 +514,6 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		path = {
-			leads_to_tech = basic_fire_control_system
-			research_cost_coeff = 1
-		}
 		enable_equipment_modules = {
 			bomb_sights_1
 		}
@@ -568,10 +552,6 @@ technologies = {
 		}
 		path = {
 			leads_to_tech = basic_decryption 
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = improved_fire_control_system
 			research_cost_coeff = 1
 		}
 		research_cost = 2.5
@@ -625,11 +605,6 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		path = {
-			leads_to_tech = advanced_fire_control_system
-			research_cost_coeff = 1
-		}
-		
 		research_cost = 2.5
 		start_year = 1940
 		
@@ -957,126 +932,8 @@ technologies = {
 		}
 	}
 
-	basic_fire_control_system = {
 
-		allow_branch = {
-			has_dlc = "Man the Guns"
-		}
 
-		enable_equipment_modules = { 
-			ship_fire_control_system_1
-		}
-		
-		research_cost = 1
-		
-		folder = {
-			name = electronics_folder
-			position = { x = @firecontrol y = 4 }
-		}
-		
-		ai_will_do = {
-			factor = 0.75
-			modifier = {
-				OR = {
-					tag = ENG
-					tag = USA
-					tag = JAP
-				}
-				factor = 3
-			}
-			modifier = {
-				OR = {
-					can_research = improved_fire_control_system
-					has_tech = improved_fire_control_system
-				}
-				factor = 0
-			}
-		}
-		
-		categories = {
-			electronics
-			computing_tech
-			naval_equipment
-		}
-	}
-
-	improved_fire_control_system = {
-
-		enable_equipment_modules = { 
-			ship_fire_control_system_2
-		}
-		
-		research_cost = 1
-		start_year = 1939
-		allow_branch = {
-			has_dlc = "Man the Guns"
-		}
-		folder = {
-			name = electronics_folder
-			position = { x = @firecontrol y = 8 }
-		}
-		
-		ai_will_do = {
-			factor = 0.75
-			modifier = {
-				OR = {
-					tag = ENG
-					tag = USA
-					tag = JAP
-				}
-				factor = 3
-			}
-			modifier = {
-				OR = {
-					can_research = advanced_fire_control_system
-					has_tech = advanced_fire_control_system
-				}
-				factor = 0
-			}
-		}
-		
-		categories = {
-			electronics
-			computing_tech
-			naval_equipment
-		}
-	}
-
-	advanced_fire_control_system = {
-
-		enable_equipment_modules = { 
-			ship_fire_control_system_3
-		}
-		allow_branch = {
-			has_dlc = "Man the Guns"
-		}
-		
-		research_cost = 1
-		start_year = 1941
-		folder = {
-			name = electronics_folder
-			position = { x = @firecontrol y = 12 }
-		}
-		
-		ai_will_do = {
-			factor = 0.75
-			modifier = {
-				OR = {
-					tag = ENG
-					tag = USA
-					tag = JAP
-				}
-				factor = 3
-			}
-			
-		}
-		
-		categories = {
-			electronics
-			computing_tech
-			naval_equipment
-		}
-	}
 
 
 ###  ##  ###  ### ### ### ###  ##   ##  ### ###  ##  #  #     ### ###  ##  #  # #  #  ##  #    ##   ##  #   #     

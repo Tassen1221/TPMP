@@ -2554,7 +2554,7 @@ focus_tree = {
 				name = ships_bonus
 				bonus = 1.0
 				uses = 2
-				category = naval_equipment
+				category = cat_naval_tech
 			}
 		}
 	}
@@ -3202,7 +3202,7 @@ focus_tree = {
 				name = SOV_surface_warfare
 				bonus = 1.0
 				uses = 1
-				category = dd_tech
+				category = cat_destroyer_tech
 			}
 		}
 	}
@@ -3252,7 +3252,7 @@ focus_tree = {
 				name = SOV_submarine_warfare
 				bonus = 1.0
 				uses = 1
-				category = ss_tech
+				category = cat_submarine_tech
 			}
 		}
 	}
@@ -3272,7 +3272,7 @@ focus_tree = {
 				limit = {
 					has_dlc = "Man the Guns"
 				}
-				has_tech = basic_ship_hull_heavy
+				has_tech = shiphullheavy2_tech
 			}
 		}
 		
@@ -3308,7 +3308,7 @@ focus_tree = {
 				name = SOV_offensive_maritime_strategy
 				bonus = 1.0
 				uses = 1
-				category = ca_tech
+				category = cat_cruiser_tech
 			}
 
 			#Kronshtadt Class Battlecruiser
@@ -3320,7 +3320,7 @@ focus_tree = {
 					name = SOV_offensive_maritime_strategy
 					bonus = 2.0
 					uses = 1
-					category = bb_tech	
+					category = cat_battleship_tech	
 				}
 			}
 			else = {
@@ -3388,7 +3388,7 @@ focus_tree = {
 				limit = {
 					has_dlc = "Man the Guns"
 				}
-				has_tech = basic_ship_hull_heavy
+				has_tech = shiphullheavy2_tech
 			}
 		}
 		
@@ -3400,7 +3400,7 @@ focus_tree = {
 				name = SOV_an_oceangoing_navy
 				bonus = 1.0
 				uses = 2
-				category = bb_tech
+				category = cat_battleship_tech
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -3422,7 +3422,7 @@ focus_tree = {
 					name = SOV_an_oceangoing_navy
 					bonus = 2.0
 					uses = 1
-					category = bb_tech	
+					category = cat_battleship_tech	
 				}
 			}
 			if = {
@@ -3538,8 +3538,8 @@ focus_tree = {
 					name = SOV_mine_warfare
 					bonus = 0.5
 					uses = 1
-					category = ss_tech
-					category = dd_tech
+					category = cat_submarine_tech
+					category = cat_destroyer_tech
 				}
 
 				custom_effect_tooltip = generic_skip_one_line_tt
@@ -3600,7 +3600,7 @@ focus_tree = {
 				name = SOV_long_range_raiders
 				ahead_reduction = 2
 				uses = 1
-				category = ss_tech
+				category = cat_submarine_tech
 			}
 			IF = {
 				limit = {
@@ -3666,7 +3666,7 @@ focus_tree = {
 				name = SOV_expand_the_morskaya_aviatsiya
 				bonus = 1
 				uses = 2
-				category = cv_tech
+				category = cat_carrier_tech
 				category = naval_air
 			}
 
@@ -3679,7 +3679,7 @@ focus_tree = {
 				}
 				if = {
 					limit = { #Carrier 4 
-						has_tech = advanced_ship_hull_carrier
+						has_tech = shiphullcarrier4_tech
 					}
 					#Equipment Variant
 					create_equipment_variant = {
@@ -3720,7 +3720,7 @@ focus_tree = {
 				}
 				else_if = {
 					limit = { #Carrier 3
-						has_tech = improved_ship_hull_carrier
+						has_tech = shiphullcarrier3_tech
 					}
 					#Equipment Variant
 					create_equipment_variant = {
@@ -3759,7 +3759,7 @@ focus_tree = {
 				}
 				else_if = {
 					limit = { #Carrier 2
-						has_tech = basic_ship_hull_carrier
+						has_tech = shiphullcarrier2_tech
 					}
 					#Equipment Variant
 					create_equipment_variant = {
@@ -3797,9 +3797,9 @@ focus_tree = {
 				else = {  #Carrier 1
 					if = {
 						limit = {
-							NOT = { has_tech = basic_ship_hull_carrier }
+							NOT = { has_tech = shiphullcarrier2_tech }
 						}
-						set_technology = { basic_ship_hull_carrier = 1 }
+						set_technology = { shiphullcarrier2_tech = 1 }
 					}
 					#Equipment Variant
 					create_equipment_variant = {
@@ -12194,19 +12194,12 @@ focus_tree = {
 					}
 					if = {
 						limit = {
-							NOT = { has_tech = basic_ship_hull_cruiser }
+							NOT = { has_tech = shiphullcruiser2_tech }
 						}
-						set_technology = { basic_ship_hull_cruiser = 1 }
+						set_technology = { shiphullcruiser2_tech = 1 }
 					}
 					if = {
 						limit = {
-							NOT = { has_tech = basic_cruiser_armor_scheme }
-						}
-						set_technology = { basic_cruiser_armor_scheme = 1 }
-					}
-					if = {
-						limit = {
-							has_tech = basic_heavy_battery
 						}
 						create_equipment_variant = {
 							name = "Hipper Class"
@@ -12270,8 +12263,8 @@ focus_tree = {
 							bonus = 0.5
 							uses = 2
 							category = ship_modules_tech
-							category = bb_tech
-							category = dd_tech
+							category = cat_battleship_tech
+							category = cat_destroyer_tech
 						}
 					}
 					else = { #Alt name
@@ -12280,8 +12273,8 @@ focus_tree = {
 							bonus = 0.5
 							uses = 2
 							category = ship_modules_tech
-							category = bb_tech
-							category = dd_tech
+							category = cat_battleship_tech
+							category = cat_destroyer_tech
 						}
 					}
 				}
@@ -12322,9 +12315,9 @@ focus_tree = {
 							name = NSB_soviet_soviet_german_trade_agreement_tech_bonus_name
 							bonus = 0.5
 							uses = 2
-							category = ca_tech
-							category = bb_tech
-							category = dd_tech
+							category = cat_cruiser_tech
+							category = cat_battleship_tech
+							category = cat_destroyer_tech
 						}
 					}
 					else = { #Alt name
@@ -12332,9 +12325,9 @@ focus_tree = {
 							name = NSB_soviet_soviet_german_trade_agreement_tech_bonus_name_alt
 							bonus = 0.5
 							uses = 2
-							category = ca_tech
-							category = bb_tech
-							category = dd_tech
+							category = cat_cruiser_tech
+							category = cat_battleship_tech
+							category = cat_destroyer_tech
 						}
 					}
 				}
@@ -12904,8 +12897,8 @@ focus_tree = {
 				name = SOV_the_fight_for_the_pacific
 				bonus = 1.0
 				uses = 2
-				category = cv_tech
-				category = bb_tech
+				category = cat_carrier_tech
+				category = cat_battleship_tech
 			}
 		}
 	}
@@ -17902,11 +17895,11 @@ ai_will_do = {
 				name = SOV_modernize_the_far_eastern_fleet
 				bonus = 1.0
 				uses = 4
-				category = dd_tech
-				category = ca_tech
-				category = bb_tech
-				category = cv_tech
-				category = ss_tech
+				category = cat_destroyer_tech
+				category = cat_cruiser_tech
+				category = cat_battleship_tech
+				category = cat_carrier_tech
+				category = cat_submarine_tech
 			}
 			if = { #Modifiers in this NS are MTG-locked
 				limit = {

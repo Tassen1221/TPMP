@@ -1621,30 +1621,6 @@ shared_focus = {
 		
 		IF = {
 			limit = { has_dlc = "Man the Guns" }
-			IF = {
-				limit = {
-					NOT = {
-						has_tech = mtg_transport
-					}
-				}
-				set_technology = { mtg_transport = 1 }
-			}
-			ELSE_IF = {
-				limit = {
-					NOT = {
-						has_tech = mtg_landing_craft
-					}
-				}
-				set_technology = { mtg_landing_craft = 1 }
-			}
-			ELSE_IF = {
-				limit = {
-					NOT = {
-						has_tech = mtg_tank_landing_craft
-					}
-				}
-				set_technology = { mtg_tank_landing_craft = 1 }
-			}
 		}
 		ELSE = {
 			IF = {
@@ -2667,7 +2643,7 @@ shared_focus = {
 			name = SMB_aircraft_carriers
 			bonus = 1
 			uses = 2
-			category = cv_tech
+			category = cat_carrier_tech
 		}
 		JUNO_pick_navy_modifier_tt = yes
 		add_to_variable = {
@@ -3195,8 +3171,8 @@ shared_focus = {
 			name = tooltip_capital_ships
 			bonus = 1.0
 			uses = 2
-			category = ca_tech
-			category = bb_tech
+			category = cat_cruiser_tech
+			category = cat_battleship_tech
 		}
 	}
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -3232,13 +3208,13 @@ shared_focus = {
 	}
 
 	completion_reward = {
-		set_technology = { basic_ship_hull_cruiser = 1 }
+		set_technology = { shiphullcruiser2_tech = 1 }
 		add_tech_bonus = {
 			name = SMB_coastal_fleet
 			bonus = 1.0
 			uses = 2
-			category = ca_tech
-			category = dd_tech
+			category = cat_cruiser_tech
+			category = cat_destroyer_tech
 		}
 	}
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -3481,17 +3457,6 @@ shared_focus = {
 			limit = {
 				has_dlc = "Man the Guns"
 			}
-			if = {
-				limit = {
-					has_tech = degaussing
-				}
-				navy_experience = 20
-				else = {
-					set_technology = {
-						   degaussing = 1
-					}
-				}
-				}
 			}
 			
 		if = {
@@ -3565,7 +3530,7 @@ shared_focus = {
 			name = ITA_cruiser_submarines
 			bonus = 1.0
 			uses = 1
-			category = ss_tech
+			category = cat_submarine_tech
 		}
 
 		add_breakthrough_progress = {
@@ -3615,7 +3580,7 @@ shared_focus = {
 			name = SMB_midget_subs
 			bonus = 1.0
 			uses = 1
-			category = ss_tech
+			category = cat_submarine_tech
 		}
 
 		custom_effect_tooltip = generic_skip_one_line_tt
@@ -3691,7 +3656,7 @@ shared_focus = {
 	cost = 10
 
 	available = {
-		has_tech = basic_ship_hull_carrier
+		has_tech = shiphullcarrier2_tech
 	}
 
 	ai_will_do = {

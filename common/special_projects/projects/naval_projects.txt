@@ -20,137 +20,6 @@
 
 # Nuclear Missile Submarine
 
-#Nuclear Torpedo
-sp_naval_nuclear_torpedo = {
-	specialization = specialization_naval
-
-
-	project_tags = {
-		sp_tag_submarine
-		sp_tag_nuclear_warfare
-	}
-
-	ai_will_do = {
-		base = 1
-	}
-	
-	resource_cost = {
-		resources = { 
-			steel = 80
-			chromium = 120
-			tungsten = 120
-		}
-	}
-	
-	complexity = sp_complexity.large
-	prototype_time = sp_time.prototype.long
-
-	allowed = {
-		AND = {
-			has_dlc= "Gotterdammerung"
-			has_dlc = "Man the Guns"
-		}
-	}
-	
-	available = {
-		FROM = { has_tech = modern_ship_torpedo_launcher }
-	}
-
-	breakthrough_cost = {
-		specialization_naval = 1
-	}
-
-	project_output = {
-		country_effects = {
-
-		}
-		facility_state_effects = {
-			
-		}
-		scientist_effects = {
-			
-		}
-		enable_equipments = {
-			
-		}
-		enable_equipment_modules = {
-			ship_torpedo_sub_nuclear
-		}
-		
-	}
-
-	generic_prototype_rewards = {
-		sp_naval_generic_reward_scientist_xp_1
-		sp_naval_generic_reward_scientist_xp_2
-		sp_naval_generic_reward_scientist_xp_3
-		sp_naval_generic_reward_navy_xp_1
-		sp_naval_generic_reward_navy_xp_2
-		sp_naval_generic_reward_navy_xp_3
-		sp_naval_generic_reward_major_progress_1
-		sp_naval_generic_reward_major_progress_2
-		sp_naval_generic_reward_major_progress_3
-		sp_naval_generic_reward_test_failure_1
-		sp_naval_generic_reward_test_failure_2
-		sp_naval_generic_reward_test_failure_3
-		sp_naval_generic_failure_nuclear_accident		
-	}
-
-	unique_prototype_rewards = {
-		sp_naval_nuclear_torpedo_unique_reward_a = {
-			fire_only_once = yes
-
-			threshold = { 
-				min = 40
-				max = 90
-			}
-
-			weight = {
-				base = 100
-			}
-
-			option = {
-				token = sp_naval_nuclear_torpedo_preference_a
-				
-				iteration_output = {
-					country_effects = {
-
-					}
-					
-					equipment_bonus = {
-						ship_hull_submarine = {
-							naval_torpedo_hit_chance_factor = 0.02
-							torpedo_attack = 0.1
-							reliability = -0.1 
-							instant = yes
-						}
-					}
-
-				}
-			}
-
-			option = {
-				token = sp_naval_nuclear_torpedo_preference_b
-				
-				iteration_output = {
-					country_effects = { 
-
-					}
-					equipment_bonus = {
-						ship_hull_submarine = {
-							reliability = 0.1
-							build_cost_ic = 0.1
-							instant = yes
-						}				
-
-					}					 
-
-				}
-			}
-		}	
-	}
-
-}
-
 #Midget Submarine
 
 #Air-Independent Propulsion
@@ -187,18 +56,9 @@ sp_naval_aip_engine = {
 		has_dlc = "Gotterdammerung"
 	}
 	
-	available = { 
+	available = {
 		FROM = {
-			if = {
-				limit = {
-					has_dlc = "Man the Guns"
-				}  
-				has_tech = basic_ship_hull_submarine
-			}
-			else = {
-				has_tech = basic_submarine 
-			}
-
+			has_tech = shipspecial2_tech
 		}
 	}
 	
@@ -211,38 +71,10 @@ sp_naval_aip_engine = {
 	
 	project_output = {
 		country_effects = {
-			if = {
-				limit = {
-				NOT = {has_dlc = "Man the Guns"}
-			}
 			custom_effect_tooltip = {
-					localization_key = sp_naval_aip_engine_non_mtg_tt
-				}
+				localization_key = SP_UNLOCK_TECH
+				TECH = shipairindependentpropulsion_tech
 			}
-			
-		}
-
-		country_effects = {
-			if = {
-				limit = {
-					has_dlc = "Man the Guns"
-				}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_TECH
-					TECH = sp_aip_engine_improved_tech
-				}
-			}
-			
-		}
-		enable_equipment_modules = {
-			limit = {
-				has_dlc = "Man the Guns"
-			}
-			 ship_engine_sub_aip_1
-		}
-
-		enable_subunits = { 
-			
 		}
 	}
 
@@ -260,79 +92,6 @@ sp_naval_aip_engine = {
 		sp_naval_generic_reward_test_failure_2
 		sp_naval_generic_reward_test_failure_3		
 	}
-
-	unique_prototype_rewards = {
-		sp_naval_aip_engine_unique_reward_a = {
-			fire_only_once = yes
-
-			threshold = { 
-				min = 40
-				max = 90
-			}
-
-			weight = {
-				base = 100
-			}
-
-			option = {
-				token = sp_naval_aip_engine_preference_a
-				
-				iteration_output = {
-					country_effects = {
-
-					}
-					
-					equipment_bonus = {
-						ship_hull_submarine = {
-							sub_visibility = -0.05
-							fuel_consumption = 0.1
-							instant = yes
-						}
-					}
-
-				}
-			}
-
-			option = {
-				token = sp_naval_aip_engine_preference_b
-				
-				iteration_output = {
-					country_effects = { 
-
-					}
-					equipment_bonus = {
-						ship_hull_submarine = {
-							naval_speed = 0.1
-							fuel_consumption = 0.1
-							instant = yes
-						}				
-
-					}					 
-
-				}
-			}
-
-			option = {
-				token = sp_naval_aip_engine_preference_c
-				default = yes
-				iteration_output = {
-					country_effects = { 
-
-					}
-					equipment_bonus = {
-						ship_hull_submarine = {
-							fuel_consumption = -0.05
-							instant = yes
-						}				
-
-					}					 
-
-				}
-			}
-
-		}	
-	}
-
 }
 
 #ANECHOIC TILES
@@ -360,18 +119,9 @@ sp_naval_anechoic_tiles = {
 		has_dlc = "Gotterdammerung"
 	}
 	
-	available = { 
+	available = {
 		FROM = {
-			if = {
-				limit = {
-					has_dlc = "Man the Guns"
-				}  
-				has_tech = basic_ship_hull_submarine
-			}
-			else = {
-				has_tech = basic_submarine 
-			}
-
+			has_tech = shipspecial3_tech
 		}
 	}
 	
@@ -391,27 +141,10 @@ sp_naval_anechoic_tiles = {
 		
 	project_output = {
 		country_effects = {
-			if = {
-				limit = {
-				NOT = {has_dlc = "Man the Guns"}
-			}
 			custom_effect_tooltip = {
-					localization_key = sp_naval_anechoic_tiles_non_mtg_tt
-				}
+				localization_key = SP_UNLOCK_TECH
+				TECH = shipanechoictiles_tech
 			}
-		}
-		enable_equipment_modules = {	
-			limit = { 
-				has_dlc = "Man the Guns" 
-			} 		
-			ship_anechoic_tile
-				
-			}
-		
-		
-
-		enable_subunits = { 
-			
 		}
 	}
 
@@ -428,78 +161,6 @@ sp_naval_anechoic_tiles = {
 		sp_naval_generic_reward_test_failure_1
 		sp_naval_generic_reward_test_failure_2
 		sp_naval_generic_reward_test_failure_3			
-	}
-
-	unique_prototype_rewards = {
-		sp_naval_anechoic_tiles_unique_reward_a = {
-			fire_only_once = yes
-
-			threshold = { 
-				min = 40
-				max = 90
-			}
-
-			weight = {
-				base = 100
-			}
-
-			option = {
-				token = sp_naval_anechoic_tiles_preference_a
-				
-				iteration_output = {
-					country_effects = {
-
-					}
-
-					equipment_bonus = {
-						ship_hull_submarine = {
-							build_cost_ic = 0.05
-							surface_detection = 0.1 
-							instant = yes
-						}
-					}
-
-				}
-			}
-
-			option = {
-				token = sp_naval_anechoic_tiles_preference_b
-				
-				iteration_output = {
-					country_effects = { 
-
-					}
-					equipment_bonus = {
-						ship_hull_submarine = {
-							build_cost_ic = 0.1
-							sub_visibility = -0.05
-							instant = yes
-						}				
-
-					}					 
-
-				}
-			}
-
-			option = {
-				token = sp_naval_anechoic_tiles_preference_c
-				default = yes
-				iteration_output = {
-					country_effects = {
-
-					}
-
-					equipment_bonus = {
-						ship_hull_submarine = {
-							 build_cost_ic = -0.05
-							 instant = yes
-						}
-					}
-
-				}
-			}
-
-		}	
 	}
 }
 
@@ -565,22 +226,9 @@ sp_naval_underway_replenishment = {
 	
 	project_output = {
 		country_effects = {
-			custom_effect_tooltip = {
-				localization_key = SP_UNLOCK_TECH
-				TECH = sp_multi_product_supply_ships
-				}			
 			set_rule = {
 				can_use_underway_replenishment = yes
 			}
-			
-		}
-
-		enable_equipment_modules = {
-			 
-		}
-
-		enable_subunits = { 
-			
 		}
 	}
 
@@ -598,67 +246,6 @@ sp_naval_underway_replenishment = {
 		sp_naval_generic_reward_test_failure_2
 		sp_naval_generic_reward_test_failure_3			
 	}
-
-	unique_prototype_rewards = {
-		sp_naval_underway_replenishment_unique_reward_a = {
-			fire_only_once = yes
-
-			threshold = { 
-				min = 40
-				max = 90
-			}
-
-			weight = {
-				base = 100
-			}
-
-			option = {
-				token = sp_naval_underway_replenishment_preference_a
-				
-				iteration_output = {
-					country_effects = {
-						custom_effect_tooltip = tech_effect|sp_naval_underway_replenishment_pick_a
-						hidden_effect = {
-							set_technology = {
-								sp_naval_underway_replenishment_pick_a = 1
-								popup = no
-							}
-						}
-					}
-				}
-			}
-			
-			option = {
-				token = sp_naval_underway_replenishment_preference_c
-				default = yes
-				iteration_output = {
-					country_effects = { 
-						#BASE UNDERWAY REPLENISHMENT
-					}					 
-
-				}
-			}
-
-			option = {
-				token = sp_naval_underway_replenishment_preference_b
-				
-				iteration_output = {
-					country_effects = {
-						custom_effect_tooltip = tech_effect|sp_naval_underway_replenishment_pick_b
-						hidden_effect = {
-							set_technology = {
-								sp_naval_underway_replenishment_pick_b = 1
-								popup = no
-							}
-						}
-					}					 
-
-				}
-			}
-
-			
-		}	
-	}	
 }
 
 #PROXIMITY FUZE
@@ -700,17 +287,9 @@ sp_naval_proximity_fuze = {
 
 	project_output = {
 		country_effects = {
-			custom_effect_tooltip = tech_effect|sp_naval_proximity_fuze_tech
-			hidden_effect = {
-				set_technology = {
-					sp_naval_proximity_fuze_tech = 1
-					popup = no
-				}
-			}
-
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_TECH
-				TECH = sp_shock_hardening_techniques
+				TECH = vtflakshells_tech
 			}
 		}
 	}
@@ -729,56 +308,4 @@ sp_naval_proximity_fuze = {
 		sp_naval_generic_reward_test_failure_2
 		sp_naval_generic_reward_test_failure_3			
 	}
-
-	unique_prototype_rewards = {
-		sp_naval_proximity_fuzes_unique_reward_a = {
-			fire_only_once = yes
-
-			threshold = { 
-				min = 40
-				max = 90
-			}
-
-			weight = {
-				base = 100
-			}
-
-			option = {
-				token = sp_naval_proximity_fuzes_preference_a
-				
-				iteration_output = {
-					country_effects = {
-
-					}
-
-					equipment_bonus = {
-						anti_air_equipment = {
-							build_cost_ic = -0.05
-							instant = yes
-						}
-
-					}
-
-				}
-			}
-
-			option = {
-				token = sp_naval_proximity_fuzes_preference_b
-				
-				iteration_output = {
-					country_effects = { 
-						
-					}
-					equipment_bonus = {			
-						anti_air_equipment = {
-							air_attack = 0.15
-							build_cost_ic = 0.05
-							instant = yes
-						}
-					}					 
-
-				}
-			}
-		}	
-	}	
 }
