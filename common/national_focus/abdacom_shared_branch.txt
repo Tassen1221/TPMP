@@ -670,23 +670,24 @@ joint_focus = {
 		}
 		hidden_effect = {
 			if = {
-				limit = { AST = { has_country_flag = abdacom_member } }
-				AST = {
-					random_owned_state = {
-						limit = {
-							is_controlled_by = AST
-							is_core_of = AST
-							free_building_slots = {
-								building = dockyard
-								size > 1
-								include_locked = yes
-							}
+				limit = {
+					tag = AST
+					has_country_flag = abdacom_member
+				}
+				random_owned_state = {
+					limit = {
+						is_controlled_by = AST
+						is_core_of = AST
+						free_building_slots = {
+							building = dockyard
+							size > 1
+							include_locked = yes
 						}
-						add_building_construction = {
-							type = dockyard
-							level = 2
-							instant_build = yes
-						}
+					}
+					add_building_construction = {
+						type = dockyard
+						level = 2
+						instant_build = yes
 					}
 				}
 			}

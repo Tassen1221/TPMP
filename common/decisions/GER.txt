@@ -728,7 +728,7 @@ GER_operational_planning_category = {
 				if = { #Add basic Blitzkrieg modifier
 					limit = {
 						has_completed_focus = GER_adopt_new_panzer_doctrine
-						NOT = { has_completed_focus = GER_advanced_panzer_research }
+						NOT = { has_completed_focus = GER_panzer_troops_school }
 					}
 					every_state = {
 						limit = {
@@ -744,7 +744,7 @@ GER_operational_planning_category = {
 				}
 				else_if = { #Add Blitzkrieg Level 2
 					limit = {
-						has_completed_focus = GER_advanced_panzer_research
+						has_completed_focus = GER_panzer_troops_school
 						NOT = { has_completed_focus = GER_expand_kummersdorfs_capacity }
 					}
 					every_state = {
@@ -776,7 +776,7 @@ GER_operational_planning_category = {
 					}
 				}
 				hidden_effect = { #This removes the GER_operational_planning_flag, enabling Germany to do the decision again. remove_effect won't work if the country in question capitulates
-					country_event = { id = wuw_GER_military_events.1 days = 45 } 
+					country_event = { id = wuw_GER_military_events.1 days = 45 }
 				}
 			}
 			#BEWEGUNGSKRIEG
@@ -969,7 +969,7 @@ GER_operational_planning_category = {
 				if = { #Add basic Blitzkrieg modifier
 					limit = {
 						has_completed_focus = GER_adopt_new_panzer_doctrine
-						NOT = { has_completed_focus = GER_advanced_panzer_research }
+						NOT = { has_completed_focus = GER_panzer_troops_school }
 					}
 					every_state = {
 						limit = {
@@ -985,7 +985,7 @@ GER_operational_planning_category = {
 				}
 				else_if = { #Add Blitzkrieg Level 2
 					limit = {
-						has_completed_focus = GER_advanced_panzer_research
+						has_completed_focus = GER_panzer_troops_school
 						NOT = { has_completed_focus = GER_expand_kummersdorfs_capacity }
 					}
 					every_state = {
@@ -1017,7 +1017,7 @@ GER_operational_planning_category = {
 					}
 				}
 				hidden_effect = { #This removes the GER_operational_planning_flag, enabling Germany to do the decision again. remove_effect won't work if the country in question capitulates
-					country_event = { id = wuw_GER_military_events.1 days = 45 } 
+					country_event = { id = wuw_GER_military_events.1 days = 45 }
 				}
 			}
 			#BEWEGUNGSKRIEG
@@ -3304,12 +3304,12 @@ GER_hilfskreuzer_cat = {
 						name_group = GER_MR_HISTORICAL #Merchant Raider names
 						parent_version = 0
 						modules = {
-							ship_main_weapon_slot = ship_light_battery_2
-							ship_fire_control_slot = ship_fire_control_system_0
+							ship_main_weapon_slot = ship_small_medium_battery_2
+							ship_fire_control_slot = ship_fire_control_system_1
 							ship_special_slot_1 = empty
-							ship_armor_slot = ship_armor_cruiser_1
-							ship_engine_slot = cruiser_ship_engine_1
-							ship_additional_weapon_slot_1 = ship_light_battery_1
+							ship_armor_slot = ship_medium_armour_1
+							ship_engine_slot = ship_engine_1
+							ship_additional_weapon_slot_1 = ship_secondaries_1
 							ship_additional_weapon_slot_2 = dp_ship_secondaries_1
 							ship_utility_slot_1 = empty
 							ship_utility_slot_2 = empty
@@ -5287,6 +5287,20 @@ GER_aid_hun_rom_democratic_civil_war = {
 
 		ai_will_do = {
 			factor = 200
+			modifier = {
+				factor = 0
+				NOT = {
+					any_country_with_original_tag = {
+						original_tag_to_check = HUN
+						any_neighbor_country = {
+							OR = {
+								tag = ROOT
+								is_ally_with = ROOT
+							}
+						}
+					}
+				}
+			}
 		}
 
 		#Available if democratic civil war
@@ -5344,11 +5358,31 @@ GER_aid_hun_rom_democratic_civil_war = {
 		cost = 0
 
 		ai_will_do = {
-			factor = 200
+			base = 200
+			modifier = {
+				factor = 0
+				NOT = {
+					any_country_with_original_tag = {
+						original_tag_to_check = ROM
+						any_neighbor_country = {
+							OR = {
+								tag = ROOT
+								is_ally_with = ROOT
+							}
+						}
+					}
+				}
+			}
 		}
 
 		#Available if democratic civil war
 		visible = {
+			OR = {
+				NOT = {
+					has_dlc = "Gotterdammerung"
+				}
+				has_completed_focus = GER_sway_the_balkans
+			}
 			#has_completed_focus = GER_align_romania #TODO_Danne: MM: Old focuses in the industrial branch, probable needs a different one if we are reusing these decisions
 			ROM = {
 				has_civil_war = yes

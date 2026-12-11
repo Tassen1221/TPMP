@@ -82,8 +82,8 @@ ideas = {
 		picture = ROM_royal_shield_idea
 		allowed = { always = no }
 		modifier = {
-			army_attack_factor = 0.10
-			army_morale_factor = 0.10
+			army_attack_factor = 0.05
+			army_morale_factor = 0.05
 			justify_war_goal_time = -0.25
 			drift_defence_factor = 0.75
 		}
@@ -100,7 +100,7 @@ ideas = {
 			}
 		}		
 		ROM_imported_romanian_harvest = {
-			picture = generic_production_bonus
+			allowed = { always = no }
 			
 			removal_cost = -1
 
@@ -426,6 +426,34 @@ ideas = {
 				war_support_factor = 0.1
 			}
 		}
+		ROM_king_michael_chained_spirit = {
+			picture = ROM_figurehead_king_michael
+			name = ROM_figurehead_king_michael
+			
+			allowed = {
+				original_tag = ROM
+			}
+			
+			modifier = {
+				stability_factor = 0.15
+				democratic_drift = 0.03
+				offensive_war_stability_factor = -0.05
+			}
+		}
+		ROM_king_nicholas_spirit = {
+			picture = ROM_figurehead_king_nicholas
+			
+			allowed = {
+				original_tag = ROM
+			}
+			
+			modifier = {
+				fascism_drift = 0.03
+				political_power_factor = 0.05
+				stability_factor = -0.05
+				war_support_factor = 0.05
+			}
+		}		
 		ROM_the_sentinels = {
 
 			picture = ROM_the_sentinel_of_the_motherland
@@ -1862,6 +1890,7 @@ ideas = {
 			modifier = {
 				planning_speed = -0.1
 				conscription_factor = 0.1
+				army_strength_factor = -0.05
 				army_core_defence_factor = 0.1
 			}
 		}
@@ -2595,7 +2624,7 @@ ideas = {
 			}
 		}
 		ROM_defender_of_the_balkans = {
-			picture = tur_coordinated_balkan_armed_forces
+			#picture = tur_coordinated_balkan_armed_forces	#new unique icon should be automatically recognized
 			
 			allowed = {
 				always = no
@@ -2610,7 +2639,7 @@ ideas = {
 			modifier = {
 				army_attack_against_major_factor = 0.1
 				army_defence_against_major_factor = 0.1
-				non_core_manpower = 0.25
+				non_core_manpower = 0.075
 			}
 		}
 
@@ -3325,6 +3354,16 @@ ideas = {
 			picture = ROM_resita
 			allowed = { original_TAG = ROM }
 			research_bonus = { artillery = 0.15 }
+			visible = {
+				OR = {
+					NOT = {
+						always = no #TPMP: To The Bitter End content off
+					}
+					NOT = {
+						has_idea = ROM_max_auschnitt
+					}
+				}
+			}
 			traits = { artillery_manufacturer }
 		}
 
@@ -3332,8 +3371,13 @@ ideas = {
 			name = ROM_resita
 			picture = ROM_resita
 			
-			allowed = { original_TAG = ROM }
-			available = { has_idea = ROM_max_auschnitt }
+			allowed = {
+				original_TAG = ROM
+				always = no #TPMP: To The Bitter End content off
+			}
+			visible = {
+				has_idea = ROM_max_auschnitt
+			}
 			
 			cost = 100
 			

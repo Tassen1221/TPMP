@@ -4138,6 +4138,12 @@ political_actions = {
 				ROM_field_officer_promotion_penalty = -0.5
 				tooltip = field_officer_promotion_penalty_tt
 			}
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					army_experience = 50
+				}
+			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ROM_war_college_tt
@@ -4406,6 +4412,13 @@ ROM_diplomacy_category = {
 		
 		available = {
 			NOT = { has_country_flag = ROM_joint_border_infrastructure_flag }
+			any_owned_state = {
+				is_fully_controlled_by = ROOT
+				any_neighbor_state = {
+					is_owned_by = FROM
+					is_fully_controlled_by = FROM
+				}
+			}
 			OR = {
 				is_in_faction_with = FROM
 				custom_trigger_tooltip = {
@@ -4429,6 +4442,7 @@ ROM_diplomacy_category = {
 				limit = {
 					any_neighbor_state = {
 						is_owned_by = FROM
+						is_fully_controlled_by = FROM
 					}
 				}
 				add_dynamic_modifier = {
@@ -4442,6 +4456,7 @@ ROM_diplomacy_category = {
 					limit = {
 						any_neighbor_state = {
 							is_owned_by = ROOT
+							is_fully_controlled_by = ROOT
 						}
 					}
 					add_dynamic_modifier = {
@@ -6404,14 +6419,14 @@ ROM_iron_guard_agitation_category = {
 			}
 		}
 
-		allowed = {
-			original_tag = ROM
-		}
-
 		available = {
 			NOT = {
 				has_country_flag = ROM_combating_iron_guard
 			}
+		}
+
+		modifier = {
+			stability_weekly = 0.01
 		}
 
 		fire_only_once = yes
@@ -6445,14 +6460,14 @@ ROM_iron_guard_agitation_category = {
 			}
 		}
 
-		allowed = {
-			original_tag = ROM
-		}
-
 		available = {
 			NOT = {
 				has_country_flag = ROM_combating_iron_guard
 			}
+		}
+
+		modifier = {
+			war_support_weekly = 0.01
 		}
 
 		fire_only_once = yes
@@ -6486,10 +6501,6 @@ ROM_iron_guard_agitation_category = {
 			}
 		}
 
-		allowed = {
-			original_tag = ROM
-		}
-
 		available = {
 			has_country_flag = ROM_denounced_iron_guard
 			has_country_flag = ROM_raid_iron_guard_hideouts
@@ -6504,8 +6515,8 @@ ROM_iron_guard_agitation_category = {
 		remove_effect = {
 			retire_character = ROM_corneliu_codreanu
 			set_country_flag = ROM_corneliu_dealt_with
-			activate_mission = ROM_iron_guard_retaliation
 			country_event = { id = BA_romania_flavour.38 hours = 6 }
+			activate_mission = ROM_iron_guard_retaliation
 		}
 		ai_will_do = {
 			factor = 100
@@ -7511,7 +7522,17 @@ ROM_the_royal_gambit_category = {
 		days_mission_timeout = 365
 		selectable_mission = no
 		complete_effect = {
-
+			hidden_effect = {
+				if = {
+					limit = {
+						any_war_participation > 0.2
+					}
+					complete_national_focus = ROM_another_great_game
+				}
+				else = {
+					complete_national_focus = ROM_a_red_flag_over_bucharest	
+				}
+			}
 		}
 		timeout_effect = {
 			custom_effect_tooltip = ROM_royal_gambit_low_war_participation_tt
@@ -7539,11 +7560,12 @@ ROM_another_great_game_category = {
 		fire_only_once = yes
 
 		available = {
-			NOT = {
-				has_war_with = ENG
-				has_war_with = FRA
-				has_war_with = USA
-			}
+			# NOT = {
+			# 	has_war_with = ENG
+			# 	has_war_with = FRA
+			# 	has_war_with = USA
+			# }
+			has_war = no
 		}
 
 		days_remove = 14
@@ -7638,6 +7660,7 @@ ROM_another_great_game_category = {
 
 		available = {
 			has_country_flag = ROM_allies_did_not_abandon_us
+			has_war = no
 		}
 
 		days_remove = 14
@@ -7703,8 +7726,8 @@ ROM_another_great_game_category = {
 		fire_only_once = yes
 
 		visible = {
-			#has_completed_focus = ROM_a_show_of_force
-			#has_country_flag = ROM_soviets_are_not_leaving
+			has_completed_focus = ROM_a_show_of_force
+			has_country_flag = ROM_soviets_are_not_leaving
 		}
 
 		war_with_on_remove = SOV
@@ -8883,6 +8906,14 @@ ROM_balkan_communism = {
 		remove_effect = {
 			FROM = {
 				add_core_of = ROOT
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_cosmetic_tag = UBF_united_balkan_federation
+					}
+				}
+				set_cosmetic_tag = UBF_united_balkan_federation
 			}
 		}
 	}

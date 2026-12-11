@@ -2220,6 +2220,10 @@ on_actions = {
 					random_list = {
 						25 = {
 							modifier = {
+								add = -10
+								has_dlc = "To The Bitter End"
+							}
+							modifier = {
 								factor = 0.25
 								game_weight_can_add_unaligned = no
 							}
@@ -2234,6 +2238,20 @@ on_actions = {
 							set_country_flag = ROM_AI_RANDOM_DEMOCRATIC
 							set_add_democratic_weight_small = yes
 						}
+						5 = {
+							modifier = {
+								factor = 0.25
+								game_weight_can_add_democratic = no
+							}
+							modifier = {
+								factor = 0
+								NOT = {
+									has_dlc = "To The Bitter End"
+								}
+							}
+							set_country_flag = ROM_AI_RANDOM_DEMOCRATIC_ALT
+							set_add_democratic_weight_small = yes
+						}
 						40 = {
 							modifier = {
 								factor = 0.25
@@ -2244,10 +2262,28 @@ on_actions = {
 						}
 						25 = {
 							modifier = {
+								add = -5
+								has_dlc = "To The Bitter End"
+							}
+							modifier = {
 								factor = 0.25
 								game_weight_can_add_communist = no
 							}
 							set_country_flag = ROM_AI_RANDOM_COMMUNIST
+							set_add_communist_weight_small = yes
+						}
+						5 = {
+							modifier = {
+								factor = 0
+								NOT = {
+									has_dlc = "To The Bitter End"
+								}
+							}
+							modifier = {
+								factor = 0.25
+								game_weight_can_add_communist = no
+							}
+							set_country_flag = ROM_AI_RANDOM_COMMUNIST_ALT
 							set_add_communist_weight_small = yes
 						}
 						25 = {
@@ -2263,12 +2299,16 @@ on_actions = {
 							}
 							set_country_flag = ROM_AI_RANDOM_FASCIST_CODREANU
 						}
-						25 = {
+						15 = {
 							modifier = {
 								factor = 0
 								NOT = {
 									has_dlc = "To The Bitter End"
 								}
+							}
+							modifier = {
+								factor = 0.25
+								game_weight_can_add_unaligned = no
 							}
 							set_country_flag = ROM_AI_RANDOM_MONARCHIST_RELAX
 						}
