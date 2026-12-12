@@ -3498,12 +3498,15 @@
 						NOT = { has_war_with = ROOT }
 					}
 				}
-				event_target:WTT_communist_china = {
-					is_in_faction_with = CHI
-					is_faction_leader = yes
-					NOT = { has_war_with = ROOT }
-					all_allied_country = {
+				AND = {
+					has_event_target = WTT_communist_china
+					event_target:WTT_communist_china = {
+						is_in_faction_with = CHI
+						is_faction_leader = yes
 						NOT = { has_war_with = ROOT }
+						all_allied_country = {
+							NOT = { has_war_with = ROOT }
+						}
 					}
 				}
 			}
@@ -3529,6 +3532,7 @@
 			}
 			ELSE_IF = {
 				limit = {
+					has_event_target = WTT_communist_china
 					event_target:WTT_communist_china = {
 						is_faction_leader = yes
 					}
@@ -3632,6 +3636,9 @@
 		}
 
 		available = {
+			hidden_trigger = {
+				has_event_target = WTT_communist_china
+			}
 			event_target:WTT_current_china_leader = {
 				has_war_with = event_target:WTT_communist_china
 			}
@@ -3697,6 +3704,9 @@
 		available = {
 			is_subject = no
 			has_war = no
+			hidden_trigger = {
+				has_event_target = WTT_communist_china
+			}
 			event_target:WTT_communist_china = {
 				is_faction_leader = yes
 				NOT = { is_in_faction_with = event_target:WTT_current_china_leader }

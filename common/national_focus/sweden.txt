@@ -2359,7 +2359,19 @@ focus_tree = {
 				     trait = inshore_fighter
 				}
 			}
-			navy_experience = 50
+			if = {
+				limit = {
+					NOT = { has_tech = shipspecial2_tech }
+					has_dlc = "Man the Guns"
+				}
+				set_technology = {
+					shipspecial2_tech = 1
+					popup = no
+				}
+			}
+			else = {
+				navy_experience = 50
+			}
 
 			add_doctrine_cost_reduction = {
 				cost_reduction = 0.3
@@ -2422,6 +2434,12 @@ focus_tree = {
 					}
 
 
+					add_tech_bonus = {
+						name = ss_bonus
+						ahead_reduction = 1
+						uses = 1
+						technology = shipspecial2_tech
+					}
 
 					
 				}
@@ -10195,15 +10213,41 @@ focus_tree = {
 					}
 					IF = {
 						limit = {
-							NOT = { has_tech = amphibious_tank }
+							NOT = {
+								has_tech = navalinvasion1_tech
+							}
 						}
-						set_technology = { amphibious_tank = 1}
+						set_technology = { navalinvasion1_tech = 1 }
 					}
 					ELSE_IF = {
 						limit = {
-							NOT = { has_tech = amphibious_tank_2 }
+							NOT = {
+								has_tech = navalinvasion2_tech
+							}
 						}
-						set_technology = { amphibious_tank_2 = 1}
+						set_technology = { navalinvasion2_tech = 1 }
+					}
+					ELSE_IF = {
+						limit = {
+							NOT = {
+								has_tech = navalinvasion3_tech
+							}
+						}
+						set_technology = { navalinvasion3_tech = 1 }
+					}
+					ELSE = {
+						IF = {
+							limit = {
+								NOT = { has_tech = amphibious_tank }
+							}
+							set_technology = { amphibious_tank = 1}
+						}
+						ELSE_IF = {
+							limit = {
+								NOT = { has_tech = amphibious_tank_2 }
+							}
+							set_technology = { amphibious_tank_2 = 1}
+						}
 					}
 				}
 				ELSE = {
