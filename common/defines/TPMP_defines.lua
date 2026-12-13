@@ -315,20 +315,20 @@ NDefines.NBuildings.AIRBASE_CAPACITY_MULT = 100			-- Each level of airbase build
 
 --NAVY AIR DEFINES
 NDefines.NAir.NAVAL_STRIKE_TARGETTING_TO_AMOUNT = 0.3	-- Balancing value to convert the naval_strike_targetting equipment stats to chances of how many airplanes managed to do successfull strike.
-NDefines.NAir.NAVAL_STRIKE_DAMAGE_TO_STR = 1.0			-- Balancing value to convert damage ( naval_strike_attack * hits ) to Strength reduction.
-NDefines.NAir.NAVAL_STRIKE_DAMAGE_TO_ORG = 4.0			-- Balancing value to convert damage ( naval_strike_attack * hits ) to Organisation reduction.
+NDefines.NAir.NAVAL_STRIKE_DAMAGE_TO_STR = 2.0			-- Balancing value to convert damage ( naval_strike_attack * hits ) to Strength reduction.
+NDefines.NAir.NAVAL_STRIKE_DAMAGE_TO_ORG = 2.0			-- Balancing value to convert damage ( naval_strike_attack * hits ) to Organisation reduction.
 NDefines.NAir.NAVAL_STRIKE_CARRIER_MULTIPLIER = 3.0		-- damage bonus when planes are in naval combat where their carrier is present (and can thus sortie faster and more effectively)
 
-NDefines.NNavy.ANTI_AIR_TARGETTING_TO_CHANCE = 0.1		-- Balancing value to convert averaged equipment stats (anti_air_targetting and naval_strike_agility) to probability chances of airplane being hit by navies AA.
-NDefines.NNavy.ANTI_AIR_ATTACK_TO_AMOUNT = 0.005		-- Balancing value to convert equipment stat anti_air_attack to the random % value of airplanes being hit.
+NDefines.NNavy.ANTI_AIR_TARGETTING_TO_CHANCE = 0.2		-- Balancing value to convert averaged equipment stats (anti_air_targetting and naval_strike_agility) to probability chances of airplane being hit by navies AA.
+NDefines.NNavy.ANTI_AIR_ATTACK_TO_AMOUNT = 0.001		-- Balancing value to convert equipment stat anti_air_attack to the random % value of airplanes being hit.
 NDefines.NNavy.ANTI_AIR_TARGETING = 0.9					-- how good ships are at hitting aircraft
 NDefines.NNavy.SHIP_TO_FLEET_ANTI_AIR_RATIO	= 0.25		-- total sum of fleet's anti air will be multiplied with this ratio and added to calculations anti-air of individual ships while air damage reduction
-NDefines.NNavy.ANTI_AIR_POW_ON_INCOMING_AIR_DAMAGE = 0.225					-- received air damage is calculated using following: 1 - ( (ship_anti_air + fleet_anti_air * SHIP_TO_FLEET_ANTI_AIR_RATIO )^ANTI_AIR_POW_ON_INCOMING_AIR_DAMAGE ) * ANTI_AIR_MULT_ON_INCOMING_AIR_DAMAGE
+NDefines.NNavy.ANTI_AIR_POW_ON_INCOMING_AIR_DAMAGE = 0.25					-- received air damage is calculated using following: 1 - ( (ship_anti_air + fleet_anti_air * SHIP_TO_FLEET_ANTI_AIR_RATIO )^ANTI_AIR_POW_ON_INCOMING_AIR_DAMAGE ) * ANTI_AIR_MULT_ON_INCOMING_AIR_DAMAGE
 NDefines.NNavy.ANTI_AIR_MULT_ON_INCOMING_AIR_DAMAGE	= 0.18
-NDefines.NNavy.MAX_ANTI_AIR_REDUCTION_EFFECT_ON_INCOMING_AIR_DAMAGE = 0.75	-- damage reduction for incoming air attacks is clamped to this value at maximum.
+NDefines.NNavy.MAX_ANTI_AIR_REDUCTION_EFFECT_ON_INCOMING_AIR_DAMAGE = 0.9	-- damage reduction for incoming air attacks is clamped to this value at maximum.
 
-NDefines.NNavy.COMBAT_DAMAGE_TO_STR_FACTOR = 0.3		-- casting damage value to ship strength multiplier. Use it ot balance the game difficulty.
-NDefines.NNavy.COMBAT_DAMAGE_TO_ORG_FACTOR = 1.0		-- casting damage value to ship organisation multiplier. Use it to balance the game difficulty.
+NDefines.NNavy.COMBAT_DAMAGE_TO_STR_FACTOR = 0.2		-- casting damage value to ship strength multiplier. Use it ot balance the game difficulty.
+NDefines.NNavy.COMBAT_DAMAGE_TO_ORG_FACTOR = 0.5		-- casting damage value to ship organisation multiplier. Use it to balance the game difficulty.
 
 NDefines.NNavy.SUPPLY_NEED_FACTOR = 0.1					-- multiplies supply usage
 NDefines.NNavy.BASE_CARRIER_SORTIE_EFFICIENCY = 0.2		-- factor of planes that can sortie by default from a carrier
@@ -357,6 +357,7 @@ NDefines.NNavy.CAPITAL_RATIO_FOR_FULL_SCREENING_FOR_CONVOYS = 0.05				-- this ca
 
 NDefines.NNavy.ADMIRAL_TASKFORCE_CAP = 10			-- admirals will start getting penalties after this amount of taskforces
 
+NDefines.NNavy.COMBAT_BASE_HIT_CHANCE = 0.2		-- base chance for hit (in percent)
 NDefines.NNavy.COMBAT_LOW_ORG_HIT_CHANCE_PENALTY = -0.5		-- % of penalty applied to hit chance when ORG is very low.
 
 NDefines.NNavy.MAX_ORG_ON_MANUAL_MOVE = 1			-- org will clamped to this ratio on manual move
@@ -372,10 +373,11 @@ NDefines.NNavy.HEAVY_GUN_ATTACK_TO_SHORE_BOMBARDMENT = 0.1	-- heavy gun attack v
 NDefines.NNavy.LIGHT_GUN_ATTACK_TO_SHORE_BOMBARDMENT = 0.05	-- light gun attack value is divided by this value * 100 and added to shore bombardment modifier
 
 NDefines.NNavy.GUN_HIT_PROFILES = { 				-- hit profiles for guns, if target profile is lower the gun will have lower accuracy
-		70.0,	-- big guns
-		100.0,	-- torpedoes
-		45.0,	-- small guns
+		100.0,	-- big guns
+		140.0,	-- torpedoes
+		65.0,	-- small guns
 	}
+NDefines.NNavy.DEPTH_CHARGES_HIT_PROFILE = 140.0	-- hit profile for depth charges
 
 NDefines.NNavy.BASE_GUN_COOLDOWNS = { -- number of hours for a gun to be ready after shooting
 		1.0,	-- big guns
@@ -405,7 +407,10 @@ NDefines.NNavy.DOMINANCE_PER_SHIP_PER_HEAVY_GUN_ATTACK = 0.01	-- bonus to domina
 
 NDefines.NNavy.DOMINANCE_DAILY_GAIN_FACTOR = 0.05		-- Daily dominance gain, as a fraction of target value 
 NDefines.NNavy.DOMINANCE_DAILY_LOSS_FACTOR = 0.005		-- Daily dominance loss, as a fraction of previous target value 
-NDefines.NNavy.SHIP_SUPPORT_NEED_FACTOR = 1.0		-- The support need for a ship. This factor is multiplied with the ships dominance value
+NDefines.NNavy.DOMINANCE_CONTROLLED_THRESHOLD_RATIO = 0.5		-- Percentage of needed dominance control over enemies for you and friendlies to control a strategic sea region
+NDefines.NNavy.NAVAL_DOMINANCE_STRIKE_FORCE_FRACTION = 0.001		-- How much dominance points goes into one percent of the multiplier from strike force missions
+NDefines.NNavy.NAVAL_DOMINANCE_STRIKE_FORCE_MULTIREGION_DECAY = 0.03	-- Percentage that the strike force mission's naval dominance multiplier decreases with for each additional assigned region
+NDefines.NNavy.SHIP_SUPPORT_NEED_FACTOR = 0.3		-- The support need for a ship. This factor is multiplied with the ships dominance value
 
 -- defines that control submarine visibility
 
