@@ -393,6 +393,7 @@ NDefines.NNavy.MAX_ORG_ON_MANUAL_MOVE = 1			-- org will clamped to this ratio on
 
 NDefines.NNavy.TRAINING_ACCIDENT_CHANCES = 0			-- Chances one ship get damage each hour while on training
 
+NDefines.NNavy.CONVOY_HIT_PROFILE = 100.0				-- convoys has this contant hit profile
 NDefines.NNavy.HIT_PROFILE_MULT = 100.0				-- multiplies hit profile of every ship
 NDefines.NNavy.HIT_PROFILE_SPEED_FACTOR	= 1.0		-- factors speed value when determining it profile (Vis * NDefines.NNavy.HIT_PROFILE_MULT * Ship Hit Profile Mult)
 NDefines.NNavy.HIT_PROFILE_SPEED_BASE = 0		-- Base value added to hitprofile speed calulation
