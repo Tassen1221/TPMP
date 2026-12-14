@@ -2233,7 +2233,7 @@ focus_tree = {
 
 			any_country_of = {
 				exists = yes
-				target = {SWE NOR DEN ICE SMI}
+				target = {SWE NOR DEN }
 				FIN_country_can_be_invited_into_faction_socialist = yes
 			}
 		}
@@ -2254,8 +2254,6 @@ focus_tree = {
 						original_tag = SWE
 						original_tag = NOR
 						original_tag = DEN
-						original_tag = ICE
-						original_tag = SMI
 					}
 					FIN_country_can_be_invited_into_faction_socialist = yes
 				}
@@ -2345,60 +2343,6 @@ focus_tree = {
 					}
 					activate_targeted_decision = { target = DEN decision = FIN_pressure_country_government_nordic }
 					activate_targeted_decision = { target = DEN decision = FIN_promote_ideology_rallies_nordic }
-				}
-				if = {
-					limit = {
-						ICE = {
-							FIN_country_can_be_invited_into_faction_socialist = yes
-						}
-					}
-					ICE = {
-						hidden_effect = {
-							ROOT = {
-								add_ai_strategy = {
-									type = befriend
-									id = PREV
-									value = 50
-								}
-							}
-							add_ai_strategy = {
-								type = befriend
-								id = ROOT
-								value = 50
-							}
-							country_event = { id = generic.5 hours = 4 random_hours = 4 }
-						}
-						custom_effect_tooltip = FIN_northern_defense_front_faction_tt
-					}
-					activate_targeted_decision = { target = ICE decision = FIN_pressure_country_government_nordic }
-					activate_targeted_decision = { target = ICE decision = FIN_promote_ideology_rallies_nordic }
-				}
-				if = {
-					limit = {
-						SMI = {
-							FIN_country_can_be_invited_into_faction_socialist = yes
-						}
-					}
-					SMI = {
-						hidden_effect = {
-							ROOT = {
-								add_ai_strategy = {
-									type = befriend
-									id = PREV
-									value = 50
-								}
-							}
-							add_ai_strategy = {
-								type = befriend
-								id = ROOT
-								value = 50
-							}
-							country_event = { id = generic.5 hours = 4 random_hours = 4 }
-						}
-						custom_effect_tooltip = FIN_northern_defense_front_faction_tt
-					}
-					activate_targeted_decision = { target = SMI decision = FIN_pressure_country_government_nordic }
-					activate_targeted_decision = { target = SMI decision = FIN_promote_ideology_rallies_nordic }
 				}
 			}
 		}
@@ -3226,7 +3170,6 @@ focus_tree = {
 		will_lead_to_war_with = SWE
 		will_lead_to_war_with = NOR
 		will_lead_to_war_with = DEN
-		will_lead_to_war_with = ICE
 		will_lead_to_war_with = SOV
 
 		available = {
@@ -3295,18 +3238,6 @@ focus_tree = {
 				create_wargoal = {
 					type = annex_everything
 					target = DEN
-				}
-			}
-			if = {
-				limit = {
-					ICE = {
-						exists = yes
-						NOT = { is_in_faction_with = ROOT }
-					}
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = ICE
 				}
 			}
 			if = {
@@ -3798,56 +3729,15 @@ focus_tree = {
 		cost = 10
 		available = {
 			is_subject = no
-			SMI = {
-				any_core_state = {
-					NOT = { is_core_of = ROOT }
-					NOT = { controller = { has_war_with = ROOT } }
-				}
-			}
+			always = no
 		}
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
 			custom_effect_tooltip = FIN_preserve_sapmi_event_tt
-			if = {
-				limit = {
-					any_other_country = {
-						NOT = { has_war_with = ROOT }
-						any_controlled_state = {
-							is_core_of = SMI
-						}
-					}
-				}
-				custom_effect_tooltip = generic_current_effects
-				every_other_country = {
-					limit = {
-						NOT = { has_war_with = ROOT }
-						any_controlled_state = {
-							is_core_of = SMI
-						}
-					}
-					country_event = { id = AAT_finland_diplomacy.05 hours = 8 random_hours = 6 }
-				}
-			}
 
 			custom_effect_tooltip = FIN_preserve_sapmi_cores_tt
-			if = {
-				limit = {
-					any_controlled_state = {
-						is_core_of = SMI
-						NOT = { is_core_of = FIN }
-					}
-				}
-				custom_effect_tooltip = generic_current_effects
-				every_controlled_state = {
-					limit = {
-						is_core_of = SMI
-						NOT = { is_core_of = FIN }
-					}
-					add_core_of = ROOT
-				}
-			}
 		}
 	}
 	
@@ -7867,7 +7757,7 @@ focus_tree = {
 				category = cat_infantry_tech
 				category = cat_motorized_tech
 				category = light_air
-				category = dd_tech
+				category = cat_destroyer_tech
 			}
 		}
 	}
@@ -8563,29 +8453,6 @@ focus_tree = {
 			is_subject = no
 		}
 
-		bypass = {
-			#SMI and KAR excluded so that focus can be bypasssed without Kola, which will be cored later.
-			SWE = {
-				all_core_state = {
-					is_core_of = ROOT
-				}
-			}
-			NOR = {
-				all_core_state = {
-					is_core_of = ROOT
-				}
-			}
-			DEN = {
-				all_core_state = {
-					is_core_of = ROOT
-				}
-			}
-			ICE = {
-				all_core_state = {
-					is_core_of = ROOT
-				}
-			}
-		}
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
@@ -8598,357 +8465,21 @@ focus_tree = {
 				### SAMI ### (Only if country exists)
 
 				if = { #Finnish puppet or independent ally - Annexation
-					limit = {
-						SMI = {
-							FIN_is_valid_root_puppet_or_independent_ally = yes
-						}
-					}
-					SMI = {
-						country_event = { id = AAT_finland_diplomacy.14 hours = 1 }
-					}
-				}
-				else_if = { #Ally's puppet and AI - Request puppet transfer
-					limit = {
-						SMI = {
-							FIN_is_valid_allied_puppet_ai = yes
-						}
-					}
-					SMI = {
-						overlord = {
-							if = {
-								limit = {
-									NOT = { is_in_array = { ROOT.countries_with_nordic_territory_array = THIS } }
-								}
-								#This array will be used at the end of the effect to send ONE SINGLE EVENT to each country with Baltic puppets or states with Finnish demands
-								add_to_array = { ROOT.countries_with_nordic_territory_array = THIS }
-							}
-							PREV = {
-								every_controlled_state = {
-									if = {
-										limit = {
-											OR = {
-												AND = {
-													is_core_of = SMI
-													is_owned_by = SMI
-												}
-												AND = {
-													is_core_of = KAR
-													is_owned_by = KAR
-												}
-												is_core_of = ICE
-												is_core_of = SWE
-												is_core_of = NOR
-												is_core_of = DEN
-												is_owned_by = PREV
-											}
-										}
-										#This array will be used in the ONE event that the country's overlord will receive for transferring the appropriate states
-										add_to_array = { PREV.PREV.FIN_states_requested_by_finland_array = THIS } #store array in overlord
-									}
-									else = {
-										#This array will be used in the ONE event that the country's overlord will receive for transferring states back to the overlord 
-										add_to_array = { PREV.PREV.FIN_states_to_come_back_to_overlord_array = THIS } #store array in overlord
-									}
-								}
-							}
-						}
-					}
-				}
-				else_if = { #Neutral/enemy - Claims and wargoal
-					limit = {
-						SMI = {
-							OR = {
-								FIN_is_valid_neutral_or_enemy = yes
-								has_civil_war = yes
-							}
-						}
-					}
-
-					SMI = {
-						every_core_state = {
-							limit = {
-								controller = {
-									original_tag = PREV.PREV
-									FIN_is_valid_neutral_or_enemy = yes
-								}
-							}
-							add_claim_by = ROOT
-						}
-						ROOT = {
-							create_wargoal = {
-								type = annex_everything
-								target = PREV
-							}
-
-							if = {
-								limit = {
-									has_non_aggression_pact_with = PREV
-								}
-								diplomatic_relation = {
-									country = PREV
-									relation = non_aggression_pact
-									active = no
-								}
-							}
-							if = {
-								limit = {
-									has_guaranteed = PREV
-								}
-								diplomatic_relation = {
-									country = PREV
-									relation = guarantee
-									active = no
-								}
-							}
-						}
-					}
+					limit = { always = no }
 				}
 
 				### KARELIA ### (Only if country exists)
 
 				if = { #Finnish puppet or independent ally - Annexation
-					limit = {
-						KAR = {
-							FIN_is_valid_root_puppet_or_independent_ally = yes
-						}
-					}
-					KAR = {
-						country_event = { id = AAT_finland_diplomacy.14 hours = 1 }
-					}
-				}
-				else_if = { #Ally's puppet and AI - Request puppet transfer
-					limit = {
-						KAR = {
-							FIN_is_valid_allied_puppet_ai = yes
-						}
-					}
-					KAR = {
-						overlord = {
-							if = {
-								limit = {
-									NOT = { is_in_array = { ROOT.countries_with_nordic_territory_array = THIS } }
-								}
-								#This array will be used at the end of the effect to send ONE SINGLE EVENT to each country with Baltic puppets or states with Finnish demands
-								add_to_array = { ROOT.countries_with_nordic_territory_array = THIS }
-							}
-							PREV = {
-								every_controlled_state = {
-									if = {
-										limit = {
-											OR = {
-												AND = {
-													is_core_of = SMI
-													is_owned_by = SMI
-												}
-												AND = {
-													is_core_of = KAR
-													is_owned_by = KAR
-												}
-												is_core_of = ICE
-												is_core_of = SWE
-												is_core_of = NOR
-												is_core_of = DEN
-												is_owned_by = PREV
-											}
-										}
-										#This array will be used in the ONE event that the country's overlord will receive for transferring the appropriate states
-										add_to_array = { PREV.PREV.FIN_states_requested_by_finland_array = THIS } #store array in overlord
-									}
-									else = {
-										#This array will be used in the ONE event that the country's overlord will receive for transferring states back to the overlord 
-										add_to_array = { PREV.PREV.FIN_states_to_come_back_to_overlord_array = THIS } #store array in overlord
-									}
-								}
-							}
-						}
-					}
-				}
-				else_if = { #Neutral/enemy - Claims and wargoal
-					limit = {
-						KAR = {
-							OR = {
-								FIN_is_valid_neutral_or_enemy = yes
-								has_civil_war = yes
-							}
-						}
-					}
-
-					KAR = {
-						every_core_state = {
-							limit = {
-								controller = {
-									original_tag = PREV.PREV
-									FIN_is_valid_neutral_or_enemy = yes
-								}
-							}
-							add_claim_by = ROOT
-						}
-						ROOT = {
-							create_wargoal = {
-								type = annex_everything
-								target = PREV
-							}
-
-							if = {
-								limit = {
-									has_non_aggression_pact_with = PREV
-								}
-								diplomatic_relation = {
-									country = PREV
-									relation = non_aggression_pact
-									active = no
-								}
-							}
-							if = {
-								limit = {
-									has_guaranteed = PREV
-								}
-								diplomatic_relation = {
-									country = PREV
-									relation = guarantee
-									active = no
-								}
-							}
-						}
-					}
+					limit = { always = no }
 				}
 
 				### ICELAND ### (First since it's puppet of DEN potentially)
 
 				if = { #Finnish puppet or independent ally - Annexation
-					limit = {
-						ICE = {
-							FIN_is_valid_root_puppet_or_independent_ally = yes
-						}
-					}
-					ICE = {
-						country_event = { id = AAT_finland_diplomacy.14 hours = 1 }
-					}
-				}
-				else_if = { #Ally's puppet and AI - Request puppet transfer
-					limit = {
-						ICE = {
-							FIN_is_valid_allied_puppet_ai = yes
-						}
-					}
-					ICE = {
-						overlord = {
-							if = {
-								limit = {
-									NOT = { is_in_array = { ROOT.countries_with_nordic_territory_array = THIS } }
-								}
-								#This array will be used at the end of the effect to send ONE SINGLE EVENT to each country with Baltic puppets or states with Finnish demands
-								add_to_array = { ROOT.countries_with_nordic_territory_array = THIS }
-							}
-							PREV = {
-								every_controlled_state = {
-									if = {
-										limit = {
-											OR = {
-												AND = {
-													is_core_of = SMI
-													is_owned_by = SMI
-												}
-												AND = {
-													is_core_of = KAR
-													is_owned_by = KAR
-												}
-												is_core_of = ICE
-												is_core_of = SWE
-												is_core_of = NOR
-												is_core_of = DEN
-												is_owned_by = PREV
-											}
-										}
-										#This array will be used in the ONE event that the country's overlord will receive for transferring the appropriate states
-										add_to_array = { PREV.PREV.FIN_states_requested_by_finland_array = THIS } #store array in overlord
-									}
-									else = {
-										#This array will be used in the ONE event that the country's overlord will receive for transferring states back to the overlord 
-										add_to_array = { PREV.PREV.FIN_states_to_come_back_to_overlord_array = THIS } #store array in overlord
-									}
-								}
-							}
-						}
-					}
-				}
-				else_if = { #Neutral/enemy - Claims and wargoal
-					limit = {
-						ICE = {
-							OR = {
-								FIN_is_valid_neutral_or_enemy = yes
-								has_civil_war = yes
-							}
-						}
-					}
-					ICE = {
-						every_core_state = {
-							limit = {
-								controller = {
-									original_tag = PREV.PREV
-									FIN_is_valid_neutral_or_enemy = yes
-								}
-							}
-							add_claim_by = ROOT
-						}
-						ROOT = {
-							create_wargoal = {
-								type = annex_everything
-								target = PREV
-							}
-
-							if = {
-								limit = {
-									has_non_aggression_pact_with = PREV
-								}
-								diplomatic_relation = {
-									country = PREV
-									relation = non_aggression_pact
-									active = no
-								}
-							}
-							if = {
-								limit = {
-									has_guaranteed = PREV
-								}
-								diplomatic_relation = {
-									country = PREV
-									relation = guarantee
-									active = no
-								}
-							}
-						}
-					}
+					limit = { always = no }
 				}
 				
-				if = { #Someone else controls Icelandic states - Demand Icelandic states.
-					limit = {
-						ICE = {
-							any_core_state = {
-								FIN_is_valid_occupier_country = yes
-							}
-						}
-					}
-					ICE = {
-						every_core_state = {
-							limit = {
-								FIN_is_valid_occupier_country = yes
-							}
-							controller = {
-								if = {
-									limit = {
-										NOT = { is_in_array = { ROOT.countries_with_nordic_territory_array = THIS } }
-									}
-									#This array will be used at the end of the effect to send ONE SINGLE EVENT to each country with Baltic puppets or states with Finnish demands
-									add_to_array = { ROOT.countries_with_nordic_territory_array = THIS }
-								}
-
-								#Add state target for Finnish request of state transfer. This array will be used in the ONE event that the country will receive for transferring the appropriate states
-								add_to_array = { FIN_states_requested_by_finland_array = PREV }
-							}
-						}
-					}
-				}
 
 				### SWEDEN ###
 				if = { #Finnish puppet or independent ally - Annexation
@@ -8981,15 +8512,6 @@ focus_tree = {
 									if = {
 										limit = {
 											OR = {
-												AND = {
-													is_core_of = SMI
-													is_owned_by = SMI
-												}
-												AND = {
-													is_core_of = KAR
-													is_owned_by = KAR
-												}
-												is_core_of = ICE
 												is_core_of = SWE
 												is_core_of = NOR
 												is_core_of = DEN
@@ -9121,15 +8643,6 @@ focus_tree = {
 									if = {
 										limit = {
 											OR = {
-												AND = {
-													is_core_of = SMI
-													is_owned_by = SMI
-												}
-												AND = {
-													is_core_of = KAR
-													is_owned_by = KAR
-												}
-												is_core_of = ICE
 												is_core_of = SWE
 												is_core_of = NOR
 												is_core_of = DEN
@@ -9261,15 +8774,6 @@ focus_tree = {
 									if = {
 										limit = {
 											OR = {
-												AND = {
-													is_core_of = SMI
-													is_owned_by = SMI
-												}
-												AND = {
-													is_core_of = KAR
-													is_owned_by = KAR
-												}
-												is_core_of = ICE
 												is_core_of = SWE
 												is_core_of = NOR
 												is_core_of = DEN
@@ -9379,7 +8883,6 @@ focus_tree = {
 					limit = {
 						OR = {
 							#No need to add SMI here
-							is_core_of = ICE
 							is_core_of = SWE
 							is_core_of = NOR
 							is_core_of = DEN
@@ -11009,7 +10512,7 @@ focus_tree = {
 				category = cat_motorized_tech
 				category = cat_support_tech
 				category = air_equipment
-				category = naval_equipment
+				category = cat_naval_tech
 			}
 
 			random_core_state = {
@@ -13803,7 +13306,7 @@ focus_tree = {
 				name = FIN_suomen_merivoimat
 				bonus = 0.75
 				uses = 1
-				category = naval_equipment
+				category = cat_naval_tech
 			}
 			add_doctrine_cost_reduction = {
 				name = FIN_suomen_merivoimat
@@ -13952,18 +13455,19 @@ focus_tree = {
 				# DESTROYER
 				create_equipment_variant = { #Made-up
 					name = "Refitted Destroyer Class" 		
-					type = ship_hull_light_1
+					type = ship_hull_light_1930
 					name_group = "FIN_DD_HISTORICAL" #Note: Doesn't matter if ROOT is not DEN, the effect will grab the appropriate country-specific name list anyways
 					parent_version = 0
 					modules = {
-						fixed_ship_battery_slot = ship_light_battery_1
-						fixed_ship_anti_air_slot = ship_anti_air_1
-						fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-						fixed_ship_radar_slot = empty
-						fixed_ship_engine_slot = light_ship_engine_1
-						fixed_ship_torpedo_slot = ship_torpedo_1
-						mid_1_custom_slot = empty
-						rear_1_custom_slot = empty
+						ship_main_weapon_slot = ship_light_battery_1
+						ship_fire_control_slot = ship_fire_control_system_1
+						ship_special_slot_1 = empty
+						ship_depth_charge_slot = empty
+						ship_engine_slot = ship_engine_1
+						ship_additional_weapon_slot_1 = ship_anti_air_1
+						ship_additional_weapon_slot_2 = ship_torpedo_1
+						ship_utility_slot_1 = empty
+						ship_utility_slot_2 = empty
 					}
 					obsolete = yes
 					
@@ -13971,7 +13475,7 @@ focus_tree = {
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_light_1
+						type = ship_hull_light_1930
 						creator = "FIN"
 						version_name = "Refitted Destroyer Class"
 					}
@@ -13985,20 +13489,19 @@ focus_tree = {
 				# Light Cruiser
 				create_equipment_variant = { #Made-up
 					name = "Refitted Cruiser Class"				
-					type = ship_hull_cruiser_1
+					type = ship_hull_cruiser_1930
 					name_group = FIN_CL_HISTORICAL
 					parent_version = 0
 					modules = {
-						fixed_ship_battery_slot = ship_light_medium_battery_1
-						fixed_ship_anti_air_slot = ship_anti_air_1
-						fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-						fixed_ship_radar_slot = empty
-						fixed_ship_engine_slot = cruiser_ship_engine_1
-						fixed_ship_armor_slot = ship_armor_cruiser_1
-						fixed_ship_secondaries_slot = dp_ship_secondaries_1
-						mid_1_custom_slot = empty
-						mid_2_custom_slot = empty
-						rear_1_custom_slot = empty
+						ship_main_weapon_slot = ship_small_medium_battery_1
+						ship_fire_control_slot = ship_fire_control_system_1
+						ship_special_slot_1 = empty
+						ship_armor_slot = ship_medium_armour_1
+						ship_engine_slot = ship_engine_1
+						ship_additional_weapon_slot_1 = ship_anti_air_1
+						ship_additional_weapon_slot_2 = dp_ship_secondaries_1
+						ship_utility_slot_1 = empty
+						ship_utility_slot_2 = empty
 					}
 					obsolete = yes
 					
@@ -14006,7 +13509,7 @@ focus_tree = {
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_cruiser_1
+						type = ship_hull_cruiser_1930
 						creator = "FIN"
 						version_name = "Refitted Cruiser Class"
 					}
@@ -14048,18 +13551,18 @@ focus_tree = {
 
 				if = {
 					limit = {
-						NOT = { has_tech = early_light_cruiser }
+						NOT = { has_tech = early_heavy_cruiser }
 					}
 					hidden_effect = {
 						set_technology = {
-							early_light_cruiser = 1
+							early_heavy_cruiser = 1
 						}
 					}
 				}
 				# CRUISER
 				create_equipment_variant = { #Made-up
 					name = "Refitted Cruiser Class"
-					type = light_cruiser_1
+					type = heavy_cruiser_1
 					upgrades = {
 						ship_reliability_upgrade = 0
 						ship_engine_upgrade = 0
@@ -14072,7 +13575,7 @@ focus_tree = {
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = light_cruiser_1
+						type = heavy_cruiser_1
 						creator = "FIN"
 						version_name = "Refitted Cruiser Class"
 					}
@@ -14091,29 +13594,27 @@ focus_tree = {
 				}
 				create_equipment_variant = { #Made-up
 					name = "Refitted Coastal Defense Ship"
-					type = ship_hull_cruiser_coastal_defense_ship
+					type = ship_hull_cruiser_1930
 					name_group = FIN_BC_HISTORICAL
 					parent_version = 0
 					allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
 					modules = {
-						front_1_custom_slot = ship_anti_air_1
-						mid_1_custom_slot = ship_anti_air_1
-						#mid_2_custom_slot = ship_anti_air_1
-						rear_1_custom_slot = ship_light_medium_battery_1
-						fixed_ship_battery_slot = ship_light_medium_battery_1
-						fixed_ship_anti_air_slot = ship_anti_air_1
-						fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-						fixed_ship_radar_slot = empty
-						fixed_ship_engine_slot = cruiser_ship_engine_1
-						fixed_ship_secondaries_slot = ship_secondaries_1
-						fixed_ship_armor_slot = ship_armor_cruiser_1
+						ship_main_weapon_slot = ship_small_medium_battery_1
+						ship_fire_control_slot = ship_fire_control_system_1
+						ship_special_slot_1 = empty
+						ship_armor_slot = ship_medium_armour_1
+						ship_engine_slot = ship_engine_1
+						ship_additional_weapon_slot_1 = ship_small_medium_battery_1
+						ship_additional_weapon_slot_2 = ship_anti_air_1
+						ship_utility_slot_1 = empty
+						ship_utility_slot_2 = empty
 					}
 					
 				}
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_cruiser_coastal_defense_ship
+						type = ship_hull_cruiser_1930
 						creator = "FIN"
 						version_name = "Refitted Coastal Defense Ship"
 					}
@@ -14352,7 +13853,7 @@ focus_tree = {
 					uses = 2
 					category = cat_torpedoes
 					category = naval_mines
-					category = dd_tech
+					category = cat_destroyer_tech
 				}
 			}
 			else = {
@@ -14360,7 +13861,7 @@ focus_tree = {
 					name = FIN_rapid_raiders
 					bonus = 0.5
 					uses = 2
-					category = dd_tech
+					category = cat_destroyer_tech
 				}
 			}
 
@@ -14393,7 +13894,7 @@ focus_tree = {
 				}
 				if = {
 					limit = {
-						has_tech = improved_ship_hull_light
+						has_tech = shiphulllight3_tech
 					}
 					if = {
 						limit = {
@@ -14401,27 +13902,30 @@ focus_tree = {
 						}
 						create_equipment_variant = { #Made-up
 							name = "Turku Class"
-							type = ship_hull_light_3
+							type = ship_hull_light_1939
 							name_group = FIN_DD_HISTORICAL
 							parent_version = 0
 							allow_without_tech = yes #Makes no difference since checks for tech, for tooltip purposes only
 							modules = {
-								fixed_ship_battery_slot = ship_light_battery_1
-								fixed_ship_anti_air_slot = ship_anti_air_1
-								fixed_ship_fire_control_system_slot = empty
-								fixed_ship_radar_slot = empty
-								fixed_ship_engine_slot = light_ship_engine_3
-								fixed_ship_torpedo_slot = ship_torpedo_2
-								mid_1_custom_slot = ship_torpedo_2
-								rear_1_custom_slot = ship_torpedo_2
-								front_1_custom_slot = ship_anti_air_1
+								ship_main_weapon_slot = ship_light_battery_1
+								ship_fire_control_slot = ship_fire_control_system_1
+								ship_special_slot_1 = empty
+								ship_depth_charge_slot = empty
+								ship_engine_slot = ship_engine_3
+								ship_additional_weapon_slot_1 = ship_anti_air_1
+								ship_additional_weapon_slot_2 = ship_torpedo_2
+								ship_additional_weapon_slot_3 = ship_torpedo_2
+								ship_utility_slot_1 = empty
+								ship_special_slot_2 = empty
+								ship_utility_slot_2 = empty
+								ship_utility_slot_3 = empty
 							}
 							
 						}
 						#Line Production
 						add_equipment_production = {
 							equipment = {
-								type = ship_hull_light_3
+								type = ship_hull_light_1939
 								creator = "FIN"
 								version_name = "Turku Class"
 							}
@@ -14435,26 +13939,29 @@ focus_tree = {
 					else = {
 						create_equipment_variant = { #Made-up
 							name = "Turku Class"
-							type = ship_hull_light_3
+							type = ship_hull_light_1939
 							name_group = FIN_DD_HISTORICAL
 							parent_version = 0
 							allow_without_tech = yes #Makes no difference since checks for tech, for tooltip purposes only
 							modules = {
-								fixed_ship_battery_slot = ship_light_battery_1
-								fixed_ship_anti_air_slot = ship_anti_air_1
-								fixed_ship_fire_control_system_slot = empty
-								fixed_ship_radar_slot = empty
-								fixed_ship_engine_slot = light_ship_engine_3
-								fixed_ship_torpedo_slot = ship_torpedo_2
-								mid_1_custom_slot = ship_torpedo_2
-								rear_1_custom_slot = ship_torpedo_2
-								front_1_custom_slot = ship_anti_air_1
+								ship_main_weapon_slot = ship_light_battery_1
+								ship_fire_control_slot = ship_fire_control_system_1
+								ship_special_slot_1 = empty
+								ship_depth_charge_slot = empty
+								ship_engine_slot = ship_engine_3
+								ship_additional_weapon_slot_1 = ship_anti_air_1
+								ship_additional_weapon_slot_2 = ship_torpedo_2
+								ship_additional_weapon_slot_3 = ship_torpedo_2
+								ship_utility_slot_1 = empty
+								ship_special_slot_2 = empty
+								ship_utility_slot_2 = empty
+								ship_utility_slot_3 = empty
 							}
 						}
 						#Line Production
 						add_equipment_production = {
 							equipment = {
-								type = ship_hull_light_3
+								type = ship_hull_light_1939
 								creator = "FIN"
 								version_name = "Turku Class"
 							}
@@ -14467,7 +13974,7 @@ focus_tree = {
 				}
 				else_if = {
 					limit = {
-						has_tech = basic_ship_hull_light
+						has_tech = shiphulllight2_tech
 					}
 					if = {
 						limit = {
@@ -14475,27 +13982,28 @@ focus_tree = {
 						}
 						create_equipment_variant = { #Made-up
 							name = "Turku Class"
-							type = ship_hull_light_2
+							type = ship_hull_light_1936
 							name_group = FIN_DD_HISTORICAL
 							parent_version = 0
 							allow_without_tech = yes #Makes no difference since checks for tech, for tooltip purposes only
 							modules = {
-								fixed_ship_battery_slot = ship_light_battery_1
-								fixed_ship_anti_air_slot = ship_anti_air_1
-								fixed_ship_fire_control_system_slot = empty
-								fixed_ship_radar_slot = empty
-								fixed_ship_engine_slot = light_ship_engine_2
-								fixed_ship_torpedo_slot = ship_torpedo_2
-								mid_1_custom_slot = ship_torpedo_2
-								rear_1_custom_slot = ship_torpedo_2
-								#front_1_custom_slot = ship_light_battery_2
+								ship_main_weapon_slot = ship_light_battery_1
+								ship_fire_control_slot = ship_fire_control_system_1
+								ship_special_slot_1 = empty
+								ship_depth_charge_slot = empty
+								ship_engine_slot = ship_engine_2
+								ship_additional_weapon_slot_1 = ship_anti_air_1
+								ship_additional_weapon_slot_2 = ship_torpedo_2
+								ship_utility_slot_1 = empty
+								ship_utility_slot_2 = empty
+								ship_utility_slot_3 = empty
 							}
 							
 						}
 						#Line Production
 						add_equipment_production = {
 							equipment = {
-								type = ship_hull_light_2
+								type = ship_hull_light_1936
 								creator = "FIN"
 								version_name = "Turku Class"
 							}
@@ -14509,26 +14017,27 @@ focus_tree = {
 					else = {
 						create_equipment_variant = { #Made-up
 							name = "Turku Class"
-							type = ship_hull_light_2
+							type = ship_hull_light_1936
 							name_group = FIN_DD_HISTORICAL
 							parent_version = 0
 							allow_without_tech = yes #Makes no difference since checks for tech, for tooltip purposes only
 							modules = {
-								fixed_ship_battery_slot = ship_light_battery_1
-								fixed_ship_anti_air_slot = ship_anti_air_1
-								fixed_ship_fire_control_system_slot = empty
-								fixed_ship_radar_slot = empty
-								fixed_ship_engine_slot = light_ship_engine_2
-								fixed_ship_torpedo_slot = ship_torpedo_2
-								mid_1_custom_slot = ship_torpedo_2
-								rear_1_custom_slot = ship_torpedo_2
-								#front_1_custom_slot = ship_light_battery_2
+								ship_main_weapon_slot = ship_light_battery_1
+								ship_fire_control_slot = ship_fire_control_system_1
+								ship_special_slot_1 = empty
+								ship_depth_charge_slot = empty
+								ship_engine_slot = ship_engine_2
+								ship_additional_weapon_slot_1 = ship_anti_air_1
+								ship_additional_weapon_slot_2 = ship_torpedo_2
+								ship_utility_slot_1 = empty
+								ship_utility_slot_2 = empty
+								ship_utility_slot_3 = empty
 							}
 						}
 						#Line Production
 						add_equipment_production = {
 							equipment = {
-								type = ship_hull_light_2
+								type = ship_hull_light_1936
 								creator = "FIN"
 								version_name = "Turku Class"
 							}
@@ -14546,27 +14055,27 @@ focus_tree = {
 						}
 						create_equipment_variant = { #Made-up
 							name = "Turku Class"
-							type = ship_hull_light_1
+							type = ship_hull_light_1930
 							name_group = FIN_DD_HISTORICAL
 							parent_version = 0
 							allow_without_tech = yes #Makes no difference since checks for tech, for tooltip purposes only
 							modules = {
-								fixed_ship_battery_slot = ship_light_battery_1
-								fixed_ship_anti_air_slot = ship_anti_air_1
-								fixed_ship_fire_control_system_slot = empty
-								fixed_ship_radar_slot = empty
-								fixed_ship_engine_slot = light_ship_engine_1
-								fixed_ship_torpedo_slot = ship_torpedo_1
-								mid_1_custom_slot = ship_torpedo_1
-								rear_1_custom_slot = ship_torpedo_1
-								#front_1_custom_slot = ship_light_battery_2
+								ship_main_weapon_slot = ship_light_battery_1
+								ship_fire_control_slot = ship_fire_control_system_1
+								ship_special_slot_1 = empty
+								ship_depth_charge_slot = empty
+								ship_engine_slot = ship_engine_1
+								ship_additional_weapon_slot_1 = ship_anti_air_1
+								ship_additional_weapon_slot_2 = ship_torpedo_1
+								ship_utility_slot_1 = empty
+								ship_utility_slot_2 = empty
 							}
 							
 						}
 						#Line Production
 						add_equipment_production = {
 							equipment = {
-								type = ship_hull_light_1
+								type = ship_hull_light_1936
 								creator = "FIN"
 								version_name = "Turku Class"
 							}
@@ -14580,26 +14089,26 @@ focus_tree = {
 					else = {
 						create_equipment_variant = { #Made-up
 							name = "Turku Class"
-							type = ship_hull_light_1
+							type = ship_hull_light_1930
 							name_group = FIN_DD_HISTORICAL
 							parent_version = 0
 							allow_without_tech = yes #Makes no difference since checks for tech, for tooltip purposes only
 							modules = {
-								fixed_ship_battery_slot = ship_light_battery_1
-								fixed_ship_anti_air_slot = ship_anti_air_1
-								fixed_ship_fire_control_system_slot = empty
-								fixed_ship_radar_slot = empty
-								fixed_ship_engine_slot = light_ship_engine_1
-								fixed_ship_torpedo_slot = ship_torpedo_1
-								mid_1_custom_slot = ship_torpedo_1
-								rear_1_custom_slot = ship_torpedo_1
-								#front_1_custom_slot = ship_light_battery_2
+								ship_main_weapon_slot = ship_light_battery_1
+								ship_fire_control_slot = ship_fire_control_system_1
+								ship_special_slot_1 = empty
+								ship_depth_charge_slot = empty
+								ship_engine_slot = ship_engine_1
+								ship_additional_weapon_slot_1 = ship_anti_air_1
+								ship_additional_weapon_slot_2 = ship_torpedo_1
+								ship_utility_slot_1 = empty
+								ship_utility_slot_2 = empty
 							}
 						}
 						#Line Production
 						add_equipment_production = {
 							equipment = {
-								type = ship_hull_light_1
+								type = ship_hull_light_1936
 								creator = "FIN"
 								version_name = "Turku Class"
 							}
@@ -14639,7 +14148,7 @@ focus_tree = {
 					name = FIN_deep_sea_raiders
 					bonus = 0.5
 					uses = 2
-					category = ss_tech
+					category = cat_submarine_tech
 					category = cat_torpedoes
 				}
 			}
@@ -14648,7 +14157,7 @@ focus_tree = {
 					name = FIN_deep_sea_raiders
 					bonus = 0.5
 					uses = 2
-					category = ss_tech
+					category = cat_submarine_tech
 				}
 			}
 
@@ -14681,11 +14190,11 @@ focus_tree = {
 				}
 				if = {
 					limit = {
-						has_tech = improved_ship_hull_submarine
+						has_tech = shiphullsubmarine3_tech
 					}
 					if = {
 						limit = {
-							has_tech = basic_submarine_snorkel
+							has_tech = shipspecial2_tech
 						}
 						if = {
 							limit = {
@@ -14693,16 +14202,23 @@ focus_tree = {
 							}
 							create_equipment_variant = {
 								name = "Oulu Class"
-								type = ship_hull_submarine_3
+								type = ship_hull_submarine_1939
 								name_group = FIN_SS_HISTORICAL
 								parent_version = 0
 								allow_without_tech = yes #Makes no difference since checks for tech, for tooltip purposes only
 								modules = {
-									fixed_ship_torpedo_slot = ship_torpedo_sub_2
-									fixed_ship_engine_slot = sub_ship_engine_2
-									front_1_custom_slot = ship_torpedo_sub_2
-									mid_1_custom_slot = ship_sub_snorkel_1
-									rear_1_custom_slot = ship_torpedo_sub_2
+									ship_main_weapon_slot = ship_torpedo_sub_2
+									ship_fire_control_slot = ship_torpedo_control_system_1
+									ship_special_slot_1 = empty
+									ship_electric_battery_slot = ship_sub_battery_2
+									ship_engine_slot = ship_engine_2
+									ship_additional_weapon_slot_1 = ship_torpedo_sub_2
+									ship_additional_weapon_slot_2 = ship_torpedo_sub_2
+									ship_additional_weapon_slot_3 = empty
+									ship_utility_slot_1 = ship_sub_snorkel_1
+									ship_special_slot_2 = empty
+									ship_utility_slot_2 = empty
+									ship_utility_slot_3 = empty
 								}
 								
 							}
@@ -14710,16 +14226,23 @@ focus_tree = {
 						else = {
 							create_equipment_variant = {
 								name = "Oulu Class"
-								type = ship_hull_submarine_3
+								type = ship_hull_submarine_1939
 								name_group = FIN_SS_HISTORICAL
 								parent_version = 0
 								allow_without_tech = yes #Makes no difference since checks for tech, for tooltip purposes only
 								modules = {
-									fixed_ship_torpedo_slot = ship_torpedo_sub_2
-									fixed_ship_engine_slot = sub_ship_engine_2
-									front_1_custom_slot = ship_torpedo_sub_2
-									mid_1_custom_slot = ship_sub_snorkel_1
-									rear_1_custom_slot = ship_torpedo_sub_2
+									ship_main_weapon_slot = ship_torpedo_sub_2
+									ship_fire_control_slot = ship_torpedo_control_system_1
+									ship_special_slot_1 = empty
+									ship_electric_battery_slot = ship_sub_battery_2
+									ship_engine_slot = ship_engine_2
+									ship_additional_weapon_slot_1 = ship_torpedo_sub_2
+									ship_additional_weapon_slot_2 = ship_torpedo_sub_2
+									ship_additional_weapon_slot_3 = empty
+									ship_utility_slot_1 = ship_sub_snorkel_1
+									ship_special_slot_2 = empty
+									ship_utility_slot_2 = empty
+									ship_utility_slot_3 = empty
 								}
 							}
 						}
@@ -14731,16 +14254,23 @@ focus_tree = {
 							}
 							create_equipment_variant = { #Made-up
 								name = "Oulu Class"
-								type = ship_hull_submarine_3
+								type = ship_hull_submarine_1939
 								name_group = FIN_SS_HISTORICAL
 								parent_version = 0
 								allow_without_tech = yes #Makes no difference since checks for tech, for tooltip purposes only
 								modules = {
-									fixed_ship_torpedo_slot = ship_torpedo_sub_2
-									fixed_ship_engine_slot = sub_ship_engine_2
-									front_1_custom_slot = ship_torpedo_sub_2
-									mid_1_custom_slot = empty
-									rear_1_custom_slot = ship_torpedo_sub_2
+									ship_main_weapon_slot = ship_torpedo_sub_2
+									ship_fire_control_slot = ship_torpedo_control_system_1
+									ship_special_slot_1 = empty
+									ship_electric_battery_slot = ship_sub_battery_2
+									ship_engine_slot = ship_engine_2
+									ship_additional_weapon_slot_1 = ship_torpedo_sub_2
+									ship_additional_weapon_slot_2 = ship_torpedo_sub_2
+									ship_additional_weapon_slot_3 = empty
+									ship_utility_slot_1 = empty
+									ship_special_slot_2 = empty
+									ship_utility_slot_2 = empty
+									ship_utility_slot_3 = empty
 								}
 								
 							}
@@ -14748,16 +14278,23 @@ focus_tree = {
 						else = {
 							create_equipment_variant = { #Made-up
 								name = "Oulu Class"
-								type = ship_hull_submarine_3
+								type = ship_hull_submarine_1939
 								name_group = FIN_SS_HISTORICAL
 								parent_version = 0
 								allow_without_tech = yes #Makes no difference since checks for tech, for tooltip purposes only
 								modules = {
-									fixed_ship_torpedo_slot = ship_torpedo_sub_2
-									fixed_ship_engine_slot = sub_ship_engine_2
-									front_1_custom_slot = ship_torpedo_sub_2
-									mid_1_custom_slot = empty
-									rear_1_custom_slot = ship_torpedo_sub_2
+									ship_main_weapon_slot = ship_torpedo_sub_2
+									ship_fire_control_slot = ship_torpedo_control_system_1
+									ship_special_slot_1 = empty
+									ship_electric_battery_slot = ship_sub_battery_2
+									ship_engine_slot = ship_engine_2
+									ship_additional_weapon_slot_1 = ship_torpedo_sub_2
+									ship_additional_weapon_slot_2 = ship_torpedo_sub_2
+									ship_additional_weapon_slot_3 = empty
+									ship_utility_slot_1 = empty
+									ship_special_slot_2 = empty
+									ship_utility_slot_2 = empty
+									ship_utility_slot_3 = empty
 								}
 							}
 						}
@@ -14770,7 +14307,7 @@ focus_tree = {
 						}
 						add_equipment_production = {
 							equipment = {
-								type = ship_hull_submarine_3
+								type = ship_hull_submarine_1939
 								creator = "FIN"
 								version_name = "Oulu Class"
 							}
@@ -14784,7 +14321,7 @@ focus_tree = {
 					else = {
 						add_equipment_production = {
 							equipment = {
-								type = ship_hull_submarine_3
+								type = ship_hull_submarine_1939
 								creator = "FIN"
 								version_name = "Oulu Class"
 							}
@@ -14797,7 +14334,7 @@ focus_tree = {
 				}
 				else_if = {
 					limit = {
-						has_tech = basic_ship_hull_submarine
+						has_tech = shiphullsubmarine2_tech
 					}
 					if = {
 						limit = {
@@ -14805,21 +14342,28 @@ focus_tree = {
 						}
 						create_equipment_variant = { #Made-up
 							name = "Oulu Class"
-							type = ship_hull_submarine_2
+							type = ship_hull_submarine_1936
 							name_group = FIN_SS_HISTORICAL
 							parent_version = 0
 							allow_without_tech = yes #Makes no difference since checks for tech, for tooltip purposes only
 							modules = {
-								fixed_ship_torpedo_slot = ship_torpedo_sub_2
-								fixed_ship_engine_slot = sub_ship_engine_2
-								rear_1_custom_slot = ship_torpedo_sub_2
+								ship_main_weapon_slot = ship_torpedo_sub_2
+								ship_fire_control_slot = ship_torpedo_control_system_1
+								ship_special_slot_1 = empty
+								ship_electric_battery_slot = ship_sub_battery_2
+								ship_engine_slot = ship_engine_2
+								ship_additional_weapon_slot_1 = ship_torpedo_sub_2
+								ship_additional_weapon_slot_2 = empty
+								ship_utility_slot_1 = empty
+								ship_utility_slot_2 = empty
+								ship_utility_slot_3 = empty
 							}
 							
 						}
 						#Line Production
 						add_equipment_production = {
 							equipment = {
-								type = ship_hull_submarine_2
+								type = ship_hull_submarine_1936
 								creator = "FIN"
 								version_name = "Oulu Class"
 							}
@@ -14833,20 +14377,27 @@ focus_tree = {
 					else = {
 						create_equipment_variant = { #Made-up
 							name = "Oulu Class"
-							type = ship_hull_submarine_2
+							type = ship_hull_submarine_1936
 							name_group = FIN_SS_HISTORICAL
 							parent_version = 0
 							allow_without_tech = yes #Makes no difference since checks for tech, for tooltip purposes only
 							modules = {
-								fixed_ship_torpedo_slot = ship_torpedo_sub_2
-								fixed_ship_engine_slot = sub_ship_engine_2
-								rear_1_custom_slot = ship_torpedo_sub_2
+								ship_main_weapon_slot = ship_torpedo_sub_2
+								ship_fire_control_slot = ship_torpedo_control_system_1
+								ship_special_slot_1 = empty
+								ship_electric_battery_slot = ship_sub_battery_2
+								ship_engine_slot = ship_engine_2
+								ship_additional_weapon_slot_1 = ship_torpedo_sub_2
+								ship_additional_weapon_slot_2 = empty
+								ship_utility_slot_1 = empty
+								ship_utility_slot_2 = empty
+								ship_utility_slot_3 = empty
 							}
 						}
 						#Line Production
 						add_equipment_production = {
 							equipment = {
-								type = ship_hull_submarine_2
+								type = ship_hull_submarine_1936
 								creator = "FIN"
 								version_name = "Oulu Class"
 							}
@@ -14864,21 +14415,27 @@ focus_tree = {
 						}
 						create_equipment_variant = { #Made-up
 							name = "Oulu Class"
-							type = ship_hull_submarine_1
+							type = ship_hull_submarine_1930
 							name_group = FIN_SS_HISTORICAL
 							parent_version = 0
 							allow_without_tech = yes #Makes no difference since checks for tech, for tooltip purposes only
 							modules = {
-								fixed_ship_torpedo_slot = ship_torpedo_sub_1
-								fixed_ship_engine_slot = sub_ship_engine_1
-								rear_1_custom_slot = ship_torpedo_sub_1
+								ship_main_weapon_slot = ship_torpedo_sub_1
+								ship_fire_control_slot = ship_torpedo_control_system_1
+								ship_special_slot_1 = empty
+								ship_electric_battery_slot = ship_sub_battery_1
+								ship_engine_slot = ship_engine_1
+								ship_additional_weapon_slot_1 = ship_torpedo_sub_1
+								ship_additional_weapon_slot_2 = empty
+								ship_utility_slot_1 = empty
+								ship_utility_slot_2 = empty
 							}
 							
 						}
 						#Line Production
 						add_equipment_production = {
 							equipment = {
-								type = ship_hull_submarine_1
+								type = ship_hull_submarine_1936
 								creator = "FIN"
 								version_name = "Oulu Class"
 							}
@@ -14892,20 +14449,26 @@ focus_tree = {
 					else = {
 						create_equipment_variant = { #Made-up
 							name = "Oulu Class"
-							type = ship_hull_submarine_1
+							type = ship_hull_submarine_1930
 							name_group = FIN_SS_HISTORICAL
 							parent_version = 0
 							allow_without_tech = yes #Makes no difference since checks for tech, for tooltip purposes only
 							modules = {
-								fixed_ship_torpedo_slot = ship_torpedo_sub_1
-								fixed_ship_engine_slot = sub_ship_engine_1
-								rear_1_custom_slot = ship_torpedo_sub_1
+								ship_main_weapon_slot = ship_torpedo_sub_1
+								ship_fire_control_slot = ship_torpedo_control_system_1
+								ship_special_slot_1 = empty
+								ship_electric_battery_slot = ship_sub_battery_1
+								ship_engine_slot = ship_engine_1
+								ship_additional_weapon_slot_1 = ship_torpedo_sub_1
+								ship_additional_weapon_slot_2 = empty
+								ship_utility_slot_1 = empty
+								ship_utility_slot_2 = empty
 							}
 						}
 						#Line Production
 						add_equipment_production = {
 							equipment = {
-								type = ship_hull_submarine_1
+								type = ship_hull_submarine_1936
 								creator = "FIN"
 								version_name = "Oulu Class"
 							}
@@ -14978,8 +14541,8 @@ focus_tree = {
 					name = FIN_sea_mines_strategy
 					bonus = 0.5
 					uses = 2
-					category = dd_tech
-					category = ca_tech
+					category = cat_destroyer_tech
+					category = cat_cruiser_tech
 				}
 			}
 
@@ -15301,10 +14864,9 @@ focus_tree = {
 				name = FIN_expansion_towards_the_atlantic
 				bonus = 0.5
 				uses = 2
-				category = cv_tech
-				category = bb_tech
-				category = bc_tech
-				category = ca_tech
+				category = cat_carrier_tech
+				category = cat_battleship_tech
+				category = cat_cruiser_tech
 			}
 
 			custom_effect_tooltip = FIN_expansion_towards_the_atlantic_no_state_tt

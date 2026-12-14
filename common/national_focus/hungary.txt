@@ -1976,7 +1976,6 @@ focus_tree = {
 		y = 1
 		relative_position_id = HUN_reaffirm_territorial_claims
 		will_lead_to_war_with = CZE
-		will_lead_to_war_with = SLO
 		cost = 10
 
 		ai_will_do = {
@@ -1991,13 +1990,6 @@ focus_tree = {
 					664 = { is_owned_by = CZE }
 				}
 				strength_ratio = { tag = CZE ratio > 0.75 }
-			}
-			if = {
-				limit = { 
-					country_exists = SLO 
-					664 = { is_owned_by = SLO }
-				}
-				strength_ratio = { tag = SLO ratio > 0.75 }
 			}
 				
 			
@@ -2014,7 +2006,6 @@ focus_tree = {
 				}
 				AND = {
 					NOT = { CZE = { owns_state = 664 } }
-					NOT = { SLO = { owns_state = 664 } }
 				}
 			}
 		}
@@ -2059,15 +2050,6 @@ focus_tree = {
 					expire = 0
 					generator = { 664 }
 				}
-			}
-			if = {
-				limit = {
-					SLO = { 
-						exists = yes 
-						owns_state = 664
-					}
-				}
-				SLO = { country_event = DOD_hungary.80 }
 			}
 			
 		}
@@ -2174,7 +2156,6 @@ focus_tree = {
 		x = 2
 		y = 2
 		relative_position_id = HUN_reaffirm_territorial_claims
-		will_lead_to_war_with = SLO
 		cost = 10
 
 		ai_will_do = {
@@ -2183,10 +2164,6 @@ focus_tree = {
 
 		available = {
 			OR = {
-				SLO = {
-					exists = yes
-					NOT = { is_puppet_of = HUN }
-				}
 				any_other_country = {
 					owns_state = 70
 					owns_state = 71
@@ -2197,19 +2174,11 @@ focus_tree = {
 					}
 				}
 			}
-			if = {
-				limit = { country_exists = SLO }
-				strength_ratio = { tag = SLO ratio > 0.75 }
-				NOT = { has_war_with = SLO }
-			}
 			has_army_manpower = { size > 175000 }
 		}
 
 		bypass = {
 			OR = {
-				SLO = {
-					is_subject_of = HUN
-				}
 				AND = {
 					owns_state = 70
 					owns_state = 71
@@ -2236,7 +2205,6 @@ focus_tree = {
 							}
 						}
 					}
-					SLO = { exists = no } 
 					any_other_country = {
 						NOT = {
 							owns_state = 70
@@ -2251,30 +2219,6 @@ focus_tree = {
 						country_event = { id = DOD_hungary.100 hours = 5 } 
 					}
 				}
-			}
-			if = {
-				limit = {
-					SLO = {
-						exists = yes
-						is_puppet = no
-						NOT = {
-							has_war_with = ROOT
-						}
-					}
-				}
-				SLO = { country_event = { id = DOD_hungary.107 hours = 3 } }
-			}
-			if = {
-				limit = {
-					SLO = {
-						exists = yes
-						is_puppet = yes
-						NOT = {
-							has_war_with = ROOT
-						}
-					}
-				}
-				SLO = { OVERLORD = { country_event = { id = DOD_hungary.107 hours = 4 } } }
 			}
 			hidden_effect = {
 				news_event = { id = news.309 hours = 8 }
@@ -5033,8 +4977,7 @@ focus_tree = {
 				name = HUN_capital_ships
 				bonus = 1.0
 				uses = 2
-				category = bc_tech
-				category = bb_tech
+				category = cat_battleship_tech
 			}
 
 		}
@@ -5059,7 +5002,7 @@ focus_tree = {
 		}
 		
 		available = {
-			has_tech = basic_ship_hull_heavy
+			has_tech = shiphullheavy2_tech
 			any_controlled_state = {
 				is_coastal = yes
 			}
@@ -5077,21 +5020,20 @@ focus_tree = {
 		completion_reward = {
 			create_equipment_variant = {
 				name = "Viribus Unitis Class"
-				type = ship_hull_heavy_2
+				type = ship_hull_heavy_1936
 				parent_version = 0
 				allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 				modules = {
-					fixed_ship_battery_slot = ship_heavy_battery_1
-					fixed_ship_anti_air_slot = ship_anti_air_2
-					fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-					fixed_ship_radar_slot = empty
-					fixed_ship_engine_slot = heavy_ship_engine_1
-					fixed_ship_secondaries_slot = dp_ship_secondaries_1
-					fixed_ship_armor_slot = ship_armor_bb_1
-					front_1_custom_slot = ship_heavy_battery_1
-					mid_1_custom_slot = ship_anti_air_2
-					mid_2_custom_slot = dp_ship_secondaries_1
-					rear_1_custom_slot = ship_heavy_battery_1
+					ship_main_weapon_slot = ship_heavy_battery_1
+					ship_fire_control_slot = ship_fire_control_system_1
+					ship_special_slot_1 = empty
+					ship_armor_slot = ship_heavy_armour_1
+					ship_engine_slot = ship_engine_1
+					ship_additional_weapon_slot_1 = ship_heavy_battery_1
+					ship_additional_weapon_slot_2 = ship_heavy_battery_1
+					ship_utility_slot_1 = empty
+					ship_utility_slot_2 = empty
+					ship_utility_slot_3 = empty
 				}
 				upgrades = {
 					ship_reliability_upgrade = 2
@@ -5104,7 +5046,7 @@ focus_tree = {
 			#Line Production
 			add_equipment_production = {
 				equipment = {
-					type = ship_hull_heavy_2
+					type = ship_hull_heavy_1936
 					creator = "HUN"
 					version_name = "Viribus Unitis Class"
 				}
@@ -5151,7 +5093,7 @@ focus_tree = {
 				name = HUN_reform
 				bonus = 0.2
 				days = 180
-				grand_doctrine = new_convoy_raiding
+				grand_doctrine = new_fleet_in_being
 			}
 
 			add_doctrine_cost_reduction = {
@@ -5262,7 +5204,7 @@ focus_tree = {
 				name = HUN_destroyer
 				bonus = 3.0
 				uses = 1
-				category = dd_tech
+				category = cat_destroyer_tech
 			}
 
 		}
@@ -5300,7 +5242,7 @@ focus_tree = {
 				name = HUN_cruisers
 				bonus = 1.0
 				uses = 2
-				category = ca_tech
+				category = cat_cruiser_tech
 			}
 
 		}
@@ -5338,7 +5280,7 @@ focus_tree = {
 				name = HUN_submarines
 				bonus = 3.0
 				uses = 1
-				category = ss_tech
+				category = cat_submarine_tech
 			}
 
 		}
@@ -5377,7 +5319,7 @@ focus_tree = {
 				name = HUN_carriers
 				bonus = 3.0
 				uses = 1
-				category = cv_tech
+				category = cat_carrier_tech
 			}
 
 		}

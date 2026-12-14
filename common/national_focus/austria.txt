@@ -6877,217 +6877,25 @@ focus_tree = {
 					}
 				}
 
-				IF = {
-					limit = { 
-						SLO = { 
-							exists = yes 
-							capital_scope = {
-								NOT = {
-									is_in_array = {
-										array = AUS.expansion_targets
-										value = THIS
-									}
-								}
-							} 
-						}
-					}
 
-					SLO = {
-						capital_scope = {
-							add_to_array = {
-								array = AUS.expansion_targets
-								value = THIS
-							}
-						}
-					}
-				}
-
-				IF = {
-					limit = { 
-						CRO = { 
-							exists = yes 
-							capital_scope = {
-								NOT = {
-									is_in_array = {
-										array = AUS.expansion_targets
-										value = THIS
-									}
-								}
-							} 
-						}
-					}
-
-					CRO = {
-						capital_scope = {
-							add_to_array = {
-								array = AUS.expansion_targets
-								value = THIS
-							}
-						}
-					}
-				}
 
 				
 
-				IF = {
-					limit = { 
-						LBV = { 
-							exists = yes 
-							capital_scope = {
-								NOT = {
-									is_in_array = {
-										array = AUS.expansion_targets
-										value = THIS
-									}
-								}
-							} 
-						}
-					}
-
-					LBV = {
-						capital_scope = {
-							add_to_array = {
-								array = AUS.expansion_targets
-								value = THIS
-							}
-						}
-					}
-				}
 
 				
 
-				IF = {
-					limit = { 
-						SIL = { 
-							exists = yes 
-							capital_scope = {
-								NOT = {
-									is_in_array = {
-										array = AUS.expansion_targets
-										value = THIS
-									}
-								}
-							} 
-						}
-					}
-
-					SIL = {
-						capital_scope = {
-							add_to_array = {
-								array = AUS.expansion_targets
-								value = THIS
-							}
-						}
-					}
-				}
 
 				
 
-				IF = {
-					limit = { 
-						MNT = { 
-							exists = yes 
-							capital_scope = {
-								NOT = {
-									is_in_array = {
-										array = AUS.expansion_targets
-										value = THIS
-									}
-								}
-							} 
-						}
-					}
-
-					MNT = {
-						capital_scope = {
-							add_to_array = {
-								array = AUS.expansion_targets
-								value = THIS
-							}
-						}
-					}
-				}
 
 				
 
-				IF = {
-					limit = { 
-						BOS = { 
-							exists = yes 
-							capital_scope = {
-								NOT = {
-									is_in_array = {
-										array = AUS.expansion_targets
-										value = THIS
-									}
-								}
-							} 
-						}
-					}
-
-					BOS = {
-						capital_scope = {
-							add_to_array = {
-								array = AUS.expansion_targets
-								value = THIS
-							}
-						}
-					}
-				}
 
 				
 
-				IF = {
-					limit = { 
-						SLV = { 
-							exists = yes 
-							capital_scope = {
-								NOT = {
-									is_in_array = {
-										array = AUS.expansion_targets
-										value = THIS
-									}
-								}
-							} 
-						}
-					}
-
-					SLV = {
-						capital_scope = {
-							add_to_array = {
-								array = AUS.expansion_targets
-								value = THIS
-							}
-						}
-					}
-				}
 
 				
 
-				IF = {
-					limit = { 
-						HRZ = { 
-							exists = yes 
-							capital_scope = {
-								NOT = {
-									is_in_array = {
-										array = AUS.expansion_targets
-										value = THIS
-									}
-								}
-							} 
-						}
-					}
-
-					HRZ = {
-						capital_scope = {
-							add_to_array = {
-								array = AUS.expansion_targets
-								value = THIS
-							}
-						}
-					}
-				}
 
 				IF = {
 					limit = { 
@@ -10833,10 +10641,6 @@ focus_tree = {
 		available_if_capitulated = no
 
 		completion_reward = {
-			create_wargoal = {
-				type = annex_everything
-				target = HAI
-			}
 		}
 	}
 
@@ -15066,13 +14870,13 @@ focus_tree = {
 				name = AUS_rebuild_the_armada_bonus
 				bonus = 0.25
 				uses = 2
-				category = bb_tech
+				category = cat_battleship_tech
 			}
 			add_tech_bonus = {
 				name = AUS_rebuild_the_armada_bonus
 				bonus = 0.25
 				uses = 2
-				category = ca_tech 
+				category = cat_cruiser_tech 
 			}
 			
 		}
@@ -15184,12 +14988,12 @@ focus_tree = {
 
 				
 				IF = {
-					limit = { NOT = { has_tech = early_ship_hull_heavy } }
+					limit = { NOT = { has_tech = shiphullheavy1_tech } }
 					custom_effect_tooltip = AUS_continue_old_production_tt
 					
 					hidden_effect = {
 						set_technology = {
-							early_ship_hull_heavy = 1
+							shiphullheavy1_tech = 1
 							popup = no
 						}
 					}
@@ -15197,27 +15001,25 @@ focus_tree = {
 
 				create_equipment_variant = {
 					name = "Ersatz Monarch"					
-					type = ship_hull_heavy_1
+					type = ship_hull_heavy_1930
 					name_group = AUS_BB_HISTORICAL
 					parent_version = 0
 					modules = {
-						fixed_ship_battery_slot = ship_heavy_battery_1
-						fixed_ship_anti_air_slot = ship_anti_air_1
-						fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-						fixed_ship_radar_slot = empty
-						fixed_ship_engine_slot = heavy_ship_engine_1
-						fixed_ship_secondaries_slot =ship_secondaries_1
-						fixed_ship_armor_slot = ship_armor_bb_1
-						front_1_custom_slot = ship_heavy_battery_1
-						mid_1_custom_slot = empty
-						mid_2_custom_slot = empty
-						rear_1_custom_slot = empty
+						ship_main_weapon_slot = ship_heavy_battery_1
+						ship_fire_control_slot = ship_fire_control_system_1
+						ship_special_slot_1 = empty
+						ship_armor_slot = ship_heavy_armour_1
+						ship_engine_slot = ship_engine_1
+						ship_additional_weapon_slot_1 = ship_heavy_battery_1
+						ship_additional_weapon_slot_2 = ship_anti_air_1
+						ship_utility_slot_1 = empty
+						ship_utility_slot_2 = empty
 					}
 				}
 
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_1
+						type = ship_hull_heavy_1930
 						creator = "AUS"
 						version_name = "Ersatz Monarch"	
 					}
@@ -15228,7 +15030,7 @@ focus_tree = {
 
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_1
+						type = ship_hull_heavy_1930
 						creator = "AUS"
 						version_name = "Ersatz Monarch"	
 					}

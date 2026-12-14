@@ -1,0 +1,585 @@
+﻿add_namespace = wtt_prc
+
+#PRC offers United Front, event for CHI (event_target:WTT_current_china_leader)
+
+#PRC offers United Front, CHI refuses, event for PRC
+
+#PRC demands warlords join faction
+
+#Warlord accepts
+
+#Warlord refuses
+
+#Provoke Japan - event for Japan to attack
+country_event = {
+	id = wtt_prc.20
+	title = wtt_prc.20.t
+	desc = wtt_prc.20.desc
+	picture = GFX_report_event_japan_army_mountainside
+
+	is_triggered_only = yes
+	trigger = {
+		not = { has_war_with = event_target:WTT_communist_china }
+	}
+	option = {
+		name = wtt_prc.20.a #don't do anything
+		ai_chance = {
+			base = 20
+			modifier = {
+				has_government = democratic
+				factor = 2
+			}
+		}
+		add_stability = -0.05
+		add_war_support = -0.05
+		
+	}
+
+	option = {
+		name = wtt_prc.20.b #go to war
+		ai_chance = {
+			base = 80
+		}
+		create_wargoal = {
+			type = annex_everything
+			target = event_target:WTT_communist_china
+		}
+		create_wargoal = {
+			type = annex_everything
+			target = event_target:WTT_current_china_leader
+		}
+	}
+
+	option = {
+		name = wtt_prc.20.c #retreat from the continent
+		ai_chance = {
+			base = 0
+			modifier = {
+				has_government = democratic
+				add = 50
+			}
+		}
+		every_controlled_state = {
+			limit = {
+				is_korean_state = yes
+			}
+		}
+		IF = {
+			limit = {
+				MAN = {
+					is_subject_of = JAP
+				}
+			}
+			IF = {
+				limit = {
+					controls_state = 609
+				}
+				MAN = {
+					transfer_state = 609
+				}
+			}
+			IF = {
+				limit = {
+					controls_state = 745
+				}
+				MAN = {
+					transfer_state = 745
+				}
+			}
+			set_autonomy = { target = MAN autonomy_state = autonomy_free }
+		}
+		ELSE_IF = {
+			limit = {
+				not = {
+					has_war_with = event_target:WTT_current_china_leader
+				}
+			}			
+			IF = {
+				limit = {
+					controls_state = 609
+				}
+				event_target:WTT_current_china_leader = {
+					transfer_state = 609
+				}
+			}
+			IF = {
+				limit = {
+					controls_state = 745
+				}
+				event_target:WTT_current_china_leader = {
+					transfer_state = 745
+				}
+			}
+		}
+	}
+}
+
+#Provoke Japan - event for Japan - factory sabotaged
+country_event = {
+	id = wtt_prc.21
+	title = wtt_prc.21.t
+	desc = wtt_prc.21.desc
+	picture = GFX_report_event_generic_ruins
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			FROM = {
+				country_event = { id = wtt_prc.30 days = 2 }
+			}
+		}
+	}
+	
+	option = {
+		name = wtt_prc.21.a #okay
+		country_event = { id = wtt_prc.20 days = 2 }
+		if = {
+			limit = {
+				MAN = {
+					OR = {
+						is_subject_of = JAP
+						has_cosmetic_tag = MAN_kwantung_army
+					}
+				}
+			}
+			MAN = {
+				random_owned_state = {
+					limit = {
+						arms_factory > 0
+					}
+					damage_building = {
+						type = arms_factory
+						damage = 0.6
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_owned_state = {
+					NOT = { is_core_of = JAP }
+					arms_factory > 0
+				}
+			}
+			random_owned_state = {
+				prioritize = { 525 527 }
+				limit = {
+					arms_factory > 0
+					NOT = {	is_core_of = JAP }
+				}
+				damage_building = {
+					type = arms_factory
+					damage = 0.4
+				}
+			}
+		}
+	}
+}
+
+#Provoke Japan - event for Japan - civilian factory sabotaged
+country_event = {
+	id = wtt_prc.22
+	title = wtt_prc.22.t
+	desc = wtt_prc.21.desc
+	picture = GFX_report_event_generic_ruins
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			FROM = {
+				country_event = { id = wtt_prc.30 days = 2 }
+			}
+		}
+	}
+	
+	option = {
+		name = wtt_prc.21.a #okay
+		country_event = { id = wtt_prc.20 days = 2 }
+		if = {
+			limit = {
+				MAN = {
+					is_subject_of = JAP
+					has_cosmetic_tag = MAN_kwantung_army
+				}
+			}
+			MAN = {
+				random_owned_state = {
+					limit = {
+						industrial_complex > 0
+					}
+					damage_building = {
+						type = industrial_complex
+						damage = 0.6
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_owned_state = {
+					NOT = { is_core_of = JAP }
+					industrial_complex > 0
+				}
+			}
+			random_owned_state = {
+				prioritize = { 525 527 }
+				limit = {
+					industrial_complex > 0
+					NOT = {
+						is_core_of = JAP
+					}
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 0.4
+				}
+			}
+		}
+	}
+}
+
+#Provoke Japan - event for Japan - bridge blown
+country_event = {
+	id = wtt_prc.23
+	title = wtt_prc.23.t
+	desc = wtt_prc.23.desc
+	picture = GFX_report_event_generic_train
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			FROM = {
+				country_event = { id = wtt_prc.31 days = 2 }
+			}
+		}
+	}
+	
+	option = {
+		name = wtt_prc.21.a #okay
+		country_event = { id = wtt_prc.20 days = 2 }
+		if = {
+			limit = {
+				MAN = {
+					is_subject_of = JAP
+					has_cosmetic_tag = MAN_kwantung_army
+				}
+			}
+			MAN = {
+				random_owned_state = {
+					damage_building = {
+						type = infrastructure
+						damage = 1
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					controls_state = 525
+					controls_state = 527
+				} 
+			}
+			random_owned_state = {
+				prioritize = { 525 527 }
+				damage_building = {
+					type = infrastructure
+					damage = 0.8
+				}
+			}
+		}
+	}
+}
+
+#Provoke Japan - event for Japan - patrol ambushed
+country_event = {
+	id = wtt_prc.24
+	title = wtt_prc.24.t
+	desc = wtt_prc.24.desc
+	picture = GFX_report_event_dead_soldiers
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			FROM = {
+				country_event = { id = wtt_prc.32 days = 2 }
+			}
+		}
+	}
+	
+	option = {
+		name = wtt_prc.21.a #okay
+		country_event = { id = wtt_prc.20 days = 2 }
+		if = {
+			limit = {
+				MAN = {
+					is_subject_of = JAP
+					has_cosmetic_tag = MAN_kwantung_army
+				}
+			}
+			MAN = {
+				add_manpower = -200
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					controls_state = 525
+					controls_state = 527
+				} 
+			}
+			add_manpower = -200
+		}
+	}
+}
+
+#Provoke Japan - event for PRC - factory sabotaged
+country_event = {
+	id = wtt_prc.30
+	title = wtt_prc.30.t
+	desc = wtt_prc.30.desc
+	picture = GFX_report_event_generic_ruins
+
+	is_triggered_only = yes
+	
+	option = {
+		name = wtt_prc.30.a #okay
+		
+	}
+}
+
+#Provoke Japan - event for PRC - bridge blown
+country_event = {
+	id = wtt_prc.31
+	title = wtt_prc.30.t
+	desc = wtt_prc.31.desc
+	picture = GFX_report_event_generic_train
+
+	is_triggered_only = yes
+
+	
+	
+	option = {
+		name = wtt_prc.30.a #okay
+		
+	}
+}
+
+#Provoke Japan - event for PRC - patrol ambushed
+country_event = {
+	id = wtt_prc.32
+	title = wtt_prc.30.t
+	desc = wtt_prc.32.desc
+	picture = GFX_report_event_dead_soldiers
+
+	is_triggered_only = yes
+	
+	option = {
+		name = wtt_prc.30.a #okay
+	}
+}
+
+# Hidden event to 'age' Mao after 1950
+
+#   #  ##  ###  #    ##  ###  ###      #   #  ##     ###  ###   ##  
+#   # #  # #  # #   #  # #  # #  #     #   # #       #  # #  # #  # 
+# # # #### ###  #   #  # ###  #  #      # #   #      ###  ###  #    
+# # # #  # #  # #   #  # #  # #  #      # #    #     #    #  # #  # 
+ # #  #  # #  # ###  ##  #  # ###        #   ##      #    #  #  ##  
+
+add_namespace = wtt_warlord_vs_prc
+
+# Warlord asks Soviet for support
+
+#Soviet support new warlord and tells WTT_communist_china that they are done.
+
+
+#Soviet tells Warlord no support
+
+#Warlord is told they are now the new WTT_communist_china.
+
+#Neighboring warlord told to join or die
+
+ ##  ##  #   # ### ### ###     ###  ### #   #  ##  #  # ###   ## 
+#   #  # #   #  #  #    #      #  # #   ## ## #  # ## # #  # #   
+ #  #  #  # #   #  ##   #      #  # ##  # # # #### # ## #  #  #  
+  # #  #  # #   #  #    #      #  # #   #   # #  # #  # #  #   # 
+##   ##    #   ### ###  #      ###  ### #   # #  # #  # ###  ##  
+
+#Soviet asks WTT_communist_china for more stuff after having supported them
+country_event = {
+	id = wtt_warlord_vs_prc.21
+	title = wtt_warlord_vs_prc.21.t
+	desc = wtt_warlord_vs_prc.21.desc
+	picture = GFX_report_event_stalin_meeting
+
+	is_triggered_only = yes
+	
+	#Accept
+	option = {
+		name = wtt_warlord_vs_prc.21.a
+		ai_chance = {
+			base = 10
+		}
+		PRC_soviet_tribute_level_up = yes
+		FROM = {
+			country_event = { id = wtt_warlord_vs_prc.22 }
+		}
+	}
+
+	#Refuse
+	option = {
+		name = wtt_warlord_vs_prc.21.b
+		ai_chance = {
+			base = 0
+		}
+		FROM = {
+			country_event = { id = wtt_warlord_vs_prc.23 }
+		}
+	}
+}
+
+#WTT_communist_china answers yes. They will pay more.
+country_event = {
+	id = wtt_warlord_vs_prc.22
+	title = wtt_warlord_vs_prc.22.t
+	desc = wtt_warlord_vs_prc.22.desc
+	picture = GFX_report_event_chinese_japanese_handshake
+
+	is_triggered_only = yes
+	
+	option = {
+		effect_tooltip = {
+			FROM = {
+				PRC_soviet_tribute_level_up = yes
+			}
+		}
+		name = wtt_warlord_vs_prc.22.a
+	}
+}
+
+#WTT_communist_china answers no. Soviet can go FT
+country_event = {
+	id = wtt_warlord_vs_prc.23
+	title = wtt_warlord_vs_prc.23.t
+	desc = wtt_warlord_vs_prc.23.desc
+	picture = GFX_report_event_chinese_soldiers
+
+	is_triggered_only = yes
+	
+	#Take what is ours
+	option = {
+		name = wtt_warlord_vs_prc.23.a
+		ai_chance = { 
+			base = 10
+		}
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = FROM
+		}
+	}
+
+	#Let it slide
+	option = {
+		name = wtt_warlord_vs_prc.23.a
+		ai_chance = { 
+			base = 0
+		}
+	}
+}
+
+
+#Soviet asks WTT_communist_china to become puppet
+country_event = {
+	id = wtt_warlord_vs_prc.31
+	title = wtt_warlord_vs_prc.31.t
+	desc = wtt_warlord_vs_prc.31.desc
+	picture = GFX_report_event_stalin_01
+
+	is_triggered_only = yes
+	
+	#Accept puppet
+	option = {
+		name = wtt_warlord_vs_prc.31.a
+		ai_chance = {
+			base = 10
+		}
+		FROM = {
+			puppet = ROOT
+			country_event = { id = wtt_warlord_vs_prc.32 }
+		}
+	}
+
+	#Never
+	option = {
+		name = wtt_warlord_vs_prc.31.b
+		ai_chance = { 
+			base = 10
+		}
+		FROM = {
+			country_event = { id = wtt_warlord_vs_prc.33 }
+		}
+		PRC_soviet_tribute_clear_all = yes
+	}
+}
+
+# Answer from WTT_communist_china wtt_warlord_vs_prc.31 - Yes
+country_event = {
+	id = wtt_warlord_vs_prc.32
+	title = wtt_warlord_vs_prc.32.t
+	desc = wtt_warlord_vs_prc.32.desc
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = wtt_warlord_vs_prc.32.a
+	}
+}
+
+
+# Answer from WTT_communist_china wtt_warlord_vs_prc.31 - No
+country_event = {
+	id = wtt_warlord_vs_prc.33
+	title = wtt_warlord_vs_prc.33.t
+	desc = wtt_warlord_vs_prc.33.desc
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+	
+	option = {
+		name = wtt_warlord_vs_prc.33.a
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = FROM
+		}
+	}
+}
+
+# Event to Soviet WTT_communist_china will not pay any longer
+country_event = {
+	id = wtt_warlord_vs_prc.34
+	title = wtt_warlord_vs_prc.34.t
+	desc = wtt_warlord_vs_prc.34.desc
+	picture = GFX_report_event_soviet_soldiers
+
+	is_triggered_only = yes
+	
+	option = {
+		name = wtt_warlord_vs_prc.34.a
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = FROM
+		}
+	}
+}
+
+# PRC is informed that a warlord wants to create a United Front faction
+# Can either accept (it was already done in the NF) or break up the faction
+# Triggered by warlord NF Join the Chinese Soviet
+
+

@@ -3390,7 +3390,7 @@ country_event = {
 			base = 25
 		}
 		trigger = {
-			tag = SLO
+			always = no
 			is_puppet_of = GER
 		}
 		GER = { country_event = DOD_hungary.83 }
@@ -3518,12 +3518,6 @@ country_event = {
 		name = DOD_hungary.84.b
 		ai_chance = {
 			factor = 90
-			modifier = {
-				country_exists = SLO
-				SLO = { is_puppet = no }
-				SLO = { is_in_faction = no }
-				factor = 10
-			}
 		}
 
 		add_war_support = 0.05
@@ -3574,19 +3568,6 @@ country_event = {
 			create_wargoal = {
 				type = take_state_focus
 				target = CZE
-				generator = { 664 }
-			}
-		}
-		if = {
-			limit = { 
-				SLO = {
-					owns_state = 664
-				}
-			}
-
-			create_wargoal = {
-				type = take_state_focus
-				target = SLO
 				generator = { 664 }
 			}
 		}
@@ -4252,10 +4233,6 @@ country_event = {
 		name = DOD_hungary.101.a
 		ai_chance = {
 			factor = 70
-			modifier = {
-				country_exists = SLO
-				factor = 0
-			}
 		}
 		HUN = {
 			transfer_state = 70
@@ -4301,7 +4278,6 @@ country_event = {
 					is_owned_by = CZE
 				}
 			}
-			SLO = { transfer_state = 70 }
 		}
 		if = {
 			limit = {
@@ -4309,7 +4285,6 @@ country_event = {
 					is_owned_by = CZE	
 				}
 			}
-			SLO = { transfer_state = 71 }
 		}
 		if = {
 			limit = {
@@ -4317,7 +4292,6 @@ country_event = {
 					is_owned_by = CZE	
 				}
 			}
-			SLO = { transfer_state = 72 }
 		}
 		if = {
 			limit = {
@@ -4336,19 +4310,8 @@ country_event = {
 			}
 			HUN = { transfer_state = 664 }
 		}
-		every_state = {
-			limit = {
-				is_owned_by = SLO
-			}
-			add_core_of = SLO
-		}
 		hidden_effect = {
-			SLO = {
-				load_oob = SLO_1939
-				add_manpower = 9876
-			}
 		}
-		puppet = SLO
 		if = {
 			limit = {
 				country_exists = CZE
@@ -4537,13 +4500,13 @@ country_event = {
 	desc = {
 		text = DOD_hungary.107.desc_SLO_independent
 		trigger = { 
-			SLO = { is_subject = no }
+			always = no
 		}
 	}
 	desc = {
 		text = DOD_hungary.107.desc_SLO_puppet
 		trigger = { 
-			SLO = { is_subject = yes }
+			always = no
 		}
 	}
 	picture = GFX_report_event_lithuania_army
@@ -4593,7 +4556,6 @@ country_event = {
 
 	option = {# good
 		name = DOD_hungary.108.a
-		puppet = SLO
 	}
 
 	
@@ -4610,10 +4572,6 @@ country_event = {
 
 	option = {# war!
 		name = DOD_hungary.109.a
-		create_wargoal = {
-				type = puppet_wargoal_focus
-				target = SLO
-		}
 		hidden_effect = {
 			news_event = { id = news.311 days = 1 }
 		}
@@ -5333,13 +5291,6 @@ country_event = {
 				transfer_state = 70
 				transfer_state = 71
 				transfer_state = 72
-			}
-			SLO = {
-				add_state_core = 70
-				add_state_core = 71
-				add_state_core = 72
-				add_state_core = 73
-				add_state_core = 664
 			}
 		}
 	}

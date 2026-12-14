@@ -474,20 +474,6 @@ country_event = { #Triggers MUN_czech.2
 		OR = { #German States
 			original_tag = GER
 			original_tag = AUS
-			original_tag = BAY
-			original_tag = SIL
-			original_tag = PRE
-			original_tag = THU
-			original_tag = HAN
-			original_tag = SHL
-			original_tag = RHI
-			original_tag = WUR
-			original_tag = KSH
-			original_tag = MEK
-			original_tag = HES
-			original_tag = SAX
-			original_tag = DNZ #if you trigger this as Danzig without cheating you deserve an award
-			original_tag = SDL #the call is coming from inside the house
 		}
 		exists = yes
 		NOT = {
@@ -601,11 +587,6 @@ country_event = {
 	immediate = {
 		hidden_effect = {
 			set_country_flag = CZE_i_caused_the_crisis_TAG
-			SDL = {
-				set_politics = {
-					ruling_party = ROOT
-				}
-			}
 		}
 	}
 	
@@ -783,7 +764,6 @@ country_event = {
 					}
 				}
 				69 = {
-					add_core_of = SDL
 					add_dynamic_modifier = { 
 						modifier = CZE_sudetenland_paramilitaries_modifier
 						scope = ROOT
@@ -797,7 +777,6 @@ country_event = {
 					}
 				}
 				972 = {
-					add_core_of = SDL
 					add_dynamic_modifier = { 
 						modifier = CZE_sudetenland_paramilitaries_modifier
 						scope = ROOT
@@ -811,7 +790,6 @@ country_event = {
 					}
 				}
 				74 = {
-					add_core_of = SDL
 					add_dynamic_modifier = { 
 						modifier = CZE_sudetenland_paramilitaries_modifier
 						scope = ROOT
@@ -1185,10 +1163,6 @@ country_event = {
 		every_subject_country = {
 			limit = {
 				OR = {
-					original_tag = SLV
-					original_tag = CRO
-					original_tag = BOS
-					original_tag = HRZ
 					has_cosmetic_tag = vojvodina
 				}
 			}
@@ -1354,27 +1328,8 @@ country_event = {	#puppet Hungary, but they get expanded
 				name = CZE_demanded_overlordship_HUN
 			}
 			puppet = ROOT
-			if = {
-				limit = {
-					has_subject = CRO
-					CRO = {
-						is_ai = yes
-					}
-				}
-				ROOT = {
-					annex_country = {
-						target = CRO
-						transfer_troops = yes
-					}
-				}
-			}
 			set_variable = { global.CZE_origin_event = 1007 }
 			country_event = MUN_czech.1048
-		}
-		CRO = {
-			every_core_state = {
-				add_core_of = ROOT
-			}
 		}
 
 	}
@@ -2833,15 +2788,10 @@ country_event = { #CZE asks to enter exile
 							set_country_flag = GER_reichskommissariats_puppet_flag
 						}
 					}
-					transfer_state_to = RKH
 					set_state_flag = GER_RK_capital_state_trasferred_RKH_flag
 					add_compliance = 25
 				}
 				GER = {
-					set_autonomy = { 
-						target = RKH 
-						autonomy_state = autonomy_reichsprotectorate 
-					}
 				}
 				every_state = {	
 					limit = {
@@ -2850,31 +2800,7 @@ country_event = { #CZE asks to enter exile
 						}
 						is_owned_by = FROM
 					}
-					add_contested_owner = RKH
-					set_state_controller_to = RKH
-					add_claim_by = RKH
 					add_compliance = 25
-				}
-				RKH = {
-					add_manpower = 50000
-					add_equipment_to_stockpile = { 
-						type = infantry_equipment
-						amount = 5000
-						producer = GER
-					}	
-					add_equipment_to_stockpile = { 
-						type = support_equipment
-						amount = 500
-						producer = GER
-					}	
-					inherit_technology = GER
-					add_offsite_building = { type = arms_factory level = 2 }
-					load_oob = "RK_OOB"
-					declare_war_on = {
-						target = FROM
-						type = annex_everything
-					}
-					add_timed_idea = { idea = CZE_adminstrative_chaos months = 4 }
 				}
 				every_possible_country = {
 					limit = {
@@ -2888,7 +2814,6 @@ country_event = { #CZE asks to enter exile
 					limit = {
 						is_country_leader = yes
 					}
-					set_nationality = RKH
 					promote_character = yes
 				}
 				set_politics = {
@@ -2959,7 +2884,6 @@ country_event = {
 						}
 					}
 					73 = {
-						remove_core_of = SLO
 					}
 					country_event = { id = MUN_the_fall_of_the_republic.3 days = 10 } #it keeps getting worse huh?
 				}
@@ -3009,13 +2933,9 @@ country_event = {
 			if = {
 				limit = {
 					73 = {
-						NOT = {
-							is_core_of = SLO
-						}
 					}
 				}
 				73 = {
-					add_core_of = SLO
 				}
 			}
 		}
@@ -3039,39 +2959,20 @@ country_event = {
 				set_cosmetic_tag = CZE_second_republic
 			}
 			set_country_flag = CZE_gave_in_to_hlinka_guard
-			release_autonomy = {
-    			target = SLO
-    			autonomy_state = autonomy_integrated_puppet
-    			freedom_level = 0.25
-			}
 			hidden_effect = {
 				if = {
 					limit = {
 						has_country_flag = CZE_hlinka_guard_forms_due_to_the_fall_of_the_republic
 						has_war = no
 					}
-					SLO = {
-						set_popularities = {
-							democratic = 5
-							fascism = 90
-							communism = 5
-						}
-						set_politics = { #Yeah man the elections we just had we're very legit, why do you ask?
-							ruling_party = fascism
-						}
-					}
 				}
 				#Giving SLO it's core back
 				if = {
 					limit = {
 						73 = {
-							NOT = {
-								is_core_of = SLO
-							}
 						}
 					}
 					73 = {
-						add_core_of = SLO
 					}
 				}
 			}
@@ -3081,20 +2982,11 @@ country_event = {
 				if = {
 					limit = {
 						73 = {
-							NOT = {
-								is_core_of = SLO
-							}
 						}
 					}
 					73 = {
-						add_core_of = SLO
 					}
 				}
-			}
-			release_autonomy = {
-    			target = SLO
-    			autonomy_state = autonomy_integrated_puppet
-    			freedom_level = 0.25
 			}
 		}
 	}
@@ -3122,40 +3014,20 @@ country_event = {
 				set_cosmetic_tag = CZE_second_republic
 			}
 			set_country_flag = CZE_gave_in_to_hlinka_guard
-			release_autonomy = {
-    			target = SLO
-    			autonomy_state = autonomy_integrated_puppet
-    			freedom_level = 0.25
-			}
 			hidden_effect = {
 				if = {
 					limit = {
 						has_country_flag = CZE_hlinka_guard_forms_due_to_the_fall_of_the_republic
 						has_war = no
 					}
-					SLO = {
-						inherit_technology = CZE #Doing this now so it's not a massive popup later during Germany.55 event
-						set_popularities = {
-							democratic = 5
-							fascism = 90
-							communism = 5
-						}
-						set_politics = { #Yeah man the elections we just had we're very legit, why do you ask?
-							ruling_party = fascism
-						}
-					}
 				}
 				#Giving SLO it's core back
 				if = {
 					limit = {
 						73 = {
-							NOT = {
-								is_core_of = SLO
-							}
 						}
 					}
 					73 = {
-						add_core_of = SLO
 					}
 				}
 			}
@@ -3165,24 +3037,12 @@ country_event = {
 				if = {
 					limit = {
 						73 = {
-							NOT = {
-								is_core_of = SLO
-							}
 						}
 					}
 					73 = {
-						add_core_of = SLO
 					}
 				}
-				release_autonomy = {
-    				target = SLO
-    				autonomy_state = autonomy_integrated_puppet
-    				freedom_level = 0.25
-				}
 			}
-		}
-		SLO = {
-			change_tag_from = ROOT 
 		}
 		if = {
 			limit = {
@@ -4442,16 +4302,6 @@ country_event = { #For FROM, time to go after RUT
 		}
 
 		set_global_flag = HUN_sent_rut_the_event_ultimatum_news_event_trigger_flag
-		random_country = {
-			limit = {
-				owns_state = 73
-				original_tag = RUT
-			}
-			country_event = {
-				id = MUN_the_fall_of_the_republic.5
-				days = 1
-			}
-		}
 	}
 
 	option = { #We should wait
@@ -4686,7 +4536,6 @@ news_event = { #Hungary delcares War on Ruthenia
 			NOT = {
 				OR = {
 					original_tag = HUN
-					original_tag = RUT
 				}
 			}
 		}
@@ -4696,14 +4545,13 @@ news_event = { #Hungary delcares War on Ruthenia
 		name = MUN_czech.news.2.b
 		trigger = {
 			original_tag = HUN
-			NOT = {	original_tag = RUT }
 		}
 	}
 
 	option = { #RUT
 		name = MUN_czech.news.2.c
 		trigger = {
-			original_tag = RUT
+			always = no
 			NOT = {	original_tag = HUN }
 		}
 	}

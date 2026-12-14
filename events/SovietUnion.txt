@@ -504,7 +504,6 @@ country_event = {
 	
 	option = {
 		name = soviet.16.a
-		annex_country = { target = TAN }
 		hidden_effect = {
 			SOV = {
 				country_event = { days = 1 id = news.14 }
@@ -655,7 +654,6 @@ country_event = {
 	# Enter negotiations with Communist China
 	option = {
 		name = soviet.18.a
-		PRC = { country_event = { id = soviet.19 days = 1 } }
 	}
 
 	# Refuse to negotiate
@@ -682,7 +680,6 @@ country_event = {
 		name = soviet.19.a
 		remove_opinion_modifier = { target = CHI modifier = hostile_status }
 		CHI = {
-			remove_opinion_modifier = { target = PRC modifier = hostile_status }
 			country_event = { id = soviet.21 days = 1 }
 		}
 		hidden_effect = {
@@ -750,8 +747,7 @@ country_event = {
 	option = {
 		name = soviet.21.a
 		effect_tooltip = {
-			PRC = { remove_opinion_modifier = { target = CHI modifier = hostile_status } }
-			CHI = { remove_opinion_modifier = { target = PRC modifier = hostile_status } }
+			CHI = { }
 		}
 	}
 }
@@ -2584,15 +2580,15 @@ country_event = {
 	trigger = {
 		tag = SOV
 		country_exists = UKR
-		country_exists = BLR
-		country_exists = GEO
-		country_exists = AZR
-		country_exists = ARM
-		country_exists = UZB
-		country_exists = TAJ
-		country_exists = KYR
-		country_exists = TMS
-		country_exists = KAZ
+		always = no
+		always = no
+		always = no
+		always = no
+		always = no
+		always = no
+		always = no
+		always = no
+		always = no
 		NOT = { has_global_flag = SOV_became_russia }
 	}
 
@@ -2613,15 +2609,6 @@ country_event = {
 	trigger = {
 		tag = SOV
 		NOT = { country_exists = UKR }
-		NOT = { country_exists = BLR }
-		NOT = { country_exists = GEO }
-		NOT = { country_exists = AZR }
-		NOT = { country_exists = ARM }
-		NOT = { country_exists = UZB }
-		NOT = { country_exists = TAJ }
-		NOT = { country_exists = KYR }
-		NOT = { country_exists = TMS }
-		NOT = { country_exists = KAZ }
 		NOT = {
 			any_state = {
 				is_core_of = SOV

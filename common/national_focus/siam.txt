@@ -2974,7 +2974,7 @@
 			add_tech_bonus = {
 				bonus = 0.5
 				uses = 3
-				category = naval_equipment
+				category = cat_naval_tech
 				name = SIA_allies_integration
 			}
 			if = {
@@ -3288,8 +3288,8 @@
 			factor = 10
 		}
 		available = {
-			has_tech = basic_ship_hull_heavy
-			has_tech = basic_ship_hull_cruiser
+			has_tech = shiphullheavy2_tech
+			has_tech = shiphullcruiser2_tech
 		}
 		#allow_branch = {
 		#}
@@ -3299,43 +3299,44 @@
 
 			create_equipment_variant = {
 				name = "Rama Class"
-				type = ship_hull_cruiser_2
+				type = ship_hull_cruiser_1936
 				parent_version = 0
 				modules = {
-					fixed_ship_battery_slot = ship_light_battery_1
-					fixed_ship_anti_air_slot = ship_anti_air_1
-					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-					fixed_ship_radar_slot = empty
-					fixed_ship_engine_slot = cruiser_ship_engine_2
-					mid_1_custom_slot = ship_torpedo_2
-					mid_2_custom_slot = ship_torpedo_2
-					rear_1_custom_slot = ship_mine_layer_1
+					ship_main_weapon_slot = ship_small_medium_battery_1
+					ship_fire_control_slot = ship_fire_control_system_1
+					ship_special_slot_1 = empty
+					ship_armor_slot = empty
+					ship_engine_slot = ship_engine_2
+					ship_additional_weapon_slot_1 = ship_anti_air_1
+					ship_additional_weapon_slot_2 = ship_torpedo_2
+					ship_utility_slot_1 = empty
+					ship_utility_slot_2 = empty
+					ship_utility_slot_3 = empty
 				}
 				obsolete = yes
 			}
 
 			create_equipment_variant = {
 				name = "Chakri Class"
-				type = ship_hull_heavy_2
+				type = ship_hull_heavy_1936
 				parent_version = 0
 				modules = {
-					fixed_ship_battery_slot = ship_heavy_battery_2
-					fixed_ship_anti_air_slot = ship_anti_air_1
-					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-					fixed_ship_radar_slot = empty
-					fixed_ship_engine_slot = heavy_ship_engine_3
-					fixed_ship_secondaries_slot = ship_secondaries_2
-					fixed_ship_armor_slot = ship_armor_bb_2
-					front_1_custom_slot = ship_anti_air_1
-					mid_1_custom_slot = ship_secondaries_2
-					mid_2_custom_slot = ship_airplane_launcher_2
-					rear_1_custom_slot = ship_heavy_battery_2
+					ship_main_weapon_slot = ship_heavy_battery_2
+					ship_fire_control_slot = ship_fire_control_system_1
+					ship_special_slot_1 = empty
+					ship_armor_slot = ship_heavy_armour_2
+					ship_engine_slot = ship_engine_3
+					ship_additional_weapon_slot_1 = ship_heavy_battery_2
+					ship_additional_weapon_slot_2 = ship_anti_air_1
+					ship_utility_slot_1 = ship_airplane_launcher_2
+					ship_utility_slot_2 = empty
+					ship_utility_slot_3 = empty
 				}
 			}
 
 			add_equipment_production = {
 				equipment = {
-					type = ship_hull_heavy_2
+					type = ship_hull_heavy_1936
 					creator = SIA
 					version_name = "Chakri Class"
 				}
@@ -3345,7 +3346,7 @@
 
 			add_equipment_production = {
 				equipment = {
-					type = ship_hull_cruiser_2
+					type = ship_hull_cruiser_1936
 					creator = SIA
 					version_name = "Rama Class"
 				}
@@ -3356,7 +3357,7 @@
 
 			add_equipment_production = {
 				equipment = {
-					type = ship_hull_cruiser_2
+					type = ship_hull_cruiser_1936
 					creator = SIA
 					version_name = "Rama Class"
 				}
@@ -3367,7 +3368,7 @@
 
 			add_equipment_production = {
 				equipment = {
-					type = ship_hull_cruiser_2
+					type = ship_hull_cruiser_1936
 					creator = SIA
 					version_name = "Rama Class"
 				}
@@ -3378,7 +3379,7 @@
 
 			add_equipment_production = {
 				equipment = {
-					type = ship_hull_cruiser_2
+					type = ship_hull_cruiser_1936
 					creator = SIA
 					version_name = "Rama Class"
 				}
@@ -3389,7 +3390,7 @@
 
 			add_equipment_production = {
 				equipment = {
-					type = ship_hull_cruiser_2
+					type = ship_hull_cruiser_1936
 					creator = SIA
 					version_name = "Rama Class"
 				}
@@ -3474,21 +3475,7 @@
 			factor = 50
 			modifier = {
 				OR = {
-					PRC = { is_ai = no }
 					CHI = { is_ai = no }
-					GXC = { is_ai = no }
-					GDC = { is_ai = no  }
-					YUN = { is_ai = no  }
-					SIC = { is_ai = no  }
-					XIC = { is_ai = no  }
-					SND = { is_ai = no  }
-					HBC = { is_ai = no  }
-					SHX = { is_ai = no  }
-					NXM = { is_ai = no  }
-					GSM = { is_ai = no  }
-					XSM = { is_ai = no  }
-					KHM = { is_ai = no  }
-					SIK = { is_ai = no  }
 				}
 
 				factor = 2.5
@@ -3496,7 +3483,6 @@
 		}
 		bypass = {
 			OR = {
-				is_in_faction_with = PRC
 				is_in_faction_with = CHI
 			}
 		}
@@ -3512,12 +3498,15 @@
 						NOT = { has_war_with = ROOT }
 					}
 				}
-				event_target:WTT_communist_china = {
-					is_in_faction_with = CHI
-					is_faction_leader = yes
-					NOT = { has_war_with = ROOT }
-					all_allied_country = {
+				AND = {
+					has_event_target = WTT_communist_china
+					event_target:WTT_communist_china = {
+						is_in_faction_with = CHI
+						is_faction_leader = yes
 						NOT = { has_war_with = ROOT }
+						all_allied_country = {
+							NOT = { has_war_with = ROOT }
+						}
 					}
 				}
 			}
@@ -3543,17 +3532,13 @@
 			}
 			ELSE_IF = {
 				limit = {
+					has_event_target = WTT_communist_china
 					event_target:WTT_communist_china = {
 						is_faction_leader = yes
 					}
 				}
 				event_target:WTT_communist_china = {
 					country_event = SEA_PRC_faction_events.60
-				}
-				add_ai_strategy = {
-					type = alliance
-					id = PRC
-					value = 200
 				}
 			}
 		}
@@ -3599,34 +3584,6 @@
 				add_unit_leader_trait = adaptable
 			}
 
-			if = {
-				limit = {
-					PRC = {
-						exists = yes
-						NOT = { has_war_with = ROOT }
-					}
-				}
-
-				PRC = {
-					random_core_state = {
-						limit = {
-							is_fully_controlled_by = PRC
-							free_building_slots = {
-								building = arms_factory
-								size > 0
-								include_locked = yes
-							}
-						}
-
-						add_extra_state_shared_building_slots = 1
-						add_building_construction = {
-							type = arms_factory
-							level = 1
-							instant_build = yes
-						}
-					}
-				}
-			}
 
 			if = {
 				limit = {
@@ -3679,6 +3636,9 @@
 		}
 
 		available = {
+			hidden_trigger = {
+				has_event_target = WTT_communist_china
+			}
 			event_target:WTT_current_china_leader = {
 				has_war_with = event_target:WTT_communist_china
 			}
@@ -3744,6 +3704,9 @@
 		available = {
 			is_subject = no
 			has_war = no
+			hidden_trigger = {
+				has_event_target = WTT_communist_china
+			}
 			event_target:WTT_communist_china = {
 				is_faction_leader = yes
 				NOT = { is_in_faction_with = event_target:WTT_current_china_leader }
@@ -4948,8 +4911,6 @@
 		}
 
 		will_lead_to_war_with = ENG
-		will_lead_to_war_with = BRM
-		will_lead_to_war_with = MAL
 		#allow_branch = {
 		#}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
@@ -6440,23 +6401,9 @@
 				#Change #SIA_chemical_imports_opinion_threshold for tooltip if changing this. Seems like value does take variables directly
 
 				if = { 
-					limit = { 
-						country_exists = MAL
-						MAL = { has_opinion = { target = ROOT value > 75 } } 
-						NOT = { 
-							has_war_with = MAL 
-							is_embargoed_by = MAL
-						}
-					}
-					add_offsite_building = { type = industrial_complex level = 1 }
+					limit = { always = no }
 				}
 				else = {
-					if = {
-						limit = { MAL = { exists = yes } }
-						MAL = {
-							custom_effect_tooltip = SIA_chemical_imports_tt
-						}
-					}
 				}
 
 				if = { 
@@ -6482,24 +6429,9 @@
 
 
 				if = { 
-					limit = { 
-						country_exists = INS
-						INS = { has_opinion = { target = ROOT value > 75 } } 
-						
-						NOT = { 
-							has_war_with = INS 
-							is_embargoed_by = INS
-						}
-					}
-					add_offsite_building = { type = industrial_complex level = 1 }
+					limit = { always = no }
 				}
 				else = {
-					if = {
-						limit = { INS = { exists = yes } }
-						INS = {
-							custom_effect_tooltip = SIA_chemical_imports_tt
-						}
-					}
 
 				}
 
@@ -9608,10 +9540,6 @@
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-			create_wargoal = {
-				type = puppet_wargoal_focus
-				target = MAL
-			}
 			add_tech_bonus = {
 				bonus = 0.25
 				uses = 2
@@ -10206,7 +10134,7 @@
 			add_tech_bonus = {
 				bonus = 0.75
 				uses = 1
-				category = ss_tech
+				category = cat_submarine_tech
 				name = SIA_submarine_day
 			}
 			add_stability = 0.03

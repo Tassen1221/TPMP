@@ -4090,7 +4090,6 @@ focus_tree = {
 	
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
-		will_lead_to_war_with = ICE
 	
 		completion_reward = {
 			add_autonomy_score = { 
@@ -7585,67 +7584,12 @@ focus_tree = {
 		available = {
 		}
 
-		bypass = {
-			ICE = {
-				all_core_state = {
-					is_controlled_by = DEN
-				}
-			}
-		}
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
 			if = {
-				limit = {
-					ICE = {
-						is_subject_of = PREV
-					}
-				}
-				ICE = { country_event = { id = denmark_expansion_event.1 days = 1 }}
-				custom_effect_tooltip = if_they_accept_tt
-				event_option_tooltip = denmark_expansion_event.2.a
-				custom_effect_tooltip = if_they_refuse_tt
-				event_option_tooltip = denmark_expansion_event.3.a
-			}
-			else_if = {
-				limit = {
-					ICE = {
-						is_subject = yes
-						NOT = { is_subject_of = PREV }
-					}
-				}
-				ICE = {
-					OVERLORD = { country_event = { id = denmark_expansion_event.4 days = 1 }}
-				}
-				custom_effect_tooltip = if_they_accept_tt
-				event_option_tooltip = denmark_expansion_event.5.a
-				custom_effect_tooltip = if_they_refuse_tt
-				event_option_tooltip = denmark_expansion_event.6.a
-			}
-			else_if = {
-				limit = {
-					ICE = {
-						exists = yes
-					}
-				}
-				create_wargoal = {
-				    type = annex_everything
-				    target = ICE
-				}
-			}
-			if = {
-				limit = {
-					ICE = {
-						any_core_state = {
-							NOT = {
-								is_owned_and_controlled_by = ICE
-								is_owned_and_controlled_by = PREV #DEN
-							}
-						}
-					}
-				}
-				unlock_decision_tooltip = DEN_demand_icelandic_territory
+				limit = { always = no }
 			}
 		}
 	}
@@ -7668,11 +7612,6 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			ICE = {
-				every_core_state = {
-					add_core_of = ROOT
-				}
-			}
 			100 = {
 				add_extra_state_shared_building_slots = 1
 				add_dynamic_modifier = {
@@ -7716,9 +7655,6 @@ focus_tree = {
 				LIT = {
 					exists = yes
 				}
-				SMI = {
-					exists = yes
-				}
 			}
 			is_subject = no
 		}
@@ -7759,9 +7695,6 @@ focus_tree = {
 					exists = yes
 				}
 				LIT = {
-					exists = yes
-				}
-				SMI = {
 					exists = yes
 				}
 			}
@@ -8289,7 +8222,6 @@ focus_tree = {
 				tooltip = army_defence_factor_tt
 			}
 
-			unlock_decision_tooltip = DEN_rally_the_icelanders
 			unlock_decision_tooltip = DEN_rally_the_swedes
 			unlock_decision_tooltip = DEN_rally_the_finnish
 			unlock_decision_tooltip = DEN_rally_the_norwegians
@@ -10268,18 +10200,24 @@ focus_tree = {
 				}
 				create_equipment_variant = {
 					name = "Havmanden Class"				
-					type = ship_hull_submarine_1
+					type = ship_hull_submarine_1930
 					name_group = DEN_SS_HISTORICAL
 					parent_version = 0
 					modules = {
-						fixed_ship_torpedo_slot = ship_torpedo_sub_1
-						fixed_ship_engine_slot = sub_ship_engine_2
-						rear_1_custom_slot = empty
+						ship_main_weapon_slot = ship_torpedo_sub_1
+						ship_fire_control_slot = ship_torpedo_control_system_1
+						ship_special_slot_1 = empty
+						ship_electric_battery_slot = ship_sub_battery_2
+						ship_engine_slot = ship_engine_2
+						ship_additional_weapon_slot_1 = empty
+						ship_additional_weapon_slot_2 = empty
+						ship_utility_slot_1 = empty
+						ship_utility_slot_2 = empty
 					}
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_submarine_1
+						type = ship_hull_submarine_1930
 						creator = "DEN"
 						version_name = "Havmanden Class"
 					}
@@ -10290,7 +10228,7 @@ focus_tree = {
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_submarine_1
+						type = ship_hull_submarine_1930
 						creator = "DEN"
 						version_name = "Havmanden Class"
 					}
@@ -10303,7 +10241,7 @@ focus_tree = {
 					name = DEN_expand_ubadsvabnet
 					bonus = 0.5
 					uses = 1
-					category = ss_tech
+					category = cat_submarine_tech
 				}
 			}
 			##########
@@ -10406,7 +10344,7 @@ focus_tree = {
 				}
 				#Re-instate the Olfert Fischer Coastal Defence Ship
 				create_ship = {
-					type = ship_hull_cruiser_coastal_defense_ship
+					type = ship_hull_cruiser_1930
 					equipment_variant = "Herluf Trolle Class"
 					creator = DEN
 					name = "HDMS Olfert Fischer"
@@ -10420,7 +10358,7 @@ focus_tree = {
 					name = DEN_refit_civilian_ships
 					bonus = 0.75
 					uses = 2
-					category = naval_equipment
+					category = cat_naval_tech
 				}
 				#Re-instate the Olfert Fischer Coastal Defence Ship
 				create_ship = {
@@ -10521,31 +10459,30 @@ focus_tree = {
 				if = {
 					limit = { 
 						NOT = {
-							has_tech = basic_ship_hull_cruiser
+							has_tech = shiphullcruiser2_tech
 						}
 					}
 					create_equipment_variant = {
 						name = "Peter Raben Class"				
-						type = ship_hull_cruiser_coastal_defense_ship
+						type = ship_hull_cruiser_1930
 						name_group = DEN_CA_HISTORICAL
 						parent_version = 0
 						modules = {
-							fixed_ship_battery_slot = ship_heavy_battery_1
-							fixed_ship_anti_air_slot = ship_anti_air_1
-							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-							fixed_ship_radar_slot = empty
-							fixed_ship_engine_slot = cruiser_ship_engine_2
-							fixed_ship_armor_slot = ship_armor_cruiser_2
-							fixed_ship_secondaries_slot = ship_secondaries_1
-							mid_1_custom_slot = ship_secondaries_1
-							mid_2_custom_slot = empty
-							rear_1_custom_slot = ship_medium_battery_1
+							ship_main_weapon_slot = ship_medium_battery_1
+							ship_fire_control_slot = ship_fire_control_system_1
+							ship_special_slot_1 = empty
+							ship_armor_slot = ship_medium_armour_2
+							ship_engine_slot = ship_engine_2
+							ship_additional_weapon_slot_1 = ship_medium_battery_1
+							ship_additional_weapon_slot_2 = ship_anti_air_1
+							ship_utility_slot_1 = empty
+							ship_utility_slot_2 = empty
 						}
 						obsolete = yes
 					}
 					add_equipment_production = {
 						equipment = {
-							type = ship_hull_cruiser_coastal_defense_ship
+							type = ship_hull_cruiser_1936
 							creator = "DEN"
 							version_name = "Peter Raben Class"
 						}
@@ -10558,25 +10495,25 @@ focus_tree = {
 				else = {
 					create_equipment_variant = {
 						name = "Peter Raben Class"				
-						type = ship_hull_cruiser_2
+						type = ship_hull_cruiser_1936
 						name_group = DEN_CL_HISTORICAL
 						parent_version = 0
 						modules = {
-							fixed_ship_battery_slot = ship_light_medium_battery_1
-							fixed_ship_anti_air_slot = ship_anti_air_2
-							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-							fixed_ship_radar_slot = empty
-							fixed_ship_engine_slot = cruiser_ship_engine_2
-							fixed_ship_armor_slot = ship_armor_cruiser_2
-							fixed_ship_secondaries_slot = dp_ship_secondaries_1
-							mid_1_custom_slot = ship_torpedo_1
-							mid_2_custom_slot = ship_torpedo_1
-							rear_1_custom_slot = ship_light_medium_battery_1
+							ship_main_weapon_slot = ship_small_medium_battery_1
+							ship_fire_control_slot = ship_fire_control_system_1
+							ship_special_slot_1 = empty
+							ship_armor_slot = ship_medium_armour_2
+							ship_engine_slot = ship_engine_2
+							ship_additional_weapon_slot_1 = ship_small_medium_battery_1
+							ship_additional_weapon_slot_2 = ship_anti_air_2
+							ship_utility_slot_1 = empty
+							ship_utility_slot_2 = empty
+							ship_utility_slot_3 = empty
 						}
 					}
 					add_equipment_production = {
 						equipment = {
-							type = ship_hull_cruiser_2
+							type = ship_hull_cruiser_1936
 							creator = "DEN"
 							version_name = "Peter Raben Class"
 						}
@@ -10589,29 +10526,30 @@ focus_tree = {
 				if = {
 					limit = { 
 						NOT = {
-							has_tech = basic_ship_hull_light
+							has_tech = shiphulllight2_tech
 						}
 					}
 					create_equipment_variant = {
 						name = "Delfinen Class" 
-						type = ship_hull_light_1
+						type = ship_hull_light_1930
 						name_group = DEN_DD_HISTORICAL
 						parent_version = 0
 						modules = {
-							fixed_ship_battery_slot = ship_light_battery_1
-							fixed_ship_anti_air_slot = empty
-							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-							fixed_ship_radar_slot = empty
-							fixed_ship_engine_slot = light_ship_engine_1
-							fixed_ship_torpedo_slot = ship_torpedo_1
-							mid_1_custom_slot = empty
-							rear_1_custom_slot = empty
+							ship_main_weapon_slot = ship_light_battery_1
+							ship_fire_control_slot = ship_fire_control_system_1
+							ship_special_slot_1 = empty
+							ship_depth_charge_slot = empty
+							ship_engine_slot = ship_engine_1
+							ship_additional_weapon_slot_1 = ship_torpedo_1
+							ship_additional_weapon_slot_2 = empty
+							ship_utility_slot_1 = empty
+							ship_utility_slot_2 = empty
 						}
 						obsolete = yes
 					}
 					add_equipment_production = {
 						equipment = {
-							type = ship_hull_light_1
+							type = ship_hull_light_1936
 							creator = "DEN"
 							version_name = "Delfinen Class"
 						}
@@ -10624,24 +10562,26 @@ focus_tree = {
 				else = {
 					create_equipment_variant = {
 						name = "Delfinen Class" 
-						type = ship_hull_light_2
+						type = ship_hull_light_1936
 						name_group = DEN_DD_HISTORICAL
 						parent_version = 0
 						modules = {
-							fixed_ship_battery_slot = ship_light_battery_1
-							fixed_ship_anti_air_slot = ship_anti_air_1
-							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-							fixed_ship_radar_slot = empty
-							fixed_ship_engine_slot = light_ship_engine_1
-							fixed_ship_torpedo_slot = ship_torpedo_1
-							mid_1_custom_slot = ship_light_battery_1
-							rear_1_custom_slot = empty
+							ship_main_weapon_slot = ship_light_battery_1
+							ship_fire_control_slot = ship_fire_control_system_1
+							ship_special_slot_1 = empty
+							ship_depth_charge_slot = empty
+							ship_engine_slot = ship_engine_1
+							ship_additional_weapon_slot_1 = ship_light_battery_1
+							ship_additional_weapon_slot_2 = ship_anti_air_1
+							ship_utility_slot_1 = empty
+							ship_utility_slot_2 = empty
+							ship_utility_slot_3 = empty
 						}
 						
 					}
 					add_equipment_production = {
 						equipment = {
-							type = ship_hull_light_1
+							type = ship_hull_light_1936
 							creator = "DEN"
 							version_name = "Delfinen Class"
 						}
@@ -10656,8 +10596,8 @@ focus_tree = {
 					name = DEN_modernize_the_navy
 					bonus = 0.5
 					uses = 2
-					category = ca_tech
-					category = dd_tech
+					category = cat_cruiser_tech
+					category = cat_destroyer_tech
 				}
 			}
 			##########
@@ -10668,8 +10608,8 @@ focus_tree = {
 					name = DEN_modernize_the_navy
 					bonus = 0.75
 					uses = 2
-					category = ca_tech
-					category = dd_tech
+					category = cat_cruiser_tech
+					category = cat_destroyer_tech
 				}
 			}
 			
@@ -10890,7 +10830,7 @@ focus_tree = {
 					name = DEN_appropriate_odense_staalskibsvaerft
 					bonus = 0.25
 					uses = 2
-					category = naval_equipment
+					category = cat_naval_tech
 				}
 			}
 			
@@ -10986,8 +10926,8 @@ focus_tree = {
 				name = DEN_baltic_sea_domination
 				bonus = 0.75
 				uses = 3
-				category = dd_tech
-				category = ca_tech
+				category = cat_destroyer_tech
+				category = cat_cruiser_tech
 			}
 
 			if = { 	#Gotland
@@ -11968,7 +11908,7 @@ focus_tree = {
 				bonus = 1.0
 				uses = 2
 				category = naval_bomber
-				category = cv_tech
+				category = cat_carrier_tech
 			}
 			add_doctrine_cost_reduction = {
 				name = DEN_torpedofly

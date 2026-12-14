@@ -1197,7 +1197,6 @@ focus_tree = {
 		bypass = {
 			OR = {
 				has_idea = RAJ_marginalized_muslim_community_happy
-				PAK = { exists = yes }
 			}
 		}
 
@@ -1370,11 +1369,11 @@ focus_tree = {
 				limit = {
 					not = { has_dlc = "Man the Guns" }
 				}
-				has_tech = early_light_cruiser
+				has_tech = early_heavy_cruiser
 			}
 			else = {
-				has_tech = early_ship_hull_cruiser
-				has_tech = basic_battery
+				has_tech = shiphullcruiser1_tech
+				has_tech = shiplightgun1_tech
 			}
 		}
 
@@ -1394,11 +1393,11 @@ focus_tree = {
 				}
 				if = {
 					limit = { 
-						has_tech = basic_light_cruiser 
+						has_tech = basic_heavy_cruiser 
 					}
 					add_equipment_production = {
 						equipment = {
-							type = light_cruiser_2
+							type = heavy_cruiser_2
 						}
 						requested_factories = 1
 						progress = 0.95
@@ -1406,14 +1405,14 @@ focus_tree = {
 					}
 					add_equipment_production = {
 						equipment = {
-							type = light_cruiser_2
+							type = heavy_cruiser_2
 						}
 						requested_factories = 1
 						progress = 0.95
 						amount = 1
 					}
 					else = {
-						set_technology = { basic_light_cruiser = 1 }
+						set_technology = { basic_heavy_cruiser = 1 }
 						custom_effect_tooltip = RAJ_navy_funding_effect
 					}
 				}
@@ -1421,34 +1420,34 @@ focus_tree = {
 			else = {
 				if = {
 					limit = {
-						has_tech = basic_ship_hull_cruiser
-						has_tech = basic_torpedo
-						has_tech = basic_heavy_battery
+						has_tech = shiphullcruiser2_tech
+						has_tech = shiptorpedo1_tech
+						has_tech = shipheavygun2_tech
 					}
 					create_equipment_variant = {
 						name = "Delhi Class"
-						type = ship_hull_cruiser_2
+						type = ship_hull_cruiser_1936
 						name_group = RAJ_CL_HISTORICAL
 						parent_version = 0
 						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 						modules = {
-							fixed_ship_battery_slot = ship_light_medium_battery_2
-							fixed_ship_anti_air_slot = ship_anti_air_1
-							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-							fixed_ship_radar_slot = empty
-							fixed_ship_engine_slot = cruiser_ship_engine_2
-							fixed_ship_armor_slot = ship_armor_cruiser_1
-							front_1_custom_slot = empty
-							mid_1_custom_slot = ship_torpedo_1
-							mid_2_custom_slot = ship_airplane_launcher_1
-							rear_1_custom_slot = ship_light_medium_battery_2
+							ship_main_weapon_slot = ship_small_medium_battery_2
+							ship_fire_control_slot = ship_fire_control_system_1
+							ship_special_slot_1 = empty
+							ship_armor_slot = ship_medium_armour_1
+							ship_engine_slot = ship_engine_2
+							ship_additional_weapon_slot_1 = ship_small_medium_battery_2
+							ship_additional_weapon_slot_2 = ship_anti_air_1
+							ship_utility_slot_1 = ship_airplane_launcher_1
+							ship_utility_slot_2 = empty
+							ship_utility_slot_3 = empty
 						}
 					}
 					custom_effect_tooltip = RAJ_navy_funding_effect_mtg
 					hidden_effect = {
 						add_equipment_production = {
 							equipment = {
-								type = ship_hull_cruiser_2
+								type = ship_hull_cruiser_1936
 								creator = "RAJ"
 								version_name = "Delhi Class"
 							}
@@ -1458,7 +1457,7 @@ focus_tree = {
 						}
 						add_equipment_production = {
 							equipment = {
-								type = ship_hull_cruiser_2
+								type = ship_hull_cruiser_1936
 								creator = "RAJ"
 								version_name = "Delhi Class"
 							}
@@ -1469,9 +1468,10 @@ focus_tree = {
 					}
 					else = {
 						set_technology = { 
-							basic_ship_hull_cruiser = 1 
-							basic_torpedo = 1
-							basic_heavy_battery = 1
+							shiphullcruiser2_tech = 1 
+							shiptorpedo1_tech = 1
+							shipheavygun2_tech = 1
+							shipmediumgun2_tech = 1
 						}
 						navy_experience = 50
 						custom_effect_tooltip = RAJ_navy_funding_effect
@@ -3232,8 +3232,8 @@ focus_tree = {
 				name = RAJ_screening_effort
 				bonus = 1.5
 				uses = 1
-				category = dd_tech
-				category = ca_tech
+				category = cat_destroyer_tech
+				category = cat_cruiser_tech
 			}
 		}
 	}
@@ -3270,8 +3270,8 @@ focus_tree = {
 				name = RAJ_cruiser_effort
 				bonus = 1.5
 				uses = 1
-				category = bc_tech
-				category = ca_tech
+				category = cat_battleship_tech
+				category = cat_cruiser_tech
 			}
 		}
 	}
@@ -3308,7 +3308,7 @@ focus_tree = {
 				name = RAJ_submarine_effort
 				bonus = 1.5
 				uses = 1
-				category = ss_tech
+				category = cat_submarine_tech
 			}
 		}
 	}
@@ -3345,8 +3345,8 @@ focus_tree = {
 				name = RAJ_capital_ship_effort
 				bonus = 1.5
 				uses = 1
-				category = cv_tech
-				category = bb_tech
+				category = cat_carrier_tech
+				category = cat_battleship_tech
 			}
 		}
 	}
@@ -3416,15 +3416,12 @@ focus_tree = {
 				AND = {
 					OR = {
 						controls_state = 640
-						BRM = { controls_state = 640 }
 					}
 					OR = {
 						controls_state = 288
-						BRM = { controls_state = 288 }
 					}
 					OR = {
 						controls_state = 430
-						BRM = { controls_state = 430 }
 					}
 				}
 			}

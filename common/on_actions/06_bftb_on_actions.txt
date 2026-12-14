@@ -269,11 +269,6 @@ on_actions = {
 				limit = {
 					has_dlc = "Battle for the Bosporus"
 				}
-				IRQ = {
-					give_resource_rights = { receiver = ENG state = 291 }
-					give_resource_rights = { receiver = ENG state = 676 }
-					give_resource_rights = { receiver = ENG state = 1010 }
-				}
 			}
 		}
 		effect = {
@@ -315,10 +310,6 @@ on_actions = {
 					}
 				}
 				TUR = {  
-					create_wargoal = {
-						type = puppet_wargoal_focus
-						target = IRQ
-					}
 				}
 			}
 			else_if = {
@@ -337,12 +328,6 @@ on_actions = {
 				TUR = { country_event = { id = bftb_turkey.69 hours = 6 } } 
 				GER = { country_event = { id = bftb_turkey.71 hours = 8 } } 
 				ITA = { country_event = { id = bftb_turkey.73 hours = 8 } } 
-				if = {
-					limit = {
-						IRQ = { NOT = { has_idea = nationalism } }
-					}
-					add_ideas = nationalism
-				}
 			}
 		}
 		effect = {
@@ -1650,51 +1635,6 @@ on_actions = {
 	#ROOT is winner, FROM gets annexed.
 	on_annex = {
 		effect = {
-			if = {
-				limit = {
-					FROM = { tag = KUR}
-					ROOT = { tag = TUR }
-				}
-				TUR = {
-					350 = {
-						if = {
-							limit = {
-								is_owned_and_controlled_by = TUR
-							}
-							add_dynamic_modifier = { modifier = kurdish_agitation }
-						}
-					}
-
-					353 = {
-						if = {
-							limit = {
-								is_owned_and_controlled_by = TUR
-							}
-							add_dynamic_modifier = { modifier = kurdish_agitation }
-						}
-					}
-
-					352 = {
-
-						if = {
-							limit = {
-								is_owned_and_controlled_by = TUR
-							}
-							add_dynamic_modifier = { modifier = kurdish_separatism }
-						}
-					}
-
-					800 = {
-
-						if = {
-							limit = {
-								is_owned_and_controlled_by = TUR
-							}
-							add_dynamic_modifier = { modifier = kurdish_separatism }
-						}
-					}
-				}
-			}
 		}
 	}
 }

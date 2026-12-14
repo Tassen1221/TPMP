@@ -302,14 +302,6 @@ country_event = {
 				has_country_flag = GER_trading_proposal_flag
 			}
 			effect_tooltip = {
-				INS = {
-					add_ideas = GER_german_trade_ns
-
-					add_opinion_modifier = {
-						target = FROM
-						modifier = GER_trading_partners
-					}
-				}
 			}
 		}
 		if = {
@@ -318,14 +310,6 @@ country_event = {
 				has_country_flag = GER_trading_proposal_flag
 			}
 			effect_tooltip = {
-				COG = {
-					add_ideas = GER_german_trade_ns
-
-					add_opinion_modifier = {
-						target = FROM
-						modifier = GER_trading_partners
-					}
-				}
 			}
 		}
 		custom_effect_tooltip = war_will_cancel_deal_tt
@@ -389,26 +373,12 @@ country_event = { #FROM accepts our trade deal
 					has_country_flag = GER_trading_proposal_flag
 				}
 			}
-			INS = {
-				add_ideas = GER_german_trade_ns
-				add_opinion_modifier = {
-					target = GER
-					modifier = GER_trading_partners
-				}
-			}
 		}
 		if = {
 			limit = {
 				FROM = {
 					original_tag = BEL
 					has_country_flag = GER_trading_proposal_flag
-				}
-			}
-			COG = {
-				add_ideas = GER_german_trade_ns
-				add_opinion_modifier = {
-					target = GER
-					modifier = GER_trading_partners
 				}
 			}
 		}
@@ -4773,7 +4743,6 @@ country_event = { #Germany demands integration
 					} 
 				}
 
-				release_puppet = SLO 
 			}
 		}
 
@@ -6989,7 +6958,6 @@ country_event = {
 					OWNER = {
 						NOT = {
 							OR = {
-								original_tag = COG
 								original_tag = BEL
 							}
 						}
@@ -6999,7 +6967,6 @@ country_event = {
 					OWNER = {
 						NOT = {
 							OR = {
-								original_tag = COG
 								original_tag = BEL
 							}
 						}
@@ -7009,7 +6976,6 @@ country_event = {
 					OWNER = {
 						NOT = {
 							OR = {
-								original_tag = COG
 								original_tag = BEL
 							}
 						}
@@ -7019,7 +6985,6 @@ country_event = {
 					OWNER = {
 						NOT = {
 							OR = {
-								original_tag = COG
 								original_tag = BEL
 							}
 						}
@@ -7029,7 +6994,6 @@ country_event = {
 					OWNER = {
 						NOT = {
 							OR = {
-								original_tag = COG
 								original_tag = BEL
 							}
 						}
@@ -7112,13 +7076,6 @@ country_event = {
 					295 = {
 						is_owned_and_controlled_by = BEL
 					}
-					COG = {
-						exists = yes
-						OR = {
-							is_subject_of = BEL
-							is_in_faction_with = BEL
-						}
-					}
 				}
 			}
 			BEL = {
@@ -7140,7 +7097,6 @@ country_event = {
 						}
 						OR = {
 							is_fully_controlled_by = BEL
-							is_fully_controlled_by = COG
 						}
 					}
 					transfer_state_to = ENG
@@ -7157,7 +7113,6 @@ country_event = {
 						}
 						OR = {
 							is_fully_controlled_by = BEL
-							is_fully_controlled_by = COG
 						}
 					}
 					transfer_state_to = GER
@@ -7229,9 +7184,6 @@ country_event = {
 		}
 		IF = {
 			limit = {
-				COG = {
-					exists = no
-				}
 			}
 			effect_tooltip = {
 				ROOT = {
@@ -7265,51 +7217,6 @@ country_event = {
 			}
 		}
 
-		IF = {
-			limit = {
-				COG = {
-					exists = yes
-				}
-			}
-			COG = {
-				# Belgium decides to split us
-				country_event = { 
-					id = wuw_GER_weltpolitik.7
-					days = 2
-				}
-			}
-			custom_effect_tooltip = if_they_accept_tt
-			effect_tooltip = {
-				COG = {
-					every_controlled_state = {
-						limit = {
-							OR = {
-								state = 888
-								state = 889
-							}
-						}
-						transfer_state_to = FROM
-					}
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-				COG = {
-					every_controlled_state = {
-						limit = {
-							OR = {
-								state = 295
-								state = 538
-								state = 718
-								state = 890
-								state = 768
-								state = 769
-							}
-						}
-						transfer_state_to = GER
-					}
-				}
-			}
-		}
 	}
 
 	option = { # We can not accept this
@@ -7342,7 +7249,6 @@ country_event = {
 					}
 					OR = {
 						is_fully_controlled_by = BEL
-						is_fully_controlled_by = COG
 					}
 				}
 				add_claim_by = ENG
@@ -7361,32 +7267,12 @@ country_event = {
 					}
 					OR = {
 						is_fully_controlled_by = BEL
-						is_fully_controlled_by = COG
 					}
 				}
 				add_claim_by = GER
 			}
 			
 			
-			IF = {
-				limit = {
-					COG = {
-						exists = yes
-					}
-				}
-				every_country = {
-					limit = {
-						OR = {
-							original_tag = ENG
-							original_tag = GER
-						}
-					}
-					create_wargoal = {
-						type = take_claimed_state
-						target = COG
-					}
-				}	
-			}
 			IF = {
 				limit = {
 					any_state = {
@@ -7438,28 +7324,9 @@ country_event = {
 
 		add_threat = 3
 		
-		every_state = {
-			limit = {
-				OR = {
-					is_core_of = COG
-					is_core_of = RWA
-					is_core_of = BRD
-				}
-			}
-			add_claim_by = ROOT
-		}
 
 		IF = {
-			limit = {
-				COG = {
-					exists = yes
-					owns_state = 295
-				}
-			}
-			create_wargoal = {
-				type = take_claimed_state
-				target = COG
-			}	
+			limit = { always = no }
 		}
 		ELSE_IF = {
 			limit = {
@@ -7680,17 +7547,6 @@ country_event = {
 		
 		IF = {
 			limit = {
-				COG = {
-					exists = yes
-				}
-			}
-			create_wargoal = {
-				type = take_claimed_state
-				target = COG
-			}	
-		}
-		IF = {
-			limit = {
 				any_state = {
 					OR = {
 						state = 888
@@ -7782,17 +7638,6 @@ country_event = {
 			}
 		}
 		
-		IF = {
-			limit = {
-				COG = {
-					exists = yes
-				}
-			}
-			create_wargoal = {
-				type = take_claimed_state
-				target = COG
-			}	
-		}
 
 	}
 	option = { # Today is a good day (OBS: "CONGO SAID YES")
@@ -7908,74 +7753,8 @@ country_event = {
 
 		hidden_effect = {
 
-			IF = {
-				limit = {
-					COG = {
-						is_subject_of = ROOT
-					}
-				}
-				ROOT = {
-					set_autonomy = {
-						target = COG
-						autonomy_state = autonomy_free
-						freedom_level = 1
-						end_wars  = no
-						end_civil_wars = no
-					}
-				}
-			}
-			IF = {
-				limit = {
-					COG = {
-						has_cosmetic_tag = COG_belgian_congo
-					}
-				}
-				COG = {
-					drop_cosmetic_tag = yes
-					set_politics = {
-						ruling_party = democratic
-						elections_allowed = yes
-					}	
-					add_popularity = {
-						ideology = democratic
-						popularity = 0.25
-					}	
-					add_popularity = {
-						ideology = communism
-						popularity = 0.1
-					}	 
-				}
-				
-			}
 
-			IF = {
-				limit = {
-					COG = {
-						has_idea = BEL_albert_de_vleeschauwer
-					}
-				}
-				COG = {
-					remove_ideas = BEL_albert_de_vleeschauwer
-				}
-			}
 
-			COG = {
-				set_party_name = {
-					ideology = neutrality
-					long_name = house_of_agua_rosada_long
-					name = house_of_agua_rosada
-				}
-
-				add_country_leader_role = {
-					character =  COG_pedro_vii_alfonso
-					promote_leader = yes
-					country_leader = {
-						ideology = despotism
-						expire = "1969.1.1.1"
-						traits = { manikongo_of_kongo } 
-					}
-				}
-			}
 
 		}
 
@@ -7987,10 +7766,6 @@ country_event = {
 			base = 75
 		}
 
-		create_wargoal = {
-			type = puppet_wargoal_focus
-			target = COG
-		}	
 		
 	}
 
@@ -8053,7 +7828,6 @@ country_event = {
 					OR = {
 						is_owned_and_controlled_by = ROOT
 						is_owned_and_controlled_by = SAF
-						is_owned_and_controlled_by = NZL
 						is_owned_and_controlled_by = AST
 					}
 					OR = {
@@ -8157,49 +7931,6 @@ country_event = {
 
 		custom_effect_tooltip =  generic_skip_one_line_tt
 
-		IF = {
-			limit = {
-				NZL = {
-					is_subject_of = FROM
-				}
-			}
-			effect_tooltip = {
-				every_state = {
-					limit = {
-						is_owned_and_controlled_by = NZL
-						OR = {
-							state = 773
-							state = 777
-							state = 546
-							state = 768
-							state = 769
-							state = 895
-							state = 894
-							state = 541
-							state = 893
-							state = 743
-							state = 647
-							state = 979
-							state = 737
-							state = 684
-							state = 633
-							state = 1070
-							state = 646
-							state = 726
-							state = 725
-						}
-					}
-					transfer_state_to = ROOT
-				}
-			}
-			NZL = {
-				country_event = { 
-					id = wuw_GER_weltpolitik.15
-					hours = 1
-					random_hours = 2 
-				}
-			}
-		}
 
 		custom_effect_tooltip =  generic_skip_one_line_tt
 
@@ -8462,10 +8193,6 @@ country_event = {
 		ai_chance = {
 			factor = 60
 			modifier = {
-				factor = 0.3
-				original_tag = ANG
-			}
-			modifier = {
 				strength_ratio = { tag = GER ratio < 1 }
 				factor = 2
 			}
@@ -8487,10 +8214,6 @@ country_event = {
 		name = wuw_GER_weltpolitik.19.b
 		ai_chance = {
 			factor = 40
-			modifier = {
-				factor = 1.5
-				original_tag = ANG
-			}
 			modifier = {
 				strength_ratio = { tag = GER ratio > 1 }
 				factor = 2
@@ -8530,13 +8253,6 @@ country_event = {
 		add_war_support = 0.01
 		add_stability = 0.01
 
-		every_state = {
-			limit = {
-				is_core_of = ANG
-				is_owned_and_controlled_by = FROM
-			}
-			transfer_state_to = ROOT
-		}
 
 	}
 }
@@ -8892,10 +8608,6 @@ country_event = {
 					}
 				}
 				BEL = {
-					set_nationality = {
-					    target_country = RKB
-					    character = BEL_leon_degrelle
-					}
 				}
 			}
 		}
@@ -8909,9 +8621,6 @@ country_event = {
 			base = 85
 		}	
 
-		RKB = {
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -8922,20 +8631,9 @@ country_event = {
 						}
 					}
 				}
-				RKB = {
-					set_nationality = {
-					    target_country = BEL
-					    character = BEL_leon_degrelle
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RKB = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -8952,19 +8650,7 @@ country_event = {
 			base = 15
 		}		
 		
-		RKB = {
-			BEL_leon_degrelle = {
-				promote_character = yes 
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 		hidden_effect = {
-			RKB = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -8986,10 +8672,6 @@ country_event = {
 					}
 				}
 				AUS = {
-					set_nationality = {
-					    target_country = RKN
-					    character = AUS_arthur_seyss-inquart
-					}
 				}
 			}
 			ELSE_IF = {
@@ -8999,10 +8681,6 @@ country_event = {
 					}
 				}
 				AUS = {
-					set_nationality = {
-					    target_country = RKN
-					    character = AUS_edmund_glaise_horstenau
-					}
 				}
 			}
 
@@ -9015,10 +8693,6 @@ country_event = {
 					}
 				}
 				HOL = {
-					set_nationality = {
-					    target_country = RKN
-					    character = HOL_anton_mussert
-					}
 				}
 			}
 		}
@@ -9033,52 +8707,6 @@ country_event = {
 			base = 85
 		}	
 
-		RKN = {
-			IF = {
-				limit = {
-					AUS = {
-						exists = no
-					}
-				}
-				AUS_arthur_seyss-inquart = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-				}
-				add_country_leader_role = {
-					character = AUS_arthur_seyss-inquart
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1954.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}
-			}
-			ELSE_IF = {
-				limit = {
-					AUS = {
-						exists = yes
-					}
-				}
-				AUS_edmund_glaise_horstenau = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-				}
-				add_country_leader_role = {
-					character = AUS_edmund_glaise_horstenau
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1954.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -9089,20 +8717,9 @@ country_event = {
 						}
 					}
 				}
-				RKN = {
-					set_nationality = {
-					    target_country = HOL
-					    character = HOL_anton_mussert
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RKN = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -9119,25 +8736,12 @@ country_event = {
 			base = 15
 		}		
 		
-		RKN = {
-			HOL_anton_mussert = {
-				promote_character = yes 
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
 				limit = {
 					AUS = {
 						exists = no
-					}
-				}
-				RKN = {
-					set_nationality = {
-					    target_country = AUS
-					    character = AUS_arthur_seyss-inquart
 					}
 				}
 			}
@@ -9147,20 +8751,9 @@ country_event = {
 						exists = yes
 					}
 				}
-				RKN = {
-					set_nationality = {
-					    target_country = AUS
-					    character = AUS_edmund_glaise_horstenau
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RKN = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -9186,10 +8779,6 @@ country_event = {
 					}
 				}
 				NOR = {
-					set_nationality = {
-					    target_country = RKG
-					    character = NOR_vidkun_quisling
-					}
 				}
 			}
 			IF = {
@@ -9204,10 +8793,6 @@ country_event = {
 					}
 				}
 				NOR = {
-					set_nationality = {
-					    target_country = RKG
-					    character = NOR_josef_terboven
-					}
 				}
 			}
 		}
@@ -9231,13 +8816,6 @@ country_event = {
 			base = 85
 		}	
 
-		RKG = {
-			NOR_josef_terboven = {
-				promote_character = yes 
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -9248,20 +8826,9 @@ country_event = {
 						}
 					}
 				}
-				RKG = {
-					set_nationality = {
-					    target_country = NOR
-					    character = NOR_vidkun_quisling
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RKG = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -9281,19 +8848,7 @@ country_event = {
 			base = 15
 		}		
 		
-		RKG = {
-			NOR_vidkun_quisling = {
-				promote_character = yes 
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 		hidden_effect = {
-			RKG = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -9314,10 +8869,6 @@ country_event = {
 					}
 				}
 				UKR = {
-					set_nationality = {
-					    target_country = RKU
-					    character = UKR_mykhailo_omelianovych_pavlenko
-					}
 				}
 			}
 		}
@@ -9331,9 +8882,6 @@ country_event = {
 			base = 85
 		}	
 
-		RKU = {
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -9342,20 +8890,9 @@ country_event = {
 						exists = no
 					}
 				}
-				RKU = {
-					set_nationality = {
-					    target_country = UKR
-					    character = UKR_mykhailo_omelianovych_pavlenko
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RKU = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -9370,26 +8907,7 @@ country_event = {
 			base = 15
 		}		
 		
-		RKU = {
-			UKR_mykhailo_omelianovych_pavlenko = {
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 		hidden_effect = {
-			RKU = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -9403,27 +8921,6 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
-			IF = {
-				limit = {
-					BLR = {
-						OR = {
-							exists = no
-							AND = {
-								exists = yes
-							}
-							NOT = {
-								has_government = fascism
-							}
-						}
-					}
-				}
-				BLR = {
-					set_nationality = {
-					    target_country = RKO
-					    character = BLR_radislau_astrouski
-					}
-				}
-			}
 		}
 	}
 
@@ -9435,69 +8932,23 @@ country_event = {
 			base = 85
 		}	
 
-		RKO = {
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
-			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
-				limit = {
-					BLR = {
-						NOT = {
-							has_government = fascism
-						}
-					}
-				}
-				RKO = {
-					set_nationality = {
-					    target_country = BLR
-					    character = BLR_radislau_astrouski
-					}
-				}
-			}
 		}
 		hidden_effect = {
-			RKO = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
 	option = { # It might be wise to use a local puppet
 		name = wuw_GER_reichskommissariats.5.b
 		trigger = {
-			BLR = {
-				NOT = {
-					has_government = fascism
-				}
-			}
+			always = no
 		}
 		ai_chance = {
 			base = 15
 		}		
 		
-		RKO = {
-			BLR_radislau_astrouski = {
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = "1965.3.1"
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 		hidden_effect = {
-			RKO = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -9513,15 +8964,6 @@ country_event = {
 		hidden_effect = {
 			IF = {
 				limit = {
-					GEO = {
-						exists = no
-					}
-				}
-				GEO = {
-					set_nationality = {
-					    target_country = RKK
-					    character = GEO_shalva_maglakelidze
-					}
 				}
 			}
 		}
@@ -9535,65 +8977,26 @@ country_event = {
 			base = 85
 		}	
 
-		RKK = {
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
 				limit = {
-					GEO = {
-						exists = no
-					}
-				}
-				RKK = {
-					set_nationality = {
-					    target_country = GEO
-					    character = GEO_shalva_maglakelidze
-					}
 				}
 			}
 		}
 		hidden_effect = {
-			RKK = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
 	option = { # It might be wise to use a local puppet
 		name = wuw_GER_reichskommissariats.6.b
 		trigger = {
-			GEO = {
-				exists = no
-			}
 		}
 		ai_chance = {
 			base = 15
 		}		
 		
-		RKK = {
-			GEO_shalva_maglakelidze = {
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 		hidden_effect = {
-			RKK = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -9616,10 +9019,6 @@ country_event = {
 					}
 				}
 				ROOT = {
-					set_nationality = {
-					    target_country = RKT
-					    character = GER_friedrich_schulz
-					}
 				}
 			}
 			IF = {
@@ -9631,10 +9030,6 @@ country_event = {
 					}
 				}
 				ROOT = {
-					set_nationality = {
-					    target_country = RKT
-					    character = GER_hasso_von_manteuffel
-					}
 				}
 			}
 		}
@@ -9656,32 +9051,12 @@ country_event = {
 					}
 				}
 			}
-			RKT = {
-				GER_friedrich_schulz = {
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				add_ideas = GER_german_controlled_reichskommissariat
-			}
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
 				limit = {
 					ROOT = {
 						NOT = {
 							has_completed_focus = GER_panzer_troops_school
 						}
-					}
-				}
-				RKT = {
-					set_nationality = {
-					    target_country = ROOT
-					    character = GER_hasso_von_manteuffel
 					}
 				}
 			}
@@ -9694,27 +9069,8 @@ country_event = {
 					}
 				}
 			}
-			RKT = {
-				GER_hasso_von_manteuffel = {
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				add_ideas = GER_german_controlled_reichskommissariat
-			}
 		}
 		hidden_effect = {
-			RKT = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -9726,9 +9082,6 @@ country_event = {
 			base = 85
 		}		
 		
-		RKT = {
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -9737,12 +9090,6 @@ country_event = {
 						NOT = {
 							has_completed_focus = GER_lessons_of_the_great_war
 						}
-					}
-				}
-				RKT = {
-					set_nationality = {
-					    target_country = ROOT
-					    character = GER_friedrich_schulz
 					}
 				}
 			}
@@ -9754,20 +9101,9 @@ country_event = {
 						}
 					}
 				}
-				RKT = {
-					set_nationality = {
-					    target_country = ROOT
-					    character = GER_hasso_von_manteuffel
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RKT = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -9790,10 +9126,6 @@ country_event = {
 					}
 				}
 				SOV = {
-					set_nationality = {
-					    target_country = RKM
-					    character = SOV_konstantin_rodzayevsky
-					}
 				}
 			}	
 		}
@@ -9807,9 +9139,6 @@ country_event = {
 			base = 95
 		}	
 
-		RKM = {
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -9820,20 +9149,9 @@ country_event = {
 						}
 					}
 				}
-				RKM = {
-					set_nationality = {
-					    target_country = SOV
-					    character = SOV_konstantin_rodzayevsky
-					}
-				}
 			}			
 		}
 		hidden_effect = {
-			RKM = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -9850,26 +9168,7 @@ country_event = {
 			base = 5
 		}		
 		
-		RKM = {
-			SOV_konstantin_rodzayevsky = {
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 		hidden_effect = {
-			RKM = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -9903,16 +9202,13 @@ country_event = {
 	option = { # It should be incorporated into Moskowien
 		name = wuw_GER_reichskommissariats.9.b
 		trigger = {
-			RKM = {
-				exists = yes
-			}
+			always = no
 		}
 		ai_chance = {
 			base = 20
 		}		
 		
 		829 = {
-			transfer_state_to = RKM
 			add_compliance = 45	
 		}
 
@@ -9921,16 +9217,13 @@ country_event = {
 	option = { # It should be incorporated into Turkestan
 		name = wuw_GER_reichskommissariats.9.c
 		trigger = {
-			RKT = {
-				exists = yes
-			}
+			always = no
 		}
 		ai_chance = {
 			base = 0
 		}		
 		
 		829 = {
-			transfer_state_to = RKT
 			add_compliance = 45	
 		}
 
@@ -9958,18 +9251,10 @@ country_event = {
 					}
 				}
 				POL = {
-					set_nationality = {
-					    target_country = RKL
-					    character = POL_rudinger_von_der_goltz
-					}
 				}
 			}
 			ELSE = {
 				ROOT = {
-					set_nationality = {
-					    target_country = RKL
-					    character = GER_friedrich_paulus
-					}
 				}
 			}
 		}
@@ -10001,7 +9286,6 @@ country_event = {
 					set_country_flag = GER_reichskommissariats_puppet_flag
 				}
 			}
-			transfer_state_to = RKL
 			set_state_flag = GER_RK_capital_state_trasferred_RKL_flag
 			add_compliance = 30
 		}
@@ -10022,7 +9306,6 @@ country_event = {
 						}
 					}
 				}
-				transfer_state_to = RKL
 				add_compliance = 25
 			}
 			every_state = {	
@@ -10034,37 +9317,15 @@ country_event = {
 							OR = {
 								tag = ROOT
 								is_subject_of = ROOT
-								tag = RKL
 							}
 						}
 					}
 				}
-				add_contested_owner = RKL
-				set_state_controller_to = RKL
-				add_claim_by = RKL
 				add_compliance = 25
 			}
 
-			RKL = {
-				add_manpower = 50000
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment
-					amount = 5000
-					producer = GER
-				}	
-				add_equipment_to_stockpile = { 
-					type = support_equipment
-					amount = 500
-					producer = GER
-				}	
-				load_oob = "RK_OOB"
-			}
 		}
 
-		set_autonomy = { 
-			target = RKL 
-			autonomy_state = autonomy_integrated_puppet 
-		}
 
 		IF = {
 			limit = {
@@ -10077,36 +9338,8 @@ country_event = {
 					}
 				}
 			}
-			RKL = {
-				POL_rudinger_von_der_goltz = {
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				add_ideas = GER_german_controlled_reichskommissariat
-			}
 		}
 		ELSE = {
-			RKL = {
-				GER_friedrich_paulus = {
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				add_ideas = GER_german_controlled_reichskommissariat
-			}
 		}
 		
 	}
@@ -10114,9 +9347,7 @@ country_event = {
 	option = { # It should be incorporated into Moskowien
 		name = wuw_GER_reichskommissariats.10.b
 		trigger = {
-			RKM = {
-				exists = yes
-			}
+			always = no
 		}
 		ai_chance = {
 			base = 70
@@ -10135,7 +9366,6 @@ country_event = {
 						}
 					}
 				}
-				transfer_state_to = RKM
 			}
 			every_state = {	
 				limit = {
@@ -10149,24 +9379,8 @@ country_event = {
 						}
 					}
 				}
-				add_contested_owner = RKM
-				set_state_controller_to = RKM
-				add_claim_by = RKM
 			}
 
-			RKM = {
-				add_manpower = 15000
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment
-					amount = 500
-					producer = GER
-				}	
-				add_equipment_to_stockpile = { 
-					type = support_equipment
-					amount = 250
-					producer = GER
-				}	
-			}
 
 			IF = {
 				limit = {
@@ -10179,12 +9393,6 @@ country_event = {
 						}
 					}
 				}
-				RKL = {
-					set_nationality = {
-					    target_country = POL
-					    character = POL_rudinger_von_der_goltz
-					}
-				}
 			}
 		}
 
@@ -10193,9 +9401,7 @@ country_event = {
 	option = { # It should be incorporated into Turkestan
 		name = wuw_GER_reichskommissariats.10.c
 		trigger = {
-			RKT = {
-				exists = yes
-			}
+			always = no
 		}
 		ai_chance = {
 			base = 5
@@ -10214,7 +9420,6 @@ country_event = {
 						}
 					}
 				}
-				transfer_state_to = RKT
 			}
 			every_state = {	
 				limit = {
@@ -10228,24 +9433,8 @@ country_event = {
 						}
 					}
 				}
-				add_contested_owner = RKT
-				set_state_controller_to = RKT
-				add_claim_by = RKT
 			}
 
-			RKT = {
-				add_manpower = 15000
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment
-					amount = 500
-					producer = GER
-				}	
-				add_equipment_to_stockpile = { 
-					type = support_equipment
-					amount = 250
-					producer = GER
-				}	
-			}
 
 			IF = {
 				limit = {
@@ -10256,12 +9445,6 @@ country_event = {
 								exists = yes
 							}
 						}
-					}
-				}
-				RKL = {
-					set_nationality = {
-					    target_country = POL
-					    character = POL_rudinger_von_der_goltz
 					}
 				}
 			}
@@ -10338,9 +9521,7 @@ country_event = {
 	option = { # It should be incorporated into Moskowien
 		name = wuw_GER_reichskommissariats.11.b
 		trigger = {
-			RKM = {
-				exists = yes
-			}
+			always = no
 		}
 		ai_chance = {
 			base = 50
@@ -10362,7 +9543,6 @@ country_event = {
 						}
 					}
 				}
-				transfer_state_to = RKM
 			}
 			every_state = {	
 				limit = {
@@ -10385,9 +9565,6 @@ country_event = {
 						}
 					}
 				}
-				add_contested_owner = RKM
-				set_state_controller_to = RKM
-				add_claim_by = RKM
 			}
 		}
 
@@ -10412,10 +9589,6 @@ country_event = {
 					}
 				}
 				POL = {
-					set_nationality = {
-					    target_country = GEN
-					    character = POL_boleslaw_piasecki
-					}
 				}
 			}
 		}
@@ -10429,9 +9602,6 @@ country_event = {
 			base = 100
 		}	
 
-		GEN = {
-			add_ideas = GER_government_general_idea
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -10442,20 +9612,9 @@ country_event = {
 						}
 					}
 				}
-				GEN = {
-					set_nationality = {
-					    target_country = POL
-					    character = POL_boleslaw_piasecki
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			GEN = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -10472,29 +9631,7 @@ country_event = {
 			base = 0
 		}		
 		
-		GEN = {
-			POL_boleslaw_piasecki = {
-				remove_country_leader_role = {
-					ideology = falangism
-				}	
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = falangism
-						expire = 1960.1.1
-						traits = { unruly_falangist_marionette } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_government_general_idea
-		}
 		hidden_effect = {
-			GEN = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -10520,10 +9657,6 @@ country_event = {
 					}
 				}
 				CZE = {
-					set_nationality = {
-					    target_country = RKH
-					    character = CZE_jaroslav_krejchi
-					}
 				}
 			}
 
@@ -10532,10 +9665,6 @@ country_event = {
 					has_completed_focus = GER_reorganize_the_wehrmacht
 				}
 				GER = {
-					set_nationality = {
-					    target_country = RKH
-					    character = GER_konstantin_von_neurath
-					}
 				}
 			}
 			ELSE_IF = {
@@ -10543,10 +9672,6 @@ country_event = {
 					has_completed_focus = GER_heed_von_neuraths_concerns
 				}
 				GER = {
-					set_nationality = {
-					    target_country = RKH
-					    character = GER_johannes_blaskowitz
-					}
 				}
 			}
 		}
@@ -10560,43 +9685,6 @@ country_event = {
 			base = 100
 		}	
 
-		RKH = {
-			add_ideas = GER_reichsprotectorate_idea
-			IF = {
-				limit = {
-					ROOT = {
-						has_completed_focus = GER_reorganize_the_wehrmacht
-					}
-				}
-				GER_konstantin_von_neurath = {
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichsprotektor_trait } 
-						}
-					}	
-				}
-			}
-			ELSE_IF = {
-				limit = {
-					ROOT = {
-						has_completed_focus = GER_heed_von_neuraths_concerns
-					}
-				}
-				GER_johannes_blaskowitz = {
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichsprotektor_trait } 
-						}
-					}	
-				}
-			}
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -10610,20 +9698,9 @@ country_event = {
 						}
 					}
 				}
-				RKH = {
-					set_nationality = {
-					    target_country = CZE
-					    character = CZE_jaroslav_krejchi
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RKH = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -10643,54 +9720,20 @@ country_event = {
 			base = 0
 		}		
 		
-		RKH = {
-			CZE_jaroslav_krejchi = {
-				remove_country_leader_role = {
-					ideology = nazism
-				}	
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichsprotektor_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_reichsprotectorate_idea
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
 				limit = {
 					has_completed_focus = GER_reorganize_the_wehrmacht
 				}
-				RKH = {
-					set_nationality = {
-					    target_country = GER
-					    character = GER_konstantin_von_neurath
-					}
-				}
 			}
 			ELSE_IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
 				limit = {
 					has_completed_focus = GER_heed_von_neuraths_concerns
 				}
-				RKH = {
-					set_nationality = {
-					    target_country = GER
-					    character = GER_johannes_blaskowitz
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RKH = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -10721,10 +9764,6 @@ country_event = {
 					limit = {
 						has_character = SPA_emilio_mola
 					}
-					set_nationality = {
-					    target_country = RKI
-					    character = SPA_emilio_mola
-					}
 				}
 			}
 		}
@@ -10738,9 +9777,6 @@ country_event = {
 			base = 95
 		}	
 
-		RKI = {
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -10751,20 +9787,9 @@ country_event = {
 						}
 					}
 				}
-				RKI = {
-					set_nationality = {
-					    target_country = SPR
-					    character = SPA_emilio_mola
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RKI = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -10786,26 +9811,7 @@ country_event = {
 			base = 5
 		}		
 		
-		RKI = {
-			SPA_emilio_mola = {
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 		hidden_effect = {
-			RKI = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -10820,24 +9826,6 @@ country_event = {
 	immediate = {
 		hidden_effect = {
 			# Local Guy
-			IF = {
-				limit = {
-					CRO = {
-						OR = {
-							NOT = {
-								has_government = fascism
-							}
-							exists = no
-						}
-					}
-				}
-				CRO = {
-					set_nationality = {
-					    target_country = RKC
-					    character = CRO_ante_pavelic
-					}
-				}
-			}
 
 			# German Guy
 			IF = {
@@ -10853,18 +9841,10 @@ country_event = {
 					}
 				}
 				HUN = {
-					set_nationality = {
-					    target_country = RKC
-					    character = HUN_franz_friedrich
-					}
 				}
 			}
 			ELSE = {
 				GER = {
-					set_nationality = {
-					    target_country = RKC
-					    character = GER_georghans_reinhardt
-					}
 				}
 			}
 		}
@@ -10878,115 +9858,22 @@ country_event = {
 			base = 55
 		}	
 
-		RKC = {
-			IF = {
-				limit = {
-					HUN = {
-						OR = {
-							NOT = {
-								has_completed_focus = HUN_elect_a_fascist_king
-								has_completed_focus = wuw_HUN_elect_a_fascist_king
-							}
-							exists = no
-						}
-					}
-				}
-				HUN_franz_friedrich = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			ELSE = {
-				GER_georghans_reinhardt = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
-			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
-				limit = {
-					CRO = {
-						OR = {
-							NOT = {
-								has_government = fascism
-							}
-							exists = no
-						}
-					}
-				}
-				RKC = {
-					set_nationality = {
-					    target_country = CRO
-					    character = CRO_ante_pavelic
-					}
-				}
-			}
 		}
 		hidden_effect = {
-			RKC = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
 	option = { # It might be wise to use a local puppet
 		name = wuw_GER_reichskommissariats.15.b
 		trigger = {
-			CRO = {
-				OR = {
-					NOT = {
-						has_government = fascism
-					}
-					exists = no
-				}
-			}
+			always = no
 		}
 		ai_chance = {
 			base = 45
 		}		
 		
-		RKC = {
-			CRO_ante_pavelic = {
-				remove_country_leader_role = {
-					ideology = nazism
-				}
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -11001,28 +9888,11 @@ country_event = {
 						}
 					}
 				}
-				RKC = {
-					set_nationality = {
-					    target_country = HUN
-					    character = HUN_franz_friedrich
-					}
-				}
 			}
 			ELSE = {
-				RKC = {
-					set_nationality = {
-					    target_country = GER
-					    character = GER_georghans_reinhardt
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RKC = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -11049,33 +9919,16 @@ country_event = {
 					}
 				}
 				ENG = {
-					set_nationality = {
-					    target_country = RGB
-					    character = ENG_oswald_mosley
-					}
 				}
 			}
 
 			# German Guy
 			IF = {
 				limit = {
-					HES = {
-						exists = no
-					}
-				}
-				HES = {
-					set_nationality = {
-					    target_country = RGB
-					    character = HES_philipp_of_hesse
-					}
 				}
 			}
 			ELSE = {
 				GER = {
-					set_nationality = {
-					    target_country = RGB
-					    character = GER_otto_strasser
-					}
 				}
 			}
 		}
@@ -11089,45 +9942,6 @@ country_event = {
 			base = 55
 		}	
 
-		RGB = {
-			IF = {
-				limit = {
-					HES = {
-						exists = no
-					}
-				}
-				HES_philipp_of_hesse = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			ELSE = {
-				GER_otto_strasser = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -11141,20 +9955,9 @@ country_event = {
 						}
 					}
 				}
-				RGB = {
-					set_nationality = {
-					    target_country = ENG
-					    character = ENG_oswald_mosley
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RGB = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -11174,53 +9977,16 @@ country_event = {
 			base = ´45
 		}		
 		
-		RGB = {
-			ENG_oswald_mosley = {
-				remove_country_leader_role = {
-					ideology = nazism
-				}
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
 				limit = {
-					HES = {
-						exists = no
-					}
-				}
-				RGB = {
-					set_nationality = {
-					    target_country = HES
-					    character = HES_philipp_of_hesse
-					}
 				}
 			}
 			ELSE = {
-				RGB = {
-					set_nationality = {
-					    target_country = GER
-					    character = GER_otto_strasser
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RGB = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -11285,9 +10051,7 @@ country_event = {
 	option = { # It should be incorporated into Balkan
 		name = wuw_GER_reichskommissariats.17.b
 		trigger = {
-			RKC = {
-				exists = yes
-			}
+			always = no
 			has_country_flag = GER_decided_on_hungarian_status
 		}
 		ai_chance = {
@@ -11307,7 +10071,6 @@ country_event = {
 						}
 					}
 				}
-				transfer_state_to = RKC
 			}
 			every_state = {	
 				limit = {
@@ -11327,9 +10090,6 @@ country_event = {
 						}
 					}
 				}
-				add_contested_owner = RKC
-				set_state_controller_to = RKC
-				add_claim_by = RKC
 			}
 		}
 
@@ -11338,14 +10098,7 @@ country_event = {
 	option = { # It should be incorporated into Böhmen-Mähren
 		name = wuw_GER_reichskommissariats.17.c
 		trigger = {
-			AND = {
-				RKH = {
-					exists = yes
-				}
-				SLO = {
-					exists = no
-				}
-			}
+			always = no
 		}
 		ai_chance = {
 			base = 15
@@ -11364,7 +10117,6 @@ country_event = {
 						}
 					}
 				}
-				transfer_state_to = RKH
 			}
 			every_state = {	
 				limit = {
@@ -11384,9 +10136,6 @@ country_event = {
 						}
 					}
 				}
-				add_contested_owner = RKH
-				set_state_controller_to = RKH
-				add_claim_by = RKH
 			}
 		}
 
@@ -11465,10 +10214,6 @@ country_event = {
 					}
 				}
 				SAF = {
-					set_nationality = {
-					    target_country = RKA
-					    character = SAF_d_f_malan
-					}
 				}
 			}
 		}
@@ -11482,9 +10227,6 @@ country_event = {
 			base = 85
 		}	
 
-		RKA = {
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -11498,20 +10240,9 @@ country_event = {
 						}
 					}
 				}
-				RKA = {
-					set_nationality = {
-					    target_country = SAF
-					    character = SAF_d_f_malan
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RKA = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -11528,29 +10259,7 @@ country_event = {
 			base = 15
 		}		
 		
-		RKA = {
-			SAF_d_f_malan = {
-				remove_country_leader_role = {
-					ideology = nazism
-				}	
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 		hidden_effect = {
-			RKA = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -11567,10 +10276,6 @@ country_event = {
 		hidden_effect = {
 
 			ROOT = {
-				set_nationality = {
-				    target_country = RKV
-				    character = GER_adolf_friedrich_von_mecklenburg
-				}
 			}
 
 			IF = {
@@ -11585,10 +10290,6 @@ country_event = {
 					}
 				}
 				BRA = {
-					set_nationality = {
-					    target_country = RKV
-					    character = BRA_plinio_salgado
-					}
 				}
 			}
 
@@ -11603,23 +10304,6 @@ country_event = {
 			base = 85
 		}	
 
-		RKV = {
-			GER_adolf_friedrich_von_mecklenburg = {
-				remove_country_leader_role = {
-					ideology = nazism
-				}	
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			IF = { # The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -11633,20 +10317,9 @@ country_event = {
 						}
 					}
 				}
-				RKV = {
-					set_nationality = {
-					    target_country = BRA
-					    character = BRA_plinio_salgado
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RKV = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -11666,40 +10339,12 @@ country_event = {
 			base = 15
 		}		
 		
-		RKV = {
-			BRA_plinio_salgado = {
-				remove_country_leader_role = {
-					ideology = nazism
-				}	
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			
-			RKV = {
-				set_nationality = {
-				    target_country = GER
-				    character = GER_adolf_friedrich_von_mecklenburg
-				}
-			}
 			
 		}
 		hidden_effect = {
-			RKV = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -11716,51 +10361,17 @@ country_event = {
 
 			IF = {
 				limit = {
-					MEK = {
-						exists = no
-					}
-				}
-				MEK = {
-					set_nationality = {
-					    target_country = RAN
-					    character = MEK_christian_louis
-					}
 				}
 			}
 			ELSE = {
 				GER = {
-					set_nationality = {
-					    target_country = RAN
-					    character = GER_rolf_carls
-					}
 				}
 			}
 
 			IF = {
-				limit = {
-					PRU = {
-						NOT = {
-							AND = {
-								has_government = fascism
-								exists = yes
-							}
-						}
-					}
-				}
-				PRU = {
-					set_nationality = {
-					    target_country = RAN
-					    character = PRU_Óscar_benavides
-					}
-				}
+				limit = { always = no }
 			}
 			ELSE = {
-				CHL = {
-					set_nationality = {
-					    target_country = RAN
-					    character = CHL_jorge_gonzález_von_marées
-					}
-				}
 			}
 
 		}
@@ -11774,81 +10385,16 @@ country_event = {
 			base = 95
 		}	
 
-		RAN = {
-			IF = {
-				limit = {
-					MEK = {
-						exists = no
-					}
-				}
-				MEK_christian_louis = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			ELSE = {
-				GER_rolf_carls = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			# The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
 			IF = {
-				limit = {
-					PRU = {
-						NOT = {
-							AND = {
-								has_government = fascism
-								exists = yes
-							}
-						}
-					}
-				}
-				RAN = {
-					set_nationality = {
-					    target_country = PRU
-					    character = PRU_Óscar_benavides
-					}
-				}
+				limit = { always = no }
 			}
 			ELSE = {
-				RAN = {
-					set_nationality = {
-					    target_country = CHL
-					    character = CHL_jorge_gonzález_von_marées
-					}
-				}
 			}
 		}
 		hidden_effect = {
-			RAN = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -11860,82 +10406,18 @@ country_event = {
 			base = 5
 		}		
 		
-		RAN = {
-			IF = {
-				limit = {
-					PRU = {
-						NOT = {
-							AND = {
-								has_government = fascism
-								exists = yes
-							}
-						}
-					}
-				}
-				PRU_Óscar_benavides = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			ELSE = {
-				CHL_jorge_gonzález_von_marées = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			
 			IF = {
 				limit = {
-					MEK = {
-						exists = no
-					}
-				}
-				RAN = {
-					set_nationality = {
-					    target_country = MEK
-					    character = MEK_christian_louis
-					}
 				}
 			}
 			ELSE = {
-				RAN = {
-					set_nationality = {
-					    target_country = GER
-					    character = GER_rolf_carls
-					}
-				}
 			}
 			
 		}
 		hidden_effect = {
-			RAN = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -11952,23 +10434,10 @@ country_event = {
 
 			IF = {
 				limit = {
-					SAX = {
-						exists = no
-					}
-				}
-				SAX = {
-					set_nationality = {
-					    target_country = RCO
-					    character = SAX_george_of_saxony
-					}
 				}
 			}
 			ELSE = {
 				GER = {
-					set_nationality = {
-					    target_country = RCO
-					    character = GER_gunther_lutjens
-					}
 				}
 			}
 
@@ -11984,10 +10453,6 @@ country_event = {
 					}
 				}
 				MEX = {
-					set_nationality = {
-					    target_country = RCO
-					    character = MEX_salvador_abascal
-					}
 				}
 			}
 
@@ -12002,45 +10467,6 @@ country_event = {
 			base = 95
 		}	
 
-		RCO = {
-			IF = {
-				limit = {
-					SAX = {
-						exists = no
-					}
-				}
-				SAX_george_of_saxony = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			ELSE = {
-				GER_gunther_lutjens = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			# The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -12055,21 +10481,10 @@ country_event = {
 						}
 					}
 				}
-				RCO = {
-					set_nationality = {
-					    target_country = MEX
-					    character = MEX_salvador_abascal
-					}
-				}
 			}
 
 		}
 		hidden_effect = {
-			RCO = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -12089,55 +10504,18 @@ country_event = {
 			base = 5
 		}		
 		
-		RCO = {
-			MEX_salvador_abascal = {
-				remove_country_leader_role = {
-					ideology = nazism
-				}	
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			
 			IF = {
 				limit = {
-					SAX = {
-						exists = no
-					}
-				}
-				RCO = {
-					set_nationality = {
-					    target_country = SAX
-					    character = SAX_george_of_saxony
-					}
 				}
 			}
 			ELSE = {
-				RCO = {
-					set_nationality = {
-					    target_country = GER
-					    character = GER_gunther_lutjens
-					}
-				}
 			}
 			
 		}
 		hidden_effect = {
-			RCO = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -12168,18 +10546,10 @@ country_event = {
 					}
 				}
 				HUN = {
-					set_nationality = {
-					    target_country = RUS
-					    character = HUN_franz_anton_bach
-					}
 				}
 			}
 			ELSE = {
 				GER = {
-					set_nationality = {
-					    target_country = RUS
-					    character = GER_alfred_jodl
-					}
 				}
 			}
 
@@ -12195,10 +10565,6 @@ country_event = {
 					}
 				}
 				USA = {
-					set_nationality = {
-					    target_country = RUS
-					    character = USA_william_dudley_pelley
-					}
 				}
 			}
 
@@ -12213,53 +10579,6 @@ country_event = {
 			base = 95
 		}	
 
-		RUS = {
-			IF = {
-				limit = {
-					HUN = {
-						OR = {
-							exists = no
-							NOT = {
-								has_completed_focus = wuw_HUN_volksbund_der_deutschen_in_ungarn
-							}
-						}
-					}
-					NOT = {
-						has_global_flag = GER_installed_franz_anton_bach_as_governor_of_hungary_flag
-					}
-				}
-				HUN_franz_anton_bach = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			ELSE = {
-				GER_alfred_jodl = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			# The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -12274,21 +10593,10 @@ country_event = {
 						}
 					}
 				}
-				RUS = {
-					set_nationality = {
-					    target_country = USA
-					    character = USA_william_dudley_pelley
-					}
-				}
 			}
 
 		}
 		hidden_effect = {
-			RUS = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -12308,23 +10616,6 @@ country_event = {
 			base = 5
 		}		
 		
-		RUS = {
-			USA_william_dudley_pelley = {
-				remove_country_leader_role = {
-					ideology = nazism
-				}	
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			
@@ -12342,29 +10633,12 @@ country_event = {
 						has_global_flag = GER_installed_franz_anton_bach_as_governor_of_hungary_flag
 					}
 				}
-				RUS = {
-					set_nationality = {
-					    target_country = HUN
-					    character = HUN_franz_anton_bach
-					}
-				}
 			}
 			ELSE = {
-				RUS = {
-					set_nationality = {
-					    target_country = GER
-					    character = GER_alfred_jodl
-					}
-				}
 			}
 			
 		}
 		hidden_effect = {
-			RUS = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -12430,9 +10704,7 @@ country_event = {
 	option = { # It should be incorporated into Nordamerika
 		name = wuw_GER_reichskommissariats.23.b
 		trigger = {
-			RUS = {
-				exists = yes
-			}
+			always = no
 		}
 		ai_chance = {
 			base = 50
@@ -12451,7 +10723,6 @@ country_event = {
 						}
 					}
 				}
-				transfer_state_to = RUS
 			}
 			every_state = {	
 				limit = {
@@ -12471,9 +10742,6 @@ country_event = {
 						}
 					}
 				}
-				add_contested_owner = RUS
-				set_state_controller_to = RUS
-				add_claim_by = RUS
 			}
 		}
 
@@ -12482,9 +10750,7 @@ country_event = {
 	option = { # It should be incorporated into Kolumbus
 		name = wuw_GER_reichskommissariats.23.c
 		trigger = {
-			RCO = {
-				exists = yes
-			}
+			always = no
 		}
 		ai_chance = {
 			base = 50
@@ -12503,7 +10769,6 @@ country_event = {
 						}
 					}
 				}
-				transfer_state_to = RCO
 			}
 			every_state = {	
 				limit = {
@@ -12523,9 +10788,6 @@ country_event = {
 						}
 					}
 				}
-				add_contested_owner = RCO
-				set_state_controller_to = RCO
-				add_claim_by = RCO
 			}
 		}
 
@@ -12556,39 +10818,13 @@ country_event = {
 					}
 				}
 				SWI = {
-					set_nationality = {
-					    target_country = RAR
-					    character = SWI_robert_tobler
-					}
 				}
 			}
 			ELSE = {
 				GER = {
-					set_nationality = {
-					    target_country = RAR
-					    character = GER_walter_model
-					}
 				}
 			}
 
-			IF = {
-				limit = {
-					IRQ = {
-						NOT = {
-							AND = {
-								has_government = fascism
-								exists = yes
-							}
-						}
-					}
-				}
-				IRQ = {
-					set_nationality = {
-					    target_country = RAR
-					    character = IRQ_rashid_ali_algaylani
-					}
-				}
-			}
 
 		}
 	}
@@ -12601,116 +10837,24 @@ country_event = {
 			base = 5
 		}	
 
-		RAR = {
-			IF = {
-				limit = {
-					has_dlc = "By Blood Alone"
-					SWI = {
-						NOT = {
-							AND = {
-								has_government = fascism
-								exists = yes
-							}
-						}
-					}
-				}
-				SWI_robert_tobler = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			ELSE = {
-				GER_walter_model = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			# The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
-			IF = {
-				limit = {
-					IRQ = {
-						NOT = {
-							AND = {
-								has_government = fascism
-								exists = yes
-							}
-						}
-					}
-				}
-				RAR = {
-					set_nationality = {
-					    target_country = IRQ
-					    character = IRQ_rashid_ali_algaylani
-					}
-				}
-			}
 
 		}
 		hidden_effect = {
-			RAR = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
 	option = { # It might be wise to use a local puppet
 		name = wuw_GER_reichskommissariats.24.b
 		trigger = {
-			IRQ = {
-				NOT = {
-					AND = {
-						has_government = fascism
-						exists = yes
-					}
-				}
-			}
+			always = no
 		}
 		ai_chance = {
 			base = 95
 		}		
 		
-		RAR = {
-			IRQ_rashid_ali_algaylani = {
-				remove_country_leader_role = {
-					ideology = nazism
-				}	
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			
@@ -12726,29 +10870,12 @@ country_event = {
 						}
 					}
 				}
-				RAR = {
-					set_nationality = {
-					    target_country = SWI
-					    character = SWI_robert_tobler
-					}
-				}
 			}
 			ELSE = {
-				RAR = {
-					set_nationality = {
-					    target_country = GER
-					    character = GER_walter_model
-					}
-				}
 			}
 			
 		}
 		hidden_effect = {
-			RAR = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -12764,29 +10891,10 @@ country_event = {
 		hidden_effect = {
 
 			IF = {
-				limit = {
-					WUR = {
-						NOT = {
-							AND = {
-								has_government = neutrality
-								exists = yes
-							}
-						}
-					}
-				}
-				WUR = {
-					set_nationality = {
-					    target_country = RHD
-					    character = WUR_philipp_albrecht
-					}
-				}
+				limit = { always = no }
 			}
 			ELSE = {
 				GER = {
-					set_nationality = {
-					    target_country = RHD
-					    character = GER_alfred_saalwachter
-					}
 				}
 			}
 
@@ -12802,10 +10910,6 @@ country_event = {
 					}
 				}
 				RAJ = {
-					set_nationality = {
-					    target_country = RHD
-					    character = RAJ_v_d_savarkar
-					}
 				}
 			}
 
@@ -12820,50 +10924,6 @@ country_event = {
 			base = 5
 		}	
 
-		RHD = {
-			IF = {
-				limit = {
-					WUR = {
-						NOT = {
-							AND = {
-								has_government = neutrality
-								exists = yes
-							}
-						}
-					}
-				}
-				WUR_philipp_albrecht = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			ELSE = {
-				GER_alfred_saalwachter = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			# The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -12878,21 +10938,10 @@ country_event = {
 						}
 					}
 				}
-				RHD = {
-					set_nationality = {
-					    target_country = RAJ
-					    character = RAJ_v_d_savarkar
-					}
-				}
 			}
 
 		}
 		hidden_effect = {
-			RHD = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -12912,60 +10961,17 @@ country_event = {
 			base = 95
 		}		
 		
-		RHD = {
-			RAJ_v_d_savarkar = {
-				remove_country_leader_role = {
-					ideology = nazism
-				}	
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			
 			IF = {
-				limit = {
-					WUR = {
-						NOT = {
-							AND = {
-								has_government = neutrality
-								exists = yes
-							}
-						}
-					}
-				}
-				RHD = {
-					set_nationality = {
-					    target_country = WUR
-					    character = WUR_philipp_albrecht
-					}
-				}
+				limit = { always = no }
 			}
 			ELSE = {
-				RHD = {
-					set_nationality = {
-					    target_country = GER
-					    character = GER_alfred_saalwachter
-					}
-				}
 			}
 			
 		}
 		hidden_effect = {
-			RHD = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -12982,10 +10988,6 @@ country_event = {
 		hidden_effect = {
 			
 			GER = {
-				set_nationality = {
-				    target_country = ROA
-				    character = GER_franz_ritter_von_epp
-				}
 			}
 
 			IF = {
@@ -13000,10 +11002,6 @@ country_event = {
 					}
 				}
 				CHI = {
-					set_nationality = {
-					    target_country = ROA
-					    character = CHI_wang_jingwei
-					}
 				}
 			}
 
@@ -13018,25 +11016,6 @@ country_event = {
 			base = 50
 		}	
 
-		ROA = {
-			
-			GER_franz_ritter_von_epp = {
-				remove_country_leader_role = {
-					ideology = nazism
-				}	
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			# The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -13051,21 +11030,10 @@ country_event = {
 						}
 					}
 				}
-				ROA = {
-					set_nationality = {
-					    target_country = CHI
-					    character = CHI_wang_jingwei
-					}
-				}
 			}
 
 		}
 		hidden_effect = {
-			ROA = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -13085,40 +11053,12 @@ country_event = {
 			base = 50
 		}		
 		
-		ROA = {
-			CHI_wang_jingwei = {
-				remove_country_leader_role = {
-					ideology = nazism
-				}	
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			
-			ROA = {
-				set_nationality = {
-				    target_country = GER
-				    character = GER_franz_ritter_von_epp
-				}
-			}
 			
 		}
 		hidden_effect = {
-			ROA = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -13146,18 +11086,10 @@ country_event = {
 					}
 				}
 				POL = {
-					set_nationality = {
-					    target_country = RAA
-					    character = POL_pavel_bermondt_avalov
-					}
 				}
 			}
 			ELSE = {
 				ROOT = {
-					set_nationality = {
-					    target_country = RAA
-					    character = GER_werner_von_fritsch
-					}
 				}
 			}
 
@@ -13173,10 +11105,6 @@ country_event = {
 					}
 				}
 				AST = {
-					set_nationality = {
-					    target_country = RAA
-					    character = AST_eric_campbell
-					}
 				}
 			}
 
@@ -13191,50 +11119,6 @@ country_event = {
 			base = 60
 		}	
 
-		RAA = {
-			IF = {
-				limit = {
-					POL = {
-						NOT = {
-							AND = {
-								has_completed_focus = POL_restore_bermontians
-								exists = yes
-							}
-						}
-					}
-				}
-				POL_pavel_bermondt_avalov = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			ELSE = {
-				GER_werner_von_fritsch = {
-					remove_country_leader_role = {
-						ideology = nazism
-					}	
-					add_country_leader_role = {
-						promote_leader = yes
-						country_leader = {
-							ideology = nazism
-							expire = 1960.1.1
-							traits = { GER_reichskommissar_trait } 
-						}
-					}	
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_german_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			# The IF is left here so that it doesn't try to transfer a character back if it hasn' been moved here to begin with
@@ -13249,21 +11133,10 @@ country_event = {
 						}
 					}
 				}
-				RAA = {
-					set_nationality = {
-					    target_country = AST
-					    character = AST_eric_campbell
-					}
-				}
 			}
 
 		}
 		hidden_effect = {
-			RAA = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 
@@ -13283,23 +11156,6 @@ country_event = {
 			base = 40
 		}		
 		
-		RAA = {
-			AST_eric_campbell = {
-				remove_country_leader_role = {
-					ideology = nazism
-				}	
-				add_country_leader_role = {
-					promote_leader = yes
-					country_leader = {
-						ideology = nazism
-						expire = 1960.1.1
-						traits = { GER_reichskommissar_trait } 
-					}
-				}	
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = GER_local_controlled_reichskommissariat
-		}
 
 		hidden_effect = {
 			
@@ -13314,29 +11170,12 @@ country_event = {
 						}
 					}
 				}
-				RAA = {
-					set_nationality = {
-					    target_country = POL
-					    character = POL_pavel_bermondt_avalov
-					}
-				}
 			}
 			ELSE = {
-				RAA = {
-					set_nationality = {
-					    target_country = GER
-					    character = GER_werner_von_fritsch
-					}
-				}
 			}
 			
 		}
 		hidden_effect = {
-			RAA = {
-				every_controlled_state = {
-					set_compliance = 25
-				}
-			}
 		}
 	}
 }
@@ -13617,7 +11456,6 @@ country_event = {
 					}
 				}
 				66 = {
-					transfer_state_to = SIL
 				}
 			}
 			IF = {
@@ -13629,7 +11467,6 @@ country_event = {
 					}
 				}
 				67 = {
-					transfer_state_to = SIL
 				}
 			}
 			IF = {
@@ -13641,7 +11478,6 @@ country_event = {
 					}
 				}
 				762 = {
-					transfer_state_to = SIL
 				}
 			}
 			IF = {
@@ -13653,8 +11489,6 @@ country_event = {
 					}
 				}
 				74 = {
-					transfer_state_to = SIL
-					add_core_of = SIL
 				}
 			}
 		}
@@ -13669,103 +11503,10 @@ country_event = {
 		}
 		
 		hidden_effect = {
-			SIL = {
-				delete_unit_template_and_units = {
-					division_template = "Polska Organizacja Wojskowa Górnego Śląska"
-					disband = yes #if yes, will refund equipment/manpower.
-				}
-
-				division_template = {
-				    name = "Polska Organizacja Wojskowa Górnego Śląska"
-				    
-				    division_names_group = POL_INF_01
-				    priority = 0
-				    regiments = {
-				        infantry = { x = 0 y = 0 } 
-				        infantry = { x = 0 y = 1 } 
-				        infantry = { x = 0 y = 2 }
-				        infantry = { x = 1 y = 0 }
-				        infantry = { x = 1 y = 1 }
-				    }
-				} 
-
-				delete_unit_template_and_units = {
-					division_template = "Ferajn Gůrnoślůnzokůw Rebels"
-					disband = yes #if yes, will refund equipment/manpower.
-				}
-
-				division_template = {
-				    name = "Ferajn Gůrnoślůnzokůw Rebels"
-				    
-				    division_names_group = POL_INF_01
-				    priority = 0
-				    regiments = {
-				        infantry = { x = 0 y = 0 } 
-				        infantry = { x = 0 y = 1 } 
-				        infantry = { x = 0 y = 2 }
-				        infantry = { x = 1 y = 0 }
-				        infantry = { x = 1 y = 1 }
-				        infantry = { x = 1 y = 2 }
-				    }
-				}
-			}
 		}
 		
-		random_state = {
-			limit = {
-				OR = {
-					state = 66
-					state = 67
-					state = 762
-					state = 74
-				}
-				is_owned_and_controlled_by = SIL
-			}
-			create_unit = {
-			    division = "name = \"1. Polska Organizacja Wojskowa Górnego Śląska\" division_template = \"Polska Organizacja Wojskowa Górnego Śląska\" start_experience_factor = 0.5 start_equipment_factor = 0.9"
-			    owner = SIL 
-			}
-			create_unit = {
-			    division = "name = \"2. Polska Organizacja Wojskowa Górnego Śląska\" division_template = \"Polska Organizacja Wojskowa Górnego Śląska\" start_experience_factor = 0.5 start_equipment_factor = 0.8"
-			    owner = SIL 
-			}
-		}
 
-		random_state = {
-			limit = {
-				OR = {
-					state = 66
-					state = 67
-					state = 762
-					state = 74
-				}
-				is_owned_and_controlled_by = SIL
-			}
-			create_unit = {
-			    division = "name = \"3. Polska Organizacja Wojskowa Górnego Śląska\" division_template = \"Polska Organizacja Wojskowa Górnego Śląska\" start_experience_factor = 0.5 start_equipment_factor = 0.7"
-			    owner = SIL 
-			}
-		}
 
-		random_state = {
-			limit = {
-				OR = {
-					state = 66
-					state = 67
-					state = 762
-					state = 74
-				}
-				is_owned_and_controlled_by = SIL
-			}
-			create_unit = {
-			    division = "name = \"1. Ferajn Gůrnoślůnzokůw Rebels\" division_template = \"Ferajn Gůrnoślůnzokůw Rebels\" start_experience_factor = 0.5 start_equipment_factor = 0.4"
-			    owner = SIL 
-			}
-			create_unit = {
-			    division = "name = \"2. Ferajn Gůrnoślůnzokůw Rebels\" division_template = \"Ferajn Gůrnoślůnzokůw Rebels\" start_experience_factor = 0.5 start_equipment_factor = 0.5"
-			    owner = SIL 
-			}
-		}
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -13773,10 +11514,6 @@ country_event = {
 			limit = {
 				original_tag = GER
 			}
-			declare_war_on = {
-				target = SIL
-				type = take_core_state
-			}	
 		}
 		
 	}
@@ -14663,25 +12400,6 @@ country_event = {
 				military_police = { x = 0 y = 0 }
 			}
 		}
-		random_state = {
-			limit = {
-				is_core_of = SER
-				controller = {
-					OR = {
-						tag = ROOT
-						is_subject_of = ROOT
-					}
-				}
-			}
-			create_unit = {
-				division = "name = \"1. Russisches Schutzkorps\" division_template = \"Russisches Schutzkorps\" start_experience_factor = 0.2"
-				owner = GER
-			}
-			create_unit = {
-				division = "name = \"2. Russisches Schutzkorps\" division_template = \"Russisches Schutzkorps\" start_experience_factor = 0.3"
-				owner = GER
-			}
-		}
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -14709,24 +12427,6 @@ country_event = {
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
-		random_state = {
-			limit = {
-				is_core_of = SER
-				controller = {
-					OR = {
-						tag = ROOT
-						is_subject_of = ROOT
-					}
-				}
-			}
-			add_extra_state_shared_building_slots = 1
-			add_building_construction = {
-				type = industrial_complex
-				level = 1
-				instant_build = yes
-			}	
-			add_resistance = 10
-		}
 
 	}
 }
@@ -20995,7 +18695,6 @@ news_event = {
 			NOT = {
 				OR = {
 					original_tag = GER
-					original_tag = SIL
 					original_tag = POL
 				}
 			}
@@ -21017,7 +18716,7 @@ news_event = {
 		ai_chance = {
 			base = 100
 		}
-		trigger = { original_tag = SIL }
+		trigger = { always = no }
 	}
 
 	# Let's hope they succeed this time (for Poland)
