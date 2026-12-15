@@ -1955,8 +1955,7 @@ TPMP_USA_deficit_category = {
     }
 }
 TPMP_USA_foreign_aid_category = {
-    #Make sure to change localization tooltips for any changes in the amount/effects of these lend-lease decisions
-    TPMP_USA_SOV_lend_lease_mission = {
+    TPMP_USA_lend_lease_acquisitions_mission = {
         activation = {
             always = no
         }
@@ -1966,617 +1965,346 @@ TPMP_USA_foreign_aid_category = {
             }
         }
         icon = GFX_decision_ger_military_buildup
-        priority = 3
         is_good = yes
         days_mission_timeout = 30
         timeout_effect = {
-            activate_mission = TPMP_USA_SOV_lend_lease_mission
-            set_temp_variable = { lend_lease_routes_var = 0 }
-            IF = {
-                limit = {
-                    arctic_lend_lease_clear = yes
-                }
-                add_to_temp_variable = { lend_lease_routes_var = 1 }
+            add_equipment_to_stockpile = {
+                type = material_equipment_1
+                amount = 1000
+                producer = USA
             }
             IF = {
                 limit = {
-                    persian_lend_lease_clear = yes
+                    has_completed_focus = TPMP_USA_anglo_american_mutual_aid_agreement
                 }
-                add_to_temp_variable = { lend_lease_routes_var = 1 }
+                add_equipment_to_stockpile = {
+                    type = material_equipment_1
+                    amount = 500
+                    producer = USA
+                }
             }
             IF = {
                 limit = {
-                    far_east_lend_lease_clear = yes
+                    has_idea = USA_edward_stettinius_jr
                 }
-                add_to_temp_variable = { lend_lease_routes_var = 1 }
+                add_equipment_to_stockpile = {
+                    type = material_equipment_1
+                    amount = 500
+                    producer = USA
+                }
             }
-            IF = {
-                limit = {
-                    check_variable = { lend_lease_routes_var > 0 }
-                }
-                set_temp_variable = { lend_lease_scale_var = 1 }
-                IF = {
-                    limit = {
-                        has_idea = USA_edward_stettinius_jr
-                    }
-                    add_to_temp_variable = { lend_lease_scale_var = 0.5 }
-                }
-                multiply_temp_variable = { lend_lease_scale_var = lend_lease_routes_var }
-                set_temp_variable = { lend_lease_infantry_var = 400 }
-                set_temp_variable = { lend_lease_support_var = 50 }
-                set_temp_variable = { lend_lease_motorized_var = 50 }
-                set_temp_variable = { lend_lease_mechanized_var = 30 }
-                set_temp_variable = { lend_lease_light_tank_var = 30 }
-                set_temp_variable = { lend_lease_medium_tank_var = 30 }
-                set_temp_variable = { lend_lease_small_plane_var = 40 }
-                set_temp_variable = { lend_lease_medium_plane_var = 20 }
-                multiply_temp_variable = { lend_lease_infantry_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_support_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_motorized_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_mechanized_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_light_tank_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_medium_tank_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_small_plane_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_medium_plane_var = lend_lease_scale_var }
-                SOV = {
-                    IF = {
-                        limit = {
-                            USA = {
-                                has_country_flag = TPMP_USA_auxiliary_lend_lease_flag
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = infantry_equipment
-                            amount = USA.lend_lease_infantry_var
-                            producer = USA
-                        }
-                        add_equipment_to_stockpile = {
-                            type = support_equipment
-                            amount = USA.lend_lease_support_var
-                            producer = USA
-                        }
-                    }
-                    add_equipment_to_stockpile = {
-                        type = motorized_equipment
-                        amount = USA.lend_lease_motorized_var
-                        producer = USA
-                    }
-                    add_equipment_to_stockpile = {
-                        type = mechanized_equipment
-                        amount = USA.lend_lease_mechanized_var
-                        producer = USA
-                    }
-                    IF = {
-                        limit = {
-                            USA = {
-                                has_country_flag = TPMP_USA_modern_lend_lease_flag
-                                has_tech = lighttank3b_tech
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = light_tank_chassis_1941
-                            amount = USA.lend_lease_light_tank_var
-                            producer = USA
-                        }
-                    }
-                    ELSE_IF = {
-                        limit = {
-                            USA = {
-                                has_country_flag = TPMP_USA_modern_lend_lease_flag
-                                has_tech = lighttank3a_tech
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = light_tank_chassis_1940
-                            amount = USA.lend_lease_light_tank_var
-                            producer = USA
-                        }
-                    }
-                    ELSE = {
-                        add_equipment_to_stockpile = {
-                            type = light_tank_chassis_1938
-                            amount = USA.lend_lease_light_tank_var
-                            producer = USA
-                        }
-                    }
-                    IF = {
-                        limit = {
-                            USA = {
-                                has_country_flag = TPMP_USA_modern_lend_lease_flag
-                                has_tech = mediumtank3b_tech
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = medium_tank_chassis_1941
-                            amount = USA.lend_lease_medium_tank_var
-                            producer = USA
-                        }
-                    }
-                    ELSE_IF = {
-                        limit = {
-                            USA = {
-                                has_country_flag = TPMP_USA_modern_lend_lease_flag
-                                has_tech = mediumtank3a_tech
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = medium_tank_chassis_1940
-                            amount = USA.lend_lease_medium_tank_var
-                            producer = USA
-                        }
-                    }
-                    ELSE = {
-                        add_equipment_to_stockpile = {
-                            type = medium_tank_chassis_1938
-                            amount = USA.lend_lease_medium_tank_var
-                            producer = USA
-                        }
-                    }
-                    IF = {
-                        limit = {
-                            USA = {
-                                has_country_flag = TPMP_USA_modern_lend_lease_flag
-                                has_tech = improved_small_airframe
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = small_plane_airframe_2
-                            amount = USA.lend_lease_small_plane_var
-                            producer = USA
-                        }
-                    }
-                    ELSE = {
-                        add_equipment_to_stockpile = {
-                            type = small_plane_airframe_1
-                            amount = USA.lend_lease_small_plane_var
-                            producer = USA
-                        }
-                    }
-                    IF = {
-                        limit = {
-                            USA = {
-                                has_country_flag = TPMP_USA_modern_lend_lease_flag
-                                has_tech = improved_medium_airframe
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = medium_plane_airframe_2
-                            amount = USA.lend_lease_medium_plane_var
-                            producer = USA
-                        }
-                    }
-                    ELSE = {
-                        add_equipment_to_stockpile = {
-                            type = medium_plane_airframe_1
-                            amount = USA.lend_lease_medium_plane_var
-                            producer = USA
-                        }
-                    }
-                }
+            hidden_effect = {
+                activate_mission = TPMP_USA_lend_lease_acquisitions_mission
             }
         }
     }
-    TPMP_USA_ENG_lend_lease_mission = {
-        activation = {
-            always = no
-        }
-        available = {
-            hidden_trigger = {
-                always = no
-            }
-        }
-        icon = GFX_decision_ger_military_buildup
-        priority = 2
-        is_good = yes
-        days_mission_timeout = 30
-        timeout_effect = {
-            activate_mission = TPMP_USA_ENG_lend_lease_mission
-            set_temp_variable = { lend_lease_routes_var = 0 }
-            IF = {
-                limit = {
-                    north_atlantic_lend_lease_clear = yes
-                }
-                add_to_temp_variable = { lend_lease_routes_var = 1 }
-            }
-            IF = {
-                limit = {
-                    central_atlantic_lend_lease_clear = yes
-                }
-                add_to_temp_variable = { lend_lease_routes_var = 1 }
-            }
-            IF = {
-                limit = {
-                    check_variable = { lend_lease_routes_var > 0 }
-                }
-                set_temp_variable = { lend_lease_scale_var = 1 }
-                IF = {
-                    limit = {
-                        has_idea = USA_edward_stettinius_jr
-                    }
-                    add_to_temp_variable = { lend_lease_scale_var = 0.5 }
-                }
-                IF = {
-                    limit = {
-                        has_completed_focus = TPMP_USA_anglo_american_mutual_aid_agreement
-                    }
-                    add_to_temp_variable = { lend_lease_scale_var = 0.5 }
-                }
-                multiply_temp_variable = { lend_lease_scale_var = lend_lease_routes_var }
-                set_temp_variable = { lend_lease_infantry_var = 400 }
-                set_temp_variable = { lend_lease_support_var = 50 }
-                set_temp_variable = { lend_lease_motorized_var = 50 }
-                set_temp_variable = { lend_lease_mechanized_var = 30 }
-                set_temp_variable = { lend_lease_light_tank_var = 30 }
-                set_temp_variable = { lend_lease_medium_tank_var = 30 }
-                set_temp_variable = { lend_lease_large_plane_var = 10 }
-                multiply_temp_variable = { lend_lease_infantry_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_support_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_motorized_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_mechanized_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_light_tank_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_medium_tank_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_large_plane_var = lend_lease_scale_var }
-                ENG = {
-                    add_equipment_to_stockpile = {
-                        type = infantry_equipment
-                        amount = USA.lend_lease_infantry_var
-                        producer = USA
-                    }
-                    add_equipment_to_stockpile = {
-                        type = support_equipment
-                        amount = USA.lend_lease_support_var
-                        producer = USA
-                    }
-                    add_equipment_to_stockpile = {
-                        type = motorized_equipment
-                        amount = USA.lend_lease_motorized_var
-                        producer = USA
-                    }
-                    add_equipment_to_stockpile = {
-                        type = mechanized_equipment
-                        amount = USA.lend_lease_mechanized_var
-                        producer = USA
-                    }
-                    IF = {
-                        limit = {
-                            USA = {
-                                has_tech = lighttank3b_tech
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = light_tank_chassis_1941
-                            amount = USA.lend_lease_light_tank_var
-                            producer = USA
-                        }
-                    }
-                    ELSE_IF = {
-                        limit = {
-                            USA = {
-                                has_tech = lighttank3a_tech
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = light_tank_chassis_1940
-                            amount = USA.lend_lease_light_tank_var
-                            producer = USA
-                        }
-                    }
-                    ELSE = {
-                        add_equipment_to_stockpile = {
-                            type = light_tank_chassis_1938
-                            amount = USA.lend_lease_light_tank_var
-                            producer = USA
-                        }
-                    }
-                    IF = {
-                        limit = {
-                            USA = {
-                                has_tech = mediumtank3b_tech
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = medium_tank_chassis_1941
-                            amount = USA.lend_lease_medium_tank_var
-                            producer = USA
-                        }
-                    }
-                    ELSE_IF = {
-                        limit = {
-                            USA = {
-                                has_tech = mediumtank3a_tech
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = medium_tank_chassis_1940
-                            amount = USA.lend_lease_medium_tank_var
-                            producer = USA
-                        }
-                    }
-                    ELSE = {
-                        add_equipment_to_stockpile = {
-                            type = medium_tank_chassis_1938
-                            amount = USA.lend_lease_medium_tank_var
-                            producer = USA
-                        }
-                    }
-                    IF = {
-                        limit = {
-                            USA = {
-                                has_tech = improved_large_airframe
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = large_plane_airframe_2
-                            amount = USA.lend_lease_large_plane_var
-                            producer = USA
-                        }
-                    }
-                    ELSE = {
-                        add_equipment_to_stockpile = {
-                            type = large_plane_airframe_1
-                            amount = USA.lend_lease_large_plane_var
-                            producer = USA
-                        }
-                    }
-                }
-            }
-        }
-    }
-    TPMP_USA_FRA_lend_lease_mission = {
-        activation = {
-            always = no
-        }
-        available = {
-            hidden_trigger = {
-                always = no
-            }
-        }
-        icon = GFX_decision_ger_military_buildup
-        priority = 1
-        is_good = yes
-        days_mission_timeout = 30
-        cancel_trigger = {
-            NOT = {
-                country_exists = FRA
-            }
-        }
-        timeout_effect = {
-            activate_mission = TPMP_USA_FRA_lend_lease_mission
-            set_temp_variable = { lend_lease_routes_var = 0 }
-            IF = {
-                limit = {
-                    central_atlantic_lend_lease_clear = yes
-                }
-                add_to_temp_variable = { lend_lease_routes_var = 1 }
-            }
-            IF = {
-                limit = {
-                    african_coast_lend_lease_clear = yes
-                }
-                add_to_temp_variable = { lend_lease_routes_var = 1 }
-            }
-            IF = {
-                limit = {
-                    check_variable = { lend_lease_routes_var > 0 }
-                }
-                set_temp_variable = { lend_lease_scale_var = 1 }
-                IF = {
-                    limit = {
-                        has_idea = USA_edward_stettinius_jr
-                    }
-                    add_to_temp_variable = { lend_lease_scale_var = 0.5 }
-                }
-                multiply_temp_variable = { lend_lease_scale_var = lend_lease_routes_var }
-                set_temp_variable = { lend_lease_infantry_var = 400 }
-                set_temp_variable = { lend_lease_support_var = 50 }
-                set_temp_variable = { lend_lease_motorized_var = 50 }
-                set_temp_variable = { lend_lease_mechanized_var = 30 }
-                set_temp_variable = { lend_lease_light_tank_var = 30 }
-                set_temp_variable = { lend_lease_medium_tank_var = 30 }
-                multiply_temp_variable = { lend_lease_infantry_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_support_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_motorized_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_mechanized_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_light_tank_var = lend_lease_scale_var }
-                multiply_temp_variable = { lend_lease_medium_tank_var = lend_lease_scale_var }
-                FRA = {
-                    add_equipment_to_stockpile = {
-                        type = infantry_equipment
-                        amount = USA.lend_lease_infantry_var
-                        producer = USA
-                    }
-                    add_equipment_to_stockpile = {
-                        type = support_equipment
-                        amount = USA.lend_lease_support_var
-                        producer = USA
-                    }
-                    add_equipment_to_stockpile = {
-                        type = motorized_equipment
-                        amount = USA.lend_lease_motorized_var
-                        producer = USA
-                    }
-                    add_equipment_to_stockpile = {
-                        type = mechanized_equipment
-                        amount = USA.lend_lease_mechanized_var
-                        producer = USA
-                    }
-                    IF = {
-                        limit = {
-                            USA = {
-                                has_tech = lighttank3b_tech
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = light_tank_chassis_1941
-                            amount = USA.lend_lease_light_tank_var
-                            producer = USA
-                        }
-                    }
-                    ELSE_IF = {
-                        limit = {
-                            USA = {
-                                has_tech = lighttank3a_tech
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = light_tank_chassis_1940
-                            amount = USA.lend_lease_light_tank_var
-                            producer = USA
-                        }
-                    }
-                    ELSE = {
-                        add_equipment_to_stockpile = {
-                            type = light_tank_chassis_1938
-                            amount = USA.lend_lease_light_tank_var
-                            producer = USA
-                        }
-                    }
-                    IF = {
-                        limit = {
-                            USA = {
-                                has_tech = mediumtank3b_tech
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = medium_tank_chassis_1941
-                            amount = USA.lend_lease_medium_tank_var
-                            producer = USA
-                        }
-                    }
-                    ELSE_IF = {
-                        limit = {
-                            USA = {
-                                has_tech = mediumtank3a_tech
-                            }
-                        }
-                        add_equipment_to_stockpile = {
-                            type = medium_tank_chassis_1940
-                            amount = USA.lend_lease_medium_tank_var
-                            producer = USA
-                        }
-                    }
-                    ELSE = {
-                        add_equipment_to_stockpile = {
-                            type = medium_tank_chassis_1938
-                            amount = USA.lend_lease_medium_tank_var
-                            producer = USA
-                        }
-                    }
-                }
-            }
-        }
-    }
-    TPMP_USA_auxiliary_lend_lease_decision = {
-        icon = GFX_decision_generic_prepare_civil_war
-        cost = 50
-        fire_only_once = yes
+    TPMP_USA_lend_lease_support_equipment_decision = {
+        icon = GFX_decision_generic_motorized
         visible = {
-            has_completed_focus = TPMP_USA_the_moscow_protocols
-            NOT = {
-                has_country_flag = TPMP_USA_modern_lend_lease_flag
-            }
+            TPMP_USA_lend_lease_recipient = yes
         }
         available = {
-            has_support_ndd = yes
-            NOT = {
-                has_country_flag = TPMP_USA_modern_lend_lease_flag
+            USA = {
+                has_design_based_on = support_equipment
             }
         }
+        custom_cost_trigger = {
+            has_equipment = {
+                material_equipment > 199
+            }
+        }
+        custom_cost_text = TPMP_USA_lend_lease_cost_200
         complete_effect = {
-            custom_effect_tooltip = TPMP_USA_auxiliary_lend_lease_tt
-            set_country_flag = TPMP_USA_auxiliary_lend_lease_flag
+            hidden_effect = {
+                add_equipment_to_stockpile = {
+                    type = material_equipment_1
+                    amount = -200
+                    producer = USA
+                }
+            }
+            add_equipment_to_stockpile = {
+                type = support_equipment
+                amount = 250
+                producer = USA
+            }
         }
     }
-    TPMP_USA_modern_lend_lease_decision = {
+    TPMP_USA_lend_lease_truck_decision = {
+        icon = GFX_decision_generic_motorized
+        visible = {
+            TPMP_USA_lend_lease_recipient = yes
+        }
+        available = {
+            USA = {
+                has_design_based_on = motorized_equipment
+            }
+        }
+        custom_cost_trigger = {
+            has_equipment = {
+                material_equipment > 199
+            }
+        }
+        custom_cost_text = TPMP_USA_lend_lease_cost_200
+        complete_effect = {
+            hidden_effect = {
+                add_equipment_to_stockpile = {
+                    type = material_equipment_1
+                    amount = -200
+                    producer = USA
+                }
+            }
+            add_equipment_to_stockpile = {
+                type = motorized_equipment
+                amount = 250
+                producer = USA
+            }
+        }
+    }
+    TPMP_USA_lend_lease_mechanized_decision = {
+        icon = GFX_decision_generic_motorized
+        visible = {
+            TPMP_USA_lend_lease_recipient = yes
+        }
+        available = {
+            USA = {
+                has_design_based_on = mechanized_equipment
+            }
+        }
+        custom_cost_trigger = {
+            has_equipment = {
+                material_equipment > 499
+            }
+        }
+        custom_cost_text = TPMP_USA_lend_lease_cost_500
+        complete_effect = {
+            hidden_effect = {
+                add_equipment_to_stockpile = {
+                    type = material_equipment_1
+                    amount = -500
+                    producer = USA
+                }
+            }
+            add_equipment_to_stockpile = {
+                type = mechanized_equipment
+                amount = 250
+                producer = USA
+            }
+        }
+    }
+    TPMP_USA_lend_lease_light_tank_decision = {
         icon = GFX_decision_generic_tank
-        cost = 50
-        fire_only_once = yes
         visible = {
-            has_completed_focus = TPMP_USA_the_moscow_protocols
-            NOT = {
-                has_country_flag = TPMP_USA_auxiliary_lend_lease_flag
-            }
+            TPMP_USA_lend_lease_recipient = yes
         }
         available = {
-            has_support_ndd = yes
-            NOT = {
-                has_country_flag = TPMP_USA_auxiliary_lend_lease_flag
+            USA = {
+                has_design_based_on = light_tank_chassis
             }
         }
+        custom_cost_trigger = {
+            has_equipment = {
+                material_equipment > 1999
+            }
+        }
+        custom_cost_text = TPMP_USA_lend_lease_cost_2000
         complete_effect = {
-            custom_effect_tooltip = TPMP_USA_modern_lend_lease_tt
-            set_country_flag = TPMP_USA_modern_lend_lease_flag
-        }
-    }
-    TPMP_USA_arctic_lend_lease_requirements_decision = {
-        icon = GFX_decision_generic_decision
-        visible = {
-            has_completed_focus = TPMP_USA_lend_lease
-        }
-        available = {
-            arctic_lend_lease_clear = yes
-            hidden_trigger = {
-                always = no
+            hidden_effect = {
+                add_equipment_to_stockpile = {
+                    type = material_equipment_1
+                    amount = -2000
+                    producer = USA
+                }
+            }
+            add_equipment_to_stockpile = {
+                type = light_tank_chassis
+                amount = 300
+                producer = USA
             }
         }
     }
-    TPMP_USA_persian_lend_lease_requirements_decision = {
-        icon = GFX_decision_generic_decision
+    TPMP_USA_lend_lease_medium_tank_decision = {
+        icon = GFX_decision_generic_tank
         visible = {
-            has_completed_focus = TPMP_USA_lend_lease
+            TPMP_USA_lend_lease_recipient = yes
         }
         available = {
-            persian_lend_lease_clear = yes
-            hidden_trigger = {
-                always = no
+            USA = {
+                has_design_based_on = medium_tank_chassis
+            }
+        }
+        custom_cost_trigger = {
+            has_equipment = {
+                material_equipment > 1999
+            }
+        }
+        custom_cost_text = TPMP_USA_lend_lease_cost_2000
+        complete_effect = {
+            hidden_effect = {
+                add_equipment_to_stockpile = {
+                    type = material_equipment_1
+                    amount = -2000
+                    producer = USA
+                }
+            }
+            add_equipment_to_stockpile = {
+                type = medium_tank_chassis
+                amount = 200
+                producer = USA
             }
         }
     }
-    TPMP_USA_far_east_lend_lease_requirements_decision = {
-        icon = GFX_decision_generic_decision
+    TPMP_USA_lend_lease_heavy_tank_decision = {
+        icon = GFX_decision_generic_tank
         visible = {
-            has_completed_focus = TPMP_USA_lend_lease
+            TPMP_USA_lend_lease_recipient = yes
         }
         available = {
-            far_east_lend_lease_clear = yes
-            hidden_trigger = {
-                always = no
+            USA = {
+                has_design_based_on = heavy_tank_chassis
+            }
+        }
+        custom_cost_trigger = {
+            has_equipment = {
+                material_equipment > 1999
+            }
+        }
+        custom_cost_text = TPMP_USA_lend_lease_cost_2000
+        complete_effect = {
+            hidden_effect = {
+                add_equipment_to_stockpile = {
+                    type = material_equipment_1
+                    amount = -2000
+                    producer = USA
+                }
+            }
+            add_equipment_to_stockpile = {
+                type = heavy_tank_chassis
+                amount = 100
+                producer = USA
             }
         }
     }
-    TPMP_USA_north_atlantic_lend_lease_requirements_decision = {
-        icon = GFX_decision_generic_decision
+    TPMP_USA_lend_lease_fighter_decision = {
+        icon = GFX_decision_generic_air
         visible = {
-            has_completed_focus = TPMP_USA_lend_lease
+            TPMP_USA_lend_lease_recipient = yes
         }
         available = {
-            north_atlantic_lend_lease_clear = yes
-            hidden_trigger = {
-                always = no
+            USA = {
+                has_design_based_on = small_plane_airframe
+            }
+        }
+        custom_cost_trigger = {
+            has_equipment = {
+                material_equipment > 1999
+            }
+        }
+        custom_cost_text = TPMP_USA_lend_lease_cost_2000
+        complete_effect = {
+            hidden_effect = {
+                add_equipment_to_stockpile = {
+                    type = material_equipment_1
+                    amount = -2000
+                    producer = USA
+                }
+            }
+            add_equipment_to_stockpile = {
+                type = small_plane_airframe
+                amount = 150
+                producer = USA
             }
         }
     }
-    TPMP_USA_central_atlantic_lend_lease_requirements_decision = {
-        icon = GFX_decision_generic_decision
+    TPMP_USA_lend_lease_close_air_support_decision = {
+        icon = GFX_decision_generic_air
         visible = {
-            has_completed_focus = TPMP_USA_lend_lease
+            TPMP_USA_lend_lease_recipient = yes
         }
         available = {
-            central_atlantic_lend_lease_clear = yes
-            hidden_trigger = {
-                always = no
+            USA = {
+                has_design_based_on = small_plane_cas_airframe
+            }
+        }
+        custom_cost_trigger = {
+            has_equipment = {
+                material_equipment > 1999
+            }
+        }
+        custom_cost_text = TPMP_USA_lend_lease_cost_2000
+        complete_effect = {
+            hidden_effect = {
+                add_equipment_to_stockpile = {
+                    type = material_equipment_1
+                    amount = -2000
+                    producer = USA
+                }
+            }
+            add_equipment_to_stockpile = {
+                type = small_plane_cas_airframe
+                amount = 150
+                producer = USA
             }
         }
     }
-    TPMP_USA_african_coast_lend_lease_requirements_decision = {
-        icon = GFX_decision_generic_decision
+    TPMP_USA_lend_lease_tactical_bomber_decision = {
+        icon = GFX_decision_generic_air
         visible = {
-            has_completed_focus = TPMP_USA_lend_lease
+            TPMP_USA_lend_lease_recipient = yes
         }
         available = {
-            african_coast_lend_lease_clear = yes
-            hidden_trigger = {
-                always = no
+            USA = {
+                has_design_based_on = medium_plane_airframe
+            }
+        }
+        custom_cost_trigger = {
+            has_equipment = {
+                material_equipment > 1999
+            }
+        }
+        custom_cost_text = TPMP_USA_lend_lease_cost_2000
+        complete_effect = {
+            hidden_effect = {
+                add_equipment_to_stockpile = {
+                    type = material_equipment_1
+                    amount = -2000
+                    producer = USA
+                }
+            }
+            add_equipment_to_stockpile = {
+                type = medium_plane_airframe
+                amount = 100
+                producer = USA
+            }
+        }
+    }
+    TPMP_USA_lend_lease_strategic_bomber_decision = {
+        icon = GFX_decision_generic_air
+        visible = {
+            TPMP_USA_lend_lease_recipient = yes
+        }
+        available = {
+            USA = {
+                has_design_based_on = large_plane_airframe
+            }
+        }
+        custom_cost_trigger = {
+            has_equipment = {
+                material_equipment > 1999
+            }
+        }
+        custom_cost_text = TPMP_USA_lend_lease_cost_2000
+        complete_effect = {
+            hidden_effect = {
+                add_equipment_to_stockpile = {
+                    type = material_equipment_1
+                    amount = -2000
+                    producer = USA
+                }
+            }
+            add_equipment_to_stockpile = {
+                type = large_plane_airframe
+                amount = 50
+                producer = USA
             }
         }
     }
