@@ -169,7 +169,60 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 120
 			add_manpower = 30000
+			ANG = {
+				if = {
+					limit = { 
+						POR = { has_full_control_of_state = 796 }
+					}
+					transfer_state = 796
+					POR = { set_country_flag = POR_released_angola_flag }
+				}
+				if = {
+					limit = { 
+						POR = { has_full_control_of_state = 540 }
+					}
+					transfer_state = 540
+					POR = { set_country_flag = POR_released_angola_flag }
+				}
+				if = {
+					limit = { 
+						POR = { has_full_control_of_state = 891 }
+					}
+					transfer_state = 891
+					POR = { set_country_flag = POR_released_angola_flag }
+				}	
+				if = {
+					limit = { 
+						POR = { has_full_control_of_state = 892 }
+					}
+					transfer_state = 892
+					POR = { set_country_flag = POR_released_angola_flag }
+				}							
+			}
 
+			MZB = {
+				if = {
+					limit = { 
+						POR = { has_full_control_of_state = 544 }
+					}
+					transfer_state = 544
+					POR = { set_country_flag = POR_released_mozambique_flag }
+				}	
+				if = {
+					limit = { 
+						POR = { has_full_control_of_state = 896 }
+					}
+					transfer_state = 896
+					POR = { set_country_flag = POR_released_mozambique_flag }
+				}
+				if = {
+					limit = { 
+						POR = { has_full_control_of_state = 897 }
+					}
+					transfer_state = 897
+					POR = { set_country_flag = POR_released_mozambique_flag }
+				}
+			}
 
 			if = {
 				limit = {
@@ -182,20 +235,28 @@ focus_tree = {
 				POR = {
 					if = {
 						limit = { has_country_flag = POR_released_angola_flag }
+						set_autonomy = {
+						    target = ANG
+						    autonomy_state = autonomy_integrated_puppet
+						}
 					}
 					if = {
 						limit = { has_country_flag = POR_released_mozambique_flag }
+						set_autonomy = {
+						    target = MZB
+						    autonomy_state = autonomy_integrated_puppet
+						}
 					}
 				}
 			}
 			else = {
 				if = {
 					limit = { has_country_flag = POR_released_angola_flag }
-					POR = { }
+					POR = { puppet = ANG }
 				}
 				if = {
 					limit = { has_country_flag = POR_released_mozambique_flag }
-					POR = { }
+					POR = { puppet = MZB }
 				}
 			}			
 
@@ -1787,7 +1848,7 @@ focus_tree = {
 				name = POR_a_powerful_merchant_marine
 			    bonus = 1.0
 			    uses = 1
-			    category = cat_destroyer_tech			   
+			    category = dd_tech			   
 			}
 			add_ideas = POR_convoy_build_efficiency
 		}
@@ -1813,7 +1874,7 @@ focus_tree = {
 				name = POR_merchant_marine_protection
 			    bonus = 1.0
 			    uses = 2
-			    category = cat_destroyer_tech			   
+			    category = dd_tech			   
 			}
 
 			if = {
@@ -1824,7 +1885,7 @@ focus_tree = {
 		    		name = POR_merchant_marine_protection
 				    bonus = 0.5
 				    uses = 2
-				    category = cat_anti_sub_tech		   
+				    category = asw_tech		   
 				}
 		    }						
 		}
@@ -1851,7 +1912,7 @@ focus_tree = {
 				name = POR_submarine_effort
 				bonus = 0.1
 				days = 240
-				grand_doctrine = new_fleet_in_being
+				grand_doctrine = new_convoy_raiding
 				track = submarines
 			}
 			add_doctrine_cost_reduction = {
@@ -1865,7 +1926,7 @@ focus_tree = {
 				name = POR_submarine_effort
 			    bonus = 0.75
 			    uses = 2
-			    category = cat_submarine_tech			   
+			    category = ss_tech			   
 			}
 		}
 	}
@@ -1898,7 +1959,7 @@ focus_tree = {
 				name = POR_fuzileiros
 			    bonus = 1.0
 			    uses = 2
-			    category = cat_naval_invasion_tech			   
+			    category = tp_tech			   
 			}
 			# AI will build the required docks for the next focus
 			add_ai_strategy = {
@@ -1973,13 +2034,13 @@ focus_tree = {
 				name = POR_arsenal_do_alfeite
 			    bonus = 1.0
 			    uses = 1
-			    category = cat_cruiser_tech	   
+			    category = ca_tech	   
 			}
 			add_tech_bonus = {
 				name = POR_arsenal_do_alfeite
 			    bonus = 1.0
 			    uses = 1
-			    category = cat_cruiser_tech	   
+			    category = ca_tech	   
 			}
 
 			112 = { #Lisbon
@@ -2020,13 +2081,13 @@ focus_tree = {
 				name = POR_national_cruiser_production
 			    bonus = 1.0
 			    uses = 1
-			    category = cat_cruiser_tech	   
+			    category = ca_tech	   
 			}
 			add_tech_bonus = {
 				name = POR_national_cruiser_production
 			    bonus = 1.0
 			    uses = 1
-			    category = cat_cruiser_tech	   
+			    category = ca_tech	   
 			}
 
 			navy_experience = 50
@@ -2053,7 +2114,7 @@ focus_tree = {
 				name = POR_battleship_effort
 			    bonus = 0.75
 			    uses = 2
-			    category = cat_battleship_tech	   
+			    category = bb_tech	   
 			}
 
 			add_mastery_bonus = {
@@ -2086,14 +2147,14 @@ focus_tree = {
 				name = POR_carrier_effort
 			    bonus = 1.0
 			    uses = 2
-			    category = cat_carrier_tech	   
+			    category = cv_tech	   
 			}
 
 			add_mastery_bonus = {
 				name = POR_carrier_effort
 				bonus = 0.2
 				days = 240
-				grand_doctrine = new_fleet_in_being
+				grand_doctrine = new_base_strike
 				track = carriers
 			}
 			
@@ -3327,6 +3388,19 @@ focus_tree = {
 					custom_effect_tooltip = POR_the_iberian_socialist_union_cores_tt
 					custom_effect_tooltip = POR_the_iberian_socialist_union_annex_puppets_tt
 					custom_effect_tooltip = POR_the_iberian_socialist_union_tt
+					every_country = {
+						limit = {
+							OR = {
+								tag = GLC
+								tag = NAV
+								tag = CAT
+								tag = ADU
+							}
+							NOT = { has_war_with = ROOT }
+							NOT = { is_puppet_of = ROOT }
+						}
+						country_event = { id = lar_portugal_iberian_workers_united.2 hours = 6 }
+					}
 				}
 			}
 			else = {
@@ -3352,6 +3426,10 @@ focus_tree = {
 						any_subject_country = {
 							OR = {
 								original_tag = SPR
+								tag = GLC
+								tag = NAV
+								tag = CAT
+								tag = ADU
 							}
 						}
 					}
@@ -3360,6 +3438,10 @@ focus_tree = {
 							limit = {
 								OR = {
 									original_tag = SPR
+									tag = GLC
+									tag = NAV
+									tag = CAT
+									tag = ADU
 								}
 								is_puppet_of = ROOT
 							}
@@ -3378,6 +3460,10 @@ focus_tree = {
 					limit = {
 						OR = {
 							tag = SPD
+							tag = GLC
+							tag = NAV
+							tag = CAT
+							tag = ADU
 						}
 						NOT = { has_war_with = ROOT }
 						NOT = { is_puppet_of = ROOT }
@@ -3486,15 +3572,15 @@ focus_tree = {
 			has_government = communism
 			OR = {
 				country_exists = BRA country_exists = MEX
-				
-				country_exists = VEN
-				
-				country_exists = CUB
-				
-				
-				
-				
-				
+				country_exists = COL country_exists = ARG
+				country_exists = PRU country_exists = VEN
+				country_exists = CHL country_exists = GUA
+				country_exists = ECU country_exists = CUB
+				country_exists = BOL country_exists = HAI
+				country_exists = DOM country_exists = HON
+				country_exists = PAR country_exists = ELS
+				country_exists = NIC country_exists = COS
+				country_exists = PAN country_exists = URG
 			}				
 		}
 
@@ -3512,15 +3598,15 @@ focus_tree = {
 				limit = {
 					OR = {
 						TAG = BRA TAG = MEX
-						
-						TAG = VEN
-						
-						TAG = CUB
-						
-						
-						
-						
-						
+						TAG = COL TAG = ARG
+						TAG = PRU TAG = VEN
+						TAG = CHL TAG = GUA
+						TAG = ECU TAG = CUB
+						TAG = BOL TAG = HAI
+						TAG = DOM TAG = HON
+						TAG = PAR TAG = ELS
+						TAG = NIC TAG = COS
+						TAG = PAN TAG = URG
 					}
 					has_government = communism
 				}
@@ -3533,15 +3619,15 @@ focus_tree = {
 				limit = {
 					OR = {
 						TAG = BRA TAG = MEX
-						
-						TAG = VEN
-						
-						TAG = CUB
-						
-						
-						
-						
-						
+						TAG = COL TAG = ARG
+						TAG = PRU TAG = VEN
+						TAG = CHL TAG = GUA
+						TAG = ECU TAG = CUB
+						TAG = BOL TAG = HAI
+						TAG = DOM TAG = HON
+						TAG = PAR TAG = ELS
+						TAG = NIC TAG = COS
+						TAG = PAN TAG = URG
 					}
 					NOT = { has_government = communism }
 				}
@@ -3565,7 +3651,7 @@ focus_tree = {
 			has_government = communism
 			any_country_of = {
 				exists = yes
-				target = {BRA MEX VEN CUB }
+				target = {BRA COL PRU CHL ECU BOL DOM PAR NIC PAN MEX ARG VEN GUA CUB HAI HON ELS COS URG }
 				has_government = communism
 			}
 		}
@@ -3584,15 +3670,15 @@ focus_tree = {
 				limit = {
 					OR = {
 						TAG = BRA TAG = MEX
-						
-						TAG = VEN
-						
-						TAG = CUB
-						
-						
-						
-						
-						
+						TAG = COL TAG = ARG
+						TAG = PRU TAG = VEN
+						TAG = CHL TAG = GUA
+						TAG = ECU TAG = CUB
+						TAG = BOL TAG = HAI
+						TAG = DOM TAG = HON
+						TAG = PAR TAG = ELS
+						TAG = NIC TAG = COS
+						TAG = PAN TAG = URG						
 					}
 					has_government = communism			
 				}
@@ -6776,6 +6862,9 @@ focus_tree = {
 	focus = {
 		id = POR_latin_america
 
+		will_lead_to_war_with = PAR
+		will_lead_to_war_with = URG
+		will_lead_to_war_with = ARG
 
 		select_effect = {
 			random_country = {

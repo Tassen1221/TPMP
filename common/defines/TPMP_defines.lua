@@ -205,7 +205,7 @@ NDefines.NAir.COMBAT_DAMAGE_SCALE = 0.25			-- Higher value = more shot down plan
 NDefines.NAir.COMBAT_DAMAGE_SCALE_CARRIER = 5			-- same as above but used inside naval combat for carrier battles
 
 NDefines.NAir.DISRUPTION_FACTOR = 5.0				-- multiplier on disruption damage to scale its effects on planes
-NDefines.NAir.DISRUPTION_FACTOR_CARRIER = 5.0			-- multiplier on disruption damage to scale its effects on carrier vs carrier planes
+NDefines.NAir.DISRUPTION_FACTOR_CARRIER = 7.5			-- multiplier on disruption damage to scale its effects on carrier vs carrier planes
 
 NDefines.NAir.AA_INDUSTRY_AIR_DAMAGE_FACTOR = -0.1		-- 5x levels = 60% defense from bombing
 
@@ -312,91 +312,63 @@ NDefines.NBuildings.BASE_FACTORY_REPAIR_FACTOR = 1.0		-- Factory speed modifier 
 NDefines.NBuildings.MAX_SHARED_SLOTS = 50				-- Max slots shared by factories
 NDefines.NBuildings.AIRBASE_CAPACITY_MULT = 100			-- Each level of airbase building multiplied by this, gives capacity (max operational value). Value is int. 1 for each airplane.
 
-
---NAVY AIR DEFINES
 NDefines.NAir.NAVAL_STRIKE_TARGETTING_TO_AMOUNT = 0.3	-- Balancing value to convert the naval_strike_targetting equipment stats to chances of how many airplanes managed to do successfull strike.
-NDefines.NAir.NAVAL_STRIKE_DAMAGE_TO_STR = 2.0			-- Balancing value to convert damage ( naval_strike_attack * hits ) to Strength reduction.
-NDefines.NAir.NAVAL_STRIKE_DAMAGE_TO_ORG = 2.0			-- Balancing value to convert damage ( naval_strike_attack * hits ) to Organisation reduction.
-NDefines.NAir.NAVAL_STRIKE_CARRIER_MULTIPLIER = 5.0		-- damage bonus when planes are in naval combat where their carrier is present (and can thus sortie faster and more effectively)
-NDefines.NAir.NAVAL_COMBAT_EXTERNAL_PLANES_JOIN_RATIO = 0.03		-- Max planes that can join a combat comparing to the total strength of the ships
-NDefines.NAir.NAVAL_COMBAT_EXTERNAL_PLANES_JOIN_RATIO_PER_DAY = 0.05	-- max extra plane % that can join every day
-NDefines.NAir.NAVAL_COMBAT_EXTERNAL_PLANES_MIN_CAP = 10			-- Min cap for planes that can join naval combat
-NDefines.NAir.CARRIER_PERCENTAGE_DEFEND = 10			-- Percentage of planes able to defend a carrier from air attacks (historically 15% - 35%)
-NDefines.NAir.CARRIER_PLANES_AMOUNT_FOR_POSITIONING = 1
+NDefines.NAir.NAVAL_STRIKE_DAMAGE_TO_STR = 1.5			-- Balancing value to convert damage ( naval_strike_attack * hits ) to Strength reduction.
+NDefines.NAir.NAVAL_STRIKE_DAMAGE_TO_ORG = 4.0			-- Balancing value to convert damage ( naval_strike_attack * hits ) to Organisation reduction.
+NDefines.NAir.NAVAL_STRIKE_CARRIER_MULTIPLIER = 2.0		-- damage bonus when planes are in naval combat where their carrier is present (and can thus sortie faster and more effectively)
 
 NDefines.NNavy.ANTI_AIR_TARGETTING_TO_CHANCE = 0.2		-- Balancing value to convert averaged equipment stats (anti_air_targetting and naval_strike_agility) to probability chances of airplane being hit by navies AA.
-NDefines.NNavy.ANTI_AIR_ATTACK_TO_AMOUNT = 0.001		-- Balancing value to convert equipment stat anti_air_attack to the random % value of airplanes being hit.
+NDefines.NNavy.ANTI_AIR_ATTACK_TO_AMOUNT = 0.003		-- Balancing value to convert equipment stat anti_air_attack to the random % value of airplanes being hit.
 NDefines.NNavy.ANTI_AIR_TARGETING = 0.9					-- how good ships are at hitting aircraft
 NDefines.NNavy.SHIP_TO_FLEET_ANTI_AIR_RATIO	= 0.25		-- total sum of fleet's anti air will be multiplied with this ratio and added to calculations anti-air of individual ships while air damage reduction
-NDefines.NNavy.ANTI_AIR_POW_ON_INCOMING_AIR_DAMAGE = 0.25					-- received air damage is calculated using following: 1 - ( (ship_anti_air + fleet_anti_air * SHIP_TO_FLEET_ANTI_AIR_RATIO )^ANTI_AIR_POW_ON_INCOMING_AIR_DAMAGE ) * ANTI_AIR_MULT_ON_INCOMING_AIR_DAMAGE
+NDefines.NNavy.ANTI_AIR_POW_ON_INCOMING_AIR_DAMAGE = 0.225					-- received air damage is calculated using following: 1 - ( (ship_anti_air + fleet_anti_air * SHIP_TO_FLEET_ANTI_AIR_RATIO )^ANTI_AIR_POW_ON_INCOMING_AIR_DAMAGE ) * ANTI_AIR_MULT_ON_INCOMING_AIR_DAMAGE
 NDefines.NNavy.ANTI_AIR_MULT_ON_INCOMING_AIR_DAMAGE	= 0.18
-NDefines.NNavy.MAX_ANTI_AIR_REDUCTION_EFFECT_ON_INCOMING_AIR_DAMAGE = 0.9	-- damage reduction for incoming air attacks is clamped to this value at maximum.
-
-NDefines.NNavy.NAVAL_COMBAT_PLANE_MIN_STACKING_PENALTY = 200		-- How many planes flying in a naval combat before penalties are introduced
-NDefines.NNavy.SHIP_SILHOUETTE_VALUE_PLANES_CAPITAL = 10
-NDefines.NNavy.SHIP_SILHOUETTE_VALUE_PLANES_SCREEN = 3
-NDefines.NNavy.SHIP_SILHOUETTE_VALUE_PLANES_CARRIER = 10
-NDefines.NNavy.SHIP_SILHOUETTE_VALUE_PLANES_SUPPORT = 0
-NDefines.NNavy.SHIP_SILHOUETTE_VALUE_PLANES_CONVOY = 3
-NDefines.NNavy.SHIP_SILHOUETTE_VALUE_PLANES_SUBMARINE = 3
-NDefines.NNavy.SCREEN_CAP_REDUCTION_FACTOR = 0				-- Reduces screen silhouette weight if there are caps present, screenval * 1/(1+caps*weight)
-NDefines.NNavy.NAVAL_COMBAT_AIR_CAPITAL_TARGET_SCALE = 100
-NDefines.NNavy.NAVAL_COMBAT_AIR_CARRIER_TARGET_SCALE = 100
+NDefines.NNavy.MAX_ANTI_AIR_REDUCTION_EFFECT_ON_INCOMING_AIR_DAMAGE = 0.75	-- damage reduction for incoming air attacks is clamped to this value at maximum.
 
 NDefines.NNavy.COMBAT_DAMAGE_TO_STR_FACTOR = 0.2		-- casting damage value to ship strength multiplier. Use it ot balance the game difficulty.
-NDefines.NNavy.COMBAT_DAMAGE_TO_ORG_FACTOR = 0.5		-- casting damage value to ship organisation multiplier. Use it to balance the game difficulty.
+NDefines.NNavy.COMBAT_DAMAGE_TO_ORG_FACTOR = 0.3		-- casting damage value to ship organisation multiplier. Use it to balance the game difficulty.
 
 NDefines.NNavy.SUPPLY_NEED_FACTOR = 0.1					-- multiplies supply usage
-NDefines.NNavy.BASE_CARRIER_SORTIE_EFFICIENCY = 0.2		-- factor of planes that can sortie by default from a carrier
-NDefines.NNavy.SELECTED_SORTIE_INITIAL_TIME = 0			-- Amount of hours from combat start where the selected sortie will override the default one
-NDefines.NNavy.CARRIER_OFFENSIVE_STANCE_SORTIE_RATIO = { 0.9 }
-NDefines.NNavy.CARRIER_OFFENSIVE_STANCE_DEFAULT_INDEX = 0
+NDefines.NNavy.BASE_CARRIER_SORTIE_EFFICIENCY = 0.1		-- factor of planes that can sortie by default from a carrier
 
 NDefines.NNavy.CARRIER_ONLY_COMBAT_ACTIVATE_TIME = 0		-- hours from start of combat when carriers get to fight
 NDefines.NNavy.CAPITAL_ONLY_COMBAT_ACTIVATE_TIME = 0		-- hours from start of combat when only carriers, capitals and subs get to attack
 NDefines.NNavy.ALL_SHIPS_ACTIVATE_TIME = 0
 
+NDefines.NNavy.NAVAL_COMBAT_AIR_SUB_TARGET_SCORE = 10		-- scoring for target picking for planes inside naval combat, one define per ship typ
+NDefines.NNavy.NAVAL_COMBAT_AIR_CAPITAL_TARGET_SCORE = 50
+NDefines.NNavy.NAVAL_COMBAT_AIR_CARRIER_TARGET_SCORE = 100
+NDefines.NNavy.NAVAL_COMBAT_AIR_CONVOY_TARGET_SCORE = 1.0
+NDefines.NNavy.NAVAL_COMBAT_AIR_STRENGTH_TARGET_SCORE = 5	-- how much score factor from low health (scales between 0->this number)
+NDefines.NNavy.NAVAL_COMBAT_AIR_LOW_AA_TARGET_SCORE = 5		-- how much score factor from low AA guns (scales between 0->this number)
 
---NAVY COMBAT DEFINES
+
 NDefines.NNavy.BASE_JOIN_COMBAT_HOURS = 24			-- the taskforces that wants to join existing combats will wait for at least this amount
-NDefines.NNavy.LOW_ORG_FACTOR_ON_JOIN_COMBAT_DURATION = 4.0	-- low org of the ships will be factored in when a taskforce wants to join combat
+NDefines.NNavy.LOW_ORG_FACTOR_ON_JOIN_COMBAT_DURATION = 2.0	-- low org of the ships will be factored in when a taskforce wants to join combat
 
 NDefines.NNavy.BASE_POSITIONING = 0.8				-- base value for positioning
-NDefines.NNavy.COMBAT_INITIAL_DURATION = 24
-NDefines.NNavy.RELATIVE_SURFACE_DETECTION_TO_POSITIONING_FACTOR = 0.1
-NDefines.NNavy.HIGHER_CARRIER_RATIO_POSITIONING_PENALTY_FACTOR = 0.5
-NDefines.NNavy.MAX_CARRIER_RATIO_POSITIONING_PENALTY_FACTOR = 0.25
-NDefines.NNavy.POSITIONING_PENALTY_FOR_SHIPS_JOINED_COMBAT_AFTER_IT_STARTS = 0
-NDefines.NNavy.MAX_POSITIONING_PENALTY_FOR_NEWLY_JOINED_SHIPS = 0
-NDefines.NNavy.POSITIONING_PENALTY_HOURLY_DECAY_FOR_NEWLY_JOINED_SHIPS = 0
 
-NDefines.NNavy.HIGHER_SHIP_RATIO_POSITIONING_PENALTY_FACTOR = 1.0					-- if one side has more ships than the other, that side will get this penalty for each +100% ship ratio it has
+NDefines.NNavy.HIGHER_SHIP_RATIO_POSITIONING_PENALTY_FACTOR = 0.5					-- if one side has more ships than the other, that side will get this penalty for each +100% ship ratio it has
 NDefines.NNavy.MAX_POSITIONING_PENALTY_FROM_HIGHER_SHIP_RATIO = 1.0				-- maximum penalty to get from larger fleets
-NDefines.NNavy.MIN_SHIPS_FOR_HIGHER_SHIP_RATIO_PENALTY = 0					-- the minimum fleet size in ships that a fleet must be before having the large fleet penalty applied to them
-NDefines.NNavy.DAMAGE_PENALTY_ON_MINIMUM_POSITIONING = 0.5					-- damage penalty at 0% positioning
-NDefines.NNavy.AA_EFFICIENCY_PENALTY_ON_MINIMUM_POSITIONING = 0.5					-- AA penalty at 0% positioning
-NDefines.NNavy.SUBMARINE_REVEAL_ON_MINIMUM_POSITIONING = 0.5	-- submarine reveal change on 0% positioning
-NDefines.NNavy.SUBMARINE_BASE_STEALTH_VALUE = 50
-NDefines.NNavy.SUBMARINE_REVEAL_DETECTION_MULTIPLIER = 0.03
+NDefines.NNavy.MIN_SHIPS_FOR_HIGHER_SHIP_RATIO_PENALTY = 51					-- the minimum fleet size in ships that a fleet must be before having the large fleet penalty applied to them
+NDefines.NNavy.DAMAGE_PENALTY_ON_MINIMUM_POSITIONING = 0.9					-- damage penalty at 0% positioning
 
-NDefines.NNavy.SCREEN_RATIO_FOR_FULL_SCREENING_FOR_CAPITALS = 1.0				-- this screen ratio to num capital/carriers is needed for full screening beyond screen line
-NDefines.NNavy.SCREEN_RATIO_FOR_FULL_SCREENING_FOR_CONVOYS = 0.05				-- this screen ratio to num convoys is needed for full screening beyond screen line
-NDefines.NNavy.CAPITAL_RATIO_FOR_FULL_SCREENING_FOR_CARRIERS = 0.25				-- this capital ratio to num carriers is needed for full screening beyond screen line
-NDefines.NNavy.CAPITAL_RATIO_FOR_FULL_SCREENING_FOR_CONVOYS = 0.05				-- this capital ratio to num convoys is needed for full screening beyond screen line
+NDefines.NNavy.SCREEN_RATIO_FOR_FULL_SCREENING_FOR_CAPITALS = 2.0				-- this screen ratio to num capital/carriers is needed for full screening beyond screen line
+NDefines.NNavy.SCREEN_RATIO_FOR_FULL_SCREENING_FOR_CONVOYS = 0.2				-- this screen ratio to num convoys is needed for full screening beyond screen line
+NDefines.NNavy.CAPITAL_RATIO_FOR_FULL_SCREENING_FOR_CARRIERS = 1.0				-- this capital ratio to num carriers is needed for full screening beyond screen line
+NDefines.NNavy.CAPITAL_RATIO_FOR_FULL_SCREENING_FOR_CONVOYS = 0.1				-- this capital ratio to num convoys is needed for full screening beyond screen line
 
-NDefines.NNavy.ADMIRAL_TASKFORCE_CAP = 10			-- admirals will start getting penalties after this amount of taskforces
+NDefines.NNavy.ADMIRAL_TASKFORCE_CAP = 999			-- admirals will start getting penalties after this amount of taskforces
 
-NDefines.NNavy.COMBAT_BASE_HIT_CHANCE = 0.2		-- base chance for hit (in percent)
 NDefines.NNavy.COMBAT_LOW_ORG_HIT_CHANCE_PENALTY = -0.5		-- % of penalty applied to hit chance when ORG is very low.
 
 NDefines.NNavy.MAX_ORG_ON_MANUAL_MOVE = 1			-- org will clamped to this ratio on manual move
 
 NDefines.NNavy.TRAINING_ACCIDENT_CHANCES = 0			-- Chances one ship get damage each hour while on training
 
-NDefines.NNavy.CONVOY_HIT_PROFILE = 100.0				-- convoys has this contant hit profile
 NDefines.NNavy.HIT_PROFILE_MULT = 100.0				-- multiplies hit profile of every ship
-NDefines.NNavy.HIT_PROFILE_SPEED_FACTOR	= 1.0		-- factors speed value when determining it profile (Vis * NDefines.NNavy.HIT_PROFILE_MULT * Ship Hit Profile Mult)
-NDefines.NNavy.HIT_PROFILE_SPEED_BASE = 0		-- Base value added to hitprofile speed calulation
+NDefines.NNavy.HIT_PROFILE_SPEED_FACTOR	= 1.5		-- factors speed value when determining it profile (Vis * NDefines.NNavy.HIT_PROFILE_MULT * Ship Hit Profile Mult)
+NDefines.NNavy.HIT_PROFILE_SPEED_BASE = -12.5		-- Base value added to hitprofile speed calulation
 
 NDefines.NNavy.SHORE_BOMBARDMENT_CAP = 0.3			-- Vanilla is 0.25
 NDefines.NNavy.HEAVY_GUN_ATTACK_TO_SHORE_BOMBARDMENT = 0.1	-- heavy gun attack value is divided by this value * 100 and added to shore bombardment modifier
@@ -405,15 +377,12 @@ NDefines.NNavy.LIGHT_GUN_ATTACK_TO_SHORE_BOMBARDMENT = 0.05	-- light gun attack 
 NDefines.NNavy.GUN_HIT_PROFILES = { 				-- hit profiles for guns, if target profile is lower the gun will have lower accuracy
 		100.0,	-- big guns
 		140.0,	-- torpedoes
-		65.0,	-- small guns
+		40.0,	-- small guns
 	}
-NDefines.NNavy.DEPTH_CHARGES_HIT_PROFILE = 100.0	-- hit profile for depth charges
-NDefines.NNavy.DEPTH_CHARGES_DAMAGE_MULT = 1.0	-- multiplies damage of depth charges
-NDefines.NNavy.DEPTH_CHARGES_HIT_CHANCE_MULT = 2.0	-- multiplies hit chance of small guns
 
 NDefines.NNavy.BASE_GUN_COOLDOWNS = { -- number of hours for a gun to be ready after shooting
 		1.0,	-- big guns
-		4.0,	-- torpedoes
+		2.0,	-- torpedoes
 		1.0,	-- small guns
 	}
 
@@ -421,37 +390,39 @@ NDefines.NNavy.TRAINING_EXPERIENCE_FACTOR = 0.3			-- Amount of exp each ship gai
 
 NDefines.NNavy.NAVY_VISIBILITY_BONUS_ON_RETURN_FOR_REPAIR = 0.1	-- Multiplier for the surface/sub visiblity when the heavily damaged fleet is returning to the home base for reparation. 1.0 = no bonus. 0.0 = invisible.
 
-NDefines.NNavy.COMBAT_MIN_DURATION = 0						-- Min combat duration before we can retreat. It's a balancing variable so it's not possible to always run with our weak ships agains big flotillas.
-NDefines.NNavy.COMBAT_RETREAT_DECISION_CHANCE = 0.2		-- There is also random factor in deciding if we should retreat or not. That causes a delay in taking decision, that sooner or later will be picked. It's needed so damaged fast ships won't troll the combat.
-NDefines.NNavy.REPAIR_AND_RETURN_PRIO_LOW_COMBAT = 0.5		-- % of total Strength. When below, navy will go to home base to repair (in combat).
-NDefines.NNavy.REPAIR_AND_RETURN_PRIO_MEDIUM_COMBAT = 0.5	-- % of total Strength. When below, navy will go to home base to repair (in combat).
-NDefines.NNavy.REPAIR_AND_RETURN_PRIO_HIGH_COMBAT = 0.5		-- % of total Strength. When below, navy will go to home base to repair (in combat).
-NDefines.NNavy.CAPITAL_SHIP_COMBAT_RETREAT_MULT = 0.6		-- Multiplier on combat retreat threshold for capital ships and carriers (they can take more punishment)
+NDefines.NNavy.COMBAT_RETREAT_DECISION_CHANCE = 0.25 		-- There is also random factor in deciding if we should retreat or not. That causes a delay in taking decision, that sooner or later will be picked. It's needed so damaged fast ships won't troll the combat.
+NDefines.NNavy.REPAIR_AND_RETURN_PRIO_LOW_COMBAT = 0.8		-- % of total Strength. When below, navy will go to home base to repair (in combat).
+NDefines.NNavy.REPAIR_AND_RETURN_PRIO_MEDIUM_COMBAT = 0.6	-- % of total Strength. When below, navy will go to home base to repair (in combat).
+NDefines.NNavy.REPAIR_AND_RETURN_PRIO_HIGH_COMBAT = 0.4		-- % of total Strength. When below, navy will go to home base to repair (in combat).
 
 NDefines.NNavy.BASE_ESCAPE_SPEED = 0.05								-- daily base escape speed (gained as percentagE)
-NDefines.NNavy.SPEED_TO_ESCAPE_SPEED = 1.0							-- ratio to converstion from ship speed to escape speed (divided by hundred)
+NDefines.NNavy.SPEED_TO_ESCAPE_SPEED = 2.0							-- ratio to converstion from ship speed to escape speed (divided by hundred)
 NDefines.NNavy.ESCAPE_SPEED_PER_COMBAT_DAY = 0.01					-- daily increase in escape speed during combat duration
 NDefines.NNavy.MAX_ESCAPE_SPEED_FROM_COMBAT_DURATION = 0.15			-- max escape speed that will be gained from combat duration
-NDefines.NNavy.ESCAPE_SPEED_SUB_BASE = 0
-NDefines.NNavy.ESCAPE_SPEED_HIDDEN_SUB = 0
-
---NAVY DOMINANCE DEFINES
-NDefines.NNavy.DOMINANCE_PER_SHIP_PER_RANGE_NEUTRAL = 2000	-- ship range where there is no penalty nor bonus to naval dominance, below or above this will be scaled accordingly with penalty or bonus, min value is 0
-NDefines.NNavy.DOMINANCE_PER_SHIP_PER_SPEED_NEUTRAL = 20	-- ship speed where there is no penalty nor bonus to naval dominance, below or above this will be scaled accordingly with penalty or bonus, min value is 0
-NDefines.NNavy.DOMINANCE_PER_SHIP_PER_CARRIER_SIZE = 0.1	-- bonus to dominance based on the carrier size - e.g. regular carrier hangar has carrier_size of 2, so it would be a bonus of 2 * DOMINANCE_PER_SHIP_PER_CARRIER_SIZE, min value is 0
-NDefines.NNavy.DOMINANCE_PER_SHIP_PER_HEAVY_GUN_ATTACK = 0.01	-- bonus to dominance based on the heavy attack, min value is 0
-
-NDefines.NNavy.DOMINANCE_DAILY_GAIN_FACTOR = 0.05		-- Daily dominance gain, as a fraction of target value 
-NDefines.NNavy.DOMINANCE_DAILY_LOSS_FACTOR = 0.01		-- Daily dominance loss, as a fraction of previous target value 
-NDefines.NNavy.DOMINANCE_CONTROLLED_THRESHOLD_RATIO = 0.5		-- Percentage of needed dominance control over enemies for you and friendlies to control a strategic sea region
-NDefines.NNavy.NAVAL_DOMINANCE_STRIKE_FORCE_FRACTION = 0.001		-- How much dominance points goes into one percent of the multiplier from strike force missions
-NDefines.NNavy.NAVAL_DOMINANCE_STRIKE_FORCE_MULTIREGION_DECAY = 0.03	-- Percentage that the strike force mission's naval dominance multiplier decreases with for each additional assigned region
-NDefines.NNavy.SHIP_SUPPORT_NEED_FACTOR = 0.3		-- The support need for a ship. This factor is multiplied with the ships dominance value
+NDefines.NNavy.ESCAPE_SPEED_SUB_BASE = 0.10							-- subs get faster escape speed. gets replaced by hidden version below if hidden
+NDefines.NNavy.ESCAPE_SPEED_HIDDEN_SUB = 0.20						-- hidden subs get faster escape speed
 
 -- defines that control submarine visibility
+NDefines.NNavy.NAVAL_COMBAT_SUB_DETECTION_FACTOR = 1.0			-- balance value for sub detection in combat by ships
+NDefines.NNavy.SUBMARINE_HIDE_TIMEOUT = 20				-- Amount of in-game-hours that takes the submarine (with position unrevealed), to hide.
+NDefines.NNavy.SUBMARINE_REVEALED_TIMEOUT = 16				-- Amount of in-game-hours that makes the submarine visible if it is on the defender side.
+NDefines.NNavy.SUBMARINE_REVEAL_BASE_CHANCE = 100			-- Base factor for submarine detection. It's modified by the difference of a spotter's submarines detection vs submarine visibility. Use this variable for game balancing. setting this too low will cause bad spotting issues.
+NDefines.NNavy.SUBMARINE_REVEAL_POW = 2.0				-- A scaling factor that is applied to the reveal chance in order to make large differences in detection vs visibility more pronounced
+NDefines.NNavy.SUBMARINE_BASE_TORPEDO_REVEAL_CHANCE = 0.035		-- Chance of a submarine being revealed when it fires. 1.0 is 100%. this chance is then multiplied with modifier created by comparing firer's visibiility and target's detection
 
 -- those two work together in the formula f(x) = Y(x/(x+X)) where Y is MAX and X is SLOPE
+NDefines.NNavy.NAVAL_COMBAT_AIR_SUB_DETECTION_MAX = 10.0
+NDefines.NNavy.NAVAL_COMBAT_AIR_SUB_DETECTION_SLOPE = 10.0		-- lower means sharper curve (ramps up very fast, then flatten out very fast). Must be >0
 
+NDefines.NNavy.NAVAL_COMBAT_AIR_SUB_DETECTION_EXTERNAL_FACTOR = 1.0				-- Factor applied to the stats of external air planes
+NDefines.NNavy.NAVAL_COMBAT_AIR_SUB_DETECTION_INTERNAL_EFFICIENCY_FACTOR = 1.0			-- Factor of Carrier's sortie efficiency on the stats bellow
+NDefines.NNavy.NAVAL_COMBAT_AIR_AGILITY_TO_SUB_DETECTION = 0.0					-- Factor to apply to the agility of air planes active in a naval combat to deduce their contibution to sub detection
+NDefines.NNavy.NAVAL_COMBAT_AIR_STRIKE_ATTACK_TO_SUB_DETECTION = 0.0				-- Same, but for strike attack (aka naval attack)
+NDefines.NNavy.NAVAL_COMBAT_AIR_STRIKE_TARGETING_TO_SUB_DETECTION = 0.0				-- Same, but for strike targeting (aka naval targeting)
+NDefines.NNavy.NAVAL_COMBAT_AIR_MAX_SPEED_TO_SUB_DETECTION = 0.0				-- Same, but for Max Speed
+NDefines.NNavy.NAVAL_COMBAT_AIR_PLANE_COUNT_TO_SUB_DETECTION = 1.0				-- Factor applied to the number of active plane in a naval combat to deduce their contribution to sub detection
+NDefines.NNavy.NAVAL_COMBAT_AIR_SUB_DETECTION_DECAY_RATE = 1.0					-- Factor to decay the value of sub detection contributed by planes on the last hour. Note: the maximum value between the decayed value and the newly computed one is taken into account. A decay rate of 1 means that nothing is carried over, the previous value is zerod out. A decay rate of 0 means that the previous value is carried over as is.
+NDefines.NNavy.NAVAL_COMBAT_AIR_SUB_DETECTION_FACTOR = 0.0					-- A global factor that applies after all others, right before the sub detection contributed by plane is added to the global sub detection of a combatant
 
 NDefines.NNavy.NAVAL_INVASION_PREPARE_DAYS = 30							-- base days needed to prepare a naval invasion
 NDefines.NNavy.NAVAL_INVASION_PLAN_CAP = 1							-- base cap of naval invasions can be planned at the same time
@@ -544,5 +515,3 @@ NDefines.NRaids.RAID_MEDIUM_RISK_SETTING_SUCCESS_MODIFIER = 0.05	-- How much the
 NDefines.NRaids.RAID_HIGH_RISK_SETTING_SUCCESS_MODIFIER = 0.1		-- How much the success chance is modified when the dial is set to "high"
 NDefines.NRaids.RAID_MEDIUM_RISK_SETTING_DISASTER_MODIFIER = 0.05	-- How much the disaster risk is modified when the dial is set to "medium"
 NDefines.NRaids.RAID_HIGH_RISK_SETTING_DISASTER_MODIFIER = 0.1		-- How much the disaster risk is modified when the dial is set to "high"
-
-NDefines.NAI.DIPLOMACY_ACCEPT_ATTACHE_OPINION_PENALTY = -20

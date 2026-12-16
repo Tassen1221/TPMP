@@ -48,22 +48,31 @@ CHI_border_clashes = {
 
 				#Completed border war on opposition and other warlord has picked a side
 				AND = {
-					always = no
+					OR = {
+						has_completed_focus = CHI_anti_opposition_campaigns
+						has_completed_focus = CHI_sea_anti_opposition_campaigns
+					}
 					OR = {
 						AND = {
-							always = no
 							OR = {
-								FROM = { always = no }
-								FROM = { always = no }
+								has_completed_focus = CHI_cooperation_with_the_nationalists
+								has_completed_focus = CHI_sea_cooperation_with_the_nationalists
+							}
+							OR = {
+								FROM = { has_completed_focus = CHI_cooperation_with_the_communists }
+								FROM = { has_completed_focus = CHI_sea_cooperation_with_the_communists }
 							}
 							NOT = { is_subject_of = event_target:WTT_communist_china }
 							FROM = { NOT = { is_subject_of = event_target:WTT_current_china_leader } }
 						}
 						AND = {
-							always = no
 							OR = {
-								FROM = { always = no }
-								FROM = { always = no }
+								has_completed_focus = CHI_cooperation_with_the_communists
+								has_completed_focus = CHI_sea_cooperation_with_the_communists
+							}
+							OR = {
+								FROM = { has_completed_focus = CHI_cooperation_with_the_nationalists }
+								FROM = { has_completed_focus = CHI_sea_cooperation_with_the_nationalists }
 							}
 							NOT = { is_subject_of = event_target:WTT_current_china_leader }
 							FROM = { NOT = { is_subject_of = event_target:WTT_communist_china } }
@@ -73,9 +82,12 @@ CHI_border_clashes = {
 
 				#Communist China can start with all who goes with the nationalists
 				AND = {
-					is_current_communist_china = yes
+					tag = event_target:WTT_communist_china
 					FROM = { 
-						always = no
+						OR = {
+							has_completed_focus = CHI_cooperation_with_the_nationalists 
+							has_completed_focus = CHI_sea_cooperation_with_the_nationalists 
+						}
 					}
 				}
 			}

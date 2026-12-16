@@ -219,7 +219,21 @@ focus_tree = {
 				}	
 			}
 
-			always = no
+			INS = { 
+				OR = {
+					exists = no
+					AND = {
+						has_opinion = {
+							target = ROOT 
+							value > 14
+						}
+						NOT = {
+							has_war_with = ROOT
+							has_non_aggression_pact_with = ROOT
+						}
+					} 
+				}
+			}
 
 			CHI = { 
 				OR = {
@@ -248,6 +262,7 @@ focus_tree = {
 			add_political_power = 75
 			custom_effect_tooltip = generic_skip_one_line_tt
 			JAP = { country_event = { id = AST_diplomatic_events.1 days = 7  random_days = 7 } }
+			INS = { country_event = { id = AST_diplomatic_events.1 days = 7 random_days = 7 } }
 			CHI = { country_event = { id = AST_diplomatic_events.1 days = 7 random_days = 7 } }
 		}
 
@@ -374,6 +389,7 @@ focus_tree = {
 		available = {
 			OR = {
 				has_non_aggression_pact_with = JAP
+				has_non_aggression_pact_with = INS
 				has_non_aggression_pact_with = CHI
 			}
 		}
@@ -398,6 +414,17 @@ focus_tree = {
 				}
 			}
 
+			IF = {
+				limit = {
+					has_non_aggression_pact_with = INS
+				}
+				set_country_flag = AST_advance_pacific_initiatives_ins
+				custom_effect_tooltip = AST_advance_pacific_initiatives_ins_2_tt
+				add_offsite_building = {
+					type = synthetic_refinery
+			   		level = 1
+				}
+			}
 			
 			IF = {
 				limit = {
@@ -415,6 +442,11 @@ focus_tree = {
 				limit = {
 					NOT = {
 						has_completed_focus = AST_advance_pacific_initiatives
+					}
+					OR = {
+						NOT = { has_non_aggression_pact_with = JAP }
+						NOT = { has_non_aggression_pact_with = INS }
+						NOT = { has_non_aggression_pact_with = CHI }
 					}
 				}
 				custom_effect_tooltip = AST_advance_pacific_initiatives_tt
@@ -434,6 +466,7 @@ focus_tree = {
 				limit = {
 					NOT = {
 						has_completed_focus = AST_advance_pacific_initiatives
+						has_non_aggression_pact_with = INS
 					}
 				}
 				custom_effect_tooltip = AST_advance_pacific_initiatives_ins_tt
@@ -1832,33 +1865,30 @@ focus_tree = {
 
 				IF = {
 					limit = {
-						NOT = { has_tech = shiphullcarrier2_tech }
+						NOT = { has_tech = basic_ship_hull_carrier }
 					}
-					set_technology = { shiphullcarrier2_tech = 1 }
+					set_technology = { basic_ship_hull_carrier = 1 }
 				}
 		
 				create_equipment_variant = {
 					name = "HMAS Melbourne"
-					type = ship_hull_carrier_1936
+					type = ship_hull_carrier_1
 					parent_version = 0
 					allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
 					modules = {
-						ship_main_weapon_slot = ship_deck_space
-						ship_flight_control_slot = ship_flight_control_system
-						ship_special_slot_1 = empty
-						ship_armor_slot = empty
-						ship_engine_slot = ship_engine_2
-						ship_additional_weapon_slot_1 = ship_deck_space
-						ship_additional_weapon_slot_2 = ship_anti_air_1
-						ship_utility_slot_1 = empty
-						ship_utility_slot_2 = empty
-						ship_utility_slot_3 = empty
+						fixed_ship_deck_slot_1 = ship_deck_space
+						fixed_ship_deck_slot_2 = ship_deck_space
+						fixed_ship_anti_air_slot = ship_anti_air_1
+						fixed_ship_radar_slot = empty
+						fixed_ship_engine_slot = carrier_ship_engine_2
+						fixed_ship_secondaries_slot = dp_ship_secondaries_2
+						front_1_custom_slot = empty
 					}
 				}
 
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_carrier_1936
+						type = ship_hull_carrier_1
 						creator = "AST" 
 						version_name = "HMAS Melbourne"
 					}
@@ -1928,9 +1958,34 @@ focus_tree = {
 				634 = { #Solomons
 					is_owned_and_controlled_by = ENG
 				}
+				MAL = {
+					is_puppet_of = ENG
+					is_ai = yes
+				}
+				BRM = { 
+					is_puppet_of = ENG
+					is_ai = yes
+				}
 			}
 		}
 
+		bypass = {
+			634 = { #Solomons
+				NOT = { is_owned_and_controlled_by = ENG }
+			}
+			MAL = {
+				OR = {
+					NOT = { is_puppet_of = ENG }
+					is_ai = no
+				}
+			}
+			BRM = { 
+				OR = {
+					NOT = { is_puppet_of = ENG }
+					is_ai = no
+				}
+			}
+		}
 
 		available_if_capitulated = no
 	
@@ -1949,7 +2004,29 @@ focus_tree = {
 					} 
 				}
 
+				IF = {	
+					limit = { 
+						MAL = {
+							is_puppet_of = ENG
+							is_ai = yes
+						}
+					}
+					AST = {
+						annex_country = { target = MAL }
+					}
+				}
 
+				IF = {	
+					limit = { 
+						BRM = { 
+							is_puppet_of = ENG
+							is_ai = yes	
+						}
+					}
+					AST = {
+						annex_country = { target = BRM }
+					}
+				}
 			}
 		}
 
@@ -1987,60 +2064,94 @@ focus_tree = {
 			add_to_variable = { AST_pacific_fleet_hub_production_speed_dockyard_factor = 0.15 tooltip = production_speed_dockyard_factor_tt }	
 			custom_effect_tooltip = generic_skip_one_line_tt	
 
-			random_owned_controlled_state = {
+			IF = { 
+
 				limit = {
-					impassable = no
-					is_controlled_by = ROOT
-					is_coastal = yes
-				}
-				prioritize = { 285 12406 }
-				add_building_construction = {
-					type = naval_base
-					level = 2
-					instant_build = yes
-					province = {
-						all_provinces = yes
-						limit_to_naval_base = yes
+					NOT = {
+						any_core_state = {
+							naval_headquarters > 0
+						}
 					}
-				}	
+				}
+
+				random_owned_controlled_state = {
+					limit = {
+						impassable = no
+						is_controlled_by = ROOT
+						is_coastal = yes
+					}
+					prioritize = { 523 4329 } #Port Moresby
+					add_building_construction = {
+						type = naval_headquarters
+						level = 1
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_naval_base = yes
+						}
+					}
+				}
+
 			}
 
-			random_owned_controlled_state = {
-				limit = {
-					impassable = no
-					is_controlled_by = ROOT
-					is_coastal = yes
-				}
-				prioritize = { 737 7339 }
-				add_building_construction = {
-					type = naval_base
-					level = 2
-					instant_build = yes
-					province = {
-						all_provinces = yes
-						limit_to_naval_base = yes
-					}
-				}
-				
-			}
+			ELSE = {
 
-			random_owned_controlled_state = {
-				limit = {
-					impassable = no
-					is_controlled_by = ROOT
-					is_coastal = yes
+				random_owned_controlled_state = {
+					limit = {
+						impassable = no
+						is_controlled_by = ROOT
+						is_coastal = yes
+					}
+					prioritize = { 285 12406 }
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_naval_base = yes
+						}
+					}	
 				}
-				prioritize = { 523 4329 }
-				add_building_construction = {
-					type = naval_base
-					level = 2
-					instant_build = yes
-					province = {
-						all_provinces = yes
-						limit_to_naval_base = yes
+
+				random_owned_controlled_state = {
+					limit = {
+						impassable = no
+						is_controlled_by = ROOT
+						is_coastal = yes
+					}
+					prioritize = { 737 7339 }
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_naval_base = yes
+						}
+					}
+					
+				}
+
+				random_owned_controlled_state = {
+					limit = {
+						impassable = no
+						is_controlled_by = ROOT
+						is_coastal = yes
+					}
+					prioritize = { 523 4329 }
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_naval_base = yes
+						}
 					}
 				}
-			}
+
+			}	
 
 		}
 
@@ -3019,7 +3130,7 @@ focus_tree = {
 					name = AST_allied_after_all
 					bonus = 1
 					uses = 2
-					category = cat_naval_tech
+					category = naval_equipment
 				}
 				custom_effect_tooltip = generic_skip_one_line_tt
 				add_command_power = 30
@@ -3075,7 +3186,7 @@ focus_tree = {
 				name = AST_the_pacific_resistance
 				bonus = 1
 				uses = 2
-				category = cat_artillery_tech
+				category = artillery
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			
@@ -3214,7 +3325,14 @@ focus_tree = {
 
 		available = {
 			threat > 0.8
-			always = no
+			INS = {
+				exists = yes
+			}
+			NOT = {
+				INS = {
+					is_subject_of = AST
+				}
+			}
 			is_subject = no
 		}
 
@@ -3224,13 +3342,20 @@ focus_tree = {
 		available_if_capitulated = no
 	
 		completion_reward = {
+			INS = { country_event = { id = AST_diplomatic_events.17 days = 1 } }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = possible_outcomes_tt
 			effect_tooltip = {
 				AST = {
+					puppet = INS
 				}
 				custom_effect_tooltip = generic_skip_one_line_tt
 				custom_effect_tooltip = possible_outcomes_tt
+				diplomatic_relation = {
+	  				country = INS
+	 				relation = military_access
+	  				active = yes
+	  			}
 	  		}
 		}
 
@@ -3278,7 +3403,9 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			always = no
+			NZL = {
+				exists = yes
+			}
 		}
 
 		bypass = {
@@ -3287,13 +3414,20 @@ focus_tree = {
 		available_if_capitulated = no
 	
 		completion_reward = {
+			every_state = {
+	 			limit = {
+  					is_core_of = NZL
+  				}
+  				add_core_of = AST
+  			}
   			custom_effect_tooltip = generic_skip_one_line_tt
 
+			NZL = { country_event = { id = AST_diplomatic_events.13 days = 1 } }
 			custom_effect_tooltip = if_they_accept_tt
 			effect_tooltip = {
 				custom_effect_tooltip = AST_reclaim_the_lost_territory_tt
 				custom_effect_tooltip = generic_skip_one_line_tt
-				AST = { }
+				AST = { annex_country = { target = NZL } }
 			}
 		}
 
@@ -4965,7 +5099,7 @@ focus_tree = {
 				name = AST_royal_prestige
 				bonus = 0.5
 				uses = 2
-				category = cat_naval_tech
+				category = naval_equipment
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -5131,55 +5265,84 @@ focus_tree = {
 			add_to_variable = { AST_royal_australian_navy_spirit_naval_speed_factor = 0.05 tooltip = naval_speed_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			random_owned_controlled_state = {
+			IF = { 
 				limit = {
-					impassable = no
-					is_controlled_by = ROOT
-					is_coastal = yes
-				}
-				prioritize = { 285 12406 }
-				add_building_construction = {
-					type = naval_base
-					level = 2
-					instant_build = yes
-					province = {
-						all_provinces = yes
-						limit_to_naval_base = yes
-					}
-				}	
-			}
-			random_owned_controlled_state = {
-				limit = {
-					impassable = no
-					is_controlled_by = ROOT
-					is_coastal = yes
-				}
-				prioritize = { 737 7339 }
-				add_building_construction = {
-					type = naval_base
-					level = 2
-					instant_build = yes
-					province = {
-						all_provinces = yes
-						limit_to_naval_base = yes
+					NOT = {
+						any_core_state = {
+							naval_headquarters > 0
+						}
 					}
 				}
-				
-			}
-			random_owned_controlled_state = {
-				limit = {
-					impassable = no
-					is_controlled_by = ROOT
-					is_coastal = yes
+				random_owned_controlled_state = {
+					limit = {
+						impassable = no
+						is_controlled_by = ROOT
+						is_coastal = yes
+					}
+					prioritize = { 523 4329 } #Port Moresby
+					add_building_construction = {
+						type = naval_headquarters
+						level = 1
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_naval_base = yes
+						}
+					}
 				}
-				prioritize = { 523 4329 }
-				add_building_construction = {
-					type = naval_base
-					level = 2
-					instant_build = yes
-					province = {
-						all_provinces = yes
-						limit_to_naval_base = yes
+			}
+
+			ELSE = {
+				random_owned_controlled_state = {
+					limit = {
+						impassable = no
+						is_controlled_by = ROOT
+						is_coastal = yes
+					}
+					prioritize = { 285 12406 }
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_naval_base = yes
+						}
+					}	
+				}
+				random_owned_controlled_state = {
+					limit = {
+						impassable = no
+						is_controlled_by = ROOT
+						is_coastal = yes
+					}
+					prioritize = { 737 7339 }
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_naval_base = yes
+						}
+					}
+					
+				}
+				random_owned_controlled_state = {
+					limit = {
+						impassable = no
+						is_controlled_by = ROOT
+						is_coastal = yes
+					}
+					prioritize = { 523 4329 }
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_naval_base = yes
+						}
 					}
 				}
 			}
@@ -5483,7 +5646,25 @@ focus_tree = {
 			unlock_decision_category_tooltip = AST_kingdom_expansions_cat
 			custom_effect_tooltip = generic_skip_one_line_tt
 
+			IF = {
+				limit = {
+					NZL = {
+						is_ai = yes
+						exists = yes
+					}
+				}
+				unlock_decision_tooltip = AST_new_zealand_and_clause_6
+			}
 
+			IF = {
+				limit = {
+					INS = {
+						is_ai = yes
+						exists = yes
+					}
+				}
+				unlock_decision_tooltip = AST_protector_of_the_indies
+			}
 			
 			IF = {
 				limit = {
@@ -6018,7 +6199,33 @@ focus_tree = {
 	
 		completion_reward = {
 			IF = {
-				limit = { always = no }
+				limit = {
+					BRM = {
+						OR = { 
+							is_ai = no 
+							NOT = { is_subject_of = ENG }
+						}
+					}
+					MAL = { 
+						OR = {
+							is_ai = no 
+							NOT = { is_subject_of = ENG }
+						}
+					}
+					NOT = {
+			            any_state = {
+			                is_core_of = BRM
+			                is_owned_by = ENG
+			            }
+			        }
+			        NOT = {
+			            any_state = {
+			                is_core_of = MAL
+			                is_owned_by = ENG
+			            }
+			        }
+				}
+				AST_hand_in_glove_deny_effect = yes
 			}
 
 			ELSE = {
@@ -6317,7 +6524,15 @@ focus_tree = {
 		available_if_capitulated = no
 	
 		completion_reward = {
+			create_wargoal = {
+                type = annex_everything
+                target = SOL
+            }
 
+			create_wargoal = {
+                type = annex_everything
+                target = NZL
+            }
 
             custom_effect_tooltip = generic_skip_one_line_tt
             GER = { country_event = { id = AST_diplomatic_events.42 hours = 3 } }
@@ -6471,7 +6686,17 @@ focus_tree = {
 		available_if_capitulated = no
 	
 		completion_reward = {
+			every_state = {
+				limit = {
+					is_owned_by = INS
+				}
+				add_claim_by = AST
+			}
 			custom_effect_tooltip = generic_skip_one_line_tt
+			create_wargoal = {
+                type = annex_everything
+                target = INS
+            }
 		}
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
@@ -6678,6 +6903,9 @@ focus_tree = {
 			IF = {
 				limit = {
 					OR = {
+						PHI = {
+							is_subject_of = USA
+						}
 						has_country_flag = AST_request_phi_of_usa #tt reasons
 					}
 				}
@@ -6687,6 +6915,7 @@ focus_tree = {
 				custom_effect_tooltip = possible_outcomes_tt
 				effect_tooltip = {
 					AST = {
+						puppet = PHI
 					}
 					custom_effect_tooltip = generic_skip_one_line_tt
 					custom_effect_tooltip = possible_outcomes_tt
@@ -7506,6 +7735,18 @@ focus = {
 	completion_reward = {
 		add_to_array = {
 			array = AST_union_control_target_array
+			value = NZL
+		}
+		add_to_array = {
+			array = AST_union_control_target_array
+			value = MAL
+		}
+		add_to_array = {
+			array = AST_union_control_target_array
+			value = BRM
+		}
+		add_to_array = {
+			array = AST_union_control_target_array
 			value = RAJ
 		}
 		custom_effect_tooltip = AST_union_control_commonwealth
@@ -7538,6 +7779,14 @@ focus = {
 		available_if_capitulated = no
 
 		completion_reward = {
+			add_to_array = {
+				array = AST_union_control_target_array
+				value = PHI
+			}
+			add_to_array = {
+				array = AST_union_control_target_array
+				value = INS
+			}
 			custom_effect_tooltip = AST_union_control_local
 		}
 
@@ -7599,7 +7848,7 @@ focus = {
 				tag = ENG
 				ratio > 0.3
 			}
-			always = no
+			country_exists = IRE
 		}
 
 		bypass = {
@@ -7608,8 +7857,51 @@ focus = {
 		available_if_capitulated = no
 	
 		completion_reward = {
+			IRE = {
+				country_event = { id = AST_diplomatic_events.62 }
+			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = AST_ireland_anti_british_pact_offer_accept_tt
+			effect_tooltip = {
+				IRE = {
+					diplomatic_relation = { 
+						country = ENG
+						relation = military_access 
+						active = no
+					}
+					diplomatic_relation = { 
+						country = ENG
+						relation = docking_rights 
+						active = no
+					}
+					diplomatic_relation = { 
+						country = ENG
+						relation = non_aggression_pact 
+						active = no
+					}
+					AST = {
+						diplomatic_relation = {
+							country = IRE
+							relation = military_access
+							active = yes
+						}
+						diplomatic_relation = {
+							country = IRE
+							relation = docking_rights
+							active = yes
+						}
+					}
+					diplomatic_relation = {
+						country = AST
+						relation = non_aggression_pact
+						active = yes
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					custom_effect_tooltip = AST_ireland_anti_british_pact_offer_accept_later_tt
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				activate_mission = AST_northern_ireland_rises_up
+			}
 		}
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -7662,7 +7954,7 @@ focus = {
 					name = AST_expanding_influence
 					bonus = 1
 					uses = 2
-					category = cat_naval_tech
+					category = naval_equipment
 				}
 				custom_effect_tooltip = generic_skip_one_line_tt
 				add_command_power = 30
@@ -7780,6 +8072,14 @@ focus = {
 				type = puppet_wargoal_focus
 				target = ENG
 			}
+			if = {
+				limit = {
+					IRE = {
+						has_country_flag = AST_IRE_joined_anti_britain_pact
+					}
+				}
+				custom_effect_tooltip = AST_end_the_kingdom_ireland_join_tt
+			}
 		}
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
@@ -7804,6 +8104,41 @@ focus = {
 					original_tag = CAN
 					original_tag = SAF
 					original_tag = RAJ
+					original_tag = MAL
+					original_tag = BRM
+					original_tag = NZL
+					original_tag = OMA
+					original_tag = KUW
+					original_tag = JOR
+					original_tag = EGY
+					original_tag = SUD
+					original_tag = UGA
+					original_tag = KEN
+					original_tag = TZN
+					original_tag = MLW
+					original_tag = ZAM
+					original_tag = ZIM
+					original_tag = BOT
+					original_tag = NGA
+					original_tag = GHA
+					original_tag = SIE
+					original_tag = FSA
+					original_tag = YEM
+					original_tag = UAE
+					original_tag = QAT
+					original_tag = BHR
+					original_tag = GAM
+					original_tag = CYP
+					original_tag = BAH
+					original_tag = BLZ
+					original_tag = GYA
+					original_tag = JAM
+					original_tag = TRI
+					original_tag = BAS
+					original_tag = SOM
+					original_tag = FIJ
+					original_tag = SOL
+					original_tag = NIR
 				}
 			}
 		}
@@ -7821,6 +8156,41 @@ focus = {
 						original_tag = CAN
 						original_tag = SAF
 						original_tag = RAJ
+						original_tag = MAL
+						original_tag = BRM
+						original_tag = NZL
+						original_tag = OMA
+						original_tag = KUW
+						original_tag = JOR
+						original_tag = EGY
+						original_tag = SUD
+						original_tag = UGA
+						original_tag = KEN
+						original_tag = TZN
+						original_tag = MLW
+						original_tag = ZAM
+						original_tag = ZIM
+						original_tag = BOT
+						original_tag = NGA
+						original_tag = GHA
+						original_tag = SIE
+						original_tag = FSA
+						original_tag = YEM
+						original_tag = UAE
+						original_tag = QAT
+						original_tag = BHR
+						original_tag = GAM
+						original_tag = CYP
+						original_tag = BAH
+						original_tag = BLZ
+						original_tag = GYA
+						original_tag = JAM
+						original_tag = TRI
+						original_tag = BAS
+						original_tag = SOM
+						original_tag = FIJ
+						original_tag = SOL
+						original_tag = NIR
 					}
 				}
 				ROOT = {
@@ -7851,7 +8221,10 @@ focus = {
 		cost = 10
 
 		available = {
-			always = no
+			PRC = {
+				has_government = communism
+				has_war_with_major = yes
+			}
 		}
 
 		bypass = {
@@ -7860,13 +8233,36 @@ focus = {
 		available_if_capitulated = no
 	
 		completion_reward = {
+			add_relation_rule_override = {
+				  	target = PRC
+				  	can_send_volunteers = yes
+				}	
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
 			## Send event to PRC
+			PRC = {
+				country_event = {
+					id = AST_diplomatic_events.65
+					hours = 3 
+					random_hours = 6
+				}
+			}
 
 			custom_effect_tooltip = if_they_accept_tt
 			effect_tooltip = {
+				add_equipment_to_stockpile = { 
+					type = line_infantry_equipment_1
+					amount = -2500
+					producer = PHI
+				}
+				PRC = { 
+					add_equipment_to_stockpile = { 
+						type = line_infantry_equipment_1
+						amount = 2500
+						producer = AST
+					}
+				}
 			}
 		}
 
@@ -7929,7 +8325,9 @@ focus = {
 		cost = 10
 
 		available = {
-			always = no
+			PRC = {
+				has_war_with = CHI
+			}
 		}
 
 		bypass = {
@@ -7939,9 +8337,29 @@ focus = {
 	
 		completion_reward = {
 			if = {
-				limit = { always = no }
+				limit = {
+					PRC = {
+						is_in_faction = no
+					}
+					is_in_faction = yes
+				}
+				add_to_faction = PRC
+			}
+			else_if = {
+				limit = {
+					PRC = {
+						is_in_faction = yes
+					}
+					is_in_faction = no
+				}
+				PRC = { add_to_faction = AST }
 			}
 			else = {
+				add_to_war = {
+					targeted_alliance = PRC
+					enemy = CHI
+					hostility_reason = asked_to_join
+				}
 			}
 
 			custom_effect_tooltip = AST_red_solidarity_tt
@@ -9993,7 +10411,7 @@ focus = {
 					name = AST_torres_strait_battalion
 					cost_reduction = 0.25
 					uses = 2
-					category = cat_special_forces_doctrine
+					category = cat_marines_doctrine
 				}
 				custom_effect_tooltip = marine_subdoctrines_default_add_mastery_bonus_effect_tooltip
 				hidden_effect = {
@@ -10817,7 +11235,7 @@ focus = {
 			    bonus = 0.75
 			    ahead_reduction = 2
 			    uses = 1
-				category = cat_medium_chassis_tech
+				category = cat_medium_armor
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -11018,13 +11436,13 @@ focus = {
 				name = AST_army_inventions_directorate_taog 
 				bonus = 0.25
 				uses = 1
-				category = cat_armour_tech 
+				category = armor 
 			}
 			add_tech_bonus = {
 				name = AST_army_inventions_directorate_taog 
 				bonus = 0.25
 				uses = 1
-				category = cat_naval_tech 
+				category = naval_equipment 
 			}
 		}
 
@@ -11984,7 +12402,7 @@ focus = {
 					name = AST_marines
 					cost_reduction = 0.25
 					uses = 1
-					category = cat_special_forces_doctrine
+					category = special_forces_doctrine
 				}
 			}
 			add_tech_bonus = {
@@ -12169,7 +12587,7 @@ focus = {
 				name = AST_scrap_iron_flotilla_taog
 				bonus = 0.5
 				uses = 1
-				category = cat_destroyer_tech
+				category = dd_tech
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -12204,7 +12622,7 @@ focus = {
 				name = AST_cruising_for_a_bruising
 				bonus = 0.5
 				uses = 1
-				category = cat_cruiser_tech
+				category = ca_tech
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -12239,7 +12657,7 @@ focus = {
 				name = AST_strike_from_down_under
 				bonus = 0.5
 				uses = 1
-				category = cat_submarine_tech
+				category = ss_tech
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -12282,29 +12700,25 @@ focus = {
 				if = { 
 					limit = {
 						NOT = {
-							has_tech = shiphullcarrier2_tech
-							has_tech = shiphullcarrier3_tech
+							has_tech = basic_ship_hull_carrier
+							has_tech = improved_ship_hull_carrier
 						}
 					}
 					create_equipment_variant = {
 						name = "HMAS Sydney"				
 						name_group = AST_CV_HISTORICAL
-						type = ship_hull_carrier_1930
+						type = ship_hull_carrier_conversion_ca
 						modules = {
-							ship_main_weapon_slot = ship_deck_space
-							ship_flight_control_slot = ship_flight_control_system
-							ship_special_slot_1 = empty
-							ship_armor_slot = empty
-							ship_engine_slot = ship_engine_2
-							ship_additional_weapon_slot_1 = ship_deck_space
-							ship_additional_weapon_slot_2 = ship_anti_air_1
-							ship_utility_slot_1 = empty
-							ship_utility_slot_2 = empty
+							fixed_ship_deck_slot_1 = ship_deck_space
+							fixed_ship_deck_slot_2 = ship_deck_space
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_engine_slot = cruiser_ship_engine_2
+							fixed_ship_secondaries_slot = empty
 						}
 					}
 					add_equipment_production = { #You get a Converted Carrier
 						equipment = {
-							type = ship_hull_carrier_1936
+							type = ship_hull_carrier_conversion_ca
 							creator = "AST"
 							version_name = "HMAS Sydney"
 						}
@@ -12316,31 +12730,27 @@ focus = {
 				}
 				if = { 
 					limit = {
-						has_tech = shiphullcarrier2_tech
+						has_tech = basic_ship_hull_carrier
 						NOT = {
-							has_tech = shiphullcarrier3_tech
+							has_tech = improved_ship_hull_carrier
 						}
 					}
 					create_equipment_variant = {
 						name = "HMAS Sydney"				
 						name_group = AST_CV_HISTORICAL
-						type = ship_hull_carrier_1936
+						type = ship_hull_carrier_1
 						modules = {
-							ship_main_weapon_slot = ship_deck_space
-							ship_flight_control_slot = ship_flight_control_system
-							ship_special_slot_1 = empty
-							ship_armor_slot = empty
-							ship_engine_slot = ship_engine_3
-							ship_additional_weapon_slot_1 = ship_deck_space
-							ship_additional_weapon_slot_2 = ship_deck_space
-							ship_utility_slot_1 = empty
-							ship_utility_slot_2 = empty
-							ship_utility_slot_3 = empty
+							fixed_ship_deck_slot_1 = ship_deck_space
+							fixed_ship_deck_slot_2 = ship_deck_space
+							fixed_ship_anti_air_slot = ship_anti_air_1
+							fixed_ship_engine_slot = carrier_ship_engine_3
+							fixed_ship_secondaries_slot = empty
+							front_1_custom_slot = ship_deck_space
 						}
 					}		
 					add_equipment_production = {
 						equipment = {
-							type = ship_hull_carrier_1936
+							type = ship_hull_carrier_1
 							creator = "AST"
 							version_name = "HMAS Sydney"
 						}
@@ -12351,30 +12761,25 @@ focus = {
 				}
 				if = { 
 					limit = {
-						has_tech = shiphullcarrier3_tech
+						has_tech = improved_ship_hull_carrier
 					}
 					create_equipment_variant = {
 						name = "HMAS Sydney"				
 						name_group = AST_CV_HISTORICAL
-						type = ship_hull_carrier_1939
+						type = ship_hull_carrier_2
 						modules = {
-							ship_main_weapon_slot = ship_deck_space
-							ship_flight_control_slot = ship_flight_control_system
-							ship_special_slot_1 = empty
-							ship_armor_slot = empty
-							ship_engine_slot = ship_engine_2
-							ship_additional_weapon_slot_1 = ship_deck_space
-							ship_additional_weapon_slot_2 = ship_deck_space
-							ship_additional_weapon_slot_3 = ship_deck_space
-							ship_utility_slot_1 = empty
-							ship_special_slot_2 = empty
-							ship_utility_slot_2 = empty
-							ship_utility_slot_3 = empty
+							fixed_ship_deck_slot_1 = ship_deck_space
+							fixed_ship_deck_slot_2 = ship_deck_space
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_engine_slot = carrier_ship_engine_2
+							fixed_ship_secondaries_slot = empty
+							front_1_custom_slot = ship_deck_space
+							mid_1_custom_slot = ship_deck_space
 						}
 					}
 					add_equipment_production = {
 						equipment = {
-							type = ship_hull_carrier_1939
+							type = ship_hull_carrier_2
 							creator = "AST"
 							version_name = "HMAS Sydney"
 						}

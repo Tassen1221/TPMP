@@ -2531,6 +2531,9 @@ focus_tree = {
 		available = {
 			any_state = {
 				OR = {
+					is_core_of = LBA
+					is_core_of = ERI
+					is_core_of = SOM
 					is_core_of = ETH
 				}
 				state_is_fully_controlled_by_ROOT_or_subject = yes
@@ -2632,17 +2635,209 @@ focus_tree = {
 
 			#ERITREA
 			if = {
-				limit = { always = no }
+				limit = {
+					any_controlled_state = {
+						is_core_of = ERI
+						is_fully_controlled_by = ROOT
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = ERI
+						is_fully_controlled_by = ROOT
+					}
+					prioritize = { 550 } # ERITREA (In case at some point this gets split or tag gets more cores)
+					custom_effect_tooltip = ITA_comandante_diavolo_eritrea_tt
+					hidden_effect = {
+						create_unit = {
+							division = "division_template = \"Banda Irregolare Eritrea\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+						create_unit = {
+							division = "division_template = \"Truppe Irregolari a Cavallo\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 2
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_subject_country = {
+						any_controlled_state = {
+							is_core_of = ERI
+							is_fully_controlled_by = ROOT
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						is_subject_of = ROOT
+						any_controlled_state = {
+							is_core_of = ERI
+							is_fully_controlled_by = PREV
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							is_core_of = ERI
+							is_fully_controlled_by = PREV
+						}
+						prioritize = { 550 } # ERITREA (In case at some point this gets split or tag gets more cores)
+						custom_effect_tooltip = ITA_comandante_diavolo_eritrea_tt
+						hidden_effect = {
+							create_unit = {
+								division = "division_template = \"Banda Irregolare Eritrea\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 1
+							}
+							create_unit = {
+								division = "division_template = \"Truppe Irregolari a Cavallo\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 2
+							}
+						}
+					}
+				}
 			}
 
 			#LIBYA
 			if = {
-				limit = { always = no }
+				limit = {
+					any_controlled_state = {
+						is_core_of = LBA
+						is_fully_controlled_by = ROOT
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = LBA
+						is_fully_controlled_by = ROOT
+					}
+					prioritize = { 448 } # TRIPOLI (In case at some point this gets split or tag gets more cores)
+					custom_effect_tooltip = ITA_comandante_diavolo_libya_tt
+					hidden_effect = {
+						create_unit = {
+							division = "division_template = \"Truppe Irregolari a Cavallo\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 2
+						}
+						create_unit = {
+							division = "division_template = \"Truppe Irregolari di Cammelli\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_subject_country = {
+						any_controlled_state = {
+							is_core_of = LBA
+							is_fully_controlled_by = ROOT
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						is_subject_of = ROOT
+						any_controlled_state = {
+							is_core_of = LBA
+							is_fully_controlled_by = PREV
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							is_core_of = LBA
+							is_fully_controlled_by = PREV
+						}
+						prioritize = { 448 } # TRIPOLI (In case at some point this gets split or tag gets more cores)
+						custom_effect_tooltip = ITA_comandante_diavolo_libya_tt
+						hidden_effect = {
+							create_unit = {
+								division = "division_template = \"Truppe Irregolari a Cavallo\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 2
+							}
+							create_unit = {
+								division = "division_template = \"Truppe Irregolari di Cammelli\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 1
+							}
+						}
+					}
+				}
 			}
 
 			#SOMALIA
 			if = {
-				limit = { always = no }
+				limit = {
+					any_controlled_state = {
+						is_core_of = SOM
+						is_fully_controlled_by = ROOT
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = SOM
+						is_fully_controlled_by = ROOT
+					}
+					prioritize = { 559 } # SOMALILAND (In case at some point this gets split or tag gets more cores)
+					custom_effect_tooltip = ITA_comandante_diavolo_somalia_tt
+					hidden_effect = {
+						create_unit = {
+							division = "division_template = \"Banda Irregolare Somala\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 2
+						}
+						create_unit = {
+							division = "division_template = \"Truppe Irregolari a Cavallo\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_subject_country = {
+						any_controlled_state = {
+							is_core_of = SOM
+							is_fully_controlled_by = ROOT
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						is_subject_of = ROOT
+						any_controlled_state = {
+							is_core_of = SOM
+							is_fully_controlled_by = PREV
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							is_core_of = SOM
+							is_fully_controlled_by = PREV
+						}
+						prioritize = { 559 } # SOMALILAND (In case at some point this gets split or tag gets more cores)
+						custom_effect_tooltip = ITA_comandante_diavolo_somalia_tt
+						hidden_effect = {
+							create_unit = {
+								division = "division_template = \"Banda Irregolare Somala\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 2
+							}
+							create_unit = {
+								division = "division_template = \"Truppe Irregolari a Cavallo\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 1
+							}
+						}
+					}
+				}
 			}
 
 			#ETHIOPIA
@@ -3861,7 +4056,7 @@ focus_tree = {
 				name = ITA_army_primacy_bba #land_doc_bonus
 				cost_reduction = 0.5
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 		}
 	}
@@ -3898,7 +4093,7 @@ focus_tree = {
 				name = ITA_preserve_army_traditions
 				cost_reduction = 0.5
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 		}
 	}
@@ -4172,7 +4367,7 @@ focus_tree = {
 				name = ITA_a_bandits_war
 				cost_reduction = 0.5
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 
 			add_tech_bonus = {
@@ -5719,7 +5914,7 @@ focus_tree = {
 					name = ITA_intensify_torpedo_manufacturing
 					bonus = 1.0
 					uses = 1
-					category = cat_ship_torpedo_tech
+					category = cat_torpedoes
 				}
 			}
 			else = {
@@ -5727,7 +5922,7 @@ focus_tree = {
 					name = ITA_intensify_torpedo_manufacturing
 					cost_reduction = 0.5
 					uses = 2
-					category = naval_doctrine
+					category = cat_trade_interdiction
 				}
 			}
 		}
@@ -5943,7 +6138,7 @@ focus_tree = {
 					name = ITA_oto_naval_guns
 					bonus = 1.0
 					uses = 2
-					category = cat_ship_heavy_battery_tech
+					category = cat_ship_heavy_battery
 				}
 			}
 			else = {
@@ -6413,7 +6608,120 @@ focus_tree = {
 			}
 			#ASCARI
 			if = {
-				limit = { always = no }
+				limit = {
+					any_owned_state = {
+						is_core_of = ERI
+						is_fully_controlled_by = ROOT
+					}
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							has_tech = infantrygun3_tech
+						}
+						division_template = {
+							name = "Ascari di Marina"
+							override_model = ITA_marine_2_alt_0_entity
+							template_counter = 34
+							obsolete = yes
+							regiments = {
+								marine = { x = 0 y = 0 }
+								marine = { x = 0 y = 1 }
+								marine = { x = 1 y = 0 }
+								marine = { x = 1 y = 1 }
+							}
+						}
+					}
+					else = {		
+						division_template = {
+							name = "Ascari di Marina"
+							override_model = ITA_marine_alt_0_entity
+							template_counter = 34
+							obsolete = yes
+							regiments = {
+								marine = { x = 0 y = 0 }
+								marine = { x = 0 y = 1 }
+								marine = { x = 1 y = 0 }
+								marine = { x = 1 y = 1 }
+							}
+						}
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						is_core_of = ERI
+						is_fully_controlled_by = ROOT
+					}
+					prioritize = { 550 }
+					create_unit = {
+						division = "name = \"1a Divisione Ascari di Marina\" division_template = \"Ascari di Marina\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 1
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_subject_country = {
+						any_controlled_state = {
+							is_core_of = ERI
+							is_fully_controlled_by = PREV
+						}
+					}
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							has_tech = infantrygun3_tech
+						}
+						division_template = {
+							name = "Ascari di Marina"
+							override_model = ITA_marine_2_alt_0_entity
+							template_counter = 34
+							obsolete = yes
+							regiments = {
+								marine = { x = 0 y = 0 }
+								marine = { x = 0 y = 1 }
+								marine = { x = 1 y = 0 }
+								marine = { x = 1 y = 1 }
+							}
+						}
+					}
+					else = {		
+						division_template = {
+							name = "Ascari di Marina"
+							override_model = ITA_marine_alt_0_entity
+							template_counter = 34
+							obsolete = yes
+							regiments = {
+								marine = { x = 0 y = 0 }
+								marine = { x = 0 y = 1 }
+								marine = { x = 1 y = 0 }
+								marine = { x = 1 y = 1 }
+							}
+						}
+					}
+				}
+				random_subject_country = {
+					limit = {
+						any_controlled_state = {
+							is_core_of = ERI
+							is_fully_controlled_by = PREV
+						}
+					}
+					random_owned_controlled_state = {
+						limit = {
+							is_core_of = ERI
+							is_fully_controlled_by = ROOT
+						}
+						prioritize = { 550 }
+						create_unit = {
+							division = "name = \"1a Divisione Ascari di Marina\" division_template = \"Ascari di Marina\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
 			}
 
 			add_tech_bonus = {
@@ -6421,7 +6729,7 @@ focus_tree = {
 				bonus = 1.0
 				uses = 1
 				category = cat_marine_tech
-				category = cat_naval_invasion_tech
+				category = tp_tech
 			}
 
 			if = {
@@ -6560,7 +6868,7 @@ focus_tree = {
 				name = ITA_incrociatori_leggeri
 				bonus = 1
 				uses = 1
-				category = cat_cruiser_tech
+				category = ca_tech
 			}
 
 			#Update NS icon
@@ -6613,7 +6921,7 @@ focus_tree = {
 				name = ITA_incrociatori_pesanti
 				bonus = 1
 				uses = 1
-				category = cat_cruiser_tech
+				category = ca_tech
 			}
 
 			#Update NS icon
@@ -6710,9 +7018,18 @@ focus_tree = {
 				name = ITA_cruiser_submarines
 				bonus = 1.0
 				uses = 1
-				category = cat_submarine_tech
+				category = ss_tech
 			}
 			
+			if = {
+				limit = {
+					NOT = { is_special_project_completed = sp:sp_naval_cruiser_submarine }
+				}
+				complete_special_project = {
+					project = sp:sp_naval_cruiser_submarine
+					scientist = ITA_curio_bernardis
+				}
+			}
 
 			random_owned_controlled_state = {
 				limit = {
@@ -6759,9 +7076,18 @@ focus_tree = {
 				name = ITA_midget_submarines
 				bonus = 1.0
 				uses = 1
-				category = cat_submarine_tech
+				category = ss_tech
 			}
 
+			if = {
+				limit = {
+					NOT = { is_special_project_completed = sp:sp_naval_midget_submarine }
+				}
+				complete_special_project = {
+					project = sp:sp_naval_midget_submarine
+					scientist = ITA_curio_bernardis
+				}
+			}
 
 			random_owned_controlled_state = {
 				limit = {
@@ -6803,8 +7129,8 @@ focus_tree = {
 				limit = {
 					has_dlc = "Man the Guns"
 				}
-				has_tech = shiphulllight3_tech
-				has_tech = shipantisub1_tech
+				has_tech = improved_ship_hull_light
+				has_tech = sonar
 				#has_tech = improved_ship_torpedo_launcher #Granting it anyways
 				#has_tech = improved_depth_charges #Granting it anyways
 			}
@@ -6823,7 +7149,7 @@ focus_tree = {
 				name = ITA_cacciatorpediniere_di_scorta
 				bonus = 0.2
 				days = 180
-				grand_doctrine = new_fleet_in_being
+				grand_doctrine = new_base_strike
 			}
 
 			add_doctrine_cost_reduction = {
@@ -6837,7 +7163,7 @@ focus_tree = {
 				name = ITA_cacciatorpediniere_di_scorta
 				bonus = 1.0
 				uses = 1
-				category = cat_destroyer_tech
+				category = dd_tech
 			}
 
 			###########
@@ -6850,57 +7176,51 @@ focus_tree = {
 				#Equipment Variant
 				if = {
 					limit = {
-						has_tech = shiplightgun2_tech
+						has_tech = basic_dp_light_battery
 					}
 					create_equipment_variant = {
 						name = "Comandanti Medaglie d'Oro Class"
-						type = ship_hull_light_1939
+						type = ship_hull_light_3
 						name_group = ITA_DD_HISTORICAL
 						parent_version = 0
 						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 						modules = {
-							ship_main_weapon_slot = dp_light_battery_2
-							ship_fire_control_slot = ship_fire_control_system_1
-							ship_special_slot_1 = empty
-							ship_depth_charge_slot = ship_depth_charge_2
-							ship_engine_slot = ship_engine_2
-							ship_additional_weapon_slot_1 = dp_light_battery_2
-							ship_additional_weapon_slot_2 = ship_anti_air_2
-							ship_additional_weapon_slot_3 = ship_torpedo_2
-							ship_utility_slot_1 = ship_sonar_1
-							ship_special_slot_2 = empty
-							ship_utility_slot_2 = ship_radar_1
-							ship_utility_slot_3 = empty
+							fixed_ship_battery_slot = dp_light_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_sonar_1
+							fixed_ship_radar_slot = ship_radar_1
+							fixed_ship_engine_slot = light_ship_engine_2
+							fixed_ship_torpedo_slot = ship_torpedo_2
+							mid_1_custom_slot = ship_mine_layer_1
+							rear_1_custom_slot = ship_depth_charge_2
+							front_1_custom_slot = dp_light_battery_2
 						}
 					}
 				}
 				else = {
 					create_equipment_variant = {
 						name = "Comandanti Medaglie d'Oro Class"
-						type = ship_hull_light_1939
+						type = ship_hull_light_3
 						name_group = ITA_DD_HISTORICAL
 						parent_version = 0
 						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 						modules = {
-							ship_main_weapon_slot = ship_light_battery_2
-							ship_fire_control_slot = ship_fire_control_system_1
-							ship_special_slot_1 = empty
-							ship_depth_charge_slot = ship_depth_charge_2
-							ship_engine_slot = ship_engine_2
-							ship_additional_weapon_slot_1 = ship_light_battery_2
-							ship_additional_weapon_slot_2 = ship_anti_air_2
-							ship_additional_weapon_slot_3 = ship_torpedo_2
-							ship_utility_slot_1 = ship_sonar_1
-							ship_special_slot_2 = empty
-							ship_utility_slot_2 = ship_radar_1
-							ship_utility_slot_3 = empty
+							fixed_ship_battery_slot = ship_light_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_sonar_1
+							fixed_ship_radar_slot = ship_radar_1
+							fixed_ship_engine_slot = light_ship_engine_2
+							fixed_ship_torpedo_slot = ship_torpedo_2
+							mid_1_custom_slot = ship_mine_layer_1
+							rear_1_custom_slot = ship_depth_charge_2
+							front_1_custom_slot = ship_light_battery_2
 						}
 					}
 				}
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_light_1939
+						type = ship_hull_light_3
 						creator = "ITA"
 						version_name = "Comandanti Medaglie d'Oro Class"
 					}
@@ -6968,8 +7288,8 @@ focus_tree = {
 				limit = {
 					has_dlc = "Man the Guns"
 				}
-				has_tech = shipantisub2_tech
-				has_tech = shipantisub1_tech
+				has_tech = improved_depth_charges
+				has_tech = sonar
 			}
 			ELSE = {
 				has_tech = basic_destroyer
@@ -6988,7 +7308,7 @@ focus_tree = {
 				name = ITA_ispettorato_dei_mezzi_antisommergibili
 				ahead_reduction = 2
 				uses = 1
-				category = cat_anti_sub_tech
+				category = asw_tech
 			}
 
 			###########
@@ -7001,51 +7321,51 @@ focus_tree = {
 				#Equipment Variant
 				if = {
 					limit = {
-						has_tech = shipantisub2_tech
+						has_tech = improved_sonar
 					}
 					create_equipment_variant = {
 						name = "Gabbiano Class"
-						type = ship_hull_light_1930
+						type = ship_hull_light_1
 						name_group = ITA_DD_HISTORICAL
 						parent_version = 0
 						allow_without_tech = yes #Makes no difference since ITA already has tech, but in order to keep it consistent
 						modules = {
-							ship_main_weapon_slot = ship_light_battery_1
-							ship_fire_control_slot = ship_fire_control_system_1
-							ship_special_slot_1 = empty
-							ship_depth_charge_slot = ship_depth_charge_2
-							ship_engine_slot = ship_engine_1
-							ship_additional_weapon_slot_1 = ship_anti_air_2
-							ship_additional_weapon_slot_2 = ship_torpedo_1
-							ship_utility_slot_1 = ship_sonar_2
-							ship_utility_slot_2 = empty
+							fixed_ship_battery_slot = ship_light_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_sonar_2
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = light_ship_engine_1
+							fixed_ship_torpedo_slot = ship_torpedo_1
+							mid_1_custom_slot = ship_depth_charge_2
+							rear_1_custom_slot = ship_depth_charge_2
+							#front_1_custom_slot = ship_light_battery_2
 						}
 					}
 				}
 				else = {
 					create_equipment_variant = {
 						name = "Gabbiano Class"
-						type = ship_hull_light_1930
+						type = ship_hull_light_1
 						name_group = ITA_DD_HISTORICAL
 						parent_version = 0
 						allow_without_tech = yes #Makes no difference since ITA already has tech, but in order to keep it consistent
 						modules = {
-							ship_main_weapon_slot = ship_light_battery_1
-							ship_fire_control_slot = ship_fire_control_system_1
-							ship_special_slot_1 = empty
-							ship_depth_charge_slot = ship_depth_charge_2
-							ship_engine_slot = ship_engine_1
-							ship_additional_weapon_slot_1 = ship_anti_air_2
-							ship_additional_weapon_slot_2 = ship_torpedo_1
-							ship_utility_slot_1 = ship_sonar_1
-							ship_utility_slot_2 = empty
+							fixed_ship_battery_slot = ship_light_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_sonar_1
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = light_ship_engine_1
+							fixed_ship_torpedo_slot = ship_torpedo_1
+							mid_1_custom_slot = ship_depth_charge_2
+							rear_1_custom_slot = ship_depth_charge_2
+							#front_1_custom_slot = ship_light_battery_2
 						}
 					}
 				}
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_light_1930
+						type = ship_hull_light_1
 						creator = "ITA"
 						version_name = "Gabbiano Class"
 					}
@@ -7057,7 +7377,7 @@ focus_tree = {
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_light_1930
+						type = ship_hull_light_1
 						creator = "ITA"
 						version_name = "Gabbiano Class"
 					}
@@ -7150,7 +7470,7 @@ focus_tree = {
 				name = ITA_navi_da_battaglia
 				bonus = 1
 				uses = 1
-				category = cat_battleship_tech
+				category = bb_tech
 			}
 
 			###########
@@ -7163,7 +7483,7 @@ focus_tree = {
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_1936
+						type = ship_hull_heavy_2
 						creator = "ITA"
 						version_name = "Littorio Class"
 					}
@@ -7176,7 +7496,7 @@ focus_tree = {
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_1936
+						type = ship_hull_heavy_2
 						creator = "ITA"
 						version_name = "Littorio Class"
 					}
@@ -7243,7 +7563,7 @@ focus_tree = {
 				limit = {
 					has_dlc = "Man the Guns"
 				}
-				has_tech = shiphullcarrier1_tech
+				has_tech = early_ship_hull_carrier
 			}
 			else = { #Non-MTG tech
 				has_tech = early_carrier
@@ -7258,7 +7578,7 @@ focus_tree = {
 				name = ITA_proper_carriers
 				bonus = 1.0
 				uses = 1
-				category = cat_carrier_tech
+				category = cv_tech
 			}
 
 			###########
@@ -7270,35 +7590,32 @@ focus_tree = {
 				}
 				if = {
 					limit = {
-						NOT = { has_tech = shiphullcarrier2_tech }
+						NOT = { has_tech = basic_ship_hull_carrier }
 					}
-					set_technology = { shiphullcarrier2_tech = 1 }
+					set_technology = { basic_ship_hull_carrier = 1 }
 				}
 
 				#Equipment Variant
 				create_equipment_variant = {
 					name = "Aquila Class"
-					type = ship_hull_carrier_1936
+					type = ship_hull_carrier_1
 					name_group = ITA_CV_HISTORICAL
 					parent_version = 0
 					allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
 					modules = {
-						ship_main_weapon_slot = ship_deck_space
-						ship_flight_control_slot = ship_flight_control_system
-						ship_special_slot_1 = empty
-						ship_armor_slot = empty
-						ship_engine_slot = ship_engine_2
-						ship_additional_weapon_slot_1 = ship_deck_space
-						ship_additional_weapon_slot_2 = ship_deck_space
-						ship_utility_slot_1 = empty
-						ship_utility_slot_2 = empty
-						ship_utility_slot_3 = empty
+						fixed_ship_deck_slot_1 = ship_deck_space
+						fixed_ship_deck_slot_2 = ship_deck_space
+						fixed_ship_anti_air_slot = ship_anti_air_2
+						fixed_ship_radar_slot = empty
+						fixed_ship_engine_slot = carrier_ship_engine_2
+						fixed_ship_secondaries_slot = ship_secondaries_2
+						front_1_custom_slot = ship_deck_space
 					}
 				}
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_carrier_1936
+						type = ship_hull_carrier_1
 						creator = "ITA"
 						version_name = "Aquila Class"
 					}
@@ -7389,34 +7706,31 @@ focus_tree = {
 				}
 				if = {
 					limit = {
-						NOT = { has_tech = shiphullcarrier1_tech }
+						NOT = { has_tech = early_ship_hull_carrier }
 					}
-					set_technology = { shiphullcarrier1_tech = 1 }
+					set_technology = { early_ship_hull_carrier = 1 }
 				}
 				#Equipment Variant
 				create_equipment_variant = {
 					name = "Conte di Savoia Class - Converted Liner"
-					type = ship_hull_carrier_1930
+					type = ship_hull_carrier_conversion_ca
 					name_group = ITA_CV_HISTORICAL
 					parent_version = 0
 					allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
 					modules = {
-						ship_main_weapon_slot = ship_deck_space
-						ship_flight_control_slot = ship_flight_control_system
-						ship_special_slot_1 = empty
-						ship_armor_slot = empty
-						ship_engine_slot = ship_engine_1
-						ship_additional_weapon_slot_1 = ship_deck_space
-						ship_additional_weapon_slot_2 = ship_anti_air_2
-						ship_utility_slot_1 = empty
-						ship_utility_slot_2 = empty
+						fixed_ship_deck_slot_1 = ship_deck_space
+						fixed_ship_deck_slot_2 = ship_deck_space
+						fixed_ship_anti_air_slot = ship_anti_air_2
+						fixed_ship_radar_slot = empty
+						fixed_ship_engine_slot = carrier_ship_engine_1
+						fixed_ship_secondaries_slot = ship_secondaries_1
 					}
 				}
 
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_carrier_1930
+						type = ship_hull_carrier_conversion_ca
 						creator = "ITA"
 						version_name = "Conte di Savoia Class - Converted Liner"
 					}
@@ -7428,7 +7742,7 @@ focus_tree = {
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_carrier_1930
+						type = ship_hull_carrier_conversion_ca
 						creator = "ITA"
 						version_name = "Conte di Savoia Class - Converted Liner"
 					}
@@ -7511,10 +7825,10 @@ focus_tree = {
 				limit = {
 					has_dlc = "Man the Guns"
 				}
-				has_tech = shiphullcruiser2_tech
+				has_tech = basic_ship_hull_cruiser
 			}
 			else = {
-				has_tech = basic_heavy_cruiser
+				has_tech = basic_light_cruiser
 			}
 		}
 
@@ -7612,32 +7926,32 @@ focus_tree = {
 				}
 				if = { #CRUISER HULL III
 					limit = {
-						has_tech = shiphullcruiser3_tech
+						has_tech = improved_ship_hull_cruiser
 					}
 					if = {
 						limit = {
-							has_tech = shiplightgun2_tech
+							has_tech = basic_dp_light_battery
 						}
 						#Equipment Variant
 						create_equipment_variant = {
 							name = "Costanzo Ciano Class"
-							type = ship_hull_cruiser_1939
+							type = ship_hull_cruiser_3
 							name_group = ITA_CL_HISTORICAL
 							parent_version = 0
 							allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 							modules = {
-								ship_main_weapon_slot = ship_small_medium_battery_3
-								ship_fire_control_slot = ship_fire_control_system_1
-								ship_special_slot_1 = empty
-								ship_armor_slot = ship_medium_armour_3
-								ship_engine_slot = ship_engine_3
-								ship_additional_weapon_slot_1 = ship_small_medium_battery_3
-								ship_additional_weapon_slot_2 = ship_torpedo_2
-								ship_additional_weapon_slot_3 = dp_ship_secondaries_2
-								ship_utility_slot_1 = ship_airplane_launcher_2
-								ship_special_slot_2 = empty
-								ship_utility_slot_2 = ship_sonar_1
-								ship_utility_slot_3 = empty
+								front_1_custom_slot = ship_light_medium_battery_3
+								mid_1_custom_slot = ship_torpedo_2
+								mid_2_custom_slot = dp_ship_secondaries_2
+								rear_1_custom_slot = ship_anti_air_3
+								rear_2_custom_slot = ship_airplane_launcher_2
+								fixed_ship_battery_slot = ship_light_medium_battery_3
+								fixed_ship_anti_air_slot = ship_anti_air_3
+								fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+								fixed_ship_radar_slot = ship_sonar_1
+								fixed_ship_engine_slot = cruiser_ship_engine_3
+								fixed_ship_secondaries_slot = dp_ship_secondaries_2
+								fixed_ship_armor_slot = ship_armor_cruiser_3
 							}
 						}
 					}
@@ -7645,23 +7959,23 @@ focus_tree = {
 						#Equipment Variant
 						create_equipment_variant = {
 							name = "Costanzo Ciano Class"
-							type = ship_hull_cruiser_1939
+							type = ship_hull_cruiser_3
 							name_group = ITA_CL_HISTORICAL
 							parent_version = 0
 							allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 							modules = {
-								ship_main_weapon_slot = ship_small_medium_battery_3
-								ship_fire_control_slot = ship_fire_control_system_1
-								ship_special_slot_1 = empty
-								ship_armor_slot = ship_medium_armour_3
-								ship_engine_slot = ship_engine_3
-								ship_additional_weapon_slot_1 = ship_small_medium_battery_3
-								ship_additional_weapon_slot_2 = ship_torpedo_2
-								ship_additional_weapon_slot_3 = ship_secondaries_2
-								ship_utility_slot_1 = ship_airplane_launcher_2
-								ship_special_slot_2 = empty
-								ship_utility_slot_2 = ship_sonar_1
-								ship_utility_slot_3 = empty
+								front_1_custom_slot = ship_light_medium_battery_3
+								mid_1_custom_slot = ship_torpedo_2
+								mid_2_custom_slot = ship_secondaries_2
+								rear_1_custom_slot = ship_anti_air_3
+								rear_2_custom_slot = ship_airplane_launcher_2
+								fixed_ship_battery_slot = ship_light_medium_battery_3
+								fixed_ship_anti_air_slot = ship_anti_air_3
+								fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+								fixed_ship_radar_slot = ship_sonar_1
+								fixed_ship_engine_slot = cruiser_ship_engine_3
+								fixed_ship_secondaries_slot = ship_secondaries_2
+								fixed_ship_armor_slot = ship_armor_cruiser_3
 							}
 						}
 					}
@@ -7669,7 +7983,7 @@ focus_tree = {
 					#Line Production
 					add_equipment_production = {
 						equipment = {
-							type = ship_hull_cruiser_1939
+							type = ship_hull_cruiser_3
 							creator = "ITA"
 							version_name = "Costanzo Ciano Class"
 						}
@@ -7681,7 +7995,7 @@ focus_tree = {
 					#Line Production
 					add_equipment_production = {
 						equipment = {
-							type = ship_hull_cruiser_1939
+							type = ship_hull_cruiser_3
 							creator = "ITA"
 							version_name = "Costanzo Ciano Class"
 						}
@@ -7694,26 +8008,27 @@ focus_tree = {
 				else = { #CRUISER HULL II
 					if = {
 						limit = {
-							has_tech = shiplightgun2_tech
+							has_tech = basic_dp_light_battery
 						}
 						#Equipment Variant
 						create_equipment_variant = {
 							name = "Costanzo Ciano Class"
-							type = ship_hull_cruiser_1936
+							type = ship_hull_cruiser_2
 							name_group = ITA_CL_HISTORICAL
 							parent_version = 0
 							allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 							modules = {
-								ship_main_weapon_slot = ship_small_medium_battery_2
-								ship_fire_control_slot = ship_fire_control_system_1
-								ship_special_slot_1 = empty
-								ship_armor_slot = ship_medium_armour_2
-								ship_engine_slot = ship_engine_2
-								ship_additional_weapon_slot_1 = ship_small_medium_battery_2
-								ship_additional_weapon_slot_2 = ship_anti_air_2
-								ship_utility_slot_1 = ship_airplane_launcher_2
-								ship_utility_slot_2 = empty
-								ship_utility_slot_3 = empty
+								front_1_custom_slot = ship_anti_air_2
+								mid_1_custom_slot = ship_torpedo_1
+								mid_2_custom_slot = ship_airplane_launcher_2
+								rear_1_custom_slot = ship_light_medium_battery_2
+								fixed_ship_battery_slot = ship_light_medium_battery_2
+								fixed_ship_anti_air_slot = ship_anti_air_2
+								fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+								fixed_ship_radar_slot = empty
+								fixed_ship_engine_slot = cruiser_ship_engine_2
+								fixed_ship_secondaries_slot = dp_ship_secondaries_2
+								fixed_ship_armor_slot = ship_armor_cruiser_2
 							}
 						}
 					}
@@ -7721,21 +8036,22 @@ focus_tree = {
 						#Equipment Variant
 						create_equipment_variant = {
 							name = "Costanzo Ciano Class"
-							type = ship_hull_cruiser_1936
+							type = ship_hull_cruiser_2
 							name_group = ITA_CL_HISTORICAL
 							parent_version = 0
 							allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 							modules = {
-								ship_main_weapon_slot = ship_small_medium_battery_2
-								ship_fire_control_slot = ship_fire_control_system_1
-								ship_special_slot_1 = empty
-								ship_armor_slot = ship_medium_armour_2
-								ship_engine_slot = ship_engine_2
-								ship_additional_weapon_slot_1 = ship_small_medium_battery_2
-								ship_additional_weapon_slot_2 = ship_anti_air_2
-								ship_utility_slot_1 = ship_airplane_launcher_2
-								ship_utility_slot_2 = empty
-								ship_utility_slot_3 = empty
+								front_1_custom_slot = ship_anti_air_2
+								mid_1_custom_slot = ship_torpedo_1
+								mid_2_custom_slot = ship_airplane_launcher_2
+								rear_1_custom_slot = ship_light_medium_battery_2
+								fixed_ship_battery_slot = ship_light_medium_battery_2
+								fixed_ship_anti_air_slot = ship_anti_air_2
+								fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+								fixed_ship_radar_slot = empty
+								fixed_ship_engine_slot = cruiser_ship_engine_2
+								fixed_ship_secondaries_slot = ship_secondaries_2
+								fixed_ship_armor_slot = ship_armor_cruiser_2
 							}
 						}
 					}
@@ -7743,7 +8059,7 @@ focus_tree = {
 					#Line Production
 					add_equipment_production = {
 						equipment = {
-							type = ship_hull_cruiser_1936
+							type = ship_hull_cruiser_2
 							creator = "ITA"
 							version_name = "Costanzo Ciano Class"
 						}
@@ -7755,7 +8071,7 @@ focus_tree = {
 					#Line Production
 					add_equipment_production = {
 						equipment = {
-							type = ship_hull_cruiser_1936
+							type = ship_hull_cruiser_2
 							creator = "ITA"
 							version_name = "Costanzo Ciano Class"
 						}
@@ -7772,11 +8088,11 @@ focus_tree = {
 			else = {
 				if = {
 					limit = {
-						has_tech = improved_heavy_cruiser
+						has_tech = improved_light_cruiser
 					}
 					create_equipment_variant = {
 						name = "Costanzo Ciano Class"
-						type = heavy_cruiser_3
+						type = light_cruiser_3
 						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 						upgrades = {
 							ship_reliability_upgrade = 2
@@ -7787,7 +8103,7 @@ focus_tree = {
 					}
 					add_equipment_production = {
 						equipment = {
-							type = heavy_cruiser_3
+							type = light_cruiser_3
 							creator = "ITA"
 							version_name = "Costanzo Ciano Class"
 						}
@@ -7797,7 +8113,7 @@ focus_tree = {
 					}
 					add_equipment_production = {
 						equipment = {
-							type = heavy_cruiser_3
+							type = light_cruiser_3
 							creator = "ITA"
 							version_name = "Costanzo Ciano Class"
 						}
@@ -7809,7 +8125,7 @@ focus_tree = {
 				else = {
 					create_equipment_variant = {
 						name = "Costanzo Ciano Class"
-						type = heavy_cruiser_2
+						type = light_cruiser_2
 						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 						upgrades = {
 							ship_reliability_upgrade = 2
@@ -7820,7 +8136,7 @@ focus_tree = {
 					}
 					add_equipment_production = {
 						equipment = {
-							type = heavy_cruiser_2
+							type = light_cruiser_2
 							creator = "ITA"
 							version_name = "Costanzo Ciano Class"
 						}
@@ -7830,7 +8146,7 @@ focus_tree = {
 					}
 					add_equipment_production = {
 						equipment = {
-							type = heavy_cruiser_2
+							type = light_cruiser_2
 							creator = "ITA"
 							version_name = "Costanzo Ciano Class"
 						}
@@ -10216,7 +10532,14 @@ focus_tree = {
 			every_state = {
 				limit = {
 					OR = {
+						is_core_of = EGY
+						is_core_of = KEN
+						is_core_of = SUD
+						is_core_of = SOM
+						is_core_of = DJI
 						is_core_of = ETH
+						is_core_of = ERI
+						is_core_of = UGA
 					}
 					NOT = { is_owned_by = ROOT }
 					NOT = { is_claimed_by = ROOT }
@@ -10990,7 +11313,18 @@ focus_tree = {
 
 		cost = 10
 		available = {
-			always = no
+			OR = {
+				any_controlled_state = {
+					is_core_of = LBA
+					is_fully_controlled_by = ROOT
+				}
+				any_subject_country = { #FOR PUPPETS
+					any_controlled_state = {
+						is_core_of = LBA
+						is_fully_controlled_by = PREV
+					}
+				}
+			}
 		}
 		
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -11207,7 +11541,18 @@ focus_tree = {
 
 		cost = 10
 		available = {
-			always = no
+			OR = {
+				any_controlled_state = {
+					is_core_of = LBA
+					is_fully_controlled_by = ROOT
+				}
+				any_subject_country = { #FOR PUPPETS
+					any_controlled_state = {
+						is_core_of = LBA
+						is_fully_controlled_by = PREV
+					}
+				}
+			}
 		}
 
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER FOCUS_FILTER_BALANCE_OF_POWER}
@@ -11416,7 +11761,61 @@ focus_tree = {
 				}
 			}
 			if = {
-				limit = { always = no }
+				limit = {
+					any_controlled_state = {
+						is_core_of = LBA
+						is_fully_controlled_by = ROOT
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = LBA
+						is_fully_controlled_by = ROOT
+					}
+					prioritize = { 448 } #TRIPOLI (In case at some point this gets split or tag gets more cores)
+					custom_effect_tooltip = ITA_novus_ordo_irregular_troops_tt
+					hidden_effect = {
+						create_unit = {
+							division = "division_template = \"Divisione Ascari Libica\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 5
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_subject_country = {
+						any_controlled_state = {
+							is_core_of = LBA
+							is_fully_controlled_by = PREV
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						is_subject_of = ROOT
+						any_controlled_state = {
+							is_core_of = LBA
+							is_fully_controlled_by = PREV
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							is_core_of = LBA
+							is_fully_controlled_by = ROOT
+						}
+						prioritize = { 448 } #TRIPOLI (In case at some point this gets split or tag gets more cores)
+						custom_effect_tooltip = ITA_novus_ordo_irregular_troops_tt
+						hidden_effect = {
+							create_unit = {
+								division = "division_template = \"Divisione Ascari Libica\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 5
+							}
+						}
+					}
+				}
 			}
 			ITA_bop_low_increase_balbo_side_effect = yes
 		}
@@ -11619,7 +12018,18 @@ focus_tree = {
 					}
 				}
 			}
-			always = no
+			OR = {
+				any_controlled_state = {
+					is_core_of = LBA
+					is_fully_controlled_by = ROOT
+				}
+				any_subject_country = { #FOR PUPPETS
+					any_controlled_state = {
+						is_core_of = LBA
+						is_fully_controlled_by = PREV
+					}
+				}
+			}
 			OR = {
 				550 = {	is_fully_controlled_by = ROOT }
 				any_subject_country = {
@@ -12302,30 +12712,33 @@ focus_tree = {
 				limit = {
 					has_dlc = "Man the Guns"
 				}
+				set_technology = { coastal_defense_ships = 1 popup = no }
+				set_technology = { pre_dreadnoughts = 1 popup = no }
 
 				#QUARTO and LIBIA - Pre-Dreadnoughts
 				create_equipment_variant = {
 					name = "Vecchio Esploratore Class"
-					type = ship_hull_heavy_1930
+					type = ship_hull_pre_dreadnought
 					name_group = ITA_BC_HISTORICAL
 					parent_version = 0
 					allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
 					modules = {
-						ship_main_weapon_slot = ship_heavy_battery_1
-						ship_fire_control_slot = ship_fire_control_system_1
-						ship_special_slot_1 = empty
-						ship_armor_slot = ship_heavy_armour_1
-						ship_engine_slot = ship_engine_1
-						ship_additional_weapon_slot_1 = ship_anti_air_1
-						ship_additional_weapon_slot_2 = ship_secondaries_1
-						ship_utility_slot_1 = empty
-						ship_utility_slot_2 = empty
+						front_1_custom_slot = ship_anti_air_1
+						mid_1_custom_slot = ship_secondaries_1
+						rear_1_custom_slot = empty
+						fixed_ship_battery_slot = ship_heavy_battery_1
+						fixed_ship_anti_air_slot = ship_anti_air_1
+						fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+						fixed_ship_radar_slot = empty
+						fixed_ship_engine_slot = heavy_ship_engine_1
+						fixed_ship_secondaries_slot = ship_secondaries_1
+						fixed_ship_armor_slot = ship_armor_bb_1
 					}
 					obsolete = yes
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_1930
+						type = ship_hull_pre_dreadnought
 						creator = "ITA"
 						version_name = "Vecchio Esploratore Class"
 					}
@@ -12336,7 +12749,7 @@ focus_tree = {
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_1930
+						type = ship_hull_pre_dreadnought
 						creator = "ITA"
 						version_name = "Vecchio Esploratore Class"
 					}
@@ -12349,27 +12762,24 @@ focus_tree = {
 				#ALESSANDRO POERIO Class - Destroyers
 				create_equipment_variant = {
 					name = "Alessandro Poerio Class"
-					type = ship_hull_light_1930
+					type = ship_hull_light_1
 					name_group = ITA_DD_HISTORICAL
 					parent_version = 0
 					allow_without_tech = yes #Makes no difference since appropriate tech is already researched, but it improves tooltip
 					modules = {
-						ship_main_weapon_slot = ship_light_battery_1
-						ship_fire_control_slot = ship_fire_control_system_1
-						ship_special_slot_1 = empty
-						ship_depth_charge_slot = empty
-						ship_engine_slot = ship_engine_1
-						ship_additional_weapon_slot_1 = ship_anti_air_1
-						ship_additional_weapon_slot_2 = ship_anti_air_1
-						ship_utility_slot_1 = empty
-						ship_utility_slot_2 = empty
+						mid_1_custom_slot = ship_anti_air_1
+						rear_1_custom_slot = ship_mine_layer_1
+						fixed_ship_battery_slot = ship_light_battery_1
+						fixed_ship_anti_air_slot = ship_anti_air_1
+						fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+						fixed_ship_radar_slot = empty
+						fixed_ship_torpedo_slot = ship_torpedo_1
+						fixed_ship_engine_slot = light_ship_engine_1
 					}
 				}
-				set_technology = { shiphullcruiser1_tech = 1 popup = no }
-				set_technology = { shiphullheavy1_tech = 1 popup = no }
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_light_1930
+						type = ship_hull_light_1
 						creator = "ITA"
 						version_name = "Alessandro Poerio Class"
 					}
@@ -12380,7 +12790,7 @@ focus_tree = {
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_light_1930
+						type = ship_hull_light_1
 						creator = "ITA"
 						version_name = "Alessandro Poerio Class"
 					}
@@ -12393,25 +12803,26 @@ focus_tree = {
 				#ERITREA - Coastal Defense Ship
 				create_equipment_variant = {
 					name = "Eritrea Class"
-					type = ship_hull_cruiser_1930
+					type = ship_hull_cruiser_coastal_defense_ship
 					name_group = ITA_BC_HISTORICAL
 					parent_version = 0
 					allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
 					modules = {
-						ship_main_weapon_slot = ship_medium_battery_1
-						ship_fire_control_slot = ship_fire_control_system_1
-						ship_special_slot_1 = empty
-						ship_armor_slot = ship_medium_armour_1
-						ship_engine_slot = ship_engine_2
-						ship_additional_weapon_slot_1 = ship_secondaries_1
-						ship_additional_weapon_slot_2 = ship_anti_air_1
-						ship_utility_slot_1 = empty
-						ship_utility_slot_2 = empty
+						front_1_custom_slot = ship_anti_air_1
+						mid_1_custom_slot = ship_secondaries_1
+						rear_1_custom_slot = empty
+						fixed_ship_battery_slot = ship_medium_battery_1
+						fixed_ship_anti_air_slot = ship_anti_air_1
+						fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+						fixed_ship_radar_slot = empty
+						fixed_ship_engine_slot = cruiser_ship_engine_2
+						fixed_ship_secondaries_slot = ship_secondaries_1
+						fixed_ship_armor_slot = ship_armor_cruiser_1
 					}
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_cruiser_1930
+						type = ship_hull_cruiser_coastal_defense_ship
 						creator = "ITA"
 						version_name = "Eritrea Class"
 					}
@@ -13158,6 +13569,7 @@ focus_tree = {
 		cost = 5
 		available = {
 			NOT = { has_country_flag = ITA_revoked_lateran_treaty_flag }
+			NOT = { country_exists = PAP }
 		}
 
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_BALANCE_OF_POWER}
@@ -13785,6 +14197,7 @@ focus_tree = {
 		relative_position_id = ITA_all_roads_lead_to_rome
 		cost = 5
 		available = {
+			is_special_project_completed = sp:sp_naval_super_heavy_battleship
 			#if = {
 				#limit = {
 					#has_dlc = "Man the Guns"
@@ -13824,8 +14237,9 @@ focus_tree = {
 					ahead_reduction = 2
 					bonus = 1.0
 					uses = 1
-					category = cat_battleship_tech
-					category = cat_ship_heavy_battery_tech
+					category = bb_tech
+					category = bc_tech
+					category = cat_ship_heavy_battery
 				}
 				custom_effect_tooltip = ITA_caligulas_pride_military_industry_dm_tt
 				hidden_effect = {
@@ -13834,30 +14248,32 @@ focus_tree = {
 
 				create_equipment_variant = {
 					name = "Neptunus Class"
-					type = ship_hull_heavy_1939
+					type = ship_hull_super_heavy_1
 					name_group = ITA_BB_HISTORICAL
 					parent_version = 0
 					allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 					modules = {
-						ship_main_weapon_slot = ship_heavy_battery_3
-						ship_fire_control_slot = ship_fire_control_system_1
-						ship_special_slot_1 = empty
-						ship_armor_slot = ship_heavy_armour_3
-						ship_engine_slot = ship_engine_3
-						ship_additional_weapon_slot_1 = ship_heavy_battery_3
-						ship_additional_weapon_slot_2 = ship_anti_air_2
-						ship_additional_weapon_slot_3 = ship_secondaries_2
-						ship_utility_slot_1 = ship_radar_1
-						ship_special_slot_2 = empty
-						ship_utility_slot_2 = empty
-						ship_utility_slot_3 = empty
+						front_1_custom_slot = ship_anti_air_2
+						front_2_custom_slot = ship_super_heavy_battery_1
+						mid_1_custom_slot = ship_secondaries_2
+						mid_2_custom_slot = ship_secondaries_2
+						mid_3_custom_slot = ship_anti_air_2
+						rear_1_custom_slot = ship_super_heavy_battery_1
+						rear_2_custom_slot = ship_airplane_launcher_2
+						fixed_ship_battery_slot = ship_super_heavy_battery_1
+						fixed_ship_anti_air_slot = ship_anti_air_2
+						fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+						fixed_ship_radar_slot = ship_radar_1
+						fixed_ship_engine_slot = heavy_ship_engine_3
+						fixed_ship_secondaries_slot = dp_ship_secondaries_2
+						fixed_ship_armor_slot = ship_armor_shbb
 					}
 				}
 
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_1939
+						type = ship_hull_super_heavy_1
 						creator = "ITA"
 						version_name = "Neptunus Class"
 					}
@@ -13870,20 +14286,20 @@ focus_tree = {
 			else = {
 				if = {
 					limit = {
-						NOT = { has_tech = advanced_battleship }
+						NOT = { has_tech = heavy_battleship2 }
 					}
 					add_tech_bonus = {
 						name = ITA_caligulas_pride
 						ahead_reduction = 2
 						bonus = 1.0
 						uses = 1
-						category = cat_battleship_tech
+						category = shbb_tech
 					}
 				}
 
 				create_equipment_variant = {
 					name = "Neptunus Class"
-					type = battleship_3
+					type = SH_battleship_1
 					allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
 					upgrades = {
 						ship_reliability_upgrade = 2
@@ -13896,7 +14312,7 @@ focus_tree = {
 				#Line Production
 				add_equipment_production = {
 					equipment = {
-						type = battleship_3
+						type = SH_battleship_1
 						creator = "ITA"
 						version_name = "Neptunus Class"
 					}
@@ -13917,6 +14333,16 @@ focus_tree = {
 			if = {
 				limit = {
 					has_dlc = "Gotterdammerung"
+				}
+				if = {
+					limit = {
+						NOT = { is_special_project_completed = sp:sp_naval_ice_carrier }
+					}
+					custom_effect_tooltip = ITA_modify_regia_marina_dynamic_modifier_ns_intro
+					add_to_variable = { 
+						ITA_rm_sp_naval_ice_carrier_speed_factor = 0.2
+						tooltip = sp_naval_ice_carrier_speed_factor_tt
+					}
 				}
 			}
 		}
@@ -14012,7 +14438,21 @@ focus_tree = {
 					exists = yes
 					OR = {
 						original_tag = BRA
+						original_tag = ARG
+						original_tag = URG
+						original_tag = PAR
+						original_tag = CHL
+						original_tag = BOL
+						original_tag = PRU
+						original_tag = ECU
+						original_tag = COL
 						original_tag = VEN
+						original_tag = CRC
+						original_tag = TRI
+						original_tag = GYA
+						original_tag = SUR
+						original_tag = CAY
+						original_tag = PAN
 					}
 					is_in_faction = no
 					NOT = {
@@ -14526,6 +14966,26 @@ focus_tree = {
 			add_state_claim = 103 #DALMATIA
 			add_state_claim = 105 #MONTENEGRO
 
+			if = {
+				limit = {
+					country_exists = CRO
+					OR = {
+						103 = { is_fully_controlled_by = CRO }
+						105 = { is_fully_controlled_by = CRO }
+					}
+				}
+				activate_targeted_decision = { target = CRO decision = ITA_send_ultimatum_to_country_balkan }
+			}
+			if = {
+				limit = {
+					country_exists = MNT
+					OR = {
+						103 = { is_fully_controlled_by = MNT }
+						105 = { is_fully_controlled_by = MNT }
+					}
+				}
+				activate_targeted_decision = { target = MNT decision = ITA_send_ultimatum_to_country_balkan }
+			}
 			if = {
 				limit = {
 					country_exists = YUG
@@ -15175,7 +15635,7 @@ focus_tree = {
 					name = ITA_joint_military_programs
 					bonus = 0.5
 					uses = 2
-					category = cat_ship_module_tech
+					category = ship_modules_tech
 				}
 				add_tech_bonus = {
 					name = ITA_joint_military_programs
@@ -15199,7 +15659,7 @@ focus_tree = {
 					name = ITA_joint_military_programs
 					bonus = 0.5
 					uses = 1
-					category = cat_ship_module_tech
+					category = ship_modules_tech
 				}
 				add_tech_bonus = {
 					name = ITA_joint_military_programs
@@ -15380,7 +15840,7 @@ focus_tree = {
 				name = ITA_sea_wolves_bba
 				bonus = 1.0
 				uses = 1
-				category = cat_submarine_tech
+				category = ss_tech
 			}
 
 			add_mastery_bonus = {
@@ -17586,17 +18046,199 @@ focus_tree = {
 
 			#ERITREA
 			if = {
-				limit = { always = no }
+				limit = {
+					any_controlled_state = {
+						is_core_of = ERI
+						is_fully_controlled_by = ROOT
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = ERI
+						is_fully_controlled_by = ROOT
+					}
+					prioritize = { 550 } # ERITREA (In case at some point this gets split or tag gets more cores)
+					custom_effect_tooltip = ITA_integrate_polizia_dell_africa_italiana_eritrea_tt
+					hidden_effect = {
+						create_unit = {
+							division = "division_template = \"Cavalleria Coloniale\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+						create_unit = {
+							division = "division_template = \"Divisione Ascari Eritrea\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_subject_country = {
+						any_controlled_state = {
+							is_core_of = ERI
+							is_fully_controlled_by = PREV
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						is_subject_of = ROOT
+						any_controlled_state = {
+							is_core_of = ERI
+							is_fully_controlled_by = PREV
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							is_core_of = ERI
+							is_fully_controlled_by = ROOT
+						}
+						prioritize = { 550 } # ERITREA (In case at some point this gets split or tag gets more cores)
+						custom_effect_tooltip = ITA_integrate_polizia_dell_africa_italiana_eritrea_tt
+						hidden_effect = {
+							create_unit = {
+								division = "division_template = \"Cavalleria Coloniale\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 1
+							}
+							create_unit = {
+								division = "division_template = \"Divisione Ascari Eritrea\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 1
+							}
+						}
+					}
+				}
 			}
 
 			#LIBYA
 			if = {
-				limit = { always = no }
+				limit = {
+					any_controlled_state = {
+						is_core_of = LBA
+						is_fully_controlled_by = ROOT
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = LBA
+						is_fully_controlled_by = ROOT
+					}
+					prioritize = { 448 } #TRIPOLI (In case at some point this gets split or tag gets more cores)
+					custom_effect_tooltip = ITA_integrate_polizia_dell_africa_italiana_libya_tt
+					hidden_effect = {
+						create_unit = {
+							division = "division_template = \"Cavalleria Coloniale\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+						create_unit = {
+							division = "division_template = \"Divisione Ascari Libica\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_subject_country = {
+						any_controlled_state = {
+							is_core_of = LBA
+							is_fully_controlled_by = PREV
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						is_subject_of = ROOT
+						any_controlled_state = {
+							is_core_of = LBA
+							is_fully_controlled_by = PREV
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							is_core_of = LBA
+							is_fully_controlled_by = ROOT
+						}
+						prioritize = { 448 } #TRIPOLI (In case at some point this gets split or tag gets more cores)
+						custom_effect_tooltip = ITA_integrate_polizia_dell_africa_italiana_libya_tt
+						hidden_effect = {
+							create_unit = {
+								division = "division_template = \"Cavalleria Coloniale\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 1
+							}
+							create_unit = {
+								division = "division_template = \"Divisione Ascari Libica\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 1
+							}
+						}
+					}
+				}
 			}
 
 			#SOMALIA
 			if = {
-				limit = { always = no }
+				limit = {
+					any_controlled_state = {
+						is_core_of = SOM
+						is_fully_controlled_by = ROOT
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = SOM
+						is_fully_controlled_by = ROOT
+					}
+					prioritize = { 559 } #SOMALILAND (In case at some point this gets split or tag gets more cores)
+					custom_effect_tooltip = ITA_integrate_polizia_dell_africa_italiana_somalia_tt
+					hidden_effect = {
+						create_unit = {
+							division = "name = \"101a Divisione F. Coloniale Somala\" division_template = \"Divisione Ascari Somala\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_subject_country = {
+						any_controlled_state = {
+							is_core_of = SOM
+							is_fully_controlled_by = PREV
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						is_subject_of = ROOT
+						any_controlled_state = {
+							is_core_of = SOM
+							is_fully_controlled_by = PREV
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							is_core_of = SOM
+							is_fully_controlled_by = ROOT
+						}
+						prioritize = { 559 } #SOMALILAND (In case at some point this gets split or tag gets more cores)
+						custom_effect_tooltip = ITA_integrate_polizia_dell_africa_italiana_somalia_tt
+						hidden_effect = {
+							create_unit = {
+								division = "name = \"101a Divisione F. Coloniale Somala\" division_template = \"Divisione Ascari Somala\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 1
+							}
+						}
+					}
+				}
 			}
 
 
@@ -17663,7 +18305,57 @@ focus_tree = {
 			hidden_effect = {
 				#LIBYA
 				if = {
-					limit = { always = no }
+					limit = {
+						any_controlled_state = {
+							is_core_of = LBA
+							is_fully_controlled_by = ROOT
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							is_core_of = LBA
+							is_fully_controlled_by = ROOT
+						}
+						prioritize = { 448 } #TRIPOLI (In case at some point this gets split or tag gets more cores)
+						#Regular Camelry Eritrean
+						create_unit = {
+							division = "division_template = \"Reggimento Meharista\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_subject_country = {
+							any_controlled_state = {
+								is_core_of = LBA
+								is_fully_controlled_by = ROOT
+							}
+						}
+					}
+					random_other_country = {
+						limit = {
+							is_subject_of = ROOT
+							any_controlled_state = {
+								is_core_of = LBA
+								is_fully_controlled_by = ROOT
+							}
+						}
+						random_controlled_state = {
+							limit = {
+								is_core_of = LBA
+								is_fully_controlled_by = ROOT
+							}
+							prioritize = { 448 } #TRIPOLI (In case at some point this gets split or tag gets more cores)
+							#Regular Camelry Eritrean
+							create_unit = {
+								division = "division_template = \"Reggimento Meharista\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 1
+							}
+						}
+					}
 				}
 			}
 		}
@@ -19235,7 +19927,7 @@ focus_tree = {
 				name = ITA_army_modernization
 				cost_reduction = 0.75
 				uses = 3
-				category = cat_land_doctrine
+				category = land_doctrine
 				category = cat_air_doctrine
 				category = naval_doctrine
 			}
@@ -19381,7 +20073,7 @@ focus_tree = {
 				name = ITA_military_cooperation
 				cost_reduction = 0.75
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 
 			if = {
@@ -20847,7 +21539,7 @@ focus_tree = {
 				uses = 2
 				category = cat_armour_tech 
 				category = cat_artillery_tech
-				category = cat_naval_tech
+				category = naval_equipment
 				category = air_equipment
 			}
 
@@ -21572,10 +22264,40 @@ focus_tree = {
 						}
 						prioritize = { 550 559 448 450 271 } # ERITREA / SOMALILAND / TRIPOLI / BENGHASI / ADDIS ABABA
 						if = {
-							limit = { always = no }
+							limit = {
+								is_core_of = ERI
+							}
+							create_unit = {
+								division = "division_template = \"Banda Irregolare Eritrea\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 1
+							}
 						}
 						else_if = {
-							limit = { always = no }
+							limit = {
+								is_core_of = SOM
+							}
+							create_unit = {
+								division = "division_template = \"Banda Irregolare Somala\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 1
+							}
+						}
+						else_if = {
+							limit = {
+								is_core_of = LBA
+							}
+							if = {
+								limit = {
+									check_variable = { ROOT.ITA_camelry_raised < 3 }
+								}
+								create_unit = {
+									division = "division_template = \"Truppe Irregolari di Cammelli\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 1
+								}
+								add_to_variable = { ROOT.ITA_camelry_raised = 1 }
+							}
 							else = {
 								create_unit = {
 									division = "division_template = \"Banda Irregolare Libica\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
@@ -21644,7 +22366,72 @@ focus_tree = {
 							}
 						}
 						if = { #Puppet is ERI
-							limit = { always = no }
+							limit = {
+								original_tag = ERI
+							}
+							random_controlled_state = {
+								limit = {
+									is_on_continent = africa
+								}
+								prioritize = { 550 }
+								create_unit = {
+									division = "division_template = \"Banda Irregolare Eritrea\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 1
+								}
+								create_unit = {
+									division = "division_template = \"Truppe Irregolari a Cavallo\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 2
+								}
+							}
+						}
+						else_if = { #Puppet is SOM
+							limit = {
+								original_tag = SOM
+							}
+							random_controlled_state = {
+								limit = {
+									is_on_continent = africa
+								}
+								prioritize = { 559 }
+								create_unit = {
+									division = "division_template = \"Banda Irregolare Somala\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 2
+								}
+								create_unit = {
+									division = "division_template = \"Truppe Irregolari di Cammelli\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 1
+								}
+							}
+						}
+						else_if = { #Puppet is LBA
+							limit = {
+								original_tag = LBA
+							}
+							random_controlled_state = {
+								limit = {
+									is_on_continent = africa
+								}
+								prioritize = { 448 }
+								create_unit = {
+									division = "division_template = \"Banda Irregolare Libica\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 1
+								}
+								create_unit = {
+									division = "division_template = \"Truppe Irregolari a Cavallo\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 1
+								}
+								create_unit = {
+									division = "division_template = \"Truppe Irregolari di Cammelli\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 1
+								}
+							}
 						}
 						else_if = { #Puppet is ETH
 							limit = {
@@ -22109,10 +22896,40 @@ focus_tree = {
 						}
 						prioritize = { 550 559 448 450 271 } # ERITREA / SOMALILAND / TRIPOLI / BENGHASI / ADDIS ABABA
 						if = {
-							limit = { always = no }
+							limit = {
+								is_core_of = ERI
+							}
+							create_unit = {
+								division = "division_template = \"Divisione Ascari Eritrea\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 1
+							}
 						}
 						else_if = {
-							limit = { always = no }
+							limit = {
+								is_core_of = SOM
+							}
+							create_unit = {
+								division = "division_template = \"Divisione Ascari Somala\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+								owner = ROOT
+								count = 1
+							}
+						}
+						else_if = {
+							limit = {
+								is_core_of = LBA
+							}
+							if = {
+								limit = {
+									check_variable = { ROOT.ITA_camelry_raised < 3 }
+								}
+								create_unit = {
+									division = "division_template = \"Reggimento Meharista\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 1
+								}
+								add_to_variable = { ROOT.ITA_camelry_raised = 1 }
+							}
 							else = {
 								create_unit = {
 									division = "division_template = \"Divisione Ascari Libica\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
@@ -22181,7 +22998,72 @@ focus_tree = {
 							}
 						}
 						if = { #Puppet is ERI
-							limit = { always = no }
+							limit = {
+								original_tag = ERI
+							}
+							random_controlled_state = {
+								limit = {
+									is_on_continent = africa
+								}
+								prioritize = { 550 }
+								create_unit = {
+									division = "division_template = \"Divisione Ascari Eritrea\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 1
+								}
+								create_unit = {
+									division = "division_template = \"Cavalleria Coloniale\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 2
+								}
+							}
+						}
+						else_if = { #Puppet is SOM
+							limit = {
+								original_tag = SOM
+							}
+							random_controlled_state = {
+								limit = {
+									is_on_continent = africa
+								}
+								prioritize = { 559 }
+								create_unit = {
+									division = "division_template = \"Divisione Ascari Somala\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 2
+								}
+								create_unit = {
+									division = "division_template = \"Reggimento Meharista\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 1
+								}
+							}
+						}
+						else_if = { #Puppet is LBA
+							limit = {
+								original_tag = LBA
+							}
+							random_controlled_state = {
+								limit = {
+									is_on_continent = africa
+								}
+								prioritize = { 448 }
+								create_unit = {
+									division = "division_template = \"Divisione Ascari Libica\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 1
+								}
+								create_unit = {
+									division = "division_template = \"Cavalleria Coloniale\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 1
+								}
+								create_unit = {
+									division = "division_template = \"Reggimento Meharista\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+									owner = ROOT
+									count = 1
+								}
+							}
 						}
 						else_if = { #Puppet is ETH
 							limit = {

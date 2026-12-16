@@ -1599,6 +1599,7 @@ focus_tree = {
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			88 = {
+				add_core_of = GAL
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 		}
@@ -1615,6 +1616,7 @@ focus_tree = {
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			88 = {
+				add_core_of = GAL
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			create_wargoal = {
@@ -1696,6 +1698,7 @@ focus_tree = {
 		available = {
 			OR = {
 				controls_state = 65
+				has_subject = SAX
 			}
 			86 = {
 				is_controlled_by = ROOT
@@ -1711,6 +1714,15 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			if = {
+				limit = {
+					has_subject = SAX
+				}
+				annex_country = {
+					target = SAX
+					transfer_troops = yes
+				}
+			}
 			65 = {
 				add_core_of = CZE
 			}
@@ -2748,7 +2760,9 @@ focus_tree = {
 
 		completion_reward = {
 			88 = {
+				add_core_of = GAL
 			}
+			release_puppet_on_controlled = GAL
 		}
 	}
 
@@ -3077,7 +3091,12 @@ focus_tree = {
 
 		available = {
 			is_subject = no
-			always = no
+			YUG = {
+				exists = yes
+				is_subject = no
+				has_completed_focus = YUG_limited_self_government
+				has_subject = SLV
+			}
 		}
 
 		completion_reward = {
@@ -3267,6 +3286,25 @@ focus_tree = {
 						name = CZE_demanded_overlordship_HUN
 					}
 					puppet = HUN
+					CRO = {
+						every_core_state = {
+							add_core_of = HUN
+						}
+					}
+					if = {
+						limit = {
+							has_subject = CRO
+							CRO = {
+								is_ai = yes
+							}
+						}
+						HUN = {
+							annex_country = {
+								target = CRO
+								transfer_troops = yes
+							}
+						}
+					}
 				}
 				custom_effect_tooltip = if_they_refuse_tt
 				effect_tooltip = {
@@ -4871,6 +4909,15 @@ focus_tree = {
 			}
 		}
 	
+		bypass = {
+			CZE_SLO_is_not_its_own_thing = no
+			SLO = {
+				is_subject_of = ROOT
+			}
+			NOT = {
+				has_completed_focus = CZE_placate_benes_faction
+			}
+		}
 
 		bypass_effect = {
 			mark_focus_tree_layout_dirty = yes
@@ -4977,6 +5024,16 @@ focus_tree = {
 
 		bypass_effect = {
 			hidden_effect = {
+				if = {
+					limit = {
+						SLO = {
+							is_subject_of = ROOT
+						}
+					}
+					SLO ={
+						set_cosmetic_tag = CZE_puppet
+					}
+				}
 				set_country_flag = CZE_slovakia_autonomy_agreement_was_bypassed
 			}
 		}
@@ -5005,6 +5062,14 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 
 			effect_tooltip = {
+				release_autonomy = {
+    				target = SLO
+    				autonomy_state = autonomy_integrated_puppet
+    				freedom_level = 0.25
+				}
+				SLO = {
+					add_ideas = CZE_federalization_agreement_puppets
+				}
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -5031,7 +5096,13 @@ focus_tree = {
 						}
 					}
 					73 = {
+						remove_core_of = SLO
 					}
+				}
+				release_autonomy = {
+    				target = SLO
+    				autonomy_state = autonomy_integrated_puppet
+    				freedom_level = 0.25
 				}
 				if = {
 					limit = {
@@ -5039,18 +5110,31 @@ focus_tree = {
 							has_completed_focus = CZE_form_a_federation
 						}
 					}
+					SLO ={
+						set_cosmetic_tag = CZE_puppet
+					}
 				}
 				else_if = {
 					limit = {
 						has_completed_focus = CZE_form_a_federation
 					}
+					SLO = {
+						set_cosmetic_tag = CZE_CEF_puppet
+					}
+				}
+				SLO = {
+					add_ideas = CZE_federalization_agreement_puppets
 				}
 				if = {
 					limit = {
 						73 = {
+							NOT = {
+								is_core_of = SLO
+							}
 						}
 					}
 					73 = {
+						add_core_of = SLO
 					}
 				}
 				country_event = {
@@ -5385,7 +5469,14 @@ focus_tree = {
 		}
 	
 		available = {
-			always = no
+			OR = {
+				SLO = {
+					is_subject_of = ROOT
+				}
+				RUT = {
+					is_subject_of = ROOT
+				}
+			}
 		}
 	
 		cancel_if_invalid = yes
@@ -5692,6 +5783,22 @@ focus_tree = {
 						OR = {
 							is_neighbor_of = ROOT
 							original_tag = CZE
+							if = {
+								limit = {
+									SLO = {
+										is_subject_of = CZE
+									}
+								}
+								is_neighbor_of = SLO
+							}
+							if = {
+								limit = {
+									RUT = {
+										is_subject_of = CZE
+									}
+								}
+								is_neighbor_of = RUT
+							}
 						}
 						NOT = {
 							has_war_with = ROOT
@@ -5874,6 +5981,17 @@ focus_tree = {
 		available = {
 			OR = {
 				CZE_SLO_is_not_its_own_thing = yes
+				AND = {
+					SLO = {
+						is_subject_of = ROOT
+						NOT = {
+							has_government = fascism
+						}
+					}
+					ROOT = { #ROOT for tt reasons
+						has_character = CZE_vojtech_tuka
+					}
+				}
 			}
 		}	
 	
@@ -5996,6 +6114,25 @@ focus_tree = {
 				custom_effect_tooltip = CZE_revisit_custom_union_talks_2_tt
 			}
 
+			if = {
+				limit = {
+					NOT = {
+						is_neighbor_of = HUN
+					}
+					SLO = {
+						is_subject_of = ROOT
+						is_neighbor_of = HUN
+					}
+					HUN = {
+						NOT = {
+							has_war_with = ROOT
+						}
+					}
+				}
+				HUN = {
+					country_event = { id = MUN_czech.1040 hours = 2 }
+				}
+			}
 
 			custom_effect_tooltip = if_they_refuse_tt
 			event_option_tooltip = MUN_czech.1040.b
@@ -6054,6 +6191,8 @@ focus_tree = {
 				if = {
 					limit = {
 						NOT = {
+							original_tag = RUT
+							original_tag = SLO
 							has_idea = CZE_federalization_agreement_puppets
 						}
 					}
@@ -8773,6 +8912,13 @@ focus_tree = {
 											has_completed_focus = CZE_elevate_slovak_officers 
 										}
 									}
+									SLO = {
+										exists = yes
+										NOT = {
+											has_government = fascism
+											is_subject_of = ROOT
+										}
+									}
 								}
 							}
 							AND = {
@@ -8781,6 +8927,12 @@ focus_tree = {
 									ROOT = {
 										NOT = {
 											has_completed_focus = CZE_elevate_slovak_officers 
+										}
+									}
+									SLO = {
+										exists = yes
+										NOT = {
+											is_subject_of = ROOT
 										}
 									}
 								}
@@ -9057,11 +9209,36 @@ focus_tree = {
 
 		available = {
 			is_subject = no
-			always = no
-			always = no
+			SLO = {
+				exists = no			#no stealing of someone elses puppet
+				all_core_state = {	#ensure no shenanigans where its released while occupied
+					OR = {
+						is_fully_controlled_by = ROOT
+						NOT = {
+							is_owned_by = ROOT
+						}
+					}
+				}
+			}
+			RUT = {
+				exists = no			#no stealing of someone elses puppet
+				all_core_state = {	#ensure no shenanigans where its released while occupied
+					OR = {
+						is_fully_controlled_by = ROOT
+						NOT = {
+							is_owned_by = ROOT
+						}
+					}
+				}
+			}
 		}
 
 		completion_reward = {
+			release_autonomy = {
+				target = SLO
+				autonomy_state = autonomy_integrated_puppet
+				freedom_level = 0.5
+			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			hidden_effect = {
 				set_cosmetic_tag = CZE_union	#must happen last or the CZE_only cosmetic tag gets applied
@@ -9070,6 +9247,11 @@ focus_tree = {
 				set_cosmetic_tag = CZE_union_communism
 			}
 			hidden_effect = {				#readd cores so it could be diplo-annexed back
+				SLO = {
+					every_core_state = {
+						add_core_of = ROOT
+					}
+				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -9159,7 +9341,7 @@ focus_tree = {
 				name = CZE_exchange_military_expertise
 				cost_reduction = 0.5
 				uses = 2
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -10125,7 +10307,7 @@ focus_tree = {
 
 	focus = {
 		id = CZE_strengthen_the_little_entente
-		icon = GFX_focus_ROM_reaffirm_the_little_entente
+		icon = GFX_focus_AUS_invite_the_entente
 
 		prerequisite = {
 			focus = CZE_forgive_trading_debts
@@ -11680,7 +11862,7 @@ focus_tree = {
 				ahead_reduction = 0.50
 				bonus = 1
 				uses = 1
-				category = cat_train_tech
+				category = train_tech
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -14783,11 +14965,17 @@ focus_tree = {
 									value > 19
 								}
 							}
+							original_tag = AFG
 							original_tag = BUL
 							original_tag = JAP
 							original_tag = TUR
+							original_tag = BOL
+							original_tag = ECU
 							original_tag = GUT
+							original_tag = NIC
 							original_tag = VEN
+							original_tag = COL
+							original_tag = URG
 						}
 					}
 					add_relation_modifier = {
@@ -15818,7 +16006,7 @@ focus_tree = {
 				name = CZE_establish_a_armament_factory_in_uhersky_brod
 				bonus = 1
 				uses = 1
-				category = cat_infantry_tech
+				category = infantry_weapons
 			}
 
 			random_owned_controlled_state = {
@@ -16656,7 +16844,7 @@ focus_tree = {
 				name = CZE_continue_armed_force_reform
 				cost_reduction = 0.25
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -16782,7 +16970,7 @@ focus_tree = {
 				name = CZE_air_force_officer_recruitment
 				cost_reduction = 0.50
 				uses = 1
-				category = cat_air_doctrine
+				category = air_doctrine
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -16914,7 +17102,7 @@ focus_tree = {
 				name = CZE_expand_airfield_capacity
 				cost_reduction = 0.25
 				uses = 1
-				category = cat_air_doctrine
+				category = air_doctrine
 			}
 
 			if = {
@@ -17088,7 +17276,7 @@ focus_tree = {
 				name = CZE_air_training_abroad
 				cost_reduction = 0.25
 				uses = 1
-				category = cat_air_doctrine
+				category = air_doctrine
 			}
 		}
 		search_filters = { FOCUS_FILTER_AIR_XP }
@@ -18271,14 +18459,14 @@ focus_tree = {
 					name = CZE_expand_the_horska_divisions
 					cost_reduction = 0.25
 					uses = 2
-					category = cat_special_forces_doctrine
+					category = cat_mountaineers_doctrine
 				}
 			}
 			add_tech_bonus = {
 				name = CZE_expand_the_horska_divisions
 				bonus = 1.0
 				uses = 1
-				category = cat_mountaineers_tech
+				category = mountaineers_tech
 			}
 		}
 		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_RESEARCH }
@@ -18689,7 +18877,7 @@ focus_tree = {
 				name = CZE_recon_in_force
 				bonus = 3
 				uses = 1
-				category = cat_recon_tech
+				category = recon_tech
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -18736,7 +18924,7 @@ focus_tree = {
 				name = CZE_integrate_fortification_engineers
 				bonus = 1
 				uses = 1
-				category = cat_engineers_tech
+				category = engineers_tech
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -18798,7 +18986,7 @@ focus_tree = {
 				name = CZE_logistics_beyond_the_sudetes
 				bonus = 1
 				uses = 1
-				category = cat_logistics_tech
+				category = logistics_tech
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -18850,7 +19038,7 @@ focus_tree = {
 				name = CZE_opl_exercises
 				cost_reduction = 0.50
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -18910,14 +19098,14 @@ focus_tree = {
 					name = CZE_rapid_response_divisions 
 					bonus = 1
 					uses = 1
-					category = cat_armored_car_tech
+					category = cat_armored_cars
 				}
 			}
 			add_tech_bonus = {
 				name = CZE_rapid_response_divisions 
 				bonus = 1
 				uses = 1
-				category = cat_mechanized_tech
+				category = cat_mechanized_equipment
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -18974,7 +19162,7 @@ focus_tree = {
 				name = CZE_redouble_tank_development_efforts
 				bonus = 0.75
 				uses = 1
-				category = cat_armour_tech
+				category = armor
 			}
 			if = {
 				limit = {
@@ -19025,7 +19213,7 @@ focus_tree = {
 				name = CZE_redouble_tank_development_efforts
 				bonus = 0.75
 				uses = 1
-				category = cat_armour_tech
+				category = armor
 			}
 			if = {
 				limit = {
@@ -19107,14 +19295,14 @@ focus_tree = {
 				name = CZE_rearmed_and_retooled
 				bonus = 0.50
 				uses = 1
-				category = cat_medium_chassis_tech
+				category = cat_medium_armor
 			}
 			add_tech_bonus = {
 				name = CZE_rearmed_and_retooled
 				bonus = 1
 				uses = 1
 				ahead_reduction = 1
-				category = cat_heavy_chassis_tech
+				category = cat_heavy_armor
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -19182,7 +19370,7 @@ focus_tree = {
 				name = CZE_the_tvp_project
 				bonus = 1
 				uses = 1
-				category = cat_armour_tech
+				category = armor
 			}
 
 			if = {
@@ -19415,7 +19603,7 @@ focus_tree = {
 				name = CZE_anti_tank_development
 				bonus = 0.50
 				uses = 2
-				category = cat_anti_tank_tech
+				category = cat_anti_tank
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -19523,7 +19711,7 @@ focus_tree = {
 				bonus = 1
 				ahead_reduction = 1
 				uses = 1
-				category = cat_engineers_tech
+				category = engineers_tech
 			}
 			if = {
 				limit = {
@@ -19847,7 +20035,12 @@ focus_tree = {
 		}
 	
 		available = {
-			always = no
+			SLO = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+				}
+			}
 		}
 	
 		completion_reward = {
@@ -19900,7 +20093,7 @@ focus_tree = {
 				name = CZE_elevate_slovak_officers
 				cost_reduction = 0.25
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 		}
 		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
@@ -20002,7 +20195,7 @@ focus_tree = {
 				name = CZE_improve_the_current_officer_pool
 				cost_reduction = 0.75
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 		}
 		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_ARMY_XP FOCUS_FILTER_HISTORICAL }
@@ -20667,13 +20860,13 @@ focus_tree = {
 					name = CZE_restart_naval_gun_production
 					bonus = 0.25
 					uses = 1
-					category = cat_naval_tech
+					category = naval_equipment
 				}
 				add_tech_bonus = {
 					name = CZE_restart_naval_gun_production
 					bonus = 0.50
 					uses = 1
-					category = cat_ship_weapon_tech
+					category = naval_artillery
 				}
 			}
 			else = {
@@ -20681,7 +20874,7 @@ focus_tree = {
 					name = CZE_restart_naval_gun_production
 					bonus = 0.25
 					uses = 2
-					category = cat_naval_tech
+					category = naval_equipment
 				}
 			}
 
@@ -20913,13 +21106,13 @@ focus_tree = {
 				name = CZE_legacy_of_the_kriegsmarine
 				bonus = 0.25
 				uses = 1
-				category = cat_battleship_tech
+				category = bb_tech
 			}
 			add_doctrine_cost_reduction = {
 				name = CZE_legacy_of_the_kriegsmarine
 				cost_reduction = 0.25
 				uses = 2
-				category = naval_doctrine
+				category = fleet_in_being_tree
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
@@ -20966,7 +21159,8 @@ focus_tree = {
 				bonus = 1.0
 				ahead_reduction = 2
 				uses = 1
-				category = cat_battleship_tech
+				category = bc_tech
+				category = bb_tech
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -21014,7 +21208,7 @@ focus_tree = {
 				bonus = 1.0
 				ahead_reduction = 1
 				uses = 1
-				category = cat_cruiser_tech
+				category = ca_tech
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -21082,13 +21276,13 @@ focus_tree = {
 				name = CZE_leverage_gunboat_experience
 				bonus = 0.25
 				uses = 1
-				category = cat_destroyer_tech
+				category = dd_tech
 			}
 			add_doctrine_cost_reduction = {
 				name = CZE_leverage_gunboat_experience
 				cost_reduction = 0.25
 				uses = 2
-				category = naval_doctrine
+				category = fleet_in_being_tree
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
@@ -21136,7 +21330,7 @@ focus_tree = {
 				bonus = 1.0
 				ahead_reduction = 1
 				uses = 1
-				category = cat_destroyer_tech
+				category = dd_tech
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -21202,13 +21396,13 @@ focus_tree = {
 				name = CZE_wolfs_of_bohemia
 				bonus = 0.25
 				uses = 1
-				category = cat_submarine_tech
+				category = ss_tech
 			}
 			add_doctrine_cost_reduction = {
 				name = CZE_wolfs_of_bohemia
 				cost_reduction = 0.25
 				uses = 2
-				category = naval_doctrine	
+				category = trade_interdiction_tree	
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
@@ -21255,7 +21449,7 @@ focus_tree = {
 				bonus = 1.0
 				ahead_reduction = 1
 				uses = 1
-				category = cat_submarine_tech
+				category = ss_tech
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -21339,7 +21533,7 @@ focus_tree = {
 				name = CZE_a_modern_navy
 				bonus = 0.75
 				uses = 1
-				category = cat_naval_tech
+				category = naval_equipment
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -21396,7 +21590,7 @@ focus_tree = {
 				name = CZE_naval_aviation 
 				bonus = 1.0
 				uses = 1
-				category = cat_carrier_tech
+				category = cv_tech
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -21449,7 +21643,7 @@ focus_tree = {
 				name = CZE_across_the_atlantic
 				bonus = 1.0
 				uses = 1
-				category = cat_naval_invasion_tech 
+				category = tp_tech 
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt

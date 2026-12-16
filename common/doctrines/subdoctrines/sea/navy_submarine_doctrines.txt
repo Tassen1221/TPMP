@@ -1,7 +1,68 @@
-submarine_doctrine_1 = {
+wolfpacks = {
     track = submarines
-    name = SUBDOCTRINE_SUBMARINE_1
-    description = SUBDOCTRINE_SUBMARINE_1_DESC
+    name = SUBDOCTRINE_SUBMARINE_WOLFPACKS
+    description = SUBDOCTRINE_SUBMARINE_WOLFPACKS_DESC
+    icon = GFX_doctrine_wolfpacks_medium
+
+    xp_cost = 0
+    xp_type = navy
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = { 
+        base = 1
+        modifier = {
+            factor = 75
+            original_tag = GER
+        }
+    }
+
+    # EFFECTS
+	naval_retreat_speed_after_initial_combat = 0.15
+	submarine = {
+		max_organisation = 10
+	}
+
+    rewards = {
+		predictive_expertise = {
+			submarine = {
+				naval_torpedo_hit_chance_factor = 0.05
+			}
+		}
+		pack_search_patterns = {
+			submarine = {
+				surface_detection = 0.15
+				convoy_raiding_coordination = 0.20
+			}
+		}
+		improvisation = {
+			submarine = {
+				max_strength = 0.2
+				max_organisation = 10
+			}
+		}
+        rough_weather_procedure = {
+			equipment_bonus = {
+                ship_hull_submarine = {
+				    naval_weather_penalty_factor = -0.15
+		        }
+            }
+		}
+		wolfpack_coordination = {
+			submarine = {
+				surface_detection = 0.15
+				convoy_raiding_coordination = 0.10
+			}
+		}
+    }
+}
+
+submarine_fleet_operations = {
+    track = submarines
+    name = SUBDOCTRINE_SUBMARINE_FLEET_OPERATIONS
+    description = SUBDOCTRINE_SUBMARINE_FLEET_OPERATIONS_DESC
     icon = GFX_doctrine_submarine_operations_medium
 
     xp_cost = 0
@@ -129,9 +190,7 @@ submarine_coastal_defense = {
     }
 
     submarine = {
-        max_organisation = 5
-        torpedo_attack = 0.03
-        lg_attack = 0.03
+        supply_consumption = -0.02
     }
 
     rewards = {
@@ -265,38 +324,69 @@ long_range_submarines = {
                 }
             }
             submarine = {
-                max_organisation = 5
-                torpedo_attack = 0.03
-                lg_attack = 0.03
+                max_organisation = 10
             }
         }
-        b = {
+        improved_dive_protocols = {
+            equipment_bonus = {
+                ship_hull_fleet_submarine = {
+                    surface_visibility = -0.05
+                    instant = yes
+                }
+                ship_hull_cruiser_submarine = {
+                    surface_visibility = -0.05
+                    instant = yes
+                }
+                ship_hull_carrier_submarine = {
+                    surface_visibility = -0.1
+                    instant = yes
+
+                }
+            }
+        }
+        support_the_surface = {
+            equipment_bonus = {
+                ship_hull_fleet_submarine = {
+                    naval_speed = 0.1
+                    torpedo_attack = 0.2
+                    instant = yes
+                }
+                ship_hull_cruiser_submarine = {
+                    naval_speed = 0.1
+                    torpedo_attack = 0.2
+                    instant = yes
+                }
+                ship_hull_carrier_submarine = {
+                    naval_speed = 0.2
+                    instant = yes
+                }
+            }
+        }
+        stowage_efficiency = {
+            equipment_bonus = {
+                ship_hull_fleet_submarine = {
+                    fuel_consumption = -0.2
+                    instant = yes
+                }
+                ship_hull_cruiser_submarine = {
+                    fuel_consumption = -0.2
+                    instant = yes
+                }
+                ship_hull_carrier_submarine = {
+                    submarine_carrier_size = 2
+                    instant = yes
+                }
+            }
+        }
+
+        deep_water_supremacy = {
             submarine = {
-                max_organisation = 5
-                torpedo_attack = 0.03
-                lg_attack = 0.03
+                sub_detection = 0.2
+                torpedo_attack = 0.1
             }
-        }
-        c = {
-            submarine = {
-                max_organisation = 5
-                torpedo_attack = 0.03
-                lg_attack = 0.03
-            }
-        }
-        d = {
-            submarine = {
-                max_organisation = 5
-                torpedo_attack = 0.03
-                lg_attack = 0.03
-            }
-        }
-        e = {
-            submarine = {
-                max_organisation = 5
-                torpedo_attack = 0.03
-                lg_attack = 0.03
-            }
-        }
+        }   
+
     }
-}
+
+
+

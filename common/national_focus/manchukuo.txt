@@ -315,6 +315,15 @@
 			OR = {
 				num_of_factories > 50
 				all_state = {
+					OR = {
+						NOT = { is_core_of = CHI }
+						NOT = { is_core_of = PRC }
+						OR = {
+							is_controlled_by = ROOT
+							CONTROLLER = { is_in_faction_with = ROOT }
+							CONTROLLER = { is_subject_of = ROOT }
+						}
+					}
 				}
 			}
 		}
@@ -1095,7 +1104,7 @@
 				name = MAN_alliance_with_the_kwantung_army
 				cost_reduction = 0.5
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 
 		}
@@ -1162,9 +1171,23 @@
 		available = {
 			is_subject_of = JAP
 			NOT = { has_war_with = JAP }
-			always = no
+			NOT = { has_war_with = MEN }
+			MEN = {
+				exists = yes
+				is_subject_of = JAP
+			}
 		}
 
+		bypass = {
+			MEN = {
+				OR = {
+					exists = no
+					NOT = {
+						is_subject_of = JAP
+					}
+				}
+			}
+		}
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -1174,6 +1197,7 @@
 		
 
 		completion_reward = {
+			annex_country = { target = MEN transfer_troops = yes }
 		}
 	}
 
@@ -2139,18 +2163,16 @@
 		}
 
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = MAN_claim_the_mandate_of_heaven_available_tt
-				all_state = {
-					OR = {
-						NOT = { is_core_of = ROOT }
-						state = 729
-						state = 326
-						state = 728
-						state = 524
-						is_controlled_by = ROOT
-					}
+			all_state = { 
+				OR = {
+					NOT = { is_core_of = ROOT }
+					state = 729
+					state = 326
+					state = 728
+					state = 524
+					is_controlled_by = ROOT
 				}
+				
 			}
 		}
 

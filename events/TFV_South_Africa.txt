@@ -190,44 +190,65 @@ country_event = {
 		name = tfv_south_africa.4.a
 		if = {
 			limit = { 
+				BOT = { exists = no }	
 			}
+			release = BOT
 			ENG = {
+				puppet = BOT
 			}
 		}
 		if = {
 			limit = { 
+				ZIM = { exists = no }	
 			}
+			release = ZIM
 			ENG = {
+				puppet = ZIM
 			}
 		}
 		if = {
 			limit = { 
+				ZAM = { exists = no }	
 			}
+			release = ZAM
 			ENG = {
+				puppet = ZAM
 			}
 		}
 		if = {
 			limit = { 
+				MLW = { exists = no }	
 			}
+			release = MLW
 			ENG = {
+				puppet = MLW
 			}
 		}
 		if = {
 			limit = { 
+				TZN = { exists = no }	
 			}
+			release = TZN
 			ENG = {
+				puppet = TZN
 			}
 		}
 		if = {
 			limit = { 
+				KEN = { exists = no } 
 			}
+			release = KEN			
 			ENG = { 
+				puppet = KEN 
 			}
 		}
 		if = {
 			limit = { 
+				UGA = { exists = no }	
 			}
+			release = UGA
 			ENG = {
+				puppet = UGA
 			}
 		}
 		SAF = { transfer_state = 542 }
@@ -1227,7 +1248,21 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-			SAF = { }
+			ANG = { 
+				if = {
+					limit = { 
+						SAF = { 
+							controls_state = 540 
+							controls_state = 891 
+							controls_state = 892 
+						} 
+					}
+					transfer_state = 540
+					transfer_state = 891
+					transfer_state = 892
+				}
+			}
+			SAF = { puppet = ANG }
 			set_country_flag = SAF_released_ANG
 	}
 
@@ -1236,8 +1271,32 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
+		ANG = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 540 
+						controls_state = 891 
+						controls_state = 892 
+					} 
+				}
+				transfer_state = 540
+				transfer_state = 891
+				transfer_state = 892
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+						ideology = communism
+						popularity = 0.75
+				}
+			}
+		}
 		set_country_flag = SAF_released_ANG
-		SAF = { }
+		SAF = { add_to_faction = ANG }
 	}		
 }
 	
@@ -1254,7 +1313,21 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-			SAF = { }
+			MZB = { 
+				if = {
+					limit = { 
+						SAF = { 
+							controls_state = 544 							
+							controls_state = 896 							
+							controls_state = 897 							
+						} 
+					}
+					transfer_state = 544
+					transfer_state = 896
+					transfer_state = 897
+				}
+			}
+			SAF = { puppet = MZB }
 			set_country_flag = SAF_released_MZB
 	}
 
@@ -1263,9 +1336,33 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
+			MZB = { 
+				if = {
+					limit = { 
+						SAF = { 
+							controls_state = 544
+							controls_state = 896 							
+							controls_state = 897 
+						} 
+					}
+					transfer_state = 544
+					transfer_state = 896
+					transfer_state = 897
+				}
+				hidden_effect = {
+					set_politics = {
+						ruling_party = communism
+						elections_allowed = no
+					}
+					add_popularity = {
+						ideology = communism
+						popularity = 0.75
+					}
+				}
+			}
 
 		set_country_flag = SAF_released_MZB
-		SAF = { }		
+		SAF = { add_to_faction = MZB }		
 	}	
 }
 
@@ -1282,7 +1379,28 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-			SAF = { }
+			COG = { 
+				if = {
+					limit = { 
+						SAF = { 
+							controls_state = 295 
+							controls_state = 538 
+							controls_state = 718 
+							controls_state = 888 
+							controls_state = 889 
+							controls_state = 890 
+							} 
+
+						}
+							transfer_state = 295
+							transfer_state = 538
+							transfer_state = 718
+							transfer_state = 888
+							transfer_state = 889
+							transfer_state = 890
+					}
+				}
+			SAF = { puppet = COG }
 			set_country_flag = SAF_released_COG
 	}
 
@@ -1291,9 +1409,40 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
+			COG = { 
+				if = {
+					limit = { 
+						SAF = { 
+							controls_state = 295 
+							controls_state = 538 
+							controls_state = 718 
+							controls_state = 888 
+							controls_state = 889 
+							controls_state = 890
+							} 
+
+						}
+						transfer_state = 295
+						transfer_state = 538
+						transfer_state = 718
+						transfer_state = 888
+						transfer_state = 889
+						transfer_state = 890
+					}
+				hidden_effect = {
+					set_politics = {
+						ruling_party = communism
+						elections_allowed = no
+					}
+					add_popularity = {
+						ideology = communism
+						popularity = 0.75
+					}
+				}	
+			}
 						
 			set_country_flag = SAF_released_COG
-			SAF = { }		
+			SAF = { add_to_faction = COG }		
 	}		
 }
 
@@ -1311,7 +1460,18 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-			SAF = { }
+			ZIM = { 
+				if = {
+				limit = { 
+					SAF = { 
+						controls_state = 545  
+						} 
+
+					}
+						transfer_state = 545
+					}
+				}
+			SAF = { puppet = ZIM }
 			set_country_flag = SAF_released_ZIM
 	}
 
@@ -1320,9 +1480,32 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
+			ZIM = { 
+				if = {
+					limit = { 
+						SAF = { 
+							controls_state = 545 
+							
+							} 
+
+						}
+						transfer_state = 545
+						
+					}
+				hidden_effect = {
+					set_politics = {
+						ruling_party = communism
+						elections_allowed = no
+					}
+					add_popularity = {
+						ideology = communism
+						popularity = 0.75
+					}
+				}
+			}
 
 			set_country_flag = SAF_released_ZIM
-			SAF = { }		
+			SAF = { add_to_faction = ZIM }		
 	}
 	
 }
@@ -1340,7 +1523,24 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-			SAF = { }
+			KEN = { 
+				if = {
+				limit = { 
+					SAF = { 
+						controls_state = 547
+						controls_state = 903
+						controls_state = 904
+						controls_state = 905
+						} 
+
+					}
+						transfer_state = 547
+						transfer_state = 903
+						transfer_state = 904
+						transfer_state = 905
+					}
+				}
+			SAF = { puppet = KEN }
 			set_country_flag = SAF_released_KEN
 	}
 
@@ -1349,8 +1549,35 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
+			KEN = { 
+				if = {
+					limit = { 
+						SAF = { 
+							controls_state = 547 
+							controls_state = 903
+							controls_state = 904
+							controls_state = 905
+							} 
+
+						}
+						transfer_state = 547
+						transfer_state = 903
+						transfer_state = 904
+						transfer_state = 905
+					}
+				hidden_effect = {
+					set_politics = {
+						ruling_party = communism
+						elections_allowed = no
+					}
+					add_popularity = {
+						ideology = communism
+						popularity = 0.75
+					}
+				}
+			}			
 			set_country_flag = SAF_released_KEN
-			SAF = { }		
+			SAF = { add_to_faction = KEN }		
 	}
 }
 
@@ -1367,7 +1594,21 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		MAD = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 543
+						controls_state = 706
+						controls_state = 708
+					} 
+				}
+				transfer_state = 543
+				transfer_state = 706
+				transfer_state = 708
+			}
+		}
+		SAF = { puppet = MAD }
 	}
 
 	option = { #full freedom
@@ -1375,7 +1616,31 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		MAD = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 543
+						controls_state = 706
+						controls_state = 708 
+					} 
+				}
+				transfer_state = 543
+				transfer_state = 706
+				transfer_state = 708
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = MAD }		
 	}
 }
 
@@ -1392,7 +1657,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		BOT = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 542
+					} 
+				}
+				transfer_state = 542
+			}
+		}
+		SAF = { puppet = BOT }
 	}
 
 	option = { #full freedom
@@ -1400,7 +1675,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		BOT = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 542
+					}
+				}
+				transfer_state = 542
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = BOT }		
 	}
 }
 
@@ -1417,7 +1712,25 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		ZAM = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 771
+					} 
+				}
+				transfer_state = 771
+			}
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 981
+					} 
+				}
+				transfer_state = 981
+			}
+		}
+		SAF = { puppet = ZAM }
 	}
 
 	option = { #full freedom
@@ -1425,7 +1738,35 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		ZAM = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 771
+					}
+				}
+				transfer_state = 771
+			}
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 981
+					}
+				}
+				transfer_state = 981
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = ZAM }		
 	}
 }
 
@@ -1442,7 +1783,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		MLW = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 770
+					} 
+				}
+				transfer_state = 770
+			}
+		}
+		SAF = { puppet = MLW }
 	}
 
 	option = { #full freedom
@@ -1450,7 +1801,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		MLW = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 770
+					}
+				}
+				transfer_state = 770
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = MLW }		
 	}
 }
 
@@ -1467,7 +1838,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		TZN = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 546
+					} 
+				}
+				transfer_state = 546
+			}
+		}
+		SAF = { puppet = TZN }
 	}
 
 	option = { #full freedom
@@ -1475,7 +1856,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		TZN = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 546
+					}
+				}
+				transfer_state = 546
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = TZN }		
 	}
 }
 
@@ -1492,7 +1893,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		UGA = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 548
+					} 
+				}
+				transfer_state = 548
+			}
+		}
+		SAF = { puppet = UGA }
 	}
 
 	option = { #full freedom
@@ -1500,7 +1911,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		UGA = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 548
+					}
+				}
+				transfer_state = 548
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = UGA }		
 	}
 }
 
@@ -1517,7 +1948,31 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		SUD = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 549
+						controls_state = 551
+						controls_state = 767
+						controls_state = 883
+						controls_state = 884
+						controls_state = 885
+						controls_state = 886
+						controls_state = 887
+					} 
+				}
+				transfer_state = 549
+				transfer_state = 551
+				transfer_state = 767
+				transfer_state = 883
+				transfer_state = 884
+				transfer_state = 885
+				transfer_state = 886
+				transfer_state = 887
+			}
+		}
+		SAF = { puppet = SUD }
 	}
 
 	option = { #full freedom
@@ -1525,7 +1980,41 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		SUD = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 549
+						controls_state = 551
+						controls_state = 767
+						controls_state = 883
+						controls_state = 884
+						controls_state = 885
+						controls_state = 886
+						controls_state = 887
+					}
+				}
+				transfer_state = 549
+				transfer_state = 551
+				transfer_state = 767
+				transfer_state = 883
+				transfer_state = 884
+				transfer_state = 885
+				transfer_state = 886
+				transfer_state = 887
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = SUD }		
 	}
 }
 
@@ -1542,7 +2031,31 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		EGY = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 552
+						controls_state = 456
+						controls_state = 457
+						controls_state = 447
+						controls_state = 452
+						controls_state = 446
+						controls_state = 907
+						controls_state = 453
+					} 
+				}
+				transfer_state = 552
+				transfer_state = 456
+				transfer_state = 457
+				transfer_state = 447
+				transfer_state = 452
+				transfer_state = 446
+				transfer_state = 907
+				transfer_state = 453
+			}
+		}
+		SAF = { puppet = EGY }
 	}
 
 	option = { #full freedom
@@ -1550,7 +2063,41 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		EGY = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 552
+						controls_state = 456
+						controls_state = 457
+						controls_state = 447
+						controls_state = 452
+						controls_state = 446
+						controls_state = 907
+						controls_state = 453
+					}
+				}
+				transfer_state = 552
+				transfer_state = 456
+				transfer_state = 457
+				transfer_state = 447
+				transfer_state = 452
+				transfer_state = 446
+				transfer_state = 907
+				transfer_state = 453
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = EGY }		
 	}
 }
 
@@ -1567,7 +2114,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		ERI = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 550
+					} 
+				}
+				transfer_state = 550
+			}
+		}
+		SAF = { puppet = ERI }
 	}
 
 	option = { #full freedom
@@ -1575,7 +2132,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		ERI = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 550
+					}
+				}
+				transfer_state = 550
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = ERI }		
 	}
 }
 
@@ -1647,7 +2224,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		DJI = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 268
+					} 
+				}
+				transfer_state = 268
+			}
+		}
+		SAF = { puppet = DJI }
 	}
 
 	option = { #full freedom
@@ -1655,7 +2242,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		DJI = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 268
+					}
+				}
+				transfer_state = 268
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = DJI }		
 	}
 }
 
@@ -1672,7 +2279,19 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		SOM = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 269
+						controls_state = 559
+					} 
+				}
+				transfer_state = 269
+				transfer_state = 559
+			}
+		}
+		SAF = { puppet = SOM }
 	}
 
 	option = { #full freedom
@@ -1680,7 +2299,29 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		SOM = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 269
+						controls_state = 559
+					}
+				}
+				transfer_state = 269
+				transfer_state = 559
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = SOM }		
 	}
 }
 
@@ -1697,7 +2338,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		RWA = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 768
+					} 
+				}
+				transfer_state = 768
+			}
+		}
+		SAF = { puppet = RWA }
 	}
 
 	option = { #full freedom
@@ -1705,7 +2356,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		RWA = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 768
+					}
+				}
+				transfer_state = 768
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = RWA }		
 	}
 }
 
@@ -1722,7 +2393,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		BRD = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 769
+					} 
+				}
+				transfer_state = 769
+			}
+		}
+		SAF = { puppet = BRD }
 	}
 
 	option = { #full freedom
@@ -1730,7 +2411,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		BRD = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 769
+					}
+				}
+				transfer_state = 769
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = BRD }		
 	}
 }
 
@@ -1747,7 +2448,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		RCG = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 772
+					} 
+				}
+				transfer_state = 772
+			}
+		}
+		SAF = { puppet = RCG }
 	}
 
 	option = { #full freedom
@@ -1755,7 +2466,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		RCG = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 772
+					}
+				}
+				transfer_state = 772
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = RCG }		
 	}
 }
 
@@ -1772,7 +2503,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		GAB = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 539
+					} 
+				}
+				transfer_state = 539
+			}
+		}
+		SAF = { puppet = GAB }
 	}
 
 	option = { #full freedom
@@ -1780,7 +2521,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		GAB = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 539
+					}
+				}
+				transfer_state = 539
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = GAB }		
 	}
 }
 
@@ -1797,7 +2558,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		EQG = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 297
+					} 
+				}
+				transfer_state = 297
+			}
+		}
+		SAF = { puppet = EQG }
 	}
 
 	option = { #full freedom
@@ -1805,7 +2576,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		EQG = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 297
+					}
+				}
+				transfer_state = 297
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = EQG }		
 	}
 }
 
@@ -1822,7 +2613,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		CMR = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 773
+					} 
+				}
+				transfer_state = 773
+			}
+		}
+		SAF = { puppet = CMR }
 	}
 
 	option = { #full freedom
@@ -1830,7 +2631,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		CMR = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 773
+					}
+				}
+				transfer_state = 773
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = CMR }		
 	}
 }
 
@@ -1847,7 +2668,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		CAR = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 660
+					} 
+				}
+				transfer_state = 660
+			}
+		}
+		SAF = { puppet = CAR }
 	}
 
 	option = { #full freedom
@@ -1855,7 +2686,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		CAR = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 660
+					}
+				}
+				transfer_state = 660
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = CAR }		
 	}
 }
 
@@ -1872,7 +2723,19 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		CHA = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 774
+						controls_state = 775
+					} 
+				}
+				transfer_state = 774
+				transfer_state = 775
+			}
+		}
+		SAF = { puppet = CHA }
 	}
 
 	option = { #full freedom
@@ -1880,7 +2743,29 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		CHA = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 774
+						controls_state = 775
+					}
+				}
+				transfer_state = 774
+				transfer_state = 775
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = CHA }		
 	}
 }
 
@@ -1897,7 +2782,23 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		NGA = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 558
+						controls_state = 900
+						controls_state = 901
+						controls_state = 902
+					} 
+				}
+				transfer_state = 558
+				transfer_state = 900
+				transfer_state = 901
+				transfer_state = 902
+			}
+		}
+		SAF = { puppet = NGA }
 	}
 
 	option = { #full freedom
@@ -1905,7 +2806,33 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		NGA = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 558
+						controls_state = 900
+						controls_state = 901
+						controls_state = 902
+					}
+				}
+				transfer_state = 558
+				transfer_state = 900
+				transfer_state = 901
+				transfer_state = 902
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = NGA }		
 	}
 }
 
@@ -1922,7 +2849,19 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		NGR = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 781
+						controls_state = 515
+					} 
+				}
+				transfer_state = 781
+				transfer_state = 515
+			}
+		}
+		SAF = { puppet = NGR }
 	}
 
 	option = { #full freedom
@@ -1930,7 +2869,29 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		NGR = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 781
+						controls_state = 515
+					}
+				}
+				transfer_state = 781
+				transfer_state = 515
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = NGR }		
 	}
 }
 
@@ -1947,7 +2908,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		DAH = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 776
+					} 
+				}
+				transfer_state = 776
+			}
+		}
+		SAF = { puppet = DAH }
 	}
 
 	option = { #full freedom
@@ -1955,7 +2926,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		DAH = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 776
+					}
+				}
+				transfer_state = 776
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = DAH }		
 	}
 }
 
@@ -1972,7 +2963,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		TOG = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 777
+					} 
+				}
+				transfer_state = 777
+			}
+		}
+		SAF = { puppet = TOG }
 	}
 
 	option = { #full freedom
@@ -1980,7 +2981,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		TOG = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 777
+					}
+				}
+				transfer_state = 777
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = TOG }		
 	}
 }
 
@@ -1997,7 +3018,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		GHA = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 274
+					} 
+				}
+				transfer_state = 274
+			}
+		}
+		SAF = { puppet = GHA }
 	}
 
 	option = { #full freedom
@@ -2005,7 +3036,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		GHA = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 274
+					}
+				}
+				transfer_state = 274
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = GHA }		
 	}
 }
 
@@ -2022,7 +3073,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		IVO = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 779
+					} 
+				}
+				transfer_state = 779
+			}
+		}
+		SAF = { puppet = IVO }
 	}
 
 	option = { #full freedom
@@ -2030,7 +3091,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		IVO = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 779
+					}
+				}
+				transfer_state = 779
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = IVO }		
 	}
 }
 
@@ -2047,7 +3128,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		VOL = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 778
+					} 
+				}
+				transfer_state = 778
+			}
+		}
+		SAF = { puppet = VOL }
 	}
 
 	option = { #full freedom
@@ -2055,7 +3146,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		VOL = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 778
+					}
+				}
+				transfer_state = 778
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = VOL }		
 	}
 }
 
@@ -2072,7 +3183,23 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		MLI = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 556
+						controls_state = 782
+						controls_state = 898
+						controls_state = 899
+					} 
+				}
+				transfer_state = 556
+				transfer_state = 782
+				transfer_state = 898
+				transfer_state = 899
+			}
+		}
+		SAF = { puppet = MLI }
 	}
 
 	option = { #full freedom
@@ -2080,7 +3207,33 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		MLI = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 556
+						controls_state = 782
+						controls_state = 898
+						controls_state = 899
+					}
+				}
+				transfer_state = 556
+				transfer_state = 782
+				transfer_state = 898
+				transfer_state = 899
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = MLI }		
 	}
 }
 
@@ -2097,7 +3250,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		SIE = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 700
+					} 
+				}
+				transfer_state = 700
+			}
+		}
+		SAF = { puppet = SIE }
 	}
 
 	option = { #full freedom
@@ -2105,7 +3268,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		SIE = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 700
+					}
+				}
+				transfer_state = 700
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = SIE }		
 	}
 }
 
@@ -2122,7 +3305,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		GNA = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 780
+					} 
+				}
+				transfer_state = 780
+			}
+		}
+		SAF = { puppet = GNA }
 	}
 
 	option = { #full freedom
@@ -2130,7 +3323,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		GNA = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 780
+					}
+				}
+				transfer_state = 780
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = GNA }		
 	}
 }
 
@@ -2147,7 +3360,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		GNB = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 296
+					} 
+				}
+				transfer_state = 296
+			}
+		}
+		SAF = { puppet = GNB }
 	}
 
 	option = { #full freedom
@@ -2155,7 +3378,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		GNB = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 296
+					}
+				}
+				transfer_state = 296
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = GNB }		
 	}
 }
 
@@ -2172,7 +3415,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		SEN = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 272
+					} 
+				}
+				transfer_state = 272
+			}
+		}
+		SAF = { puppet = SEN }
 	}
 
 	option = { #full freedom
@@ -2180,7 +3433,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		SEN = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 272
+					}
+				}
+				transfer_state = 272
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = SEN }		
 	}
 }
 
@@ -2197,7 +3470,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		GAM = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 701
+					} 
+				}
+				transfer_state = 701
+			}
+		}
+		SAF = { puppet = GAM }
 	}
 
 	option = { #full freedom
@@ -2205,7 +3488,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		GAM = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 701
+					}
+				}
+				transfer_state = 701
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = GAM }		
 	}
 }
 
@@ -2222,7 +3525,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		LIB = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 298
+					} 
+				}
+				transfer_state = 298
+			}
+		}
+		SAF = { puppet = LIB }
 	}
 
 	option = { #full freedom
@@ -2230,7 +3543,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		LIB = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 298
+					}
+				}
+				transfer_state = 298
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = LIB }		
 	}
 }
 
@@ -2247,7 +3580,19 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		MRT = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 557
+						controls_state = 786
+					} 
+				}
+				transfer_state = 557
+				transfer_state = 786
+			}
+		}
+		SAF = { puppet = MRT }
 	}
 
 	option = { #full freedom
@@ -2255,7 +3600,29 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		MRT = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 557
+						controls_state = 786
+					}
+				}
+				transfer_state = 557
+				transfer_state = 786
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = MRT }		
 	}
 }
 
@@ -2272,7 +3639,17 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		WES = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 699
+					} 
+				}
+				transfer_state = 699
+			}
+		}
+		SAF = { puppet = WES }
 	}
 
 	option = { #full freedom
@@ -2280,7 +3657,27 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		WES = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 699
+					}
+				}
+				transfer_state = 699
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = WES }		
 	}
 }
 
@@ -2297,7 +3694,23 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		ALG = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 459
+						controls_state = 460
+						controls_state = 513
+						controls_state = 514
+					} 
+				}
+				transfer_state = 459
+				transfer_state = 460
+				transfer_state = 513
+				transfer_state = 514
+			}
+		}
+		SAF = { puppet = ALG }
 	}
 
 	option = { #full freedom
@@ -2305,7 +3718,33 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		ALG = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 459
+						controls_state = 460
+						controls_state = 513
+						controls_state = 514
+					}
+				}
+				transfer_state = 459
+				transfer_state = 460
+				transfer_state = 513
+				transfer_state = 514
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = ALG }		
 	}
 }
 
@@ -2322,7 +3761,23 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		MOR = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 290
+						controls_state = 461
+						controls_state = 462
+						controls_state = 783
+					} 
+				}
+				transfer_state = 290
+				transfer_state = 461
+				transfer_state = 462
+				transfer_state = 783
+			}
+		}
+		SAF = { puppet = MOR }
 	}
 
 	option = { #full freedom
@@ -2330,7 +3785,33 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		MOR = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 290
+						controls_state = 461
+						controls_state = 462
+						controls_state = 783
+					}
+				}
+				transfer_state = 290
+				transfer_state = 461
+				transfer_state = 462
+				transfer_state = 783
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = MOR }		
 	}
 }
 
@@ -2347,7 +3828,19 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		TUN = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 458
+						controls_state = 665
+					} 
+				}
+				transfer_state = 458
+				transfer_state = 665
+			}
+		}
+		SAF = { puppet = TUN }
 	}
 
 	option = { #full freedom
@@ -2355,7 +3848,29 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		TUN = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 458
+						controls_state = 665
+					}
+				}
+				transfer_state = 458
+				transfer_state = 665
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = TUN }		
 	}
 }
 
@@ -2372,7 +3887,31 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		SAF = { }
+		LBA = { 
+			if = {
+				limit = { 
+					SAF = { 
+						controls_state = 448
+						controls_state = 449
+						controls_state = 450
+						controls_state = 451
+						controls_state = 661
+						controls_state = 662
+						controls_state = 663
+						controls_state = 273
+					} 
+				}
+				transfer_state = 448
+				transfer_state = 449
+				transfer_state = 450
+				transfer_state = 451
+				transfer_state = 661
+				transfer_state = 662
+				transfer_state = 663
+				transfer_state = 273
+			}
+		}
+		SAF = { puppet = LBA }
 	}
 
 	option = { #full freedom
@@ -2380,6 +3919,40 @@ country_event = {
 		ai_chance = {
 			base = 0
 		}
-		SAF = { }		
+		LBA = {
+			if = {
+				limit = {
+					SAF = {
+						controls_state = 448
+						controls_state = 449
+						controls_state = 450
+						controls_state = 451
+						controls_state = 661
+						controls_state = 662
+						controls_state = 663
+						controls_state = 273
+					}
+				}
+				transfer_state = 448
+				transfer_state = 449
+				transfer_state = 450
+				transfer_state = 451
+				transfer_state = 661
+				transfer_state = 662
+				transfer_state = 663
+				transfer_state = 273
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = 0.75
+				}
+			}
+		}			
+		SAF = { add_to_faction = LBA }		
 	}
 }

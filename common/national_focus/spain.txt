@@ -1087,7 +1087,7 @@ focus_tree = {
 				name = SPA_doctrinal_advancements
 				cost_reduction = 0.5
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 			add_doctrine_cost_reduction = {
 				name = SPA_doctrinal_advancements
@@ -1772,19 +1772,19 @@ focus_tree = {
 				name = SPA_glory_and_wealth_on_the_sea_lanes
 				bonus = 1
 				uses = 1
-				category = cat_cruiser_tech
+				category = ca_tech
 			}
 			add_tech_bonus = {
 				name = SPA_glory_and_wealth_on_the_sea_lanes
 				bonus = 1
 				uses = 1
-				category = cat_destroyer_tech
+				category = dd_tech
 			}
 			add_tech_bonus = {
 				name = SPA_glory_and_wealth_on_the_sea_lanes
 				bonus = 1
 				uses = 1
-				category = cat_submarine_tech
+				category = ss_tech
 			}
 		}
 	}
@@ -1873,13 +1873,13 @@ focus_tree = {
 				name = SPA_a_great_maritime_power
 				bonus = 1
 				uses = 1
-				category = cat_battleship_tech
+				category = bb_tech
 			}
 			add_tech_bonus = {
 				name = SPA_a_great_maritime_power
 				bonus = 1
 				uses = 1
-				category = cat_carrier_tech
+				category = cv_tech
 			}
 			random_owned_controlled_state = {
 				limit = {
@@ -1922,7 +1922,7 @@ focus_tree = {
 				name = SPA_commerce_protection
 				bonus = 1
 				uses = 1
-				category = cat_cruiser_tech
+				category = ca_tech
 			}
 
 			add_mastery_bonus = {
@@ -2143,6 +2143,48 @@ focus_tree = {
 				    expire = 0
 				}
 			}
+			if = {
+				limit = {
+					country_exists = MZB
+					MZB = {
+						NOT = { is_subject_of = ROOT }
+						NOT = { is_in_faction_with = ROOT }
+					}
+				}
+				create_wargoal = {
+				    type = annex_everything
+				    target = MZB
+				    expire = 0
+				}
+			}
+			if = {
+				limit = {
+					country_exists = ANG
+					ANG = {
+						NOT = { is_subject_of = ROOT }
+						NOT = { is_in_faction_with = ROOT }
+					}
+				}
+				create_wargoal = {
+				    type = annex_everything
+				    target = ANG
+				    expire = 0
+				}
+			}
+			if = {
+				limit = {
+					country_exists = GNB
+					GNB = {
+						NOT = { is_subject_of = ROOT }
+						NOT = { is_in_faction_with = ROOT }
+					}
+				}
+				create_wargoal = {
+				    type = annex_everything
+				    target = GNB
+				    expire = 0
+				}
+			}
 
 		}
 	}
@@ -2252,6 +2294,16 @@ focus_tree = {
 	focus = {
 		id = SPA_retake_the_americas
 		available = {
+			OR = {
+				NOT = { is_in_faction_with = ARG }
+				NOT = { is_in_faction_with = CHL }
+				NOT = { is_in_faction_with = PRU }
+				NOT = { is_in_faction_with = VEN }
+				NOT = { is_in_faction_with = COL }
+				NOT = { is_in_faction_with = BOL }
+				NOT = { is_in_faction_with = MEX }
+				NOT = { is_in_faction_with = USA }
+			}
 		}
 		bypass = {
 		}
@@ -2268,14 +2320,32 @@ focus_tree = {
 		completion_reward = {
 			if = {
 				limit = {
+					NOT = { is_in_faction_with = ARG }
+				}
+				create_wargoal = {
+				    type = annex_everything
+				    target = ARG
+				    expire = 0
 				}
 			}
 			if = {
 				limit = {
+					NOT = { is_in_faction_with = CHL }
+				}
+				create_wargoal = {
+				    type = annex_everything
+				    target = CHL
+				    expire = 0
 				}
 			}
 			if = {
 				limit = {
+					NOT = { is_in_faction_with = PRU }
+				}
+				create_wargoal = {
+				    type = annex_everything
+				    target = PRU
+				    expire = 0
 				}
 			}
 			if = {
@@ -2290,10 +2360,22 @@ focus_tree = {
 			}
 			if = {
 				limit = {
+					NOT = { is_in_faction_with = COL }
+				}
+				create_wargoal = {
+				    type = annex_everything
+				    target = COL
+				    expire = 0
 				}
 			}
 			if = {
 				limit = {
+					NOT = { is_in_faction_with = BOL }
+				}
+				create_wargoal = {
+				    type = annex_everything
+				    target = BOL
+				    expire = 0
 				}
 			}
 			if = {
@@ -2344,7 +2426,104 @@ focus_tree = {
 		available = {
 			has_government = fascism
 			is_subject = no
-			always = no
+			custom_trigger_tooltip = {
+				tooltip = SPA_embrace_pan_hispanism_tt
+				CHL = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				ARG = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				ECU = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				PRU = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				URG = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				PAR = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				BOL = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				COL = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				VEN = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				PAN = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				COS = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				NIC = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				HON = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				ELS = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				GUA = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				MEX = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				DOM = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				CUB = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				PUE = {
+					all_core_state = {
+						is_controlled_by = ROOT
+					}
+				}
+			}
 			AND = {
 				controls_state = 375
 				controls_state = 376
@@ -2378,9 +2557,25 @@ focus_tree = {
 						state = 380
 						state = 382
 						state = 366
+						is_core_of = CHL 
+						is_core_of = ARG
+						is_core_of = URG
+						is_core_of = PAR
+						is_core_of = PRU
+						is_core_of = BOL
+						is_core_of = ECU
 						is_core_of = VEN
+						is_core_of = COL
+						is_core_of = PAN
+						is_core_of = COS
+						is_core_of = NIC
+						is_core_of = HON
+						is_core_of = ELS
+						is_core_of = GUA
 						is_core_of = MEX
 						is_core_of = CUB
+						is_core_of = DOM
+						is_core_of = PUE
 					}
 				}
 				add_core_of = ROOT
@@ -3084,7 +3279,7 @@ focus_tree = {
 				name = SPA_italian_shipbuilding_expertise
 				bonus = 1
 				uses = 1
-				category = cat_battleship_tech
+				category = bb_tech
 			}
 		}
 	}
@@ -3950,6 +4145,9 @@ focus_tree = {
 				limit = {
 					OR = {
 						original_tag = POR
+						original_tag = CAT
+						original_tag = NAV
+						original_tag = GLC
 						tag = VIC
 						original_tag = ITA
 					}
@@ -4951,13 +5149,13 @@ focus_tree = {
 				name = SPA_glory_and_wealth_on_the_sea_lanes
 				bonus = 1
 				uses = 1
-				category = cat_battleship_tech
+				category = bb_tech
 			}
 			add_tech_bonus = {
 				name = SPA_glory_and_wealth_on_the_sea_lanes
 				bonus = 1
 				uses = 1
-				category = cat_carrier_tech
+				category = cv_tech
 			}
 		}
 	}
@@ -4984,19 +5182,19 @@ focus_tree = {
 				name = SPA_restart_small_scale_shipbuilding
 				bonus = 1
 				uses = 1
-				category = cat_cruiser_tech
+				category = ca_tech
 			}
 			add_tech_bonus = {
 				name = SPA_restart_small_scale_shipbuilding
 				bonus = 1
 				uses = 1
-				category = cat_destroyer_tech
+				category = dd_tech
 			}
 			add_tech_bonus = {
 				name = SPA_restart_small_scale_shipbuilding
 				bonus = 1
 				uses = 1
-				category = cat_submarine_tech
+				category = ss_tech
 			}
 		}
 	}
@@ -5560,7 +5758,7 @@ focus_tree = {
 				name = SPA_contact_the_union_militar_espanola
 				cost_reduction = 0.5
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 			country_event = { id = lar_spain.33 hours = 6 random_hours = 6 }
 		}
@@ -5642,7 +5840,7 @@ focus_tree = {
 				name = SPA_the_war_in_the_north
 				cost_reduction = 0.5
 				uses = 2
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 			if = {
 				limit = {
@@ -5801,7 +5999,7 @@ focus_tree = {
 				name = SPA_the_crusade_against_democracy
 				cost_reduction = 0.5
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 		}
 	}
@@ -6820,6 +7018,11 @@ focus_tree = {
 			    expire = 0
 			}
 			create_wargoal = {
+			    type = puppet_wargoal_focus
+			    target = PHI
+			    expire = 0
+			}
+			create_wargoal = {
 			    type = annex_everything
 			    target = CUB
 			    expire = 0
@@ -6883,7 +7086,7 @@ focus_tree = {
 				name = SPA_a_fleet_worthy_of_a_king
 				bonus = 1
 				uses = 1
-				category = cat_destroyer_tech
+				category = dd_tech
 			}
 			random_owned_controlled_state = {
 				limit = {
@@ -6945,7 +7148,7 @@ focus_tree = {
 				name = SPA_rebuild_the_battlefleet
 				bonus = 1
 				uses = 2
-				category = cat_battleship_tech
+				category = bb_tech
 			}
 		}
 	}
@@ -6972,7 +7175,7 @@ focus_tree = {
 				name = SPA_imperial_security
 				bonus = 1
 				uses = 2
-				category = cat_cruiser_tech
+				category = ca_tech
 			}
 			add_doctrine_cost_reduction = {
 				name = SPA_imperial_security
@@ -8115,7 +8318,7 @@ focus_tree = {
 				name = SPR_communal_military_strategies
 				cost_reduction = 0.5
 				uses = 2
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 			custom_effect_tooltip = available_political_advisor
 			show_ideas_tooltip = SPR_council_of_theorists
@@ -8777,7 +8980,7 @@ focus_tree = {
 				name = SPA_doctrinal_advancements
 				cost_reduction = 0.5
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 			swap_ideas = {
 				remove_idea = SPR_the_threats_abound_2
@@ -9567,19 +9770,19 @@ focus_tree = {
 				name = SPR_the_peoples_fleet
 				bonus = 1
 				uses = 1
-				category = cat_cruiser_tech
+				category = ca_tech
 			}
 			add_tech_bonus = {
 				name = SPR_the_peoples_fleet
 				bonus = 1
 				uses = 1
-				category = cat_destroyer_tech
+				category = dd_tech
 			}
 			add_tech_bonus = {
 				name = SPR_the_peoples_fleet
 				bonus = 1
 				uses = 1
-				category = cat_submarine_tech
+				category = ss_tech
 			}
 			add_mastery_bonus = {
 				name = SPR_the_peoples_fleet
@@ -9874,7 +10077,7 @@ focus_tree = {
 				name = SPR_the_spanish_red_army
 				cost_reduction = 0.5
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 		}
 	}
@@ -10434,7 +10637,7 @@ focus_tree = {
 				name = SPA_doctrinal_advancements
 				cost_reduction = 0.5
 				uses = 2
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 			add_doctrine_cost_reduction = {
 				name = SPA_doctrinal_advancements
@@ -10467,7 +10670,7 @@ focus_tree = {
 				name = SPA_doctrinal_advancements
 				cost_reduction = 0.5
 				uses = 2
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 		}
 	}
@@ -11597,19 +11800,19 @@ focus_tree = {
 				name = SPR_a_red_fleet
 				bonus = 1
 				uses = 1
-				category = cat_destroyer_tech
+				category = dd_tech
 			}
 			add_tech_bonus = {
 				name = SPR_a_red_fleet
 				bonus = 1
 				uses = 1
-				category = cat_cruiser_tech
+				category = ca_tech
 			}
 			add_tech_bonus = {
 				name = SPR_a_red_fleet
 				bonus = 1
 				uses = 1
-				category = cat_battleship_tech
+				category = bb_tech
 			}
 		}
 	}
@@ -11878,7 +12081,7 @@ focus_tree = {
 				name = SPR_the_popular_army
 				cost_reduction = 0.5
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 		}
 	}
@@ -12847,7 +13050,7 @@ focus_tree = {
 				name = SPR_engineering_advances
 				cost_reduction = 0.5
 				uses = 2
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 		}
 	}
@@ -12987,13 +13190,13 @@ focus_tree = {
 				name = SPR_navy_modernization
 				bonus = 1
 				uses = 2
-				category = cat_destroyer_tech
+				category = dd_tech
 			}
 			add_tech_bonus = {
 				name = SPR_navy_modernization
 				bonus = 1
 				uses = 2
-				category = cat_cruiser_tech
+				category = ca_tech
 			}
 		}
 	}
@@ -13064,7 +13267,7 @@ focus_tree = {
 				name = SPR_engineering_advances
 				cost_reduction = 0.5
 				uses = 1
-				category = cat_land_doctrine
+				category = land_doctrine
 			}
 			random_owned_controlled_state = {
 				limit = {
