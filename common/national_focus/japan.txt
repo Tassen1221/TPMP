@@ -13573,9 +13573,16 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_ANNEXATION FOCUS_FILTER_IMPERIAL_INFLUENCE }
 
-		completion_reward = {
-				
+		select_effect = {
+			add_timed_idea = { idea = TPMP_JAP_prepare_south days = 180 }
+		}
 
+		completion_reward = {
+			custom_effect_tooltip = TPMP_JAP_prepare_south_tt
+			effect_tooltip = {
+				add_timed_idea = { idea = TPMP_JAP_prepare_south days = 180 }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			IF = {
 				limit = {
 					335 = {
@@ -13672,13 +13679,8 @@ focus_tree = {
 					generator = { 671 670 286 741 }
 				}
 			}
-
 			custom_effect_tooltip = generic_skip_one_line_tt
-
-			unlock_decision_tooltip = {
-				decision = JAP_establish_the_provisional_government_of_free_india_decision
-				show_effect_tooltip = no 
-			}	
+			activate_mission_tooltip = JAP_tora_tora_tora
 
 		}
 
@@ -14631,23 +14633,6 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
-
-			IF = {
-				limit = {
-					NOT = {
-						has_completed_focus = JAP_subdue_the_kwantung_army
-					}
-				}
-				hidden_effect = {
-					SOV = {
-						set_country_flag = JAP_first_strike_principle_blocked
-					}
-				}
-
-				custom_effect_tooltip = JAP_first_strike_blocked_due_to_kwantung_army_tt
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
 
 			JAP_persimmon_war_with_the_soviets = yes
 
@@ -21780,37 +21765,12 @@ focus_tree = {
 
 				IF = {
 					limit = {
-						NOT = {
-							has_completed_focus = JAP_subdue_the_kwantung_army
-							has_completed_focus = JAP_revoke_the_peace_preservation_law
-						}
-					}
-					custom_effect_tooltip = JAP_first_strike_blocked_due_to_kwantung_army_tt
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				IF = {
-					limit = {
 						CHI = {
 							exists = yes
 							owns_state = 613
 							NOT = {
 								is_ally_with = ROOT
 								has_war_with = ROOT
-							}
-						}
-					}
-					hidden_effect = {
-						IF = {
-							limit = {
-								NOT = {
-									has_completed_focus = JAP_subdue_the_kwantung_army
-									has_completed_focus = JAP_revoke_the_peace_preservation_law
-								}
-							}
-							CHI = {
-								set_country_flag = JAP_first_strike_principle_blocked
 							}
 						}
 					}
@@ -21846,22 +21806,6 @@ focus_tree = {
 							OWNER = {
 								NOT = {
 									tag = CHI
-								}
-							}
-						}
-					}
-
-					hidden_effect = {
-						IF = {
-							limit = {
-								NOT = {
-									has_completed_focus = JAP_subdue_the_kwantung_army
-									has_completed_focus = JAP_revoke_the_peace_preservation_law
-								}
-							}
-							613 = {
-								OWNER = {
-									set_country_flag = JAP_first_strike_principle_blocked
 								}
 							}
 						}
@@ -26502,9 +26446,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_HISTORICAL }
 
 		completion_reward = {
-			custom_effect_tooltip = JAP_first_strike_principle_tt
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = JAP_kantai_kessen_tt
+			add_ideas = JAP_kantai_kessen
 		}
 	}
 
@@ -29423,16 +29365,6 @@ focus_tree = {
 
 			JAP_add_or_modify_imperial_navy = yes
 			add_to_variable = { JAP_navy_naval_invasion_prep_speed = 0.15 tooltip = naval_invasion_prep_speed_tt }
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			custom_effect_tooltip = JAP_prepare_the_southern_front_tt
-			effect_tooltip = {
-				add_timed_idea = {
-					idea = JAP_strike_south_idea
-					days = 180
-				}
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 

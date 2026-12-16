@@ -1067,14 +1067,13 @@ ideas = {
 			
 			modifier = {
 				port_strike = 1
-				carrier_capacity_penalty_reduction = -0.5
-				sortie_efficiency = 0.5
-				naval_strike_attack_factor = 0.15
-				naval_strike_targetting_factor = 0.15
-				naval_strike_agility_factor = 0.15
-				naval_invasion_planning_bonus_speed = 0.2
-				naval_invasion_prep_days = -5
-				army_attack_factor = 0.25
+				sortie_efficiency = 0.2
+				naval_strike_attack_factor = 0.2
+				naval_strike_targetting_factor = 0.2
+				naval_strike_agility_factor = 0.2
+				naval_damage_factor = 0.15
+				army_attack_factor = 0.15
+				positioning = 0.2
 			}
 		}
 
@@ -3974,9 +3973,12 @@ ideas = {
 			}
 		}
 
-		#STRIKE SOUTH
-		JAP_strike_south_idea = {
-			picture = generic_naval_invasion
+		JAP_kantai_kessen = {
+
+			name = JAP_kantai_kessen_dm
+
+			picture = generic_navy_cruiser_warfare
+
 			allowed = {
 				always = no
 			}
@@ -3988,7 +3990,35 @@ ideas = {
 			removal_cost = -1
 			
 			modifier = {
-				amphibious_invasion = 0.25
+				breakthrough_factor = 0.1
+				army_speed_factor = 0.05
+				naval_speed_factor = 0.05
+				air_maximum_speed_factor = 0.05
+			}
+		}
+
+		TPMP_JAP_prepare_south = {
+
+			picture = generic_naval_invasion
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+			
+			modifier = {
+				production_speed_supply_node_factor = 2
+				production_speed_rail_way_factor = 2
+				production_speed_air_base_factor = 2
+				production_speed_naval_base_factor = 2
+				transport_capacity = -0.33
+				naval_invasion_plan_cap = 24
+				naval_invasion_penalty = -0.5
 			}
 		}
 
@@ -4472,145 +4502,6 @@ ideas = {
 			}
 		}
 
-		#FIRST STRIKE PRINCIPLE IDEAS
-		JAP_first_strike_principle_1 = {
-			picture = jap_militarism_shogun
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			removal_cost = -1
-
-			on_remove = {
-				clear_variable = JAP_first_strike_principle_target_1
-			}
-			
-			targeted_modifier = {
-				tag = JAP.JAP_first_strike_principle_target_1
-				attack_bonus_against = 0.1
-				breakthrough_bonus_against = 0.1
-			}
-		}
-
-		JAP_first_strike_principle_2 = {
-			picture = jap_militarism_shogun
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			removal_cost = -1
-
-			on_remove = {
-				clear_variable = JAP_first_strike_principle_target_2
-			}
-			
-			targeted_modifier = {
-				tag = JAP.JAP_first_strike_principle_target_2
-				attack_bonus_against = 0.1
-				breakthrough_bonus_against = 0.1
-			}
-		}
-
-		JAP_first_strike_principle_3 = {
-			picture = jap_militarism_shogun
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			removal_cost = -1
-
-			on_remove = {
-				clear_variable = JAP_first_strike_principle_target_3
-			}
-
-			targeted_modifier = {
-				tag = JAP.JAP_first_strike_principle_target_3
-				attack_bonus_against = 0.1
-				breakthrough_bonus_against = 0.1
-			}
-		}
-
-		#KANTAI KESSEN IDEAS
-		JAP_kantai_kessen_1 = {
-			picture = generic_navy_cruiser_warfare
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			removal_cost = -1
-
-			on_remove = {
-				clear_variable = JAP_kantai_kessen_target_1
-			}
-
-			targeted_modifier = {
-				tag = JAP.JAP_kantai_kessen_target_1
-				spotting_chance_against = 0.1
-				navy_capital_ship_attack_factor_against = 0.1				
-			}
-		}
-
-		JAP_kantai_kessen_2 = {
-			picture = generic_navy_cruiser_warfare
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			removal_cost = -1
-
-			on_remove = {
-				clear_variable = JAP_kantai_kessen_target_2
-			}
-			
-			targeted_modifier = {
-				tag = JAP.JAP_kantai_kessen_target_2
-				spotting_chance_against = 0.1
-				navy_capital_ship_attack_factor_against = 0.1				
-			}
-		}
-
-		JAP_kantai_kessen_3 = {
-			picture = generic_navy_cruiser_warfare
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			removal_cost = -1
-
-			on_remove = {
-				clear_variable = JAP_kantai_kessen_target_3
-			}
-			
-			targeted_modifier = {
-				tag = JAP.JAP_kantai_kessen_target_3
-				spotting_chance_against = 0.1
-				navy_capital_ship_attack_factor_against = 0.1				
-			}
-		}
 	}
 
 

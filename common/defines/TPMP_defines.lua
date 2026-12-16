@@ -261,7 +261,7 @@ NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 2.5	-- Base factory speed multipli
 NDefines.NProduction.BASE_FACTORY_SPEED_NAV = 1.5	-- vanilla is 2.5
 NDefines.NProduction.POWERED_FACTORY_SPEED = 5		-- Powered civilian factory speed multiplier. vanilla is 5
 NDefines.NProduction.POWERED_FACTORY_SPEED_MIL = 5	-- Powered factory speed multiplier. vanilla is 4.5; kept equal to the base value above
-NDefines.NProduction.POWERED_FACTORY_SPEED_NAV = 3	-- vanilla is 2.5
+NDefines.NProduction.POWERED_FACTORY_SPEED_NAV = 5	-- vanilla is 2.5
 
 NDefines.NProduction.INFRA_MAX_CONSTRUCTION_COST_EFFECT = 1	-- Building in a state with higher infrastructure will reduce the cost of shared buildings.
 
@@ -378,6 +378,7 @@ NDefines.NNavy.AA_EFFICIENCY_PENALTY_ON_MINIMUM_POSITIONING = 0.5					-- AA pena
 NDefines.NNavy.SUBMARINE_REVEAL_ON_MINIMUM_POSITIONING = 0.5	-- submarine reveal change on 0% positioning
 NDefines.NNavy.SUBMARINE_BASE_STEALTH_VALUE = 50
 NDefines.NNavy.SUBMARINE_REVEAL_DETECTION_MULTIPLIER = 0.03
+NDefines.NNavy.CONVOY_DETECTION_CHANCE_BASE = 5		-- vanilla is 4.12
 
 NDefines.NNavy.SCREEN_RATIO_FOR_FULL_SCREENING_FOR_CAPITALS = 1.0				-- this screen ratio to num capital/carriers is needed for full screening beyond screen line
 NDefines.NNavy.SCREEN_RATIO_FOR_FULL_SCREENING_FOR_CONVOYS = 0.05				-- this screen ratio to num convoys is needed for full screening beyond screen line
@@ -405,7 +406,7 @@ NDefines.NNavy.LIGHT_GUN_ATTACK_TO_SHORE_BOMBARDMENT = 0.05	-- light gun attack 
 NDefines.NNavy.GUN_HIT_PROFILES = { 				-- hit profiles for guns, if target profile is lower the gun will have lower accuracy
 		100.0,	-- big guns
 		140.0,	-- torpedoes
-		65.0,	-- small guns
+		70.0,	-- small guns
 	}
 NDefines.NNavy.DEPTH_CHARGES_HIT_PROFILE = 100.0	-- hit profile for depth charges
 NDefines.NNavy.DEPTH_CHARGES_DAMAGE_MULT = 1.0	-- multiplies damage of depth charges
