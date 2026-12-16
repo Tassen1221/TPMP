@@ -1,119 +1,8 @@
 
 
-alter_subsistence_economy_modifier_industrialize = {
-	custom_effect_tooltip = AFG_modify_ssem_ns_intro
-	add_to_variable = {
-		AFG_economy_production_efficiency_gain_factor = 0.1
-		tooltip = production_factory_efficiency_gain_factor_tt
-	}
-	add_to_variable = {
-		AFG_economy_production_max_efficiency_factor = 0.1
-		tooltip = production_factory_max_efficiency_factor_tt
-	}
-	add_to_variable = {
-		AFG_economy_industrial_capacity_factor = 0.1
-		tooltip = industrial_capacity_factory_tt
-	}
-	add_to_variable = {
-		AFG_stability_factor_dm = -0.05
-		tooltip = stability_factor_tt
-	}
-}
 
-alter_regionalism_modifier_industrialize = {
-	custom_effect_tooltip = AFG_modify_er_ns_intro
-	add_to_variable = {
-		AFG_state_development_production_speed = 0.05
-		tooltip = MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR_tt
-	}
-	add_to_variable = {
-		AFG_state_development_state_resources_factor = 0.05
-		tooltip = MODIFIER_STATE_RESOURCES_FACTOR_tt
-	}
-	add_to_variable = {
-		AFG_state_production_speed_infrastructure_factor = 0.05
-		tooltip = production_speed_infrastructure_factor_tt
-	}
-}
 
-add_ideology_drift_based_on_partner = {
-	IF = {
-		limit = {
-			has_government = fascism
-		}
-		ROOT = {
-			add_timed_idea = {
-				idea = AFG_fascist_influence
-				days = 365
-			}
-		}
-	}
-	ELSE_IF = {
-		limit = {
-			has_government = democratic
-		}
-		ROOT = {
-			add_timed_idea = {
-				idea = AFG_democratic_influence_2
-				days = 365
-			}
-		}
-	}
-	ELSE_IF = {
-		limit = {
-			has_government = communism
-		}
-		ROOT = {
-			add_timed_idea = {
-				idea = AFG_communist_influence
-				days = 365
-			}
-		}
-	}
-	ROOT = {
-		IF = {
-			limit = {
-				NOT = {
-					has_country_flag = AFG_influence_warning
-				}
-			}
-			set_country_flag = AFG_influence_warning
-			every_other_country = {
-				limit = {
-					original_tag = ENG
-					original_tag = GER
-					original_tag = SOU
-				}
-				country_event = {
-					id = AFG_political_events.43
-					days = 1
-				}
-			}
-		}
-	}
-}
 
-AFG_create_puppet_army = {
-	division_template = {
-		name = "Tribal Militia"		
-		#division_names_group = AFG_INF_01
-		is_locked = yes
-		force_allow_recruiting = yes
-		regiments = {
-			militia = { x = 0 y = 0 }
-			militia = { x = 0 y = 1 }
-			militia = { x = 1 y = 0 }
-			militia = { x = 1 y = 1 }
-		}
-	}
-	capital_scope = {
-		create_unit = {
-			division = "division_template = \"Tribal Militia\" start_experience_factor = 0.05 start_equipment_factor = 1"
-			owner = PREV
-			count = 3
-		}
-	}
-}
 
 create_soviet_iranian_joint_submarine = {
 	IF = {
@@ -123,22 +12,28 @@ create_soviet_iranian_joint_submarine = {
 
 		IF = {
 			limit = {
-				NOT = { has_tech = early_ship_hull_submarine }
+				NOT = { has_tech = shiphullsubmarine1_tech }
 			}
 			set_technology = {
-				early_ship_hull_submarine = 1
+				shiphullsubmarine1_tech = 1
 				popup = no
 			}
 			create_equipment_variant = {
 				name = "Soviet-Iranian Class"
-				type = ship_hull_submarine_1
+				type = ship_hull_submarine_1930
 				name_group = PER_SS_HISTORICAL
 				parent_version = 0
 				allow_without_tech = yes
 				modules = {
-					fixed_ship_engine_slot = sub_ship_engine_2
-					fixed_ship_torpedo_slot = ship_torpedo_sub_2
-					rear_1_custom_slot = ship_torpedo_sub_2
+					ship_main_weapon_slot = ship_torpedo_sub_2
+					ship_fire_control_slot = ship_torpedo_control_system_1
+					ship_special_slot_1 = empty
+					ship_electric_battery_slot = ship_sub_battery_2
+					ship_engine_slot = ship_engine_2
+					ship_additional_weapon_slot_1 = ship_torpedo_sub_2
+					ship_additional_weapon_slot_2 = empty
+					ship_utility_slot_1 = empty
+					ship_utility_slot_2 = empty
 				}
 			}
 
@@ -146,72 +41,95 @@ create_soviet_iranian_joint_submarine = {
 
 		ELSE_IF = {
 			limit = {
-				has_tech = early_ship_hull_submarine
-				NOT = { has_tech = basic_ship_hull_submarine }
+				has_tech = shiphullsubmarine1_tech
+				NOT = { has_tech = shiphullsubmarine2_tech }
 			}
 			set_technology = {
-				basic_ship_hull_submarine = 2
+				shiphullsubmarine2_tech = 2
 				popup = no
 			}
 			create_equipment_variant = {
 				name = "Soviet-Iranian Class"
-				type = ship_hull_submarine_2
+				type = ship_hull_submarine_1936
 				name_group = PER_SS_HISTORICAL
 				parent_version = 0
 				allow_without_tech = yes
 				modules = {
-					fixed_ship_engine_slot = sub_ship_engine_2
-					fixed_ship_torpedo_slot = ship_torpedo_sub_2
-					rear_1_custom_slot = ship_torpedo_sub_2
+					ship_main_weapon_slot = ship_torpedo_sub_2
+					ship_fire_control_slot = ship_torpedo_control_system_1
+					ship_special_slot_1 = empty
+					ship_electric_battery_slot = ship_sub_battery_2
+					ship_engine_slot = ship_engine_2
+					ship_additional_weapon_slot_1 = ship_torpedo_sub_2
+					ship_additional_weapon_slot_2 = empty
+					ship_utility_slot_1 = empty
+					ship_utility_slot_2 = empty
+					ship_utility_slot_3 = empty
 				}
 			}
 
 		}
 		ELSE_IF = {
 			limit = {
-				has_tech = basic_ship_hull_submarine
-				NOT = {has_tech = improved_ship_hull_submarine }
+				has_tech = shiphullsubmarine2_tech
+				NOT = {has_tech = shiphullsubmarine3_tech }
 			}
 			set_technology = {
-				improved_ship_hull_submarine = 3
+				shiphullsubmarine3_tech = 3
 				popup = no
 			}
 			create_equipment_variant = {
 				name = "Soviet-Iranian Class"
-				type = ship_hull_submarine_3
+				type = ship_hull_submarine_1939
 				name_group = PER_SS_HISTORICAL
 				parent_version = 0
 				allow_without_tech = yes
 				modules = {
-					fixed_ship_engine_slot = sub_ship_engine_2
-					fixed_ship_torpedo_slot = ship_torpedo_sub_2
-					front_1_custom_slot = empty
-					mid_1_custom_slot = ship_sub_snorkel_1
-					rear_1_custom_slot = ship_torpedo_sub_2
+					ship_main_weapon_slot = ship_torpedo_sub_2
+					ship_fire_control_slot = ship_torpedo_control_system_1
+					ship_special_slot_1 = empty
+					ship_electric_battery_slot = ship_sub_battery_2
+					ship_engine_slot = ship_engine_2
+					ship_additional_weapon_slot_1 = ship_torpedo_sub_2
+					ship_additional_weapon_slot_2 = empty
+					ship_additional_weapon_slot_3 = empty
+					ship_utility_slot_1 = ship_sub_snorkel_1
+					ship_special_slot_2 = empty
+					ship_utility_slot_2 = empty
+					ship_utility_slot_3 = empty
 				}
 			}
 
 		}
 		ELSE_IF = {
 			limit = {
-				has_tech = improved_ship_hull_submarine
+				has_tech = shiphullsubmarine3_tech
 			}
 			set_technology = {
-				advanced_ship_hull_submarine = 1
+				shiphullsubmarine4_tech = 1
 				popup = no
 			}
 			create_equipment_variant = {
 				name = "Soviet-Iranian Class"
-				type = ship_hull_submarine_4
+				type = ship_hull_submarine_1942
 				name_group = PER_SS_HISTORICAL
 				parent_version = 0
 				allow_without_tech = yes
 				modules = {
-					fixed_ship_engine_slot = sub_ship_engine_2
-					fixed_ship_torpedo_slot = ship_torpedo_sub_2
-					front_1_custom_slot = empty
-					mid_1_custom_slot = ship_sub_snorkel_1
-					rear_1_custom_slot = ship_torpedo_sub_2
+					ship_main_weapon_slot = ship_torpedo_sub_2
+					ship_fire_control_slot = ship_torpedo_control_system_1
+					ship_special_slot_1 = empty
+					ship_electric_battery_slot = ship_sub_battery_2
+					ship_engine_slot = ship_engine_2
+					ship_additional_weapon_slot_1 = ship_torpedo_sub_2
+					ship_additional_weapon_slot_2 = empty
+					ship_additional_weapon_slot_3 = empty
+					ship_utility_slot_1 = ship_sub_snorkel_1
+					ship_special_slot_2 = empty
+					ship_utility_slot_2 = empty
+					ship_utility_slot_3 = empty
+					ship_special_slot_3 = empty
+					ship_utility_slot_4 = empty
 				}
 			}
 
@@ -242,12 +160,5 @@ create_soviet_iranian_joint_nav_bomber = {
 	}
 }
 
-AFG_create_turkestan_free_legion_div = {
-	create_unit = {
-		division = "division_template = \"Turkestan Legion\" start_experience_factor = 0.05 start_equipment_factor = 1"
-		owner = AFG
-		count = 1
-	}
-}
 
 

@@ -506,61 +506,6 @@ SIA_movie_theater_cat = {
 	}
 
 
-	SIA_the_king_of_krung_thon = {
-
-		icon = GFX_decision_eng_trade_unions_support
-		available = {
-			SIA_propaganda_poster_slot_available = yes
-		}
-
-		days_remove = constant:propaganda.SIA.default_propaganda_campaign_duration_short
-
-		days_re_enable = constant:propaganda.SIA.default_propaganda_campaign_cooldown
-
-		cost = SIA_propaganda_the_king_of_krung_thon_cost
-
-		visible = {
-			BRM = {
-				exists = yes
-				NOT = { is_subject_of = ROOT }
-			}
-		}
-
-		targeted_modifier = {
-			tag = BRM
-			attack_bonus_against = 0.15
-			breakthrough_bonus_against = 0.15
-		}
-		
-		targeted_modifier = {
-			tag = ENG
-			attack_bonus_against = 0.05
-			breakthrough_bonus_against = 0.05
-		}
-
-		targeted_modifier = {
-			tag = RAJ
-			attack_bonus_against = 0.05
-			breakthrough_bonus_against = 0.05
-		}
-
-		complete_effect = {
-			set_variable = { SIA_new_propaganda_campaign = 5 }
-			set_variable = { SIA_new_propaganda_campaign_duration = constant:propaganda.SIA.default_propaganda_campaign_duration_short }
-			SIA_pick_propaganda_campaign_slot_effect = yes
-		}
-
-		remove_effect = {
-			set_variable = { SIA_propaganda_campaign_to_remove = 5 }
-			SIA_reset_propaganda_campaign_slot_effect = yes
-
-			set_variable = { SIA_propaganda_cost = SIA_propaganda_the_king_of_krung_thon_cost }
-			set_variable = { SIA_propaganda_the_king_of_krung_thon_cost = SIA_propaganda_cost }
-			clear_variable = SIA_propaganda_cost
-
-			custom_effect_tooltip = SIA_propaganda_campaign_cooldown_tt
-		}
-	}
 
 	SIA_blood_of_suphan = {
 		icon = GFX_decision_eng_puppet_usa
@@ -2897,7 +2842,7 @@ SIA_asian_democratic_compact_cat = {
 				NOT = { has_war_with = ROOT }
 	    	}
 	    }
-	    targets = { YUN MAL LAO BRM INS AST GXC GDC TIB BHU NEP KHM PHI SIC XSM  }
+	    targets = { AST }
 
 	    fire_only_once = yes
 
@@ -2930,21 +2875,18 @@ SIA_asian_democratic_compact_cat = {
 	    	OR = {
 		    	1068 = {
 		    		controller = {
-		    			NOT = { original_tag = LAO }
 		    			NOT = { tag = ROOT }
 						NOT = { has_war_with = ROOT }
 		    		}
 		    	}
 		    	1069 = {
 		    		controller = {
-		    			NOT = { original_tag = LAO }
 		    			NOT = { tag = ROOT }
 						NOT = { has_war_with = ROOT }
 		    		}
 		    	}
 		    	670 = {
 		    		controller = {
-		    			NOT = { original_tag = LAO }
 		    			NOT = { tag = ROOT }
 						NOT = { has_war_with = ROOT }
 		    		}
@@ -2972,7 +2914,7 @@ SIA_asian_democratic_compact_cat = {
 	    				state = 670
 	    			}
 	    			NOT = { is_controlled_by = ROOT }
-	    			controller = { NOT = { original_tag = LAO } }
+	    			controller = { }
 	    		}
 
 	    		if = {
@@ -2990,7 +2932,6 @@ SIA_asian_democratic_compact_cat = {
 	    	hidden_effect = {
 		    	for_each_scope_loop = {
 		    		array = SIA_lao_owners
-		    		set_variable = { SIA_adc_demand_country_to_be_released = LAO }
 		    		country_event = { id = siam_adc.1 hours = 2 }
 		    	}
 	    	}
@@ -3011,7 +2952,6 @@ SIA_asian_democratic_compact_cat = {
 		    		controller = {
 		    			NOT = { tag = ROOT }
 		    			NOT = {
-		    				original_tag = CAM
 		    				has_war_with = ROOT
 		    			}
 		    		}
@@ -3020,7 +2960,6 @@ SIA_asian_democratic_compact_cat = {
 		    		controller = {
 		    			NOT = { tag = ROOT }
 		    			NOT = {
-		    				original_tag = CAM
 		    				has_war_with = ROOT
 		    			}
 		    		}
@@ -3047,7 +2986,7 @@ SIA_asian_democratic_compact_cat = {
 	    				state = 741
 	    			}
 	    			NOT = { is_controlled_by = ROOT }
-	    			controller = { NOT = { original_tag = CAM } }
+	    			controller = { }
 	    		}
 
 	    		if = {
@@ -3064,7 +3003,6 @@ SIA_asian_democratic_compact_cat = {
 	    	custom_effect_tooltip = SIA_demand_independence_CAM_tt
 	    	for_each_scope_loop = {
 	    		array = SIA_cam_owners
-	    		set_variable = { SIA_adc_demand_country_to_be_released = CAM }
 	    		country_event = { id = siam_adc.1 hours = 2 }
 	    	}
 
@@ -3084,7 +3022,6 @@ SIA_asian_democratic_compact_cat = {
 		    		controller = {
 		    			NOT = { tag = ROOT }
 		    			NOT = {
-		    				original_tag = VIN
 		    				has_war_with = ROOT
 		    			}
 		    		}
@@ -3095,7 +3032,6 @@ SIA_asian_democratic_compact_cat = {
 		    		controller = {
 		    			NOT = { tag = ROOT }
 		    			NOT = {
-		    				original_tag = VIN
 		    				has_war_with = ROOT
 		    			}
 
@@ -3105,7 +3041,6 @@ SIA_asian_democratic_compact_cat = {
 		    		controller = {
 		    			NOT = { tag = ROOT }
 		    			NOT = {
-		    				original_tag = VIN
 		    				has_war_with = ROOT
 		    			}
 		    		}
@@ -3115,7 +3050,6 @@ SIA_asian_democratic_compact_cat = {
 		    		controller = {
 		    			NOT = { tag = ROOT }
 		    			NOT = {
-		    				original_tag = VIN
 		    				has_war_with = ROOT
 		    			}
 		    		}
@@ -3143,7 +3077,7 @@ SIA_asian_democratic_compact_cat = {
 						state = 1066
 	    			}
 	    			
-	    			controller = { NOT = { original_tag = VIN } }
+	    			controller = { }
 					NOT = { is_controlled_by = ROOT }
 	    		}
 
@@ -3162,7 +3096,6 @@ SIA_asian_democratic_compact_cat = {
 	    	hidden_effect = {
 		    	for_each_scope_loop = {
 		    		array = SIA_vin_owners
-		    		set_variable = { SIA_adc_demand_country_to_be_released = VIN }
 		    		country_event = { id = siam_adc.1 hours = 2 }
 		    	}
 
@@ -3200,7 +3133,7 @@ SIA_asian_democratic_compact_cat = {
 	    }
 
 	    days_re_enable = 365
-	    targets = { YUN MAL LAO BRM RAJ INS AST GXC GDC TIB BHU NEP KHM PHI SIC XSM CAM LAO VIN }
+	    targets = { RAJ AST }
 	    targets_dynamic = yes
 
 

@@ -34,26 +34,6 @@ on_actions = {
 			}
 		}
 		effect = {
-			IF = {
-				limit = {
-					FROM.FROM = { 
-						state = 742 
-						NOT = { has_state_flag = dushanbe_flag }
-					}
-					OR = {
-						ROOT = { original_tag = TAJ }
-						ROOT = { original_tag = BUK }
-					}
-				}
-				742 = { 
-					set_state_name = SOV_Dushanbe 
-					set_state_flag = dushanbe_flag
-				}
-				set_province_name = {
-					id = 1384
-					name = SOV_Dushanbe
-				}
-			}
 			if = {
 				limit = {
 					FROM.FROM = { state = 85 }
@@ -64,7 +44,6 @@ on_actions = {
 						ROOT = {
 							OR = {
 								original_tag = GER
-								original_tag = DNZ
 							}
 						}
 					}
@@ -112,42 +91,9 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						ROOT = { original_tag = IRE }
-					}
-					set_province_name = {
-						id = 385
-						name = "Derry"
-					}
-				}
-				if = {
-					limit = {
 						ROOT = { original_tag = ENG }
 					}
 					reset_province_name = 385
-				}
-				if = {
-					limit = {
-						ROOT = { original_tag = NIR }
-					}
-					random_list = { #Difficult to say if an independent Northern Ireland would call it Derry or Londonderry, let's let the dice gods decide.
-						1 = {
-							set_province_name = {
-								id = 385
-								name = "Derry"
-							}
-							modifier = {
-								factor = 0
-								is_subject_of = ENG
-							}
-						}
-						1 = {
-							reset_province_name = 385
-							modifier = {
-								factor = 0
-								is_subject_of = IRE
-							}
-						}
-					}
 				}
 			}
 		}
@@ -508,7 +454,6 @@ on_actions = {
 					}
 				}
 				85 = {
-					add_core_of = DNZ
 					set_demilitarized_zone = yes
 					add_dynamic_modifier = { modifier =  international_city }
 				}
@@ -523,12 +468,6 @@ on_actions = {
 						add_dynamic_modifier = {
 							modifier = international_city_2
 						}
-						force_enable_resistance = { 
-							clear = no
-							occupier = POL
-							occupied = DNZ
-						}
-						start_resistance = DNZ
 						set_resistance = 40
 						set_compliance = 30
 					}
@@ -649,67 +588,13 @@ on_actions = {
 			}
 			#Annex Belarus when the civil war ends
 			if = {
-				limit = {
-					original_tag = BLR
-				}
-				set_global_flag = belarus_baltic_resolved
-				if = {
-					limit = {
-						ROOT = { has_cosmetic_tag = BLR_baltic }
-					}
-					random_country = {
-						limit = {
-							is_baltic_country = yes
-							has_country_flag = sponsored_belarus_flag
-						}
-						annex_country = {
-							target = PREV
-							transfer_troops = yes
-						}
-						every_state = {
-							limit = {
-								is_core_of = BLR
-							}
-							add_core_of = PREV
-						}
-						if = {
-							limit = {
-								NOT = { has_cosmetic_tag = BAL_UNIFIED }
-								NOT = { has_cosmetic_tag = PLC_UNIFIED }
-							}
-							if = {
-								limit = {
-									original_tag = LIT
-								}
-								set_cosmetic_tag = LIT_belarus
-							}
-							if = {
-								limit = {
-									original_tag = LAT
-								}
-								set_cosmetic_tag = LAT_belarus
-							}
-							if = {
-								limit = {
-									original_tag = EST
-								}
-								set_cosmetic_tag = EST_belarus
-							}
-						}
-					}
-				}
+				limit = { always = no }
 				else = {
 					SOV = {
 						annex_country = {
 							target = PREV
 							transfer_troops = yes
 						}
-					}
-					every_state = {
-						limit = {
-							is_core_of = BLR
-						}
-						add_core_of = SOV
 					}
 				}
 			}
@@ -1879,26 +1764,12 @@ on_actions = {
 
 		#SINKIANG counter
 		effect = {
-			if = {
-				limit = {
-					tag = SIK
-					FROM = { original_tag = SOV }
-				}
-				FROM = { set_country_flag = SOV_sinkiang_joined_comintern_counter_flag }
-			}
 		}
 	}
 
 	#FROM is country getting invited.
 	on_offer_join_faction = {
 		effect = {
-			if = {
-				limit = {
-					FROM = { tag = SIK }
-					original_tag = SOV
-				}
-				SOV = { set_country_flag = SOV_sinkiang_joined_comintern_counter_flag }
-			}
 		}
 	}
 

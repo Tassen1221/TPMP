@@ -126,13 +126,21 @@ characters={
 						has_government = fascism 
 						has_government = communism 
 					}
-				} 
+				}
+				NOT = {
+					has_country_leader = {
+						character = ROM_constantin_bratianu
+						ruling_only = yes
+					}
+				}
+				if = {
+					limit = {
+						has_dlc = "Man the Guns"
+					}
 					NOT = {
-						has_country_leader = {
-							character = ROM_constantin_bratianu
-							ruling_only = yes
-						}
-					}				
+						has_autonomy_state = autonomy_supervised_state
+					}
+				}
 			}
 			cost = 150
 			traits = { ROM_veteran_liberal_trait }
@@ -175,7 +183,7 @@ characters={
 	}
 
 	ROM_carol_ii = {
-		name="Carol II"
+		name=ROM_carol_ii
 		portraits={
 			civilian={
 				large="GFX_portrait_ROM_carol_ii"
@@ -210,6 +218,11 @@ characters={
 				original_tag = ROM
 			}
 			cost = 100
+			available = {
+				NOT = {
+					has_character_flag = ROM_advisor_may_die_tt
+				}
+			}
 			traits = {
 				ROM_regionalist_integrator
 			}
@@ -228,6 +241,15 @@ characters={
 			idea_token = ROM_virgil_madgearu
 			allowed = {
 				original_tag = ROM
+			}
+			available = {
+				NOT = {
+					OR = {
+						has_government = fascism
+						has_government = communism
+					}
+					has_character_flag = ROM_advisor_may_die_tt
+				}				
 			}
 			cost = 150
 			traits = {
@@ -249,6 +271,15 @@ characters={
 			allowed = {
 				original_tag = ROM
 			}
+			available = {
+				NOT = {
+					OR = {
+						has_government = fascism
+						has_government = communism
+					}
+					has_character_flag = ROM_advisor_may_die_tt
+				}				
+			}			
 			cost = 150
 			traits = {
 				ROM_cultural_colossus
@@ -703,6 +734,11 @@ characters={
 		advisor = {
 			slot = political_advisor
 			idea_token = ROM_mihail_manoilescu
+			available = {
+				NOT = {
+					has_government = communism
+				}
+			}
 			allowed = { original_tag = ROM }
 			cost = 150
 			traits = { ROM_corporatist_economist }
@@ -747,6 +783,7 @@ characters={
 			available = {
 				NOT = {
 					has_government = communism
+					has_character_flag = ROM_advisor_may_die_tt				
 				}
 				OR = {
 					has_completed_focus = ROM_expand_clerical_authority
@@ -812,7 +849,7 @@ characters={
 			allowed = {
 				original_tag = ROM
 			}
-
+			can_be_fired = no
 			visible = {
 				has_completed_focus = ROM_constitutional_reform
 				NOT = { has_completed_focus = ROM_purge_the_carlists }				
@@ -908,6 +945,11 @@ characters={
 						has_country_flag = ROM_armand_calinescu_assassinated
 					}
 				}
+				available = {
+					NOT = {
+						has_character_flag = ROM_advisor_may_die_tt
+					}
+				}				
 				slot = political_advisor
 				idea_token = ROM_armand_calinescu
 				allowed = {
@@ -918,11 +960,11 @@ characters={
 				}
 			}
 	
-			country_leader={
-				ideology=centrism
-				expire="1965.1.1.1"
-				id=-1
-			}
+			# country_leader={
+			# 	ideology=centrism
+			# 	expire="1965.1.1.1"
+			# 	id=-1
+			# }
 		}
 		instance = {
 			allowed = {
@@ -1238,6 +1280,7 @@ characters={
 			available  = {
 				has_intelligence_agency  = yes
 				NOT = {
+					has_character_flag = ROM_advisor_may_die_tt				
 					has_government = fascism
 					has_idea = ROM_eugen_cristescu
 				}
@@ -1970,7 +2013,7 @@ characters={
 		}
 
 		corps_commander={
-			traits={ infantry_expert }
+			traits={ infantry_officer }
 			skill=3
 			attack_skill=3
 			defense_skill=2
@@ -2423,6 +2466,7 @@ characters={
 		}
 
 		corps_commander={
+			traits = { infantry_officer }
 			skill=3
 			attack_skill=3
 			defense_skill=2

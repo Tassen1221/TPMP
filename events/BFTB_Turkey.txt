@@ -1926,71 +1926,9 @@ country_event = {
 				limit = { 455 = { is_owned_by = ROOT } }
 				TUR = { transfer_state = 455 }
 			}
-			else_if = {
-				limit = {
-					has_subject = JOR
-					JOR = {
-						owns_state = 455
-					}
-				}
-				TUR = {
-					if = {
-						limit = {
-							JOR = {
-								is_puppet = no
-							}
-						}
-						set_autonomy = {
-							target = JOR
-							autonomous_state = autonomy_dominion
-							end_wars = no
-							end_civil_wars = no
-						}
-					}
-					else = {
-						set_autonomy = {
-							target = JOR
-							autonomous_state = autonomy_puppet
-							end_wars = no
-							end_civil_wars = no
-						}
-					}
-				}
-			}
 			IF = {
 				limit = { 454 = { is_owned_by = ROOT } }
 				TUR = { transfer_state = 454 }
-			}
-			else_if = {
-				limit = {
-					has_subject = PAL
-					PAL = {
-						owns_state = 454
-					}
-				}
-				TUR = {
-					if = {
-						limit = {
-							PAL = {
-								is_puppet = no
-							}
-						}
-						set_autonomy = {
-							target = PAL
-							autonomous_state = autonomy_dominion
-							end_wars = no
-							end_civil_wars = no
-						}
-					}
-					else = {
-						set_autonomy = {
-							target = PAL
-							autonomous_state = autonomy_puppet
-							end_wars = no
-							end_civil_wars = no
-						}
-					}
-				}
 			}
 			IF = {
 				limit = { 453 = { is_owned_by = ROOT } }
@@ -2039,39 +1977,8 @@ country_event = {
 			transfer_state = 455
 		}
 		else_if = {
-			limit = {
-				FROM = {
-					has_subject = JOR
-				}
-				JOR = {
-					owns_state = 455
-				}
-			}
-			if = {
-				limit = {
-					JOR = {
-						is_puppet = no
-					}
-				}
-				set_autonomy = {
-					target = JOR
-					autonomous_state = autonomy_dominion
-					end_wars = no
-					end_civil_wars = no
-				}
-			}
+			limit = { always = no }
 			else = {
-				set_autonomy = {
-					target = JOR
-					autonomous_state = autonomy_puppet
-					end_wars = no
-					end_civil_wars = no
-				}
-			}
-			hidden_effect = {
-				JOR = {
-					drop_cosmetic_tag = yes
-				}
 			}
 		}
 		IF = {
@@ -2081,39 +1988,8 @@ country_event = {
 			transfer_state = 454
 		}
 		else_if = {
-			limit = {
-				FROM = {
-					has_subject = PAL
-				}
-				PAL = {
-					owns_state = 454
-				}
-			}
-			if = {
-				limit = {
-					PAL = {
-						is_puppet = no
-					}
-				}
-				set_autonomy = {
-					target = PAL
-					autonomous_state = autonomy_dominion
-					end_wars = no
-					end_civil_wars = no
-				}
-			}
+			limit = { always = no }
 			else = {
-				set_autonomy = {
-					target = PAL
-					autonomous_state = autonomy_puppet
-					end_wars = no
-					end_civil_wars = no
-				}
-			}
-			hidden_effect = {
-				PAL = {
-					drop_cosmetic_tag = yes
-				}
 			}
 		}
 		IF = {
@@ -2862,15 +2738,7 @@ country_event = {
 		}
 		hidden_effect = {
 			TUR = { country_event = { id = bftb_turkey.68 hours = 1 } } 
-			IRQ = { set_country_flag = TUR_iraqi_government_flag }
 			ENG = { remove_resource_rights = 676 }
-			random_other_country = { 
-           		limit = { 
-           		    original_tag = IRQ 
-           		    has_government = fascism 
-           		} 
-          		ROOT = { set_variable = { civil_war_opponent = PREV } }
-			}
 		}
 	}
 	option = {
@@ -2889,23 +2757,12 @@ country_event = {
 		add_stability = -0.1
 		effect_tooltip = {
 			TUR = { 
-				diplomatic_relation = {
-					country = IRQ
-					relation = guarantee
-					active = yes
-				}
 			}
 		}
 		hidden_effect = {
 			TUR = { country_event = { id = bftb_turkey.69 hours = 6 } } 
 			GER = { country_event = { id = bftb_turkey.71 hours = 8 } } 
 			ITA = { country_event = { id = bftb_turkey.73 hours = 8 } } 
-			if = {
-				limit = {
-					IRQ = { NOT = { has_idea = nationalism } }
-				}
-				add_ideas = nationalism
-			}
 		}
 	}
 	option = {
@@ -2932,22 +2789,7 @@ country_event = {
 	option = {
 		name = bftb_turkey.68.a #then we watch and wait
 		
-		random_other_country = { 
-			limit = { 
-				original_tag = IRQ 
-				has_government = fascism
-			} 
-			ROOT = { give_guarantee = PREV }
-		}
 		hidden_effect = {
-			random_other_country = { 
-				limit = { 
-					original_tag = IRQ 
-					has_government = fascism
-				} 
-				set_country_flag = TUR_iraqi_fascists_flag
-				#set_variable = { civil_war_opponent = PREV }
-			}
 		}
 	}
 }
@@ -2988,7 +2830,6 @@ country_event = {
 			}
 		}
 		else = {
-			puppet = IRQ
 		}
 	}
 }
@@ -3004,10 +2845,6 @@ country_event = {
 	
 	option = {
 		name = bftb_turkey.70.a #then we must crush you
-		create_wargoal = {
-			type = annex_everything
-			target = IRQ
-		}
 	}
 }
 
@@ -3109,12 +2946,6 @@ country_event = {
 		ai_chance = {
 			base = 15
 		}
-		diplomatic_relation = {
-			country = IRQ
-			relation = guarantee
-			active = yes
-		}
-		IRQ = { country_event = { id = bftb_turkey.74 } }
 	}
 }
 
@@ -3151,7 +2982,6 @@ country_event = {
 		trigger = {
 			ENG = { has_government = fascism }
 		}
-		IRQ = { country_event = { id = generic.5 } }
 	}
 	option = {
 		name = bftb_turkey.75.b #we must not let the oil fall into the hands of fascists!
@@ -3163,10 +2993,6 @@ country_event = {
 				}
 			}
 		}
-		create_wargoal = {
-			type = topple_government
-			target = IRQ
-		}
 	}
 	option = {
 		name = bftb_turkey.75.c #the divine right of kings must be protected
@@ -3176,10 +3002,6 @@ country_event = {
 				NOT = { has_completed_focus = ENG_alliance_with_germany }
 			}
 		}
-		create_wargoal = {
-			type = puppet_wargoal_focus
-			target = IRQ
-		}
 	}
 	option = {
 		name = bftb_turkey.75.d #we would like our oil back, thanks
@@ -3188,11 +3010,9 @@ country_event = {
 				has_completed_focus = ENG_alliance_with_germany
 			}
 		}
-		IRQ = { country_event = { id = bftb_turkey.77 } }
 	}
 	option = {
 		name = bftb_turkey.75.e #as is the right of all self-determinant nations
-		IRQ = { country_event = { id = bftb_turkey.76 } }
 	}
 }
 
@@ -3210,11 +3030,6 @@ country_event = {
 		add_stability = 0.15
 		add_political_power = 120
 		ENG = {
-			diplomatic_relation = {
-				country = IRQ
-				relation = non_aggression_pact
-				active = yes
-			}
 		}
 	}
 }
@@ -3235,46 +3050,6 @@ country_event = {
 		}
 		add_war_support = 0.1
 		ENG = { 
-			create_wargoal = {
-				type = annex_everything
-				target = IRQ
-			}
-		}
-		if = {
-			limit = {
-				IRQ = { is_guaranteed_by = TUR }
-			}
-			TUR = { 
-				diplomatic_relation = {
-					country = IRQ
-					relation = guarantee
-					active = no
-				}
-			}
-		}
-		if = {
-			limit = {
-				IRQ = { is_guaranteed_by = GER }
-			}
-			GER = { 
-				diplomatic_relation = {
-					country = IRQ
-					relation = guarantee
-					active = no
-				}
-			}
-		}
-		if = {
-			limit = {
-				IRQ = { is_guaranteed_by = ITA }
-			}
-			ITA = { 
-				diplomatic_relation = {
-					country = IRQ
-					relation = guarantee
-					active = no
-				}
-			}
 		}
 	}
 	option = {
@@ -3308,10 +3083,6 @@ country_event = {
 	
 	option = {
 		name = bftb_turkey.78.a #then we do this ourselves
-		create_wargoal = {
-			type = annex_everything
-			target = IRQ
-		}
 	}
 }
 
@@ -3950,13 +3721,6 @@ country_event = {
 			}
 		}
 		effect_tooltip = {
-			every_state = {
-				limit = { 
-					is_core_of = KUR
-					is_owned_by = TUR
-				}
-				THIS = { set_resistance = 85 }
-			}
 		}
 	}
 }
@@ -4247,42 +4011,21 @@ country_event = {
 
 	option = {
 		name = bftb_turkey.104.a #we shall merge the Eyalets of Damascus and Allepo!
-		release_puppet = SYR
-		SYR = {
-			drop_cosmetic_tag = yes
-		}
 		if = {
 			limit = { controls_state = 677 }
-			SYR = {
-				transfer_state = 677
-			}
 		}
 		if ={
 			limit = { controls_state = 554 }
-			SYR = {
-				transfer_state = 554
-			}
 		}
 		if ={
 			limit = { controls_state = 553 }
-			SYR = {
-				transfer_state = 553
-				add_state_core = 553
-			}
 		}
 		if ={
 			limit = { controls_state = 680 }
-			SYR = {
-				transfer_state = 680
-			}
 		}
 		if = {
 			limit = {
 				has_dlc = "Together for Victory"
-			}
-			set_autonomy = {
-				target = SYR
-				autonomy_state = autonomy_colony
 			}
 		}
 	}
@@ -4307,10 +4050,7 @@ country_event = {
 				modifier = {
 					factor = 0
 					all_owned_state = {
-						AND = {  
-							is_core_of = KUR
-							infrastructure > 1
-						}
+						always = no
 					}
 				}
 				country_event = { id = bftb_turkey.106 } #Kurds demand removal of infrastructure
@@ -4322,26 +4062,12 @@ country_event = {
 				modifier = {
 					factor = 0
 					all_owned_state = {
-						AND = {  
-							is_core_of = KUR
-							has_dynamic_modifier = { modifier = conscription_exemptions_granted }
-						}
+						always = no
 					}
 				}
 				country_event = { id = bftb_turkey.108 } #Kurds demand exemption from conscription
 			} 
 			20 = { 
-				modifier = {
-					factor = 0
-					any_owned_state = {
-						AND = { 
-							is_core_of = KUR
-							NOT = {
-								has_dynamic_modifier = { modifier = kurdish_rebellion }
-							}
-						}				
-					}
-				}
 				country_event = { id = bftb_turkey.109 } #Kurdish groups stage hostile takeover of rural towns
 			}
 		}
@@ -4360,49 +4086,9 @@ country_event = {
 	
 	option = {
 		name = bftb_turkey.106.a #support
-		random_owned_state = {
-			limit = {
-				is_core_of = KUR
-			}
-			add_building_construction = {
-				type = infrastructure
-				level = -1
-				instant_build = yes
-			}
-			if = {
-				limit = {
-					THIS = { has_dynamic_modifier = { modifier = kurdish_rebellion } }
-				}
-				remove_dynamic_modifier = { modifier = kurdish_rebellion }
-				add_dynamic_modifier = { modifier = kurdish_separatism }
-			}
-			else_if = {
-				limit = {
-					THIS = { has_dynamic_modifier = { modifier = kurdish_separatism } }
-				}
-				remove_dynamic_modifier = { modifier = kurdish_separatism }
-				add_dynamic_modifier = { modifier = kurdish_agitation }
-			}
-			else_if = {
-				limit = {
-					THIS = { has_dynamic_modifier = { modifier = kurdish_agitation } }
-				}
-				add_compliance = 25
-			}
-			hidden_effect = {
-				add_resistance = -30
-				clear_global_event_target = TUR_kurdish_state_event_target
-			}
-		}
 	}
 	option = {
 		name = bftb_turkey.106.b #oppose
-		every_owned_state = {
-			limit = {
-				is_core_of = KUR
-			}
-			add_resistance = 10
-		}
 		hidden_effect = {
 			clear_global_event_target = TUR_kurdish_state_event_target
 		}
@@ -4422,24 +4108,12 @@ country_event = {
 	option = {
 		name = bftb_turkey.107.a #support
 		add_political_power = -50
-		every_owned_state = {
-			limit = {
-				is_core_of = KUR
-			}
-			add_compliance = 10
-		}
 		hidden_effect = {
 			clear_global_event_target = TUR_kurdish_state_event_target
 		}
 	}
 	option = {
 		name = bftb_turkey.107.b #oppose
-		every_owned_state = {
-			limit = {
-				is_core_of = KUR
-			}
-			add_resistance = 5
-		}
 		hidden_effect = {
 			clear_global_event_target = TUR_kurdish_state_event_target
 		}
@@ -4469,12 +4143,6 @@ country_event = {
 	option = {
 		name = bftb_turkey.108.b #oppose
 		add_stability = -0.05
-		every_owned_state = {
-			limit = {
-				is_core_of = KUR
-			}
-			add_resistance = 10
-		}
 		hidden_effect = {
 			clear_global_event_target = TUR_kurdish_state_event_target
 		}
@@ -4497,29 +4165,7 @@ country_event = {
 		add_manpower = -6475
 		random_owned_state = {
 			if = {
-				limit = {
-					is_core_of = KUR
-					THIS = { has_dynamic_modifier = { modifier = kurdish_rebellion } }
-				}
-				remove_dynamic_modifier = { modifier = kurdish_rebellion }
-				add_dynamic_modifier = { modifier = kurdish_separatism }
-				add_compliance = 20
-			}
-			else_if = {
-				limit = {
-					is_core_of = KUR
-					THIS = { has_dynamic_modifier = { modifier = kurdish_separatism } }
-				}
-				remove_dynamic_modifier = { modifier = kurdish_separatism }
-				add_dynamic_modifier = { modifier = kurdish_agitation }
-				add_compliance = 30
-			}
-			else_if = {
-				limit = {
-					is_core_of = KUR
-					THIS = { has_dynamic_modifier = { modifier = kurdish_agitation } }
-				}
-				add_compliance = 40
+				limit = { always = no }
 			}
 			hidden_effect = {
 				add_resistance = -50
@@ -4527,29 +4173,7 @@ country_event = {
 		}
 		random_owned_state = {
 			if = {
-				limit = {
-					is_core_of = KUR
-					THIS = { has_dynamic_modifier = { modifier = kurdish_rebellion } }
-				}
-				remove_dynamic_modifier = { modifier = kurdish_rebellion }
-				add_dynamic_modifier = { modifier = kurdish_separatism }
-				add_compliance = 20
-			}
-			else_if = {
-				limit = {
-					is_core_of = KUR
-					THIS = { has_dynamic_modifier = { modifier = kurdish_separatism } }
-				}
-				remove_dynamic_modifier = { modifier = kurdish_separatism }
-				add_dynamic_modifier = { modifier = kurdish_agitation }
-				add_compliance = 30
-			}
-			else_if = {
-				limit = {
-					is_core_of = KUR
-					THIS = { has_dynamic_modifier = { modifier = kurdish_agitation } }
-				}
-				add_compliance = 40
+				limit = { always = no }
 			}
 			hidden_effect = {
 				add_resistance = -50
@@ -4562,12 +4186,6 @@ country_event = {
 	option = {
 		name = bftb_turkey.109.b #surrender
 		add_stability = -0.1
-		every_owned_state = {
-			limit = {
-				is_core_of = KUR
-			}
-			add_compliance = -25
-		}
 		hidden_effect = {
 			clear_global_event_target = TUR_kurdish_state_event_target
 		}
@@ -4697,16 +4315,6 @@ country_event = {
 							}
 							OR = {
 								is_core_of = TUR
-								AND = {
-									is_core_of = KUR
-									is_owned_by = TUR
-									NOT = {
-										OR = {
-											is_core_of = IRQ
-											is_core_of = PER
-										}
-									}
-								}
 							}
 							THIS = { num_of_civilian_factories < 1 }
 						}
@@ -5952,27 +5560,9 @@ country_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					IRQ = { has_country_flag = TUR_saadabad_pact_member }
-				}
-				IRQ = { country_event = { id = generic.5 } }
-			}
-			if = {
-				limit = {
 					PER = { has_country_flag = TUR_saadabad_pact_member }
 				}
 				PER = { country_event = { id = generic.5 } }
-			}
-			if = {
-				limit = {
-					AFG = { has_country_flag = TUR_saadabad_pact_member }
-				}
-				AFG = { country_event = { id = generic.5 } }
-			}
-			if = {
-				limit = {
-					SYR = { has_country_flag = TUR_saadabad_pact_member }
-				}
-				SYR = { country_event = { id = generic.5 } }
 			}
 		}
 	}

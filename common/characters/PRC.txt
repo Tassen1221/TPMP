@@ -1,0 +1,450 @@
+characters={ 
+
+	############################
+	##### COUNTRY LEADERS ######
+	############################
+
+	PRC_mao_zedong={
+		instance = {
+			allowed = {
+				has_dlc = "No Compromise, No Surrender"
+			}
+
+			name=PRC_mao_zedong
+			can_be_captured = no
+			portraits={
+				army={
+					large="GFX_portrait_prc_mao_zedong"
+					small=GFX_portrait_prc_mao_zedong_military_small
+				}
+				civilian={
+					large="GFX_portrait_prc_mao_zedong"
+					small=GFX_portrait_prc_mao_zedong_civilian_small
+				}
+			}
+			field_marshal={
+				traits={ trait_cautious politically_connected defensive_doctrine PRC_survivor_of_the_long_march }
+				skill=4
+				attack_skill=2
+				defense_skill=4
+				planning_skill=3
+				logistics_skill=4
+				legacy_id=-1
+				visible = {
+					NOT = {
+						has_character_flag = PRC_dismissed_advisor 
+					}
+				}
+			}
+			
+
+			#country_leader={ #unlocks in PRC_leadership_of_mao
+			#	ideology=marxism
+			#	traits={ cornered_fox }
+			#	expire="1965.1.1.1"
+			#	id=-1
+			#}
+
+			advisor={
+				slot = political_advisor
+				idea_token = PRC_mao_zedong
+				allowed  = {
+					always = no
+				}
+				traits  = {
+					PRC_agrarian_revolutionary 
+				}
+				cost = 100
+				available = {
+					NOT = {
+						has_country_leader = { #TODO switch this to having a flag given in the event after PRC_the_unwilling_diarchy_focus
+							ruling_only = yes 
+							character = PRC_mao_zedong 
+						}
+					}
+					custom_trigger_tooltip = {
+						tooltip = PRC_has_not_been_purged_tt
+					}
+				}
+				visible = {
+					NOT = {
+						has_character_flag = PRC_dismissed_advisor
+					}
+				}
+				on_add = {
+					owner = {
+						PRC_increase_mao_BOP_small = yes
+					}
+				}
+				on_remove = {
+					owner = {
+						PRC_increase_bolsheviks_BOP_small = yes
+					}
+				}
+				ai_will_do = {
+					base = 5
+					modifier = {
+						factor = 2
+						is_historical_focus_on = yes
+					}
+				}
+			}
+			advisor={
+				cost = 100
+
+				slot = theorist
+				idea_token = PRC_mao_zedong_theorist
+				ledger = army
+				allowed = {
+					always = no
+				}
+				visible = {
+					NOT = {
+						has_character_flag = PRC_dismissed_advisor 
+					}
+				}
+
+				ai_will_do = {
+					base = 5
+					modifier = {
+						factor = 2
+						is_historical_focus_on = yes
+					}
+				}
+
+				traits = {
+					PRC_guerilla_warfare_theorist
+				}
+				available = {
+					#TODO add another focus!
+					always = no
+					custom_trigger_tooltip = {
+						tooltip = PRC_has_not_been_purged_tt
+					}
+				}
+				visible = {
+					NOT = {
+						has_character_flag = PRC_dismissed_advisor
+					}
+				}
+			}
+		}
+
+		instance = {
+			allowed = {
+				NOT = {
+					has_dlc = "No Compromise, No Surrender"
+				}
+			}
+
+			name=PRC_mao_zedong
+			can_be_captured = no
+			portraits={
+				army={
+					large="GFX_portrait_prc_mao_zedong"
+					small=GFX_portrait_PRC_mao_zedong_small
+				}
+				civilian={
+					large="GFX_portrait_prc_mao_zedong"
+					small=GFX_portrait_PRC_mao_zedong_small
+				}
+			}
+			field_marshal={
+				traits={ trait_cautious politically_connected defensive_doctrine }
+				skill=4
+				attack_skill=2
+				defense_skill=4
+				planning_skill=3
+				logistics_skill=4
+				legacy_id=-1
+			}
+			country_leader={ #unlock
+				ideology=marxism
+				traits={ cornered_fox }
+				expire="1965.1.1.1"
+				id=-1
+			}
+		}
+	}
+
+
+
+
+
+
+	PRC_wang_ming = { # Shell character to add leader role to in appropriate focus
+		name = PRC_wang_ming
+		portraits = {
+			civilian={
+				large = GFX_portrait_PRC_wang_ming
+				small = GFX_portrait_PRC_wang_ming_small
+			}
+		} 
+
+		#country_leader = {
+		#	ideology = marxism
+		#	traits = { PRC_one_of_28 }
+		#	expire = "1965.1.1.1"
+		#	id = -1
+		#}
+
+		advisor={
+			slot = political_advisor
+			idea_token = PRC_wang_ming
+			allowed  = {
+				has_dlc = "No Compromise, No Surrender"
+				always = no
+			}
+			cost = 100
+			traits  = {
+				PRC_28_bolshevik_trait_wang_ming
+			}
+			ai_will_do = {
+				base = 5
+				modifier = {
+					factor = 0
+					is_historical_focus_on = yes
+				}
+			}
+			available = {
+				NOT = {
+					has_country_leader = { 
+						ruling_only = yes 
+						character = PRC_wang_ming 
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = PRC_has_not_been_purged_tt
+				}
+				NOT = {
+					has_character_flag = PRC_wang_ming_exiled
+				}
+			}
+			visible = {
+				NOT = {
+					has_character_flag = PRC_dismissed_advisor
+				}
+			}
+			on_add = {
+				owner = {
+					PRC_increase_bolsheviks_BOP_small = yes
+				}
+			}
+			on_remove = {
+				owner = {
+					PRC_increase_mao_BOP_small = yes
+				}
+			}
+		}
+	}
+
+
+	
+PRC_zhang_wentian = {
+		name = PRC_zhang_wentian
+		portraits = {
+			civilian={
+				large = GFX_portrait_PRC_zhang_wentian
+				small = GFX_portrait_PRC_zhang_wentian_small
+			}
+		} 
+
+		country_leader = {
+			ideology = marxism
+			traits = { PRC_the_general_secretary }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+
+		advisor={
+			slot = political_advisor
+			allowed  = {
+				always = no
+				has_dlc = "No Compromise, No Surrender"
+			}
+			idea_token = PRC_zhang_wentian
+			traits  = {
+				PRC_agricultural_reformist 
+			}
+			ai_will_do = {
+				base = 5
+				modifier = {
+					factor = 1.2
+					is_historical_focus_on = yes
+				}
+			}
+			available = {
+				NOT = {
+					has_country_leader = {
+						ruling_only = yes 
+						character = PRC_zhang_wentian 
+					}
+				}
+			}
+		}
+
+	}
+	
+
+
+	##############################
+	#### POLITICAL ADVISORS ######
+	##############################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	##############################
+	####### CHIEF OF ARMY ########
+	##############################
+
+	# Alexander von Falkenhausen in shared file
+
+
+
+
+
+	##############################
+	####### CHIEF OF NAVY ########
+	##############################
+
+
+
+
+
+
+
+
+	##############################
+	####### CHIEF OF AIR #########
+	##############################
+
+	# Claire Lee Chennault in shared file
+
+
+
+
+
+
+	##############################
+	######## HIGH COMMAND ########
+	##############################
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+	##############################
+	######### THEORISTS ##########
+	##############################
+
+	#Claire Lee Chennault in shared file
+
+
+
+
+
+	##############################
+	######### GENERALS ###########
+	##############################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	##############################
+	######## SCIENTISTS ##########
+	##############################
+
+
+
+
+
+
+
+	############################
+	######## ADMIRALS ##########
+	############################
+
+
+
+
+
+
+			
+
+}

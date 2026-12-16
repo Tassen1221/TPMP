@@ -88,12 +88,6 @@ country_event = {
 			}
 			set_cosmetic_tag = CZE_ONLY
 		}
-		if = {
-			limit = {
-				original_tag = SLO
-			}
-			custom_effect_tooltip = GAME_OVER_TT
-		}
 	}
 
 	option = { #No thank you
@@ -161,15 +155,7 @@ country_event = {
 			base = 10
 		}
 		if = {
-			limit = {
-				FROM = {
-					original_tag = SLO
-				}
-			}
-			annex_country = {
-				target = FROM
-				transfer_troops = yes
-			}
+			limit = { always = no }
 		}
 		else = {
 			if = {
@@ -900,18 +886,10 @@ country_event = {
 				has_dlc = "Together for Victory"
 			}
 			POL = {
-				set_autonomy = {
-					target = LIB
-					autonomy_state = autonomy_colony
-				}
 			}
 		}
 		else = {
 			POL = {
-				set_autonomy = {
-					target = LIB
-					autonomy_state = autonomy_puppet
-				}
 			}
 		}
 		hidden_effect = {
@@ -929,10 +907,6 @@ country_event = {
 		}
 		effect_tooltip = {
 			POL = {
-				create_wargoal = {
-					target = LIB
-					type = puppet_wargoal_focus
-				}
 			}
 		}
 		hidden_effect = {
@@ -958,10 +932,6 @@ country_event = {
 		name = NSB_poland_events.601.a
 		ai_chance = {
 			base = 10
-		}
-		create_wargoal = {
-			target = LIB
-			type = puppet_wargoal_focus
 		}
 	}
 
@@ -1851,13 +1821,13 @@ country_event = {
 	
 	immediate = {
 		hidden_effect = {
-			218 = { add_core_of = DON }
-			245 = { add_core_of = DON }
-			238 = { add_core_of = DON }
-			217 = { add_core_of = DON }
-			265 = { add_core_of = DON }
-			237 = { add_core_of = DON }
-			236 = { add_core_of = DON }
+			218 = { }
+			245 = { }
+			238 = { }
+			217 = { }
+			265 = { }
+			237 = { }
+			236 = { }
 		}
 	}
 
@@ -1867,48 +1837,10 @@ country_event = {
 			base = 10
 		}
 		
-		DON = {
-			transfer_state = 218
-			transfer_state = 245
-			transfer_state = 238
-			transfer_state = 217
-			transfer_state = 265
-			if = {
-				limit = {
-					PREV = { controls_state = 236 }
-				}
-				transfer_state = 236
-			}
-			if = {
-				limit = {
-					PREV = { controls_state = 237 }
-				}
-				transfer_state = 237
-			}
-			custom_effect_tooltip = spawn_cossacks_tt
-			hidden_effect = {
-				load_oob = "DON_cossack_host"
-				set_politics = {
-					ruling_party = fascism
-				}
-				add_popularity = {
-					ideology = fascism
-					popularity = 0.5
-				}
-			}
-		}
-		add_to_faction = DON
 		# Make sure Don Republic is added to the Soviet war.
 		if = {
 			limit = {
 				has_war_with = SOV
-			}
-			DON = {
-				add_to_war = {
-					targeted_alliance = PREV 
-					enemy = SOV
-					hostility_reason = asked_to_join
-				}
 			}
 		}
 	}
@@ -1919,42 +1851,10 @@ country_event = {
 			base = 10
 		}
 		
-		DON = {
-			transfer_state = 218
-			transfer_state = 245
-			transfer_state = 238
-			transfer_state = 217
-			transfer_state = 265
-			if = {
-				limit = {
-					PREV = { controls_state = 236 }
-				}
-				transfer_state = 236
-			}
-			if = {
-				limit = {
-					PREV = { controls_state = 237 }
-				}
-				transfer_state = 237
-			}
-			custom_effect_tooltip = spawn_cossacks_tt
-			hidden_effect = {
-				load_oob = "DON_cossack_host"
-			}
-		}
-		add_to_faction = DON
-		puppet = DON
 		# Make sure Don Republic is added to the Soviet war.
 		if = {
 			limit = {
 				has_war_with = SOV
-			}
-			DON = {
-				add_to_war = {
-					targeted_alliance = PREV 
-					enemy = SOV
-					hostility_reason = asked_to_join
-				}
 			}
 		}
 	}
@@ -1972,14 +1872,14 @@ country_event = {
 	
 	immediate = {
 		hidden_effect = {
-			234 = { add_core_of = KUB }
-			235 = { add_core_of = KUB }
-			233 = { add_core_of = KUB }
-			232 = { add_core_of = KUB }
-			137 = { add_core_of = KUB }
-			827 = { add_core_of = KUB }
-			828 = { add_core_of = KUB }
-			821 = { add_core_of = KUB }
+			234 = { }
+			235 = { }
+			233 = { }
+			232 = { }
+			137 = { }
+			827 = { }
+			828 = { }
+			821 = { }
 		}
 	}
 
@@ -1989,59 +1889,10 @@ country_event = {
 			base = 10
 		}
 		
-		KUB = {
-			transfer_state = 234
-			transfer_state = 235
-			transfer_state = 233
-			transfer_state = 232
-			if = {
-				limit = {
-					PREV = { controls_state = 137 }
-				}
-				transfer_state = 137
-			}
-			if = {
-				limit = {
-					PREV = { controls_state = 827 }
-				}
-				transfer_state = 827
-			}
-			if = {
-				limit = {
-					PREV = { controls_state = 828 }
-				}
-				transfer_state = 828
-			}
-			if = {
-				limit = {
-					PREV = { controls_state = 821 }
-				}
-				transfer_state = 821
-			}
-			custom_effect_tooltip = spawn_cossacks_tt
-			hidden_effect = {
-				load_oob = "KUB_cossack_host"
-				set_politics = {
-					ruling_party = fascism
-				}
-				add_popularity = {
-					ideology = fascism
-					popularity = 0.5
-				}
-			}
-		}
-		add_to_faction = KUB
 		# Make sure Kuban Republic is added to the Soviet war.
 		if = {
 			limit = {
 				has_war_with = SOV
-			}
-			KUB = {
-				add_to_war = {
-					targeted_alliance = PREV 
-					enemy = SOV
-					hostility_reason = asked_to_join
-				}
 			}
 		}
 	}
@@ -2052,35 +1903,10 @@ country_event = {
 			base = 10
 		}
 		
-		KUB = {
-			transfer_state = 234
-			transfer_state = 235
-			transfer_state = 233
-			transfer_state = 232
-			if = {
-				limit = {
-					PREV = { controls_state = 137 }
-				}
-				transfer_state = 137
-			}
-			custom_effect_tooltip = spawn_cossacks_tt
-			hidden_effect = {
-				load_oob = "KUB_cossack_host"
-			}
-		}
-		add_to_faction = KUB
-		puppet = KUB
 		# Make sure Kuban Republic is added to the Soviet war.
 		if = {
 			limit = {
 				has_war_with = SOV
-			}
-			KUB = {
-				add_to_war = {
-					targeted_alliance = PREV 
-					enemy = SOV
-					hostility_reason = asked_to_join
-				}
 			}
 		}
 	}
@@ -3768,7 +3594,6 @@ country_event = {
 		if = {
 			limit = {
 				NOT = {
-					country_exists = RKU
 					has_country_flag = GER_block_ukraine_rk
 				}
 				FROM = {
@@ -3792,7 +3617,6 @@ country_event = {
 		else_if = {
 			limit = {
 				NOT = {
-					country_exists = RKO
 					has_country_flag = GER_block_ostland_rk
 				}
 				FROM = {
@@ -3919,7 +3743,6 @@ country_event = {
 				every_state = {
 					limit = {
 						OR = {
-							is_core_of = BLR
 							is_core_of = UKR
 						}
 					}

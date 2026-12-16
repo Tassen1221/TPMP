@@ -1,0 +1,48 @@
+#scripted trigger for RAJ - GOE
+
+
+is_raj_or_raj_inheritor = {
+	OR = {
+		original_tag = RAJ
+	}
+}
+
+is_raj_releasable = {
+	OR = {
+		is_in_array = { #mostly as failsafe
+			array = RAJ.raj_releasables
+			value = THIS
+		}
+	} 
+}
+
+# Political branches that unlock advisors, true until a rival path closes them off
+RAJ_swaraj_branch_open = {
+	NOT = {
+		has_completed_focus = RAJ_great_depression_price_controls
+		has_completed_focus = RAJ_his_majestys_loyal_government
+	}
+}
+
+RAJ_gandhian_branch_open = {
+	RAJ_swaraj_branch_open = yes
+	NOT = { has_completed_focus = RAJ_league_against_gandhism }
+}
+
+RAJ_league_branch_open = {
+	RAJ_swaraj_branch_open = yes
+	NOT = { has_completed_focus = RAJ_mahatma }
+}
+
+RAJ_forward_bloc_branch_open = {
+	RAJ_league_branch_open = yes
+	NOT = { has_completed_focus = RAJ_red_in_the_shadows }
+}
+
+RAJ_eic_branch_open = {
+	NOT = {
+		has_completed_focus = RAJ_his_majestys_loyal_government
+		has_completed_focus = RAJ_look_to_the_past
+		has_completed_focus = RAJ_provincial_autonomy
+	}
+}
