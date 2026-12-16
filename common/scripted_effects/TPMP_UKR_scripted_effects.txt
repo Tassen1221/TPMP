@@ -1,52 +1,52 @@
 #Factory management
 
-TPMP_UKR_factory_management_decision_effect = {
+# TPMP_UKR_factory_management_decision_effect = {
 	
-	if = { ##So clicking doesn't increase resource cost on 1st click
-		limit = {
-			has_dynamic_modifier = {
-    			modifier = TPMP_UKR_factory_management_cost_dynamic_modifier
-    			scope = UKR
-			}
-		}
+# 	if = { ##So clicking doesn't increase resource cost on 1st click
+# 		limit = {
+# 			has_dynamic_modifier = {
+#     			modifier = TPMP_UKR_factory_management_cost_dynamic_modifier
+#     			scope = UKR
+# 			}
+# 		}
 
-		add_to_variable = {
-			var = var_factory_management_cost_steel
-			value = 200
-		}
-		add_to_variable = {
-			var = var_factory_management_cost_tungsten
-			value = 75
-		}
-		add_to_variable = {
-			var = var_factory_management_cost_chromium
-			value = 75
-		}
-	}
+# 		add_to_variable = {
+# 			var = var_factory_management_cost_steel
+# 			value = 200
+# 		}
+# 		add_to_variable = {
+# 			var = var_factory_management_cost_tungsten
+# 			value = 75
+# 		}
+# 		add_to_variable = {
+# 			var = var_factory_management_cost_chromium
+# 			value = 75
+# 		}
+# 	}
 
-	add_dynamic_modifier = { 
-		modifier = TPMP_UKR_factory_management_cost_dynamic_modifier
-		scope = UKR
-		days = var_factory_management_duration
-	}
+# 	add_dynamic_modifier = { 
+# 		modifier = TPMP_UKR_factory_management_cost_dynamic_modifier
+# 		scope = UKR
+# 		days = var_factory_management_duration
+# 	}
 
-	custom_effect_tooltip = generic_skip_one_line_tt
-	custom_effect_tooltip = ukr_factory_management_cost_tt
-	custom_effect_tooltip = generic_skip_one_line_tt
+# 	custom_effect_tooltip = generic_skip_one_line_tt
+# 	custom_effect_tooltip = ukr_factory_management_cost_tt
+# 	custom_effect_tooltip = generic_skip_one_line_tt
 
-	add_to_variable = {
-		var = var_factory_management_reset_time
-		value = 60
-	}
-	add_to_variable = {
-		var = var_factory_management_duration
-		value = 60
-	}
-	add_to_variable = {
-		var = var_factory_management_pp_cost
-		value = 25
-	}
-}
+# 	add_to_variable = {
+# 		var = var_factory_management_reset_time
+# 		value = 60
+# 	}
+# 	add_to_variable = {
+# 		var = var_factory_management_duration
+# 		value = 60
+# 	}
+# 	add_to_variable = {
+# 		var = var_factory_management_pp_cost
+# 		value = 25
+# 	}
+# }
 
 #Army Scaling
 
@@ -84,7 +84,9 @@ TPMP_UKR_state_of_the_army_clamper_scripted_effect = {
 
 	if = { #right
 		limit = {
-			has_completed_focus = ukr_truly_independent
+			always = no
+			# has_completed_focus = ukr_truly_independent
+
 		}
 		clamp_variable = {
 			var = var_ukr_tpmp_offence
@@ -156,34 +158,61 @@ TPMP_UKR_state_of_the_army_clamper_scripted_effect = {
 
 #5year plans
 
-TPMP_UKR_five_year_plan_mission_initialization_scripted_effect = {
-
-	set_variable = { var_ukr_tpmp_5year_plan_civs = 30 }
-	set_variable = { var_ukr_tpmp_5year_plan_mils = 15 }
-
-	202 = {
-		set_variable = { var_ukr_tpmp_5year_plan_civs_reward = 1 }
-		set_variable = { var_ukr_tpmp_5year_plan_mils_reward = 1 }
-		set_variable = { var_ukr_tpmp_5year_plan_slots_reward = 2 }
-	}
+TPMP_UKR_five_year_plan_mission_left_initialization_scripted_effect = {
+	activate_mission = UKR_five_year_plan_mission_left_industry_1
+	activate_mission = UKR_five_year_plan_mission_left_industrial_infrastructure_1
+	activate_mission = UKR_five_year_plan_mission_left_advisor_1
+	activate_mission = UKR_five_year_plan_mission_left_railway_1
+	activate_mission = UKR_five_year_plan_mission_left_resources_1
 }
 
-TPMP_UKR_five_year_plan_mission_deletion_scripted_effect = {
-	clear_variable = var_ukr_tpmp_5year_plan_civs
-	clear_variable = var_ukr_tpmp_5year_plan_mils
-	clear_variable = var_ukr_tpmp_5year_plan_civs_reward
-	clear_variable = var_ukr_tpmp_5year_plan_mils_reward
-	clear_variable = var_ukr_tpmp_5year_plan_slots_reward
+TPMP_UKR_five_year_plan_mission_right_initialization_scripted_effect = {
+	activate_mission = UKR_five_year_plan_mission_right_industry_1
+	activate_mission = UKR_five_year_plan_mission_right_mio_1
+	activate_mission = UKR_five_year_plan_mission_right_forts_1
+	activate_mission = UKR_five_year_plan_mission_right_land_facility_1
+	activate_mission = UKR_five_year_plan_mission_right_advisor_1
+	activate_mission = UKR_five_year_plan_mission_right_sp_research_1
 }
+
+TPMP_UKR_five_year_plan_mission_both_initialization_scripted_effect = {
+	activate_mission = UKR_five_year_plan_mission_both_mio_1
+	activate_mission = UKR_five_year_plan_mission_both_infra_1
+	activate_mission = UKR_five_year_plan_mission_both_party_support_1
+}
+
+# TPMP_UKR_five_year_plan_mission_completion_scripted_effect = {
+
+# }
+
+# TPMP_UKR_five_year_plan_mission_initialization_scripted_effect = {
+
+# 	set_variable = { var_ukr_tpmp_5year_plan_civs = 30 }
+# 	set_variable = { var_ukr_tpmp_5year_plan_mils = 15 }
+
+# 	202 = {
+# 		set_variable = { var_ukr_tpmp_5year_plan_civs_reward = 1 }
+# 		set_variable = { var_ukr_tpmp_5year_plan_mils_reward = 1 }
+# 		set_variable = { var_ukr_tpmp_5year_plan_slots_reward = 2 }
+# 	}
+# }
+
+# TPMP_UKR_five_year_plan_mission_deletion_scripted_effect = {
+# 	clear_variable = var_ukr_tpmp_5year_plan_civs
+# 	clear_variable = var_ukr_tpmp_5year_plan_mils
+# 	clear_variable = var_ukr_tpmp_5year_plan_civs_reward
+# 	clear_variable = var_ukr_tpmp_5year_plan_mils_reward
+# 	clear_variable = var_ukr_tpmp_5year_plan_slots_reward
+# }
 
 	#2nd FY
 
 TPMP_UKR_2nd_five_year_plan_mission_initialization_scripted_effect = {
 
-	set_variable = { var_ukr_tpmp_2nd_5year_plan_civs = 50 }
-	set_variable = { var_ukr_tpmp_2nd_5year_plan_mils = 45 }
-	set_variable = { var_ukr_tpmp_2nd_5year_plan_civs_big = 70 }
-	set_variable = { var_ukr_tpmp_2nd_5year_plan_mils_big = 60 }
+	set_variable = { var_ukr_tpmp_2nd_5year_plan_civs = 60 }
+	set_variable = { var_ukr_tpmp_2nd_5year_plan_mils = 50 }
+	set_variable = { var_ukr_tpmp_2nd_5year_plan_civs_big = 80 }
+	set_variable = { var_ukr_tpmp_2nd_5year_plan_mils_big = 70 }
 
 
 
@@ -192,7 +221,7 @@ TPMP_UKR_2nd_five_year_plan_mission_initialization_scripted_effect = {
 			has_country_flag = big_second_five_year_plan_flag
 		}
 		329 = {
-			set_variable = { var_ukr_tpmp_2nd_5year_plan_reward = 15 }
+			set_variable = { var_ukr_tpmp_2nd_5year_plan_reward = 2 }
 		}
 	}
 	else = {

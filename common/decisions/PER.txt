@@ -252,7 +252,6 @@ PER_memphis_initiative_category = {
 				AND = {
 					OR = {
 						is_on_continent = middle_east
-						is_core_of = EGY
 						state = 444 #This one is in Asia for some reason, likely cannot be addressed without breaking save games
 					}
 					NOT = { 
@@ -708,7 +707,6 @@ PER_national_iranian_radio = {
 		allowed = {
 			OR = {
 				original_tag = PER
-				original_tag = AFG
 			}
 		}
 	
@@ -718,7 +716,6 @@ PER_national_iranian_radio = {
 		
 		visible = {
 			OR = {
-				has_completed_focus = AFG_communist_propaganda
 				has_completed_focus = PER_communist_propaganda
 			}
 			has_government = communism
@@ -744,7 +741,6 @@ PER_national_iranian_radio = {
 		allowed = {
 			OR = {
 				original_tag = PER
-				original_tag = AFG
 			}
 		}
 	
@@ -754,7 +750,6 @@ PER_national_iranian_radio = {
 		
 		visible = {
 			OR = {
-				has_completed_focus = AFG_communist_propaganda
 				has_completed_focus = PER_communist_propaganda
 			}
 			has_government = communism
@@ -782,7 +777,6 @@ PER_national_iranian_radio = {
 		allowed = {
 			OR = {
 				original_tag = PER
-				original_tag = AFG
 			}
 		}
 	
@@ -792,7 +786,6 @@ PER_national_iranian_radio = {
 		
 		visible = {
 			OR = {
-				has_completed_focus = AFG_communist_propaganda
 				has_completed_focus = PER_communist_propaganda
 			}
 			has_government = communism
@@ -813,236 +806,8 @@ PER_national_iranian_radio = {
 }
 
 PER_gulf_decisions_cat = {
-	PER_support_kurds_in_iraq = {
-		icon = GFX_decision_generic_civil_support
-	
-		allowed = {
-			original_tag = PER
-		}
-	
-		available = {
-		}
-		
-		visible = {
-			has_completed_focus = PER_communist_destabilize_iraq
-			FROM = { NOT = { has_dynamic_modifier = { modifier = KUR_resistance_modifier }}}
-		}
-		state_target = yes
-		targets = { 676 291 }
-	    target_trigger = {
-	        FROM = {
-	        	OWNER = {
-	        		NOT = {
-        				tag = ROOT
-        				tag = TUR
-        				original_tag = KUR
-	        		}
-	        	}
-	        	is_core_of = KUR
-	        }
-	    }
-	    on_map_mode = map_and_decisions_view 
-		custom_cost_trigger = {
-			command_power > 24.9
-		}
-		custom_cost_text = BRA_decision_cost_cangaceiro
-		
-		fire_only_once = no
-		days_remove = 30
 
-		complete_effect = {
-			hidden_effect = { add_command_power = -25 }
-			set_country_flag = PER_orchestrating_rebellions
-		}
 
-		remove_effect = {
-			FROM = {
-				add_dynamic_modifier = {
-					modifier = KUR_resistance_modifier
-				}
-				OWNER = { 
-					add_stability = -0.1 
-					country_event = {
-						id = PER_communist_events.1
-						hours = 1
-					}
-				}
-			}
-		}
-	}
-
-	PER_send_weapons_to_kurds = {
-		icon = GFX_decision_generic_prepare_civil_war
-	
-		allowed = {
-			original_tag = PER
-		}
-	
-		available = {
-			has_completed_focus = PER_communist_destabilize_iraq
-			FROM = {
-				has_dynamic_modifier = { modifier = KUR_resistance_modifier } 
-				#OWNER = { communism > 0.2 }
-			}
-			has_equipment = { infantry_equipment > 1999 }
-		}
-		
-		visible = {
-			has_completed_focus = PER_communist_destabilize_iraq
-			NOT = {
-				FROM = {
-					OWNER = { has_country_flag = PER_kurds_armed_and_ready }
-				}
-			}
-		}
-		state_target = yes
-		targets = { 676 291 }
-	    target_trigger = {
-	        FROM = {
-	        	OWNER = {
-	        		NOT = {
-	        			tag = ROOT
-	        			tag = TUR
-	        			tag = KUR
-	        		}
-	        	}
-	        	is_core_of = KUR
-	        	has_dynamic_modifier = { modifier = KUR_resistance_modifier }
-	        }
-	    }
-	    on_map_mode = map_and_decisions_view 
-		custom_cost_trigger = {
-			command_power > 24.9
-		}
-		custom_cost_text = BRA_decision_cost_cangaceiro
-		
-		fire_only_once = no
-		days_remove = 30
-		complete_effect = {
-			hidden_effect = { add_command_power = -25 }
-		}
-		remove_effect = {
-			FROM = {
-				OWNER = { 
-					set_country_flag = PER_kurds_armed_and_ready 
-					country_event = {
-						id = PER_communist_events.3
-						hours = 1
-					}
-				}
-			}
-			set_country_flag = PER_kurdish_rebellion_growing
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = -2000
-			}
-		}
-	}
-
-	PER_kurdish_revolt_mission = {
-	
-		priority = 100
-	
-		icon = generic_ignite_civil_war 
-	
-		available = {
-			hidden_trigger = { always = no }
-		}
-	
-		days_mission_timeout = 60
-	
-		fire_only_once = no
-	
-		activation = {
-			#original_tag = PER
-			has_country_flag = PER_kurdish_rebellion_growing
-		}
-	
-		visible = {
-			tag = PER
-			has_country_flag = PER_kurdish_rebellion_growing
-			676 = { has_dynamic_modifier = { modifier = KUR_resistance_modifier } }
-		}
-	
-		cancel_if_not_visible = yes
-	
-		is_good = yes
-	
-		timeout_effect = {
-			#country_event = PER_islamic_revolution_events.3
-			clr_country_flag = PER_kurdish_rebellion_growing
-			676 = {
-				remove_dynamic_modifier = {
-					modifier = KUR_resistance_modifier
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				OWNER = {
-					create_dynamic_country = {
-						original_tag = KUR
-						676 = {
-							transfer_state_to = KUR
-						}
-						IRQ = { #this needs to be specified or the tooltip will look strange
-							declare_war_on = { 
-								target = KUR
-								type = take_core_state
-							}
-						}
-						add_opinion_modifier = {
-							target = ROOT
-							modifier = large_increase
-						}
-						add_ai_strategy = { 
-							type = alliance
-							id = SOU
-							value = -1000
-						}
-						add_ai_strategy = { 
-							type = alliance
-							id = ROOT
-							value = 1000
-						}
-						hidden_effect = {
-							add_equipment_to_stockpile = {
-								type = infantry_equipment
-								amount = 2000
-								producer = PER
-							}
-							division_template = {
-								name = "Kurdish Militia"		
-								is_locked = no
-								force_allow_recruiting = yes
-								# Note: Represents both regular infantry and militia units
-								regiments = {
-									militia = { x = 0 y = 0 }
-									militia = { x = 0 y = 1 }
-									militia = { x = 1 y = 0 }
-									militia = { x = 1 y = 1 }
-								}
-								#division_cap = 4
-							}
-							capital_scope = {
-								create_unit = {
-									division = "name = \"Kurdish Militia\" division_template = \"Kurdish Militia\" start_experience_factor = 0.02 start_equipment_factor = 0.75"
-									owner = PREV
-									count = 5
-								}
-							}
-							set_popularities = {
-								democratic = ROOT.party_popularity_100@democratic
-								neutrality = ROOT.party_popularity_100@neutrality
-								fascism = ROOT.party_popularity_100@fascism
-								communism = ROOT.party_popularity_100@communism
-							}
-							set_politics = {
-								ruling_party = var:ROOT.current_party_ideology_group
-							}
-						}
-					}
-				}
-			}
-		}
-	}
 
 	PER_pashtuns_in_pakistan = {
 		icon = GFX_decision_generic_civil_support
@@ -1064,7 +829,6 @@ PER_gulf_decisions_cat = {
 	        FROM = {
 	        	OWNER = {
 	        		NOT = {
-	        			tag = AFG
 	        			tag = ROOT
 	        			#tag = PAK
 	        		}
@@ -1277,7 +1041,6 @@ PER_plant_resistance_cat = {
 	        	OWNER = {
 	        		NOT = {
         				original_tag = ROOT
-        				original_tag = KUR
 	        		}
 	        	}
 	        }
@@ -1287,7 +1050,6 @@ PER_plant_resistance_cat = {
 	        	OWNER = {
 	        		OR = {
         				original_tag = ROOT
-        				original_tag = KUR
 	        		}
 	        	}
 	        }
@@ -1324,200 +1086,4 @@ PER_plant_resistance_cat = {
 }
 
 PER_kur_azr_independence_cat = {
-	PER_kur_azr_revolt_mission = {
-	
-		priority = 100
-	
-		icon = generic_ignite_civil_war 
-	
-		available = {
-			hidden_trigger = { always = no }
-		}
-	
-		days_mission_timeout = 730
-	
-		fire_only_once = no
-	
-		activation = {
-			#original_tag = PER
-			has_completed_focus = PER_reach_to_seperatists
-			NOT = {
-				OR = { 
-					has_completed_focus = PER_appease_the_seperatists
-					has_country_flag = PER_kur_azr_indy_war_started
-				}
-			}
-			any_owned_state = {
-				OR = {
-					is_core_of = KUR
-					is_core_of = AZR
-				}
-			}
-		}
-	
-		visible = {
-			tag = PER
-			#has_country_flag = PER_kur_azr_indy_war_started
-			NOT = {
-				OR = { 
-					has_completed_focus = PER_appease_the_seperatists
-					has_country_flag = PER_kur_azr_indy_war_started
-				}
-			}
-			any_owned_state = {
-				OR = {
-					is_core_of = KUR
-					is_core_of = AZR
-				}
-			}
-		}
-	
-		cancel_if_not_visible = yes
-	
-		is_good = no
-	
-		timeout_effect = {
-			set_country_flag = PER_kur_azr_indy_war_started
-			IF = {
-				limit = {
-					any_owned_state = {
-						is_core_of = KUR
-					}
-				}
-				custom_effect_tooltip = PER_kur_indy_war_tt
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			IF = {
-				limit = {
-					any_owned_state = {
-						is_core_of = AZR
-					}
-				}
-				custom_effect_tooltip = PER_azr_indy_war_tt
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			hidden_effect = {
-				remove_ideas = PER_azerbaijan_resistance_idea
-				remove_ideas = PER_kurdistan_resistance_idea
-				IF = {
-					limit = {
-						any_owned_state = {
-							is_core_of = KUR
-						}
-					}
-					create_dynamic_country = {
-						original_tag = KUR
-						IF = {
-							limit = {
-								1001 = { OWNER = { tag = ROOT } }
-							}
-							1001 = {
-								transfer_state_to = PREV
-							}
-						}
-						IF = {
-							limit = {
-								421 = { OWNER = { tag = ROOT } }
-							}
-							421 = {
-								transfer_state_to = PREV
-							}
-						}
-						set_popularities = {
-							democratic = ROOT.party_popularity_100@democratic
-							neutrality = ROOT.party_popularity_100@neutrality
-							fascism = ROOT.party_popularity_100@fascism
-							communism = ROOT.party_popularity_100@communism
-						}
-						set_politics = {
-							ruling_party = communism
-						}
-						declare_war_on = { 
-							target = ROOT
-							type = independence_wargoal
-						}
-						division_template = {
-							name = "Kurdish Militia"		
-							is_locked = no
-							force_allow_recruiting = yes
-							# Note: Represents both regular infantry and militia units
-							regiments = {
-								militia = { x = 0 y = 0 }
-								militia = { x = 0 y = 1 }
-								militia = { x = 1 y = 0 }
-								militia = { x = 1 y = 1 }
-							}
-							#division_cap = 4
-						}
-						capital_scope = {
-							create_unit = {
-								division = "name = \"Kurdish Militia\" division_template = \"Kurdish Militia\" start_experience_factor = 0.02 start_equipment_factor = 0.75"
-								owner = PREV
-								count = 4
-							}
-						}
-					}
-				}
-				IF = {
-					limit = {
-						any_owned_state = {
-							is_core_of = AZR
-						}
-					}
-					create_dynamic_country = {
-						original_tag = AZR
-						IF = {
-							limit = {
-								419 = { OWNER = { tag = ROOT } }
-							}
-							419 = {
-								transfer_state_to = PREV
-							}
-						}
-						IF = {
-							limit = {
-								1000 = { OWNER = { tag = ROOT } }
-							}
-							1000 = {
-								transfer_state_to = PREV
-							}
-						}
-						set_popularities = {
-							democratic = ROOT.party_popularity_100@democratic
-							neutrality = ROOT.party_popularity_100@neutrality
-							fascism = ROOT.party_popularity_100@fascism
-							communism = ROOT.party_popularity_100@communism
-						}
-						set_politics = {
-							ruling_party = communism
-						}
-						declare_war_on = { 
-							target = ROOT
-							type = independence_wargoal
-						}
-						division_template = {
-							name = "Azerbaijani Militia"		
-							is_locked = no
-							force_allow_recruiting = yes
-							# Note: Represents both regular infantry and militiunits
-							regiments = {
-								militia = { x = 0 y = 0 }
-								militia = { x = 0 y = 1 }
-								militia = { x = 1 y = 0 }
-								militia = { x = 1 y = 1 }
-							}
-							#division_cap = 4
-						}
-						capital_scope = {
-							create_unit = {
-								division = "name = \"Azerbaijani Militia\" division_template = \"Azerbaijani Militia\" start_experience_factor = 0.02 start_equipment_factor = 0.75"
-								owner = PREV
-								count = 4
-							}
-						}
-					}
-				}
-			}			
-		}
-	}
 }

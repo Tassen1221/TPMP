@@ -50,100 +50,12 @@
 
  	on_join_faction = {
  		effect = {
- 			if = {
- 				limit = {
- 					ROOT = {
- 						is_in_faction_with = HOL
- 						NOT = {
- 							tag = HOL
- 							is_subject_of = HOL
- 						}
- 					}
- 					INS = {
- 						has_country_flag = INS_revolution_has_started
- 					}
- 				}
- 				INS_set_hol_ally_strategy_effect = yes
- 			}
  		}
  	}
 
- 	on_monthly_INS = {
- 		effect = {
- 			set_variable_to_random = {
- 				var = INS_random_seed
- 				min = 1
- 				max = 100
- 				integer = yes
- 			}
- 		}
- 		effect = {
- 			if = {
- 				limit = {
- 					has_completed_focus = INS_the_three_year_plan
- 					NOT = {
- 						has_country_flag = INS_three_year_plan_capped
- 					}
- 					check_variable = {
- 						var = INS_the_three_year_plan_modifier_production_speed_buildings_factor
- 						value = 0.27
- 						compare = less_than
- 					}
- 				}
- 				add_to_variable = {
- 					INS_the_three_year_plan_modifier_production_speed_buildings_factor = 0.01
- 				}
- 			}
- 			else_if = {
- 				limit = {
- 					check_variable = {
- 						var = INS_the_three_year_plan_modifier_production_speed_buildings_factor
- 						value = 0.26
- 						compare = greater_than_or_equals
- 					}
- 				}
- 				set_country_flag = INS_three_year_plan_capped
- 			}
- 		}
- 	}
 
  	on_before_peace_conference_start = {
  		effect = {
-	 		if = {
-	 			limit = {
-	 				has_event_target = INS_dutch_indonesia
-	 				FROM = {
-	 					OR = {
-	 						tag = HOL
-	 						tag = event_target:INS_dutch_indonesia
-	 					}
-	 				}
-	 				INS = {
-	 					exists = yes
-	 					has_country_flag = INS_revolution_has_started
-	 				}
-	 			}
-				every_owned_state = {
-					limit = {
-						is_in_array = {
-							array = INS.owned_states_at_game_start
-							value = THIS
-						}
-					}
-					transfer_state_to = INS
-				}
-				event_target:INS_dutch_indonesia = {
-					every_owned_state = {
-						limit = {
-							is_in_array = {
-								array = INS.owned_states_at_game_start
-								value = THIS
-							}
-						}
-						transfer_state_to = INS
-					}
-				}
-	 		}
 	 	}
  	}
 
@@ -395,58 +307,6 @@
 					}
 				}
 				SIA_detonate_indochina_port_charges = yes
-			}
-			if = {
-				limit = {
-					ROOT = {
-						original_tag = AST
-						IRE = { has_country_flag = AST_IRE_joined_anti_britain_pact }
-					}
-					FROM = {
-						original_tag = ENG
-					}
-				}
-				IRE = {
-					leave_faction = yes
-				}
-				ROOT = {
-					add_to_faction = IRE
-				}
-				IRE = {
-					for_loop_effect = {
-						value = AST_IRE_stationed_troops_count_var
-						random_owned_controlled_state = {
-							create_unit = {
-								division = "name = \"Infantry Division\" division_template = \"Infantry Division\" start_experience_factor = 0.5"
-								owner = IRE
-							}
-						}
-					}
-					add_to_war = {
-						targeted_alliance = ROOT
-						enemy = FROM
-						hostility_reason = asked_to_join
-					}
-					remove_ideas = AST_IRE_stationed_troops_idea
-					if ={
-						limit = {
-							ENG = { communism > 0.099 }
-							ROOT = { has_completed_focus = AST_out_of_the_den }
-						}
-						132 = {
-							teleport_armies = {
-								to_province = 6318
-							}
-							create_unit = {
-								division = "name = \"Liverpool Dockworkers\" division_template = \"Infantry Division\" start_experience_factor = 0.5"
-								prioritize_location = 6384
-								allow_spawning_on_enemy_provs = yes
-								count = 2
-								owner = AST
-							}
-						}
-					}
-				}
 			}
 			if = {
 				limit = {
@@ -761,19 +621,6 @@
 			IF = {
 				limit = {
 					AST = {
-						has_war_with = INS
-						has_country_flag = AST_advance_pacific_initiatives_ins
-					}	
-				}
-				add_offsite_building = {
-					type = synthetic_refinery
-			   		level = -1
-				}
-				clr_country_flag = AST_advance_pacific_initiatives_ins
-			}
-			IF = {
-				limit = {
-					AST = {
 						has_war_with = CHI
 						has_country_flag = AST_advance_pacific_initiatives_chi
 					}	
@@ -962,18 +809,6 @@
 					clr_country_flag = INS_supported_revolter
 				}
 
-				random_country_with_original_tag = {
-					original_tag_to_check = INS
-					limit = {
-						OR = {
-							has_completed_focus = INS_musso_ascends
-							#has_completed_focus = INS_pacific_revolution
-						}
-						
-					}
-					add_to_variable = { INS_communist_revolts_succeeded = 1 }
-					INS_update_revolutionary_economic_cooperation = yes
-				}
 			}
 			else_if = { #If revolt fails, just clear flags
 				limit = {
@@ -1122,22 +957,6 @@
 	# Script Documentation - On Action ID 1: Removes Dutch-Loyal Generals, Admirals, Field Marshals from Indonesia, and sets a flag that among other things, removes dutch-loyal advisors/MHCs
 	on_subject_free = {
 		effect = {
-			if = {
-				limit = {
-					ROOT = {
-						original_tag = INS
-						NOT = { has_country_flag = INS_freed_from_dutch }
-					}
-					FROM = {
-						original_tag = HOL
-					}
-					NOT = {
-						INS = { has_cosmetic_tag = INS_UNION }
-						HOL = { has_cosmetic_tag = INS_UNION }
-					}
-				}
-				indonesia_free_effect = yes
-			}
 		}
 		
 		# AST
@@ -1228,22 +1047,6 @@
 	# Script Documentation - On Action ID 2: Removes Dutch-Loyal Generals, Admirals, Field Marshals from Indonesia, and sets a flag that among other things, removes dutch-loyal advisors/MHCs
 	on_subject_annex = {
 		effect = {
-			if = {
-				limit = {
-					ROOT = {
-						original_tag = INS
-						NOT = { has_country_flag = INS_freed_from_dutch }
-					}
-					FROM = {
-						original_tag = HOL
-					}
-					NOT = {
-						INS = { has_cosmetic_tag = INS_UNION }
-						HOL = { has_cosmetic_tag = INS_UNION }
-					}
-				}
-				indonesia_free_effect = yes
-			}
 		}
 	}
 
@@ -1273,13 +1076,6 @@
 				limit = {
 					has_dlc = "Thunder at Our Gates"
 					has_start_date < 1936.1.2
-				}
-				INS = {
-					country_event = {
-						id = INS_political_events.1 #New Governor General for Indonesia
-						days = 259 #September 16th, 1936
-					}
-					activate_mission = INS_soetardjo_pending
 				}
 			}
 
@@ -2381,63 +2177,7 @@
 		}
 		effect = {
 			if = {
-				limit = {
-					FROM = {
-						original_tag = INS
-						has_completed_focus = INS_the_jewel_in_the_crown
-						NOT = {
-							has_country_flag = INS_has_gotten_invasion_event
-							has_completed_focus = INSHOL_netherlands_indonesia_union
-						}
-					}
-					FROM.FROM = {
-						is_in_array = {
-							array = INS.owned_states_at_game_start
-							value = THIS
-						}
-					}
-					ROOT = {
-						is_major = yes
-						has_war_with = FROM
-					}
-				}
-				if = {
-					limit = {
-						ROOT = {
-							original_tag = JAP
-						}
-					}
-					FROM = {
-						set_country_flag = INS_has_gotten_invasion_event #ensures event only fires once
-					}
-					ROOT = {
-						save_event_target_as = INS_invasion_event_invader
-					}
-					FROM.FROM = {
-						save_event_target_as = INS_invasion_event_invaded_state
-					}
-					if = {
-						limit = {
-							FROM = {
-								has_completed_focus = INSHOL_industrialized_colony
-							}
-						}
-						FROM = {
-							country_event = {
-								id = INS_political_events.8
-								hours = 24
-							}
-						}
-					}
-					else = {
-						ROOT = {
-							country_event = {
-								id = INS_political_events.12
-								hours = 12
-							}
-						}
-					}
-				}
+				limit = { always = no }
 				else = {
 					FROM = {
 						set_country_flag = INS_has_gotten_invasion_event #ensures event only fires once
@@ -2530,7 +2270,6 @@
 							tag = USA
 							tag = HOL
 							tag = FRA
-							tag = INS
 						}
 						NOT = { has_country_flag = abdacom_member }
 						NOT = { has_country_flag = abdacom_declined }
@@ -2659,7 +2398,6 @@
 						tag = USA
 						tag = HOL
 						tag = FRA
-						tag = INS
 					}
 					NOT = { has_country_flag = abdacom_member }
 					NOT = { has_country_flag = abdacom_declined }
@@ -2786,18 +2524,6 @@
 		}
 
 		effect = {	# Add Pan-Asian Economic Area to joining subject-faction members of the Pan-Asian Union
-			if = {
-				limit = {
-					FROM = {
-						original_tag = INS
-						has_completed_focus = INS_pan_economic_area
-					}
-					ROOT = {
-						is_subject_of = FROM
-					}
-				}
-				add_ideas = INS_pan_asian_economic_area_subject
-			}
 		}
 
 	}

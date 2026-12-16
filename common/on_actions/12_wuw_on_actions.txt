@@ -763,16 +763,6 @@ on_actions = {
 	on_puppet = {
 
 		effect = { # Fixing a weird issue with control of Greenland
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = GRN
-					}
-				}
-				101 = {
-					set_state_controller_to = GRN 
-				}
-			}
 		}
 
 		effect = {
@@ -924,16 +914,6 @@ on_actions = {
 	on_liberate = { # ROOT is the nation being liberated, FROM is the leader of the liberators.
 
 		effect = { # Fixing a weird issue with control of Greenland
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = GRN
-					}
-				}
-				101 = {
-					set_state_controller_to = GRN 
-				}
-			}
 		}
 		effect = {
 			# European States Array
@@ -973,16 +953,6 @@ on_actions = {
 	on_release_as_puppet = {
 
 		effect = {
-			IF = {
-				limit = {
-					original_tag = COG
-					has_cosmetic_tag = COG_belgian_congo
-					NOT = { is_subject_of = BEL }
-				}
-				COG = {
-					drop_cosmetic_tag = yes
-				}
-			}
 		}
 
 		effect = {
@@ -1001,16 +971,6 @@ on_actions = {
 		}
 
 		effect = { # Fixing a weird issue with control of Greenland
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = GRN
-					}
-				}
-				101 = {
-					set_state_controller_to = GRN 
-				}
-			}
 		}
 
 		effect = { # Adding the correct stuff for puppets for the AH joint focus tree
@@ -1141,32 +1101,6 @@ on_actions = {
 		}
 
 		effect = {
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = TRA
-					}
-
-					AUS = {
-						OR = {
-							has_completed_focus = AUS_demand_romanian_lands
-							has_completed_focus = AUS_subjugate_lands_of_old
-						}
-					}
-				}
-
-				TRA = {
-					capital_scope = {
-						add_to_array = {
-							array = AUS.expansion_targets
-							value = THIS
-						}
-
-						log = "[THIS.GetName] was added to array"
-					}
-				}
-				
-			}
 		}
 
 	}
@@ -1189,46 +1123,9 @@ on_actions = {
 		}
 
 		effect = { # Fixing a weird issue with control of Greenland
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = GRN
-					}
-				}
-				101 = {
-					set_state_controller_to = GRN 
-				}
-			}
 		}
 
 		effect = {
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = TRA
-					}
-
-					AUS = {
-						OR = {
-							has_completed_focus = AUS_demand_romanian_lands
-							has_completed_focus = AUS_subjugate_lands_of_old
-						}
-						
-					}
-				}
-
-				TRA = {
-					capital_scope = {
-						add_to_array = {
-							array = AUS.expansion_targets
-							value = THIS
-						}
-
-						log = "[THIS.GetName] was added to array"
-					}
-				}
-				
-			}
 		}
 	}
 
@@ -1472,20 +1369,6 @@ on_actions = {
 		}
 
 		effect = { #Set the new flag and fire event when HAI capitulates to AUS
-			IF = {
-				limit = {
-					original_tag = HAI
-					FROM = { tag = AUS }
-				}
-				AUS = {
-					set_cosmetic_tag = AUS_true_liechtenstein 
-
-					country_event = {
-						id = AUS_political_events.95
-						days = 10
-					}
-				}
-			}
 		}
 
 		effect = {
@@ -1648,35 +1531,6 @@ on_actions = {
 	on_war_relation_added = {
 
 		effect = {
-			if = { #If Germany goes into a war with YUG or SER, they will want to occupy Serbia Proper (thus gettign claims), helps fix osme of the YUG occupation bordergore
-				limit = {
-					ROOT = {
-						original_tag = GER
-					}
-					OR = {
-						FROM = {
-							original_tag = YUG
-							original_tag = SER
-						}
-					}
-					107 = {
-						NOT = {
-							is_claimed_by = GER
-						}
-					}
-					108 = {
-						NOT = {
-							is_claimed_by = GER
-						}
-					}
-				}
-				107 = {
-					add_claim_by = GER
-				}
-				108 = {
-					add_claim_by = GER
-				}
-			}
 		}
 
 		effect = {
@@ -1688,7 +1542,6 @@ on_actions = {
 					ROOT = {
 						OR = {
 							original_tag = YUG
-							original_tag = SER
 						}
 					}
 					107 = {
@@ -1901,21 +1754,6 @@ on_actions = {
 	            		original_tag = HUN
 	            	}
 					FROM = {
-						NOT = {
-							AND = {
-								original_tag = RUT
-								is_in_faction = no
-								all_other_country = {
-									OR = {
-										NOT = {
-											has_guaranteed = PREV
-										}
-										is_ally_with = ROOT
-										has_guaranteed = ROOT
-									}
-								}
-							}
-						}
 					}
 	               	NOT = {
 	               		has_global_flag = HUN_entered_an_offensive_war_flag	
@@ -2058,33 +1896,10 @@ on_actions = {
 
 		# Sends Raoul van Overstraeten back to Belgium
 		effect = {
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = COG
-						has_character = BEL_raoul_van_overstraeten
-					}
-				}
-				ROOT = {
-					country_event = {
-						id = ww_congo.4
-						hours = 2
-					}	
-				}
-			}
 		}
 
 		# If the Belgian Congo is freed, they are no longer Belgian
 		effect = {
-			IF = {
-				limit = {
-					original_tag = COG
-					has_cosmetic_tag = COG_belgian_congo
-				}
-				COG = {
-					drop_cosmetic_tag = yes
-				}
-			}
 		}
 
 		effect = { #If a Reichskommissariat is freed, make Alfred Rosenberg suck a bit
@@ -2112,18 +1927,6 @@ on_actions = {
 
 		# Drop Belgian Congo cosmetic tag to set correct flag and name
 		effect = {
-			IF = {
-				limit = {
-					original_tag = COG
-					has_cosmetic_tag = COG_belgian_congo
-					NOT = {
-						is_subject_of = BEL
-					}
-				}
-				COG = {
-					drop_cosmetic_tag = yes
-				}
-			}
 		}
 
 	}
@@ -2143,94 +1946,11 @@ on_actions = {
 		}
 	}
 
-	on_monthly_COG = {
-
-		# Checks to see if Rwanda should revolt against Congolese rule or not
-		effect = {
-			IF = {
-				limit = {
-					NOT = {
-						has_global_flag = rwandan_revolution_happened_flag
-					}
-					ROOT = {
-						is_subject = no
-						owns_state = 768
-						has_war = no
-					}
-					RWA = {
-						exists = no
-					}
-					768 = {
-						NOT = {
-							is_core_of = COG
-						}
-					}
-				}
-				country_event = {
-					id = ww_congo.20
-					hours = 6
-					random_hours = 24
-				}
-			}
-		}
-
-		# Checks to see if Burundi should revolt against Congolese rule or not
-		effect = {
-			IF = {
-				limit = {
-					NOT = {
-						has_global_flag = burundian_revolution_happened_flag
-					}
-					ROOT = {
-						is_subject = no
-						owns_state = 769
-						has_war = no
-					}
-					BRD = {
-						exists = no
-					}
-					769 = {
-						NOT = {
-							is_core_of = COG
-						}
-					}
-				}
-				country_event = {
-					id = ww_congo.21
-					days = 1
-					random_days = 2
-				}
-			}
-		}
-
-	}
 
 	on_monthly_ENG = {
 
 		# Jan Zumbach heads on over to the Congo
 		effect = {
-			IF = {
-				limit = {
-					original_tag = ENG
-					COG = {
-						exists = yes
-						NOT = {
-							has_war_with = ENG
-						}
-					}
-					has_global_flag = jan_zumbach_fled_to_britain
-					NOT = {
-						has_global_flag = jan_zumbach_wanted_to_go_to_the_congo
-					}
-					date > 1943.01.01
-				}
-				country_event = {
-					id = ww_congo.71
-					hours = 2
-					random_hours = 4
-				}	
-				set_global_flag = jan_zumbach_wanted_to_go_to_the_congo
-			}
 		}
 
 	}

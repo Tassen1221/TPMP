@@ -7689,14 +7689,14 @@ country_event = { #Denmark Demands Iceland's Annexation
 				FROM = {
 					has_government = neutrality
 				}
-				has_completed_focus = ICE_the_kingdom_of_iceland
+				always = no
 			}
 			modifier = {
 				factor = 5
 				FROM = {
 					has_government = neutrality
 				}
-				has_completed_focus = ICE_united_we_stand
+				always = no
 			}
 			modifier = {
 				factor = 0.5
@@ -7704,10 +7704,6 @@ country_event = { #Denmark Demands Iceland's Annexation
 			}
 		}
 		FROM = {
-			annex_country = {
-				target = ICE
-				transfer_troops = yes
-			}
 		}
 
 		custom_effect_tooltip = GAME_OVER_TT
@@ -7756,7 +7752,7 @@ country_event = { #Denmark Demands Iceland's Annexation
 			}
 			modifier = {
 				factor = 10
-				has_completed_focus = ICE_not_our_king
+				always = no
 			}
 		}
 		ROOT = { end_puppet = FROM }
@@ -7779,10 +7775,6 @@ country_event = { #Denmark annexes Iceland
 		name = denmark_expansion_event.2.a
 		add_political_power = 50
 		effect_tooltip = {
-			annex_country = {
-				target = ICE
-				transfer_troops = yes
-			}
 		}
 	}
 }
@@ -7798,10 +7790,6 @@ country_event = { #Denmark is refused Icelandic Annexation
 
 	option = { #War it is
 		name = denmark_expansion_event.3.a
-		create_wargoal = {
-		    type = annex_everything
-		    target = ICE
-		}
 	}
 }
 country_event = { #Denmark Demands Iceland from Overlord
@@ -7837,7 +7825,7 @@ country_event = { #Denmark Demands Iceland from Overlord
 			}
 		}
 		effect_tooltip = {
-			FROM = { puppet = ICE }
+			FROM = { }
 		}
 
 		hidden_effect = {
@@ -7887,8 +7875,7 @@ country_event = { #Denmark puppets Iceland
 	option = { #Great
 		name = denmark_expansion_event.5.a
 		add_political_power = 50
-		ROOT = { puppet = ICE }
-		unlock_decision_tooltip = DEN_integrate_iceland
+		ROOT = { }
 		set_country_flag = DEN_can_integrate_iceland_flag
 	}
 }
@@ -7904,10 +7891,6 @@ country_event = { #Denmark is refused Icelandic puppet
 
 	option = { #War it is
 		name = denmark_expansion_event.6.a
-		create_wargoal = {
-		    type = annex_everything
-		    target = ICE
-		}
 	}
 }
 
@@ -8468,13 +8451,6 @@ country_event = { #Denmark Demands Icelandic Territory
 		add_war_support = -0.05
 
 		effect_tooltip = {
-			every_state = {
-				limit = {
-					is_controlled_by = ROOT 
-					is_core_of = ICE
-				}
-				transfer_state_to = FROM
-			}
 		}
 
 		hidden_effect = {
@@ -8520,13 +8496,6 @@ country_event = { #Denmark gets Icelandic Territory
 	option = { #Great
 		name = denmark_expansion_event.201.a
 		add_political_power = 25
-		every_state = {
-			limit = {
-				is_controlled_by = FROM 
-				is_core_of = ICE
-			}
-			transfer_state_to = ROOT
-		}
 	}
 }
 country_event = { #Denmark is refused Icelandic Territory
@@ -10334,20 +10303,6 @@ country_event = { #The Danish King seeks refuge
 					}
 				}
 				ENG = { country_event = { id =  denmark_fascist_event.1 days = 5 }}
-			}
-			else_if = {
-				limit = {
-					ICE = {
-						NOT = { has_country_flag = DEN_received_danish_king_flag }
-						is_subject = no
-						has_civil_war = no
-						OR = {
-							NOT = { has_government = communism }
-							NOT = { has_government = fascism }
-						}
-					}
-				}
-				ICE = { country_event = { id =  denmark_fascist_event.1 days = 5 }}
 			}
 		}
 	}

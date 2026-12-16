@@ -2926,7 +2926,7 @@ focus_tree = {
 				name = GER_the_prussian_legacy
 				cost_reduction = 0.25
 				uses = 2
-				category = land_doctrine
+				category = cat_land_doctrine
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -3054,7 +3054,7 @@ focus_tree = {
 				name = GER_lessons_of_the_great_war
 				cost_reduction = 0.25
 				uses = 2
-				category = land_doctrine
+				category = cat_land_doctrine
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -3224,7 +3224,7 @@ focus_tree = {
 				name = GER_stormtroopers
 				cost_reduction = 0.25
 				uses = 1
-				category = land_doctrine
+				category = cat_land_doctrine
 			}
 			add_tech_bonus = {
 				name = GER_stormtroopers
@@ -3428,7 +3428,7 @@ focus_tree = {
 				name = GER_instill_auftragstaktik
 				cost_reduction = 0.25
 				uses = 1
-				category = land_doctrine
+				category = cat_land_doctrine
 			}
 			
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -3635,11 +3635,11 @@ focus_tree = {
 				}
 				custom_effect_tooltip = GER_modify_bewegungskrieg_or_blitzkrieg_tt
 				effect_tooltip = {
-					add_to_variable = { 
+					add_to_variable = {
 						GER_motor_and_mech_attack_motorized_attack_factor = 0.05
 						tooltip = motorized_attack_factor_tt
 					}
-					add_to_variable = { 
+					add_to_variable = {
 						GER_motor_and_mech_attack_mechanized_attack_factor = 0.05
 						tooltip = mechanized_attack_factor_tt
 					}
@@ -4252,7 +4252,7 @@ focus_tree = {
 				name = GER_adopt_new_panzer_doctrine
 				cost_reduction = 0.25
 				uses = 2
-				category = land_doctrine
+				category = cat_land_doctrine
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -4262,10 +4262,24 @@ focus_tree = {
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			GER_modify_army_modifier = yes			
-			add_to_variable = { 
+			GER_modify_army_modifier = yes
+			add_to_variable = {
 				GER_military_org_loss_when_moving = -0.1
 				tooltip = org_loss_when_moving_tt
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = GER_modify_blitzkrieg_modifier_tt
+			effect_tooltip = {
+				add_to_variable = {
+					GER_blitzkrieg_army_armor_attack_factor = 0.05
+					tooltip = army_armor_attack_factor_tt
+				}
+				add_to_variable = {
+					GER_blitzkrieg_ground_attack_factor = 0.1
+					tooltip = ground_attack_factor_tt
+				}
 			}
 		}
 	}
@@ -4369,19 +4383,6 @@ focus_tree = {
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			custom_effect_tooltip = GER_modify_blitzkrieg_modifier_tt
-			effect_tooltip = {
-				add_to_variable = { 
-					GER_blitzkrieg_army_armor_speed_factor = 0.05
-					tooltip = army_armor_speed_factor_tt
-				}
-				add_to_variable = { 
-					GER_blitzkrieg_army_armor_attack_factor = 0.05
-					tooltip = army_armor_attack_factor_tt
-				}
-			}
-
-			custom_effect_tooltip = generic_skip_one_line_tt
 
 			if = {
 				limit = {
@@ -4507,7 +4508,7 @@ focus_tree = {
 					GER_blitzkrieg_army_armor_attack_factor = 0.05
 					tooltip = army_armor_attack_factor_tt
 				}
-				add_to_variable = { 
+				add_to_variable = {
 					GER_blitzkrieg_breakthrough_factor = 0.05
 					tooltip = breakthrough_factor_tt
 				}
@@ -4979,7 +4980,7 @@ focus_tree = {
 				name = GER_tactical_bombers
 				cost_reduction = 0.25
 				uses = 2
-				category = air_doctrine
+				category = cat_air_doctrine
 			}
 			add_tech_bonus = {
 				name = GER_tactical_bombers
@@ -5099,7 +5100,7 @@ focus_tree = {
 				name = GER_uralbomber_program
 				cost_reduction = 0.25
 				uses = 2
-				category = air_doctrine
+				category = cat_air_doctrine
 			}
 			add_tech_bonus = {
 				name = GER_uralbomber_program
@@ -5879,19 +5880,6 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = GER_tragergruppen_ns
 
-			if = {
-				limit = {
-					has_dlc = "Gotterdammerung"
-					NOT = { is_special_project_completed = sp:sp_naval_modern_carrier }
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				GER_add_or_modify_wunderwaffen = yes
-				add_to_variable = { 
-					GER_wunderwaffen_sp_naval_modern_carrier_speed_factor = GER_wunderwaffe_research_speed_bonus
-					tooltip = sp_naval_modern_carrier_speed_factor_tt
-				}
-			}
 		}
 	}
 
@@ -6264,43 +6252,42 @@ focus_tree = {
 				name = GER_expand_kriegsmarinewerft
 				bonus = 0.5
 				uses = 1
-				category = bc_tech
+				category = cat_battleship_tech
 			}
 			add_tech_bonus = {
 				name = GER_expand_kriegsmarinewerft
 				bonus = 1.0
 				uses = 1
-				category = cv_tech
+				category = cat_carrier_tech
 			}
 
 			if = {
 				limit = { 
 					has_dlc = "Man the Guns"
 					is_special_project_completed = sp:sp_air_radar
-					has_tech = improved_heavy_battery
+					has_tech = shipheavygun3_tech
 				}
 				custom_effect_tooltip = generic_skip_one_line_tt
 				create_equipment_variant = {
 					name = "Bismarck"				
 					name_group = GER_BB_HISTORICAL
-					type = ship_hull_heavy_2
+					type = ship_hull_heavy_1936
 					modules = {
-						fixed_ship_battery_slot = ship_heavy_battery_3
-						fixed_ship_anti_air_slot = ship_anti_air_1
-						fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-						fixed_ship_radar_slot = ship_radar_1
-						fixed_ship_engine_slot = heavy_ship_engine_2
-						fixed_ship_secondaries_slot = ship_secondaries_1
-						fixed_ship_armor_slot = ship_armor_bb_2
-						front_1_custom_slot = ship_anti_air_1
-						mid_1_custom_slot = ship_airplane_launcher_1
-						mid_2_custom_slot = ship_secondaries_1
-						rear_1_custom_slot = ship_heavy_battery_3
+						ship_main_weapon_slot = ship_heavy_battery_3
+						ship_fire_control_slot = ship_fire_control_system_1
+						ship_special_slot_1 = empty
+						ship_armor_slot = ship_heavy_armour_2
+						ship_engine_slot = ship_engine_2
+						ship_additional_weapon_slot_1 = ship_heavy_battery_3
+						ship_additional_weapon_slot_2 = ship_anti_air_1
+						ship_utility_slot_1 = ship_radar_1
+						ship_utility_slot_2 = ship_airplane_launcher_1
+						ship_utility_slot_3 = empty
 					}
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_2
+						type = ship_hull_heavy_1936
 						creator = "GER"
 						version_name = "Bismarck"
 					}
@@ -6311,7 +6298,7 @@ focus_tree = {
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_2
+						type = ship_hull_heavy_1936
 						creator = "GER"
 						version_name = "Bismarck"
 					}
@@ -6326,31 +6313,30 @@ focus_tree = {
 					has_dlc = "Man the Guns"
 					is_special_project_completed = sp:sp_air_radar
 					NOT = {
-						has_tech = improved_heavy_battery
+						has_tech = shipheavygun3_tech
 					}
 				}
 				custom_effect_tooltip = generic_skip_one_line_tt
 				create_equipment_variant = {
 					name = "Bismarck"				
 					name_group = GER_BB_HISTORICAL
-					type = ship_hull_heavy_2
+					type = ship_hull_heavy_1936
 					modules = {
-						fixed_ship_battery_slot = ship_heavy_battery_2
-						fixed_ship_anti_air_slot = ship_anti_air_1
-						fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-						fixed_ship_radar_slot = ship_radar_1
-						fixed_ship_engine_slot = heavy_ship_engine_2
-						fixed_ship_secondaries_slot = ship_secondaries_1
-						fixed_ship_armor_slot = ship_armor_bb_2
-						front_1_custom_slot = ship_anti_air_1
-						mid_1_custom_slot = ship_airplane_launcher_1
-						mid_2_custom_slot = ship_secondaries_1
-						rear_1_custom_slot = ship_heavy_battery_2
+						ship_main_weapon_slot = ship_heavy_battery_2
+						ship_fire_control_slot = ship_fire_control_system_1
+						ship_special_slot_1 = empty
+						ship_armor_slot = ship_heavy_armour_2
+						ship_engine_slot = ship_engine_2
+						ship_additional_weapon_slot_1 = ship_heavy_battery_2
+						ship_additional_weapon_slot_2 = ship_anti_air_1
+						ship_utility_slot_1 = ship_radar_1
+						ship_utility_slot_2 = ship_airplane_launcher_1
+						ship_utility_slot_3 = empty
 					}
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_2
+						type = ship_hull_heavy_1936
 						creator = "GER"
 						version_name = "Bismarck"
 					}
@@ -6361,7 +6347,7 @@ focus_tree = {
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_2
+						type = ship_hull_heavy_1936
 						creator = "GER"
 						version_name = "Bismarck"
 					}
@@ -6374,7 +6360,7 @@ focus_tree = {
 			else_if = {
 				limit = {
 					has_dlc = "Man the Guns"
-					has_tech = improved_heavy_battery
+					has_tech = shipheavygun3_tech
 					NOT = {
 						is_special_project_completed = sp:sp_air_radar
 					}
@@ -6383,24 +6369,23 @@ focus_tree = {
 				create_equipment_variant = {
 					name = "Bismarck"				
 					name_group = GER_BB_HISTORICAL
-					type = ship_hull_heavy_2
+					type = ship_hull_heavy_1936
 					modules = {
-						fixed_ship_battery_slot = ship_heavy_battery_3
-						fixed_ship_anti_air_slot = ship_anti_air_1
-						fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-						fixed_ship_radar_slot = empty
-						fixed_ship_engine_slot = heavy_ship_engine_2
-						fixed_ship_secondaries_slot = ship_secondaries_1
-						fixed_ship_armor_slot = ship_armor_bb_2
-						front_1_custom_slot = ship_anti_air_1
-						mid_1_custom_slot = ship_airplane_launcher_1
-						mid_2_custom_slot = ship_secondaries_1
-						rear_1_custom_slot = ship_heavy_battery_3
+						ship_main_weapon_slot = ship_heavy_battery_3
+						ship_fire_control_slot = ship_fire_control_system_1
+						ship_special_slot_1 = empty
+						ship_armor_slot = ship_heavy_armour_2
+						ship_engine_slot = ship_engine_2
+						ship_additional_weapon_slot_1 = ship_heavy_battery_3
+						ship_additional_weapon_slot_2 = ship_anti_air_1
+						ship_utility_slot_1 = ship_airplane_launcher_1
+						ship_utility_slot_2 = empty
+						ship_utility_slot_3 = empty
 					}
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_2
+						type = ship_hull_heavy_1936
 						creator = "GER"
 						version_name = "Bismarck"
 					}
@@ -6411,7 +6396,7 @@ focus_tree = {
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_2
+						type = ship_hull_heavy_1936
 						creator = "GER"
 						version_name = "Bismarck"
 					}
@@ -6426,31 +6411,30 @@ focus_tree = {
 					has_dlc = "Man the Guns"
 					NOT = {
 						is_special_project_completed = sp:sp_air_radar
-						has_tech = improved_heavy_battery
+						has_tech = shipheavygun3_tech
 					}
 				}
 				custom_effect_tooltip = generic_skip_one_line_tt
 				create_equipment_variant = {
 					name = "Bismarck"				
 					name_group = GER_BB_HISTORICAL
-					type = ship_hull_heavy_2
+					type = ship_hull_heavy_1936
 					modules = {
-						fixed_ship_battery_slot = ship_heavy_battery_2
-						fixed_ship_anti_air_slot = ship_anti_air_1
-						fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-						fixed_ship_radar_slot = empty
-						fixed_ship_engine_slot = heavy_ship_engine_2
-						fixed_ship_secondaries_slot = ship_secondaries_1
-						fixed_ship_armor_slot = ship_armor_bb_2
-						front_1_custom_slot = ship_anti_air_1
-						mid_1_custom_slot = ship_airplane_launcher_1
-						mid_2_custom_slot = ship_secondaries_1
-						rear_1_custom_slot = ship_heavy_battery_2
+						ship_main_weapon_slot = ship_heavy_battery_2
+						ship_fire_control_slot = ship_fire_control_system_1
+						ship_special_slot_1 = empty
+						ship_armor_slot = ship_heavy_armour_2
+						ship_engine_slot = ship_engine_2
+						ship_additional_weapon_slot_1 = ship_heavy_battery_2
+						ship_additional_weapon_slot_2 = ship_anti_air_1
+						ship_utility_slot_1 = ship_airplane_launcher_1
+						ship_utility_slot_2 = empty
+						ship_utility_slot_3 = empty
 					}
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_2
+						type = ship_hull_heavy_1936
 						creator = "GER"
 						version_name = "Bismarck"
 					}
@@ -6461,7 +6445,7 @@ focus_tree = {
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_2
+						type = ship_hull_heavy_1936
 						creator = "GER"
 						version_name = "Bismarck"
 					}
@@ -6516,7 +6500,7 @@ focus_tree = {
 					has_dlc = "Man the Guns"
 				}
 				NOT = { has_completed_focus = GER_high_seas_fleet }
-				has_tech = early_ship_hull_carrier
+				has_tech = shiphullcarrier1_tech
 			}
 			ELSE = {
 				NOT = { has_completed_focus = GER_high_seas_fleet }
@@ -6583,25 +6567,29 @@ focus_tree = {
 				if = { 
 					limit = {
 						NOT = {
-							has_tech = basic_ship_hull_carrier
-							has_tech = improved_ship_hull_carrier
+							has_tech = shiphullcarrier2_tech
+							has_tech = shiphullcarrier3_tech
 						}
 					}
 					create_equipment_variant = {
 						name = "Graf Zeppelin"				
 						name_group = GER_CV_HISTORICAL
-						type = ship_hull_carrier_conversion_ca
+						type = ship_hull_carrier_1930
 						modules = {
-							fixed_ship_deck_slot_1 = ship_deck_space
-							fixed_ship_deck_slot_2 = ship_deck_space
-							fixed_ship_anti_air_slot = ship_anti_air_1
-							fixed_ship_engine_slot = cruiser_ship_engine_2
-							fixed_ship_secondaries_slot = empty
+							ship_main_weapon_slot = ship_deck_space
+							ship_flight_control_slot = ship_flight_control_system
+							ship_special_slot_1 = empty
+							ship_armor_slot = empty
+							ship_engine_slot = ship_engine_2
+							ship_additional_weapon_slot_1 = ship_deck_space
+							ship_additional_weapon_slot_2 = ship_anti_air_1
+							ship_utility_slot_1 = empty
+							ship_utility_slot_2 = empty
 						}
 					}
 					add_equipment_production = { #You get a Converted Carrier
 						equipment = {
-							type = ship_hull_carrier_conversion_ca
+							type = ship_hull_carrier_1936
 							creator = "GER"
 							version_name = "Graf Zeppelin"
 						}
@@ -6613,27 +6601,31 @@ focus_tree = {
 				}
 				if = { 
 					limit = {
-						has_tech = basic_ship_hull_carrier
+						has_tech = shiphullcarrier2_tech
 						NOT = {
-							has_tech = improved_ship_hull_carrier
+							has_tech = shiphullcarrier3_tech
 						}
 					}
 					create_equipment_variant = {
 						name = "Graf Zeppelin"				
 						name_group = GER_CV_HISTORICAL
-						type = ship_hull_carrier_1
+						type = ship_hull_carrier_1936
 						modules = {
-							fixed_ship_deck_slot_1 = ship_deck_space
-							fixed_ship_deck_slot_2 = ship_deck_space
-							fixed_ship_anti_air_slot = ship_anti_air_1
-							fixed_ship_engine_slot = carrier_ship_engine_2
-							fixed_ship_secondaries_slot = empty
-							front_1_custom_slot = ship_deck_space
+							ship_main_weapon_slot = ship_deck_space
+							ship_flight_control_slot = ship_flight_control_system
+							ship_special_slot_1 = empty
+							ship_armor_slot = empty
+							ship_engine_slot = ship_engine_2
+							ship_additional_weapon_slot_1 = ship_deck_space
+							ship_additional_weapon_slot_2 = ship_deck_space
+							ship_utility_slot_1 = empty
+							ship_utility_slot_2 = empty
+							ship_utility_slot_3 = empty
 						}
 					}		
 					add_equipment_production = {
 						equipment = {
-							type = ship_hull_carrier_1
+							type = ship_hull_carrier_1936
 							creator = "GER"
 							version_name = "Graf Zeppelin"
 						}
@@ -6645,25 +6637,30 @@ focus_tree = {
 				}
 				if = { 
 					limit = {
-						has_tech = improved_ship_hull_carrier
+						has_tech = shiphullcarrier3_tech
 					}
 					create_equipment_variant = {
 						name = "Graf Zeppelin"				
 						name_group = GER_CV_HISTORICAL
-						type = ship_hull_carrier_2
+						type = ship_hull_carrier_1939
 						modules = {
-							fixed_ship_deck_slot_1 = ship_deck_space
-							fixed_ship_deck_slot_2 = ship_deck_space
-							fixed_ship_anti_air_slot = ship_anti_air_2
-							fixed_ship_engine_slot = carrier_ship_engine_3
-							fixed_ship_secondaries_slot = empty
-							front_1_custom_slot = ship_deck_space
-							mid_1_custom_slot = ship_deck_space
+							ship_main_weapon_slot = ship_deck_space
+							ship_flight_control_slot = ship_flight_control_system
+							ship_special_slot_1 = empty
+							ship_armor_slot = empty
+							ship_engine_slot = ship_engine_3
+							ship_additional_weapon_slot_1 = ship_deck_space
+							ship_additional_weapon_slot_2 = ship_deck_space
+							ship_additional_weapon_slot_3 = ship_deck_space
+							ship_utility_slot_1 = empty
+							ship_special_slot_2 = empty
+							ship_utility_slot_2 = empty
+							ship_utility_slot_3 = empty
 						}
 					}
 					add_equipment_production = {
 						equipment = {
-							type = ship_hull_carrier_2
+							type = ship_hull_carrier_1939
 							creator = "GER"
 							version_name = "Graf Zeppelin"
 						}
@@ -6719,7 +6716,7 @@ focus_tree = {
 					has_dlc = "Man the Guns"
 				}
 				NOT = { has_completed_focus = GER_high_seas_fleet }
-				has_tech = improved_ship_hull_heavy
+				has_tech = shiphullheavy3_tech
 			}
 			ELSE = {
 				NOT = { has_completed_focus = GER_high_seas_fleet }
@@ -6755,7 +6752,7 @@ focus_tree = {
 				name = GER_grosskampfschiff_construction
 				bonus = 0.5
 				uses = 1
-				category = bb_tech
+				category = cat_battleship_tech
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -6779,25 +6776,25 @@ focus_tree = {
 				create_equipment_variant = {
 					name = "Hindenburg"				
 					name_group = GER_BB_HISTORICAL
-					type = ship_hull_heavy_3
+					type = ship_hull_heavy_1939
 					modules = {
-						fixed_ship_battery_slot = ship_heavy_battery_3
-						fixed_ship_anti_air_slot = ship_anti_air_1
-						fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-						fixed_ship_radar_slot = ship_radar_1
-						fixed_ship_engine_slot = heavy_ship_engine_2
-						fixed_ship_secondaries_slot = ship_secondaries_1
-						fixed_ship_armor_slot = ship_armor_bb_2
-						front_1_custom_slot = ship_anti_air_1
-						mid_1_custom_slot = ship_airplane_launcher_1
-						mid_2_custom_slot = ship_secondaries_1
-						mid_3_custom_slot = ship_anti_air_1
-						rear_1_custom_slot = ship_heavy_battery_3
+						ship_main_weapon_slot = ship_heavy_battery_3
+						ship_fire_control_slot = ship_fire_control_system_1
+						ship_special_slot_1 = empty
+						ship_armor_slot = ship_heavy_armour_2
+						ship_engine_slot = ship_engine_2
+						ship_additional_weapon_slot_1 = ship_heavy_battery_3
+						ship_additional_weapon_slot_2 = ship_anti_air_1
+						ship_additional_weapon_slot_3 = ship_secondaries_1
+						ship_utility_slot_1 = ship_radar_1
+						ship_special_slot_2 = empty
+						ship_utility_slot_2 = ship_airplane_launcher_1
+						ship_utility_slot_3 = empty
 					}
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_3
+						type = ship_hull_heavy_1939
 						creator = "GER"
 						version_name = "Hindenburg"
 					}
@@ -6808,7 +6805,7 @@ focus_tree = {
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_3
+						type = ship_hull_heavy_1939
 						creator = "GER"
 						version_name = "Hindenburg"
 					}
@@ -6829,18 +6826,6 @@ focus_tree = {
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			if = {
-				limit = {
-					has_dlc = "Gotterdammerung"
-					NOT = { is_special_project_completed = sp:sp_naval_modern_battleship }
-				}
-				GER_add_or_modify_wunderwaffen = yes
-				add_to_variable = { 
-					GER_wunderwaffen_sp_naval_modern_battleship_speed_factor = GER_wunderwaffe_research_speed_bonus
-					tooltip = sp_naval_modern_battleship_speed_factor_tt
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
 
 			if = {
 				limit = {
@@ -7280,7 +7265,7 @@ focus_tree = {
 				name = GER_trade_interdiction
 				bonus = 0.2
 				days = 180
-				grand_doctrine = new_convoy_raiding
+				grand_doctrine = new_fleet_in_being
 				
 			}
 
@@ -7347,7 +7332,7 @@ focus_tree = {
 				name = GER_cruiser_warfare
 				bonus = 0.5
 				uses = 1
-				category = ca_tech
+				category = cat_cruiser_tech
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -7447,7 +7432,7 @@ focus_tree = {
 				name = GER_cruiser_warfare
 				bonus = 0.5
 				uses = 1
-				category = ca_tech
+				category = cat_cruiser_tech
 			}
 
 			IF = {
@@ -7457,20 +7442,21 @@ focus_tree = {
 				custom_effect_tooltip = generic_skip_one_line_tt
 				create_equipment_variant = {
 					name = "Panzerschiff"
-					type = ship_hull_cruiser_3
+					type = ship_hull_cruiser_1939
 					name_group = GER_CA_HISTORICAL
 					modules = {
-						fixed_ship_battery_slot = ship_medium_battery_2
-						fixed_ship_anti_air_slot = ship_anti_air_1
-						fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-						fixed_ship_radar_slot = ship_radar_1
-						fixed_ship_engine_slot= cruiser_ship_engine_3
-						fixed_ship_armor_slot = ship_armor_cruiser_2
-						fixed_ship_secondaries_slot = ship_secondaries_1
-						front_1_custom_slot = ship_anti_air_1
-						mid_1_custom_slot = ship_anti_air_1
-						mid_2_custom_slot = ship_airplane_launcher_1
-						rear_1_custom_slot = ship_medium_battery_2
+						ship_main_weapon_slot = ship_medium_battery_2
+						ship_fire_control_slot = ship_fire_control_system_1
+						ship_special_slot_1 = empty
+						ship_armor_slot = ship_medium_armour_2
+						ship_engine_slot = ship_engine_3
+						ship_additional_weapon_slot_1 = ship_medium_battery_2
+						ship_additional_weapon_slot_2 = ship_anti_air_1
+						ship_additional_weapon_slot_3 = ship_secondaries_1
+						ship_utility_slot_1 = ship_radar_1
+						ship_special_slot_2 = empty
+						ship_utility_slot_2 = ship_airplane_launcher_1
+						ship_utility_slot_3 = empty
 					}
 				}	
 			}
@@ -7521,14 +7507,14 @@ focus_tree = {
 			
 			if = {
 				limit = {
-					has_doctrine = wolfpacks
+					has_doctrine = submarine_doctrine_1
 				}
 
 				add_mastery_bonus = {
 					name = GER_wolfpack_tactics
 					bonus = 0.20
 					days = 240
-					sub_doctrine = wolfpacks
+					sub_doctrine = submarine_doctrine_1
 				}
 				else = {
 					add_mastery_bonus = {
@@ -7626,7 +7612,7 @@ focus_tree = {
 				name = GER_u_boat_efforts
 				bonus = 1.0
 				uses = 1
-				category = ss_tech
+				category = cat_submarine_tech
 			}
 		
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -9189,7 +9175,7 @@ focus_tree = {
 			add_doctrine_cost_reduction = {
 				cost_reduction = 0.5
 				uses = 2
-				category = land_doctrine
+				category = cat_land_doctrine
 				name = GER_autonomy_in_the_kriegsschulen
 			}
 
@@ -9302,7 +9288,7 @@ focus_tree = {
 				uses = 1
 				category = cat_armour_tech
 				category = cat_artillery_tech
-				category = naval_equipment
+				category = cat_naval_tech
 				category = air_equipment
 			}
 
@@ -10412,7 +10398,6 @@ focus_tree = {
 		will_lead_to_war_with = LAT
 		will_lead_to_war_with = LIT
 		will_lead_to_war_with = POL
-		will_lead_to_war_with = BLR
 
 		available = {
 			is_subject = no
@@ -11253,10 +11238,6 @@ focus_tree = {
 		available = {
 			is_subject = no
 			OR = {
-				SLO = {
-					exists = yes
-					is_in_faction_with = GER
-				}
 				owns_state = 70
 			}
 			NOT = { owns_state = 85 }
@@ -11799,50 +11780,11 @@ focus_tree = {
 		will_lead_to_war_with = LUX
 		will_lead_to_war_with = FRA
 
-		bypass = {
-			HOL = {
-				OR = {
-					exists = no
-					is_in_faction_with = GER
-					has_war_with = ROOT
-				}
-			}
-			INS = {
-				OR = {
-					exists = no
-					NOT = {
-						has_cosmetic_tag = INS_UNION
-					}
-				}
-			}
-			BEL = {
-				OR = {
-					exists = no
-					is_in_faction_with = GER
-					has_war_with = ROOT
-				}
-			}
-			LUX = {
-				OR = {
-					exists = no
-					is_in_faction_with = GER
-					has_war_with = ROOT
-				}
-			}
-		}
 
 		available = {
 			is_subject = no
 			OR = {
 				NOT = { HOL = { is_in_faction_with = GER } }
-				if = {
-					limit = {
-						INS = {
-							has_cosmetic_tag = INS_UNION
-						}
-					}
-					NOT = { INS = { is_in_faction_with = GER } }
-				}
 				NOT = { BEL = { is_in_faction_with = GER } }
 				NOT = { LUX = { is_in_faction_with = GER } }
 			}
@@ -11924,22 +11866,6 @@ focus_tree = {
 				}
 				HOL = {
 					country_event = { id = mtg_germany.1 hours = 6 }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = INS
-					INS = {
-						has_cosmetic_tag = INS_UNION
-					}
-					NOT = { has_war_with = INS }
-					NOT = { INS = { is_in_faction_with = GER } }
-				}
-				create_wargoal = {
-					type = take_state_focus
-					target = INS
-					expire = 0
-					generator = { 7 }
 				}
 			}
 			if = {
@@ -12098,7 +12024,7 @@ focus_tree = {
 				bonus = 1.0
 				ahead_reduction = 2
 				uses = 1
-				category = tp_tech
+				category = cat_naval_invasion_tech
 			}
 			hidden_effect = {
 				news_event = { hours = 6 id = news.233 }
@@ -12663,31 +12589,14 @@ focus_tree = {
 		allow_branch = {
 			always = no
 		}
-		will_lead_to_war_with = IRE
 		
 		available = {
 			is_subject = no
-			OR = {
-				IRE = {
-					exists = yes
-					NOT = { has_war_with = ROOT }
-					NOT = { is_ally_with = ROOT }
-					NOT = { is_guaranteed_by = ROOT }
-					NOT = { has_non_aggression_pact_with = ROOT }
-				}
-				NIR = {
-					exists = yes
-					NOT = { has_war_with = ROOT }
-					NOT = { is_ally_with = ROOT }
-					NOT = { is_guaranteed_by = ROOT }
-					NOT = { has_non_aggression_pact_with = ROOT }
-				}
-			}
+			always = no
 			OR = {
 				has_war_with = ENG
 				NOT = { country_exists = ENG }
 				is_ally_with = ENG
-				has_subject = RGB
 			}
 
 		}
@@ -12696,38 +12605,6 @@ focus_tree = {
 
 		completion_reward = {
 
-			if = {
-				limit = {
-					IRE = {
-						exists = yes
-						NOT = { has_war_with = ROOT }
-						NOT = { is_ally_with = ROOT }
-						NOT = { is_guaranteed_by = ROOT }
-						NOT = { has_non_aggression_pact_with = ROOT }
-					}
-				}
-				create_wargoal = {
-					type = puppet_wargoal_focus
-					target = IRE
-					expire = 0
-				}
-			}
-			if = {
-				limit = {
-					NIR = {
-						exists = yes
-						NOT = { has_war_with = ROOT }
-						NOT = { is_ally_with = ROOT }
-						NOT = { is_guaranteed_by = ROOT }
-						NOT = { has_non_aggression_pact_with = ROOT }
-					}
-				}
-				create_wargoal = {
-					type = puppet_wargoal_focus
-					target = NIR
-					expire = 0
-				}
-			}
 		}
 	}
 	
@@ -14503,12 +14380,6 @@ focus_tree = {
 
 			IF = {
 				limit = {
-					KUB = {
-						exists = no
-					}
-					DON = {
-						exists = no
-					}
 					SOV = {
 						NOT = {
 							has_completed_focus = SOV_beaten_but_not_defeated
@@ -14854,9 +14725,6 @@ focus_tree = {
 		}
 
 		will_lead_to_war_with = SOV
-		will_lead_to_war_with = MON
-		will_lead_to_war_with = TAN
-		will_lead_to_war_with = SIK
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
@@ -16971,8 +16839,7 @@ focus_tree = {
 			add_tech_bonus = {
 				bonus = 0.75
 				uses = 2
-				category = mio_cat_tech_all_capital_ship_and_modules
-				category = mio_cat_tech_all_carrier_and_modules
+				category = cat_naval_tech
 			}
 			navy_experience = 25
 
@@ -17420,7 +17287,7 @@ focus_tree = {
 			add_tech_bonus = {
 				bonus = 1
 				uses = 1
-				category = tp_tech
+				category = cat_naval_invasion_tech
 				name = GER_blitzkrieg_across_the_pacific
 			}
 			if = {
@@ -17430,7 +17297,7 @@ focus_tree = {
 				add_doctrine_cost_reduction = {
 					cost_reduction = 0.5
 					uses = 2
-					category = cat_marines_doctrine
+					category = cat_special_forces_doctrine
 					name = GER_blitzkrieg_across_the_pacific
 				}
 			}
@@ -24538,14 +24405,7 @@ focus_tree = {
 		cost = 5
 		available = {
 			NOT = { has_idea = GER_legion_condor_ns }
-			PRC = { 
-				exists = yes
-				is_subject = no
-				has_volunteers_amount_from = {
-					tag = ROOT
-					count > 1
-				}
-			}
+			always = no
 		}
 
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
@@ -24557,11 +24417,6 @@ focus_tree = {
 				days = 545
 			}
 
-			add_ai_strategy = {
-				type = befriend
-				id = PRC
-				value = 100
-			}
 
 		}
 	}
@@ -25648,112 +25503,14 @@ focus_tree = {
 		relative_position_id = GER_re_ratify_the_locarno_treaty
 		cost = 5
 		available = {
-			OR = {
-				AND = {
-					NOT = {	has_wargoal_against = HOL }
-					NOT = {	has_war_with = HOL }
-					HOL = { has_subject = INS }
-				}
-				AND = {
-					NOT = {	has_wargoal_against = BEL }
-					NOT = {	has_war_with = BEL }
-					BEL = { has_subject = COG }		
-				}
-			}
+			always = no
 		}
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
 
 		completion_reward = {
 
-			IF = {
-				limit = {
-					NOT = {	has_wargoal_against = HOL }
-					NOT = {	has_war_with = HOL }
-					INS = {
-						is_subject_of = HOL
-					}
-				}
 
-				HOL = {
-					country_event = { id = wuw_GER_diplomacy.1 days = 2 }
-					set_country_flag = GER_trading_proposal_flag
-					add_ai_strategy = {
-						type = befriend
-						id = GER		
-						value = 100
-					}
-					add_ai_strategy = {
-						type = alliance
-						id = GER		
-						value = 50
-					}	
-				}
-
-				custom_effect_tooltip = if_they_accept_tt
-				effect_tooltip = {
-					HOL = {
-						add_ideas = GER_german_trade_ns
-						add_opinion_modifier = {
-							target = ROOT
-							modifier = GER_trading_partners
-						}
-					}
-					INS = {
-						add_ideas = GER_german_trade_subject_ns
-						add_opinion_modifier = {
-							target = ROOT
-							modifier = GER_trading_partners
-						}
-					}
-					custom_effect_tooltip = war_will_cancel_deal_tt
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-
-			IF = {
-				limit = {
-					NOT = {	has_wargoal_against = BEL }
-					NOT = {	has_war_with = BEL }
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-				BEL = {
-					country_event = { id = wuw_GER_diplomacy.1 days = 2 }
-					set_country_flag = GER_trading_proposal_flag
-					add_ai_strategy = {
-						type = befriend
-						id = GER		
-						value = 100
-					}
-					add_ai_strategy = {
-						type = alliance
-						id = GER		
-						value = 50
-					}					
-				}
-
-				custom_effect_tooltip = if_they_accept_tt
-				effect_tooltip = {
-					BEL = {
-						add_ideas = GER_german_trade_ns
-						add_opinion_modifier = {
-							target = ROOT
-							modifier = GER_trading_partners
-						}
-					}
-					COG = {
-						add_ideas = GER_german_trade_subject_ns
-						add_opinion_modifier = {
-							target = ROOT
-							modifier = GER_trading_partners
-						}
-					}
-					custom_effect_tooltip = war_will_cancel_deal_tt
-				}
-			}
 			
 		}
 	}
@@ -26229,7 +25986,7 @@ focus_tree = {
 				name = GER_prussian_artillery
 				cost_reduction = 0.25
 				uses = 2
-				category = land_doctrine
+				category = cat_land_doctrine
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -26269,18 +26026,9 @@ focus_tree = {
 			
 			IF = {
 				limit = {
-					BAY = {
-						exists = no
-					}
 				}
 				custom_effect_tooltip = GER_fan_prussian_militarism_tt
 				hidden_effect = {
-					BAY = {
-						set_nationality = {
-						    target_country = ROOT
-						    character = BAY_rupprecht_of_bavaria
-						}
-					}
 				}
 				
 			}
@@ -26447,18 +26195,9 @@ focus_tree = {
 			
 			IF = {
 				limit = {
-					PRE = {
-						exists = no
-					}
 				}
 				custom_effect_tooltip = GER_glory_to_the_imperial_army_tt
 				hidden_effect = {
-					PRE = {
-						set_nationality = {
-						    target_country = ROOT
-						    character = PRE_eitel_friedrich
-						}
-					}
 				}	
 			}
 		}
@@ -29153,8 +28892,6 @@ focus_tree = {
 						original_tag = EST
 						original_tag = LAT
 						original_tag = LIT
-						original_tag = UBD
-						original_tag = BLR
 					}
 				}
 				add_opinion_modifier = {
@@ -29188,7 +28925,6 @@ focus_tree = {
 							original_tag = FRA
 							original_tag = SWI
 							original_tag = ITA
-							original_tag = IRE
 							original_tag = TUR
 							original_tag = ALB
 							original_tag = SPR
@@ -29448,6 +29184,7 @@ focus_tree = {
 				}
 				LIT = {
 					has_war = no
+					has_civil_war = no
 					is_subject = no
 					NOT = { is_in_faction_with = SOV }
 				}
@@ -29476,7 +29213,7 @@ focus_tree = {
 					is_in_faction_with = SOV
 				}
 			}
-			LAT = {
+			LIT = {
 				OR = {
 					exists = no
 					is_guaranteed_by = ROOT
@@ -29493,7 +29230,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_war_support = 0.03
-			
+
 			every_country = {
 				limit = {
 					OR = {
@@ -29861,53 +29598,25 @@ focus_tree = {
 				limit = {
 					AND = {
 						218 = {
-							NOT = {
-								is_core_of = DON
-							}
 						}
 						245 = {
-							NOT = {
-								is_core_of = DON
-							}
 						}
 						238 = {
-							NOT = {
-								is_core_of = DON
-							}
 						}
 					}
 				}
 				custom_effect_tooltip = GER_liberate_oppressed_people_cossacks_tt
-				DON = {
-					add_state_core = 218
-					add_state_core = 245
-					add_state_core = 238
-				}
 			}
 			IF = {
 				limit = {
 					AND = {
 						234 = {
-							NOT = {
-								is_core_of = KUB
-							}
 						}
 						233 = {
-							NOT = {
-								is_core_of = KUB
-							}
 						}
 						235 = {
-							NOT = {
-								is_core_of = KUB
-							}
 						}
 					}
-				}
-				KUB = {
-					add_state_core = 234
-					add_state_core = 233
-					add_state_core = 235
 				}
 			}
 
@@ -29927,7 +29636,7 @@ focus_tree = {
 		available = {
 			any_country_with_original_tag_of = {
 				exists = yes
-				target = {LIT LAT POL EST UBD BLR KSH SIL UKR}
+				target = {LIT LAT POL EST UKR}
 				OR = {
 					is_guaranteed_by = ROOT
 					is_in_faction_with = ROOT
@@ -29951,7 +29660,7 @@ focus_tree = {
 					NOT = {
 						any_country_with_original_tag_of = {
 							exists = yes
-							target = {LIT LAT POL EST UBD BLR KSH SIL UKR}
+							target = {LIT LAT POL EST UKR}
 							OR = {
 								is_guaranteed_by = ROOT
 								is_in_faction_with = ROOT
@@ -29970,10 +29679,6 @@ focus_tree = {
 						original_tag = LAT
 						original_tag = POL
 						original_tag = EST
-						original_tag = UBD
-						original_tag = BLR
-						original_tag = KSH
-						original_tag = SIL
 						original_tag = UKR
 					}
 					exists = yes
@@ -30019,12 +29724,6 @@ focus_tree = {
 					SOV = {
 						has_government = communism
 						has_civil_war = no
-					}
-					DON = {
-						exists = no
-					}
-					KUB = {
-						exists = no
 					}
 				}
 				custom_effect_tooltip = GER_andrey_shckuro_and_pyotr_krasnov_join_tt
@@ -30199,40 +29898,13 @@ focus_tree = {
 						original_tag = LIT
 						original_tag = LAT
 						original_tag = EST
-						original_tag = BLR
 						original_tag = UKR
 						original_tag = CZE
-						original_tag = SLO
-						original_tag = MOL
 						original_tag = ROM
 						original_tag = HUN
-						original_tag = TRA
-						original_tag = CRI
-						original_tag = GEO
-						original_tag = ARM
-						original_tag = AZR
-						original_tag = VGE
-						original_tag = KAL
-						original_tag = DAG
-						original_tag = CIN
-						original_tag = NOA
-						original_tag = KBK
-						original_tag = ABK
 						original_tag = BUL
-						original_tag = SIL
-						original_tag = KSH
-						original_tag = KAR
 						original_tag = FIN
 						original_tag = TUR
-						original_tag = CHU
-						original_tag = MEL
-						original_tag = TAT
-						original_tag = UDM
-						original_tag = BSK
-						original_tag = UBD
-						original_tag = NEN
-						original_tag = KOM
-						original_tag = SMI
 						tag = ROOT
 					}
 				}
@@ -30277,7 +29949,7 @@ focus_tree = {
 		available = {
 			any_country_with_original_tag_of = {
 				exists = yes
-				target = {FIN LIT LAT POL EST UBD BLR KSH SIL UKR KAR}
+				target = {FIN LIT LAT POL EST UKR }
 				is_guaranteed_by = ROOT
 				is_in_faction = no
 			}
@@ -30296,12 +29968,7 @@ focus_tree = {
 						original_tag = LAT
 						original_tag = POL
 						original_tag = EST
-						original_tag = UBD
-						original_tag = BLR
-						original_tag = KSH
-						original_tag = SIL
 						original_tag = UKR
-						original_tag = KAR
 					}
 					is_guaranteed_by = ROOT
 					is_in_faction = no
@@ -31096,9 +30763,6 @@ focus_tree = {
 
 			IF = {
 				limit = {
-					GEO = {
-						exists = no
-					}
 				}
 				country_event = {
 					id = wuw_GER_legions.1
@@ -31107,10 +30771,7 @@ focus_tree = {
 				custom_effect_tooltip = generic_skip_one_line_tt
 			}
 
-			unlock_decision_tooltip = GER_found_a_baltic_german_state_decision
 			unlock_decision_tooltip = GER_restore_the_ukrainian_state_decision
-			unlock_decision_tooltip = GER_establish_a_belarusian_state_decision
-			unlock_decision_tooltip = GER_found_a_transcacuasian_satellite_state_decision
 		}
 	}
 	
@@ -31964,9 +31625,6 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt 
 			
 			unlock_decision_tooltip = GER_establish_greater_flanders_decision
-			unlock_decision_tooltip = GER_establish_greater_brittany_decision
-			unlock_decision_tooltip = GER_establish_wales_decision
-			unlock_decision_tooltip = GER_establish_scotland_decision
 
 		}
 	}
@@ -32290,18 +31948,10 @@ focus_tree = {
 				has_war_with = ENG
 			}
 			ENG = { is_subject = no }
-			NOT = {
-				COG = {
-					has_idea = GER_german_trade_ns
-				}
-				has_war_with = COG
-			}
 		}
 
 		bypass = {
 			OR = {
-				COG = {	has_idea = GER_german_trade_ns }
-				has_war_with = COG
 				AND = {
 					295 = { state_is_fully_controlled_by_ROOT_subject_or_faction_member = yes }
 					538 = { state_is_fully_controlled_by_ROOT_subject_or_faction_member = yes }
@@ -32315,7 +31965,6 @@ focus_tree = {
 			}
 		}
 
-		will_lead_to_war_with = COG
 		will_lead_to_war_with = BEL
 
 		continue_if_invalid = yes
@@ -32323,7 +31972,6 @@ focus_tree = {
 		cancel = {
 			OR = {
 				has_war_with = ENG
-				has_war_with = COG
 			}
 		}
 
@@ -32351,7 +31999,6 @@ focus_tree = {
 						}
 						OR = {
 							is_fully_controlled_by = BEL
-							is_fully_controlled_by = COG
 						}
 					}
 					transfer_state_to = ENG
@@ -32368,7 +32015,6 @@ focus_tree = {
 						}
 						OR = {
 							is_fully_controlled_by = BEL
-							is_fully_controlled_by = COG
 						}
 					}
 					transfer_state_to = GER
@@ -32470,8 +32116,7 @@ focus_tree = {
 				name = GER_anglo_germanic_cooperation_program
 				bonus = 0.75
 				uses = 2
-				category = mio_cat_tech_all_capital_ship_and_modules
-				category = mio_cat_tech_all_carrier_and_modules
+				category = cat_naval_tech
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -32658,7 +32303,6 @@ focus_tree = {
 						OR = {
 							is_owned_and_controlled_by = ENG
 							is_owned_and_controlled_by = SAF
-							is_owned_and_controlled_by = NZL
 							is_owned_and_controlled_by = AST
 						}
 						OR = {
@@ -32722,7 +32366,6 @@ focus_tree = {
 		}
 
 		will_lead_to_war_with = POR
-		will_lead_to_war_with = ANG
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
@@ -32834,14 +32477,6 @@ focus_tree = {
 				limit = {
 					OR = {
 						original_tag = SIA
-						original_tag = VIN
-						original_tag = LAO
-						original_tag = CAM
-						original_tag = YUN
-						original_tag = GXC
-						original_tag = INS
-						original_tag = TAH
-						original_tag = PNG
 					}
 					NOT = {
 						is_subject_of = ENG
@@ -33498,7 +33133,7 @@ focus_tree = {
 				name = GER_rebuild_the_high_seas_fleet_ww
 				bonus = 0.5
 				uses = 1
-				category = bb_tech
+				category = cat_battleship_tech
 			}
 
 			add_breakthrough_progress = {
@@ -33571,14 +33206,7 @@ focus_tree = {
 		will_lead_to_war_with = ENG
 		will_lead_to_war_with = FRA
 		will_lead_to_war_with = BEL
-		will_lead_to_war_with = COG
-		will_lead_to_war_with = CMR
-		will_lead_to_war_with = TOG
-		will_lead_to_war_with = NMB
 		will_lead_to_war_with = SAF
-		will_lead_to_war_with = TZN
-		will_lead_to_war_with = RWA
-		will_lead_to_war_with = BRD
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
@@ -33684,32 +33312,8 @@ focus_tree = {
 					OR = {
 						# East and Central Asian countries that Germany doesn't lay claim to
 						original_tag = SIA
-						original_tag = VIN
-						original_tag = CAM
-						original_tag = LAO
-						original_tag = BRM
 						original_tag = RAJ
-						original_tag = PAK
-						original_tag = BHU
-						original_tag = NEP
-						original_tag = TIB
-						original_tag = BAN
-						original_tag = AFG
 						original_tag = PER
-						original_tag = TMS
-						original_tag = TAJ
-						original_tag = BUK
-						original_tag = KHI
-						original_tag = UZB
-						original_tag = KKP
-						original_tag = KYR
-						original_tag = KAZ
-						original_tag = ALT
-						original_tag = SIK
-						original_tag = MON
-						original_tag = TAN
-						original_tag = BYA
-						original_tag = KOR
 					}
 					exists = yes
 					is_subject = no
@@ -33838,30 +33442,9 @@ focus_tree = {
 				limit = {
 					OR = {
 						# Claimed Nations and Regions
-						is_core_of = INS
-						is_core_of = MAL
 						is_core_of = RAJ
-						is_core_of = PAK
-						is_core_of = BAN
-						is_core_of = BRM
-						is_core_of = TAH
 						is_core_of = AST
-						is_core_of = NZL
-						is_core_of = SAM
-						is_core_of = PNG
 						is_core_of = SIA
-						is_core_of = VIN
-						is_core_of = LAO
-						is_core_of = CAM
-						is_core_of = PHI
-						is_core_of = GUM
-						is_core_of = FSM
-						is_core_of = HAW
-						is_core_of = SOL
-						is_core_of = FIJ
-						is_core_of = RAP
-						is_core_of = SRL
-						is_core_of = MLD
 
 						#Islands
 						state = 712 # Cocos
@@ -33895,23 +33478,8 @@ focus_tree = {
 				limit = {
 					OR = {
 						original_tag = RAJ
-						original_tag = PAK
-						original_tag = BRM
 						original_tag = SIA
 						original_tag = AST
-						original_tag = NZL
-						original_tag = MAL
-						original_tag = INS
-						original_tag = PNG
-						original_tag = SOL
-						original_tag = SRL
-						original_tag = MLD
-						original_tag = SAM
-						original_tag = FIJ
-						original_tag = GUM
-						original_tag = PHI
-						original_tag = HAW
-						original_tag = RAP
 					}
 					exists = yes
 					NOT = { #But don't bully our friends!
@@ -34555,7 +34123,6 @@ focus_tree = {
 		will_lead_to_war_with = ENG
 		will_lead_to_war_with = SPR
 		will_lead_to_war_with = POR
-		will_lead_to_war_with = COG
 		will_lead_to_war_with = BEL
 		will_lead_to_war_with = SAF
 		will_lead_to_war_with = ETH
@@ -35108,14 +34675,13 @@ focus_tree = {
 				name = bc_bonus
 				bonus = 1.0
 				uses = 1
-				category = bc_tech
+				category = cat_battleship_tech
 			}
 			add_tech_bonus = {
 				name = bb_bonus
 				bonus = 1.0
 				uses = 1
-				category = bb_tech
-				category = shbb_tech
+				category = cat_battleship_tech
 			}
 			add_ideas = GER_rebuild_the_high_seas_fleet
 		}
@@ -35144,14 +34710,13 @@ focus_tree = {
 				name = bc_bonus
 				bonus = 1.0
 				uses = 1
-				category = bc_tech
+				category = cat_battleship_tech
 			}
 			add_tech_bonus = {
 				name = bb_bonus
 				bonus = 1.0
 				uses = 1
-				category = bb_tech
-				category = shbb_tech
+				category = cat_battleship_tech
 			}
 			add_ideas = GER_rebuild_the_high_seas_fleet
 		}
@@ -35240,9 +34805,7 @@ focus_tree = {
 				bonus = 1.0
 				ahead_reduction = 2
 				uses = 1
-				category = bc_tech
-				category = bb_tech
-				category = shbb_tech
+				category = cat_battleship_tech
 			}
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
@@ -35288,9 +34851,7 @@ focus_tree = {
 				bonus = 1.0
 				ahead_reduction = 2
 				uses = 1
-				category = bc_tech
-				category = bb_tech
-				category = shbb_tech
+				category = cat_battleship_tech
 			}
 		}
 	}
@@ -35377,72 +34938,6 @@ focus_tree = {
 					target = SAF
 					expire = 0
 					generator = { 541 }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = NMB
-				}
-				create_wargoal = {
-					type = take_state_focus
-					target = NMB
-					expire = 0
-					generator = { 541 }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = CMR
-				}
-				create_wargoal = {
-					type = take_state_focus
-					target = CMR
-					expire = 0
-					generator = { 773 }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = TOG
-				}
-				create_wargoal = {
-					type = take_state_focus
-					target = TOG
-					expire = 0
-					generator = { 777 }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = TZN
-				}
-				create_wargoal = {
-					type = take_state_focus
-					target = TZN
-					expire = 0
-					generator = { 549 }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = RWA
-				}
-				create_wargoal = {
-					type = take_state_focus
-					target = RWA
-					expire = 0
-					generator = { 768 }
-				}
-			}
-			if = {
-				limit = {
-					country_exists = BRD
-				}
-				create_wargoal = {
-					type = take_state_focus
-					target = BRD
-					expire = 0
-					generator = { 769 }
 				}
 			}
 			add_state_claim = 523
@@ -36662,7 +36157,6 @@ focus_tree = {
 						tag = FRA
 						tag = SWI
 						tag = ITA
-						tag = IRE
 						tag = TUR
 						tag = ALB
 						original_tag = SPR

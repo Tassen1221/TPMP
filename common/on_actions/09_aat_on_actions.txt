@@ -369,37 +369,9 @@ on_actions = {
 		}
 
 		effect = {
-			if = {
-				limit = {
-					ROOT = {
-						tag = SMI
-						owns_state = 148
-					}
-				}
-				148 = {
-					add_victory_points = {
-						province = 6142
-						value = 2
-					}
-				}	
-			}
 		}
 
 		effect = { # Jan Mayen's Rebirth 
-			if = {
-				limit = {
-					ROOT = { tag = JAN }
-					NOT = {	has_global_flag = JAN_mayen_has_risen } 
-				}
-				914 = { # YES! You, Jan Mayen, let's see what you got.  
-					add_extra_state_shared_building_slots = 25
-					add_manpower = 7000
-					remove_core_of = NOR 
-					force_disable_resistance = yes 
-				}
-				set_global_flag = JAN_mayen_has_risen
-				news_event = AAT_norway_news.99
-			}
 		}
 		effect = {
 			IF = {
@@ -829,16 +801,6 @@ on_actions = {
 				DEN = { SWE_on_freed_cross_we_bear = yes }
 			}
 
-			if = {
-				limit = {
-					ICE = {
-						has_country_flag = SWE_already_capped_once
-						100 = { SWE_cross_we_bear_state_condition_trigger = yes } #Vanilla Iceland
-					}
-				}
-
-				ICE = { SWE_on_freed_cross_we_bear = yes }
-			}
 
 			if = {
 				limit = {
@@ -1128,25 +1090,6 @@ on_actions = {
 			}
 		}
 		effect = { # Iceland declaring independence
-			if = {
-				limit = { 
-					FROM = { original_tag = DEN }
-					ICE = {
-						NOT = { has_country_flag = declared_independence_flag }
-						is_subject_of = FROM
-						has_completed_focus = ICE_declare_absolute_neutrality
-					}
-				}
-				set_variable = { ICE.overlord_attacker = ROOT}
-				ICE = {
-					set_country_flag = declared_independence_flag
-					country_event = {
-						id = iceland_events.1
-						hours = 1
-						#random_hours = 4 
-					}
-				}
-			}
 		}
 
 		effect = { #manpower gain from train the sheltered focus
@@ -1550,7 +1493,6 @@ on_actions = {
 						is_subject_of = ROOT
 						OR = {
 							original_tag = NOR 
-							original_tag = ICE 
 							original_tag = DEN 
 							original_tag = FIN 
 						}
@@ -1753,24 +1695,6 @@ on_actions = {
 
 		# FINNISH PRESERVE SAPMI - If new SMI core controlled and focus is completed, add core of FIN.
 		effect = { #	ROOT is new controller, FROM is old controller, FROM.FROM is state ID.
-			if = {
-				limit = {
-					has_dlc = "Arms Against Tyranny"
-					ROOT = {
-						original_tag = FIN
-						has_completed_focus = FIN_preserve_sapmi
-						OR = {
-							has_government = democratic
-							has_government = communism
-						}
-					}
-					FROM.FROM = {
-						is_core_of = SMI
-						NOT = { is_core_of = FIN }
-					}
-				}
-				FROM.FROM = { add_core_of = ROOT }
-			}
 		}
 
 		# FINNISH CONFEDERATED FINNO-RUSSIAN REPUBLICS
@@ -2194,7 +2118,6 @@ on_actions = {
 				if = {
 					limit = {
 						FROM.FROM = {
-							NOT = { is_core_of = JAN }
 						}
 						ROOT = {
 							original_tag = POL
@@ -2205,24 +2128,8 @@ on_actions = {
 						}
 					}
 					FROM.FROM = { 
-						add_core_of = JAN 
 						remove_core_of = NOR
 					}  
-				}
-				else_if = {
-					limit = {
-						FROM.FROM = { is_core_of = JAN } 
-						FROM = { 
-							OR = {
-								original_tag = JAN
-								original_tag = POL 
-							}
-						}
-					}
-					FROM.FROM = { 
-						remove_core_of = JAN # Only Wojtek and Johan could bear this responsibility 
-						add_core_of = NOR 
-					} 
 				}
 			}
 		}	
@@ -2381,20 +2288,6 @@ on_actions = {
 	#ROOT is subject FROM is previous overlord
 	on_subject_free = {
 		effect = {
-			IF = {
-				limit = {
-					original_tag = ICE
-					has_dlc = "Arms Against Tyranny"
-					has_country_flag = ICE_republicanism_flag
-				}
-				ROOT = {
-					country_event = {
-						id = iceland_events.45
-						hours = 16
-						random_hours = 32 
-					}
-				}
-			}
 			IF = {
 				limit = {
 					original_tag = SWE
@@ -3763,92 +3656,7 @@ on_actions = {
 				#### GOOD ####
 				#SOLAR SYSTEM OF ORGANIZATIONS
 				if = {
-					limit = {
-						SWE = {
-							all_core_state = {
-								OR = {
-									is_controlled_by = ROOT
-									controller = {
-										is_in_faction_with = ROOT
-									}
-								}
-							}
-						}
-						NOR = {
-							all_core_state = {
-								OR = {
-									is_controlled_by = ROOT
-									controller = {
-										is_in_faction_with = ROOT
-									}
-								}
-							}
-						}
-						DEN = {
-							all_core_state = {
-								OR = {
-									is_controlled_by = ROOT
-									controller = {
-										is_in_faction_with = ROOT
-									}
-								}
-							}
-						}
-						ICE = {
-							all_core_state = {
-								OR = {
-									is_controlled_by = ROOT
-									controller = {
-										is_in_faction_with = ROOT
-									}
-								}
-							}
-						}
-						EST = {
-							all_core_state = {
-								OR = {
-									is_controlled_by = ROOT
-									controller = {
-										is_in_faction_with = ROOT
-									}
-								}
-							}
-						}
-						LAT = {
-							all_core_state = {
-								OR = {
-									is_controlled_by = ROOT
-									controller = {
-										is_in_faction_with = ROOT
-									}
-								}
-							}
-						}
-						LIT = {
-							all_core_state = {
-								OR = {
-									is_controlled_by = ROOT
-									controller = {
-										is_in_faction_with = ROOT
-									}
-								}
-							}
-						}
-					}
-					if = {
-						limit = {
-							NOT = {
-								has_power_balance_modifier = {
-									id = FIN_power_balance
-									modifier = FIN_bop_modifier_a_solar_system_of_organizations
-								}
-							}
-						}
-						add_power_balance_modifier = {
-							id = FIN_power_balance
-							modifier = FIN_bop_modifier_a_solar_system_of_organizations
-						}
-					}
+					limit = { always = no }
 				}
 				else = {
 					if = {

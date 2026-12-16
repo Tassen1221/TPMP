@@ -844,7 +844,7 @@
 		completion_reward = {
 			add_doctrine_cost_reduction = {
 				name = FRA_methodical_battle
-				category = land_doctrine
+				category = cat_land_doctrine
 				uses = 2
 				cost_reduction = 0.65
 			}
@@ -1121,7 +1121,7 @@
 		completion_reward = {
 			add_tech_bonus = {
 				name = FRA_fusiliers_marine
-				category = tp_tech
+				category = cat_naval_invasion_tech
 				category = cat_marine_tech
 				uses = 2
 				bonus = 0.5
@@ -1399,7 +1399,7 @@
 				name = FRA_army_reform
 				cost_reduction = 0.5
 				uses = 2
-				category = land_doctrine
+				category = cat_land_doctrine
 			}
 		}
 	}	
@@ -2077,14 +2077,6 @@
 						original_tag = CZE
 						original_tag = BUL
 						original_tag = ALB
-						original_tag = SER
-						original_tag = SLO
-						original_tag = MNT
-						original_tag = BOS
-						original_tag = HRZ
-						original_tag = MAC
-						original_tag = CRO
-						original_tag = TRA
 					}
 					exists = yes
 					is_in_faction = no
@@ -2531,8 +2523,6 @@
 				type = topple_government
 				expire = 0
 			}
-			custom_effect_tooltip = unlocks_espionage_operation_tt
-			custom_effect_tooltip = FRA_instigate_workers_revolution_britain
 		}
 	}
 
@@ -3216,12 +3206,6 @@
 			add_state_core = 459
 			add_state_core = 460
 			add_state_core = 513
-			if = {
-				limit = {
-					country_exists = ALG
-				}
-				annex_country = { target = ALG }
-			}
 			FRA_right_wing_riot_effect = yes
 		}
 	}
@@ -6316,12 +6300,6 @@
 
 		completion_reward = {
 
-			every_state = {
-				limit = {
-					is_core_of = QUE
-				}
-				add_claim_by = ROOT
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -8037,13 +8015,6 @@
 						is_owned_or_subject_trigger = yes
 					}
 				}
-				WUR = {
-					transfer_state = 50
-					add_state_core = 50
-					transfer_state = 978 #BADEN -> BADEN-WURTTEMBERG
-					add_state_core = 978
-				}
-				puppet = WUR
 			}
 			if = { #set up Saxony puppet
 				limit = {
@@ -8051,11 +8022,6 @@
 						is_owned_or_subject_trigger = yes
 					}
 				}
-				SAX = {
-					transfer_state = 65
-					add_state_core = 65
-				}
-				puppet = SAX
 			}
 			if = { #set up Mecklenburg puppet
 				limit = {
@@ -8063,11 +8029,6 @@
 						is_owned_or_subject_trigger = yes
 					}
 				}
-				MEK = {
-					transfer_state = 61
-					add_state_core = 61
-				}
-				puppet = MEK
 			}
 			if = { #set up Schleswig-Holstein puppet
 				limit = {
@@ -8075,13 +8036,6 @@
 						is_owned_or_subject_trigger = yes
 					}
 				}
-				SHL = {
-					transfer_state = 58
-					add_state_core = 58
-					transfer_state = 909 #New state of SCHLESWIG
-					add_state_core = 909 #New state of SCHLESWIG
-				}
-				puppet = SHL
 			}
 			if = { #set up Bavaria puppet
 				limit = {
@@ -8095,15 +8049,6 @@
 						is_owned_or_subject_trigger = yes
 					}
 				}
-				BAY = {
-					transfer_state = 52
-					transfer_state = 53
-					transfer_state = 54
-					add_state_core = 52
-					add_state_core = 53
-					add_state_core = 54
-				}
-				puppet = BAY
 			}
 			if = { #set up Hanover puppet
 				limit = {
@@ -8117,15 +8062,6 @@
 						is_owned_or_subject_trigger = yes
 					}
 				}
-				HAN = {
-					transfer_state = 59
-					transfer_state = 56
-					transfer_state = 57
-					add_state_core = 59
-					add_state_core = 56
-					add_state_core = 57
-				}
-				puppet = HAN
 			}
 			if = {
 				limit = {
@@ -8157,12 +8093,6 @@
 					CONTROLLER = {
 						NOT = {
 							OR = {
-								tag = BAY
-								tag = MEK
-								tag = SAX
-								tag = HAN
-								tag = SHL
-								tag = WUR
 								tag = CZE
 							}
 						}
@@ -8172,16 +8102,6 @@
 						state = 51
 					}
 				}
-				PRE = {
-					transfer_state = PREV
-					add_state_core = PREV
-				}
-			}
-			if = {
-				limit = {
-					country_exists = PRE
-				}
-				puppet = PRE
 			}
 		}
 	}
@@ -8615,8 +8535,7 @@
 				name = FRA_capital_ship_focus
 				bonus = 1.0
 				uses = 2
-				category = bb_tech
-				category = bc_tech
+				category = cat_battleship_tech
 			}
 		}
 	}
@@ -8638,7 +8557,7 @@
 				name = FRA_carrier_focus
 				bonus = 1.0
 				uses = 2
-				category = cv_tech
+				category = cat_carrier_tech
 			}
 		}
 	}
@@ -8684,7 +8603,7 @@
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_2
+						type = ship_hull_heavy_1936
 						creator = "FRA" 
 						version_name = "Richelieu Class"
 					}
@@ -8694,7 +8613,7 @@
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_heavy_2
+						type = ship_hull_heavy_1936
 						creator = "FRA" 
 						version_name = "Richelieu Class"
 					}
@@ -8742,27 +8661,30 @@
 				limit = {
 					has_dlc = "Man the Guns"
 				}
-				set_technology = { basic_ship_hull_carrier = 1 }
+				set_technology = { shiphullcarrier2_tech = 1 }
 				custom_effect_tooltip = FRA_prioritize_the_joffre_tt
 				hidden_effect = {
 					create_equipment_variant = {
 						name = "Joffre Class"
-						type = ship_hull_carrier_1
+						type = ship_hull_carrier_1936
 						name_group = FRA_CV_HISTORICAL
 						parent_version = 0
 						modules = {
-							fixed_ship_deck_slot_1 = ship_deck_space
-							fixed_ship_deck_slot_2 = ship_deck_space
-							fixed_ship_anti_air_slot = ship_anti_air_1
-							fixed_ship_radar_slot = empty
-							fixed_ship_engine_slot = carrier_ship_engine_2
-							fixed_ship_secondaries_slot = dp_ship_secondaries_2
-							front_1_custom_slot = empty
+							ship_main_weapon_slot = ship_deck_space
+							ship_flight_control_slot = ship_flight_control_system
+							ship_special_slot_1 = empty
+							ship_armor_slot = empty
+							ship_engine_slot = ship_engine_2
+							ship_additional_weapon_slot_1 = ship_deck_space
+							ship_additional_weapon_slot_2 = ship_anti_air_1
+							ship_utility_slot_1 = empty
+							ship_utility_slot_2 = empty
+							ship_utility_slot_3 = empty
 						}
 					}
 					add_equipment_production = {
 						equipment = {
-							type = ship_hull_carrier_1
+							type = ship_hull_carrier_1936
 							creator = "FRA" 
 							version_name = "Joffre Class"
 						}
@@ -8819,7 +8741,7 @@
 				name = FRA_undersea_combat
 				bonus = 1.0
 				uses = 2
-				category = ss_tech
+				category = cat_submarine_tech
 			}
 		}
 	}
@@ -8841,7 +8763,7 @@
 				name = FRA_surface_combat
 				bonus = 2.0
 				uses = 1
-				category = dd_tech
+				category = cat_destroyer_tech
 			}
 		}
 	}
@@ -8863,7 +8785,7 @@
 				name = FRA_improved_screen_ships
 				bonus = 2.0
 				uses = 1
-				category = ca_tech
+				category = cat_cruiser_tech
 			}
 		}
 	}

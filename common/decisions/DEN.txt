@@ -347,19 +347,6 @@ DEN_balance_of_power_category = {
 				}
 				ENG = { country_event = { id = denmark_events.100 days = 5 }}
 			}
-			else_if = {
-				limit = {
-					ICE = {
-						is_subject = no
-						has_civil_war = no
-						OR = {
-							NOT = { has_government = communism }
-							NOT = { has_government = fascism }
-						}
-					}
-				}
-				ICE = { country_event = { id = denmark_events.100 days = 5 }}
-			}
 		}
 	}
 
@@ -6111,7 +6098,7 @@ DEN_danish_security_category = {
 			}
 		}
 
-		targets = { ENG FRA GER SOV SWE NOR FIN ICE }
+		targets = { ENG FRA GER SOV SWE NOR FIN }
 
 		target_trigger = {
 			FROM = {
@@ -6202,7 +6189,7 @@ DEN_nordic_security_category = {
 			base = 50
 		}
 
-		targets = { ICE NOR SWE FIN }
+		targets = { NOR SWE FIN }
 
 		target_trigger = {
 			FROM = {
@@ -6247,10 +6234,6 @@ DEN_nordic_security_category = {
 		ai_will_do = {
 			base = 5
 			modifier = {
-				factor = 10
-				FROM = { original_tag = ICE }
-			}
-			modifier = {
 				factor = 7
 				FROM = { original_tag = NOR }
 			}
@@ -6282,7 +6265,7 @@ DEN_nordic_security_category = {
 			}
 		}
 
-		targets = { ICE NOR SWE FIN }
+		targets = { NOR SWE FIN }
 
 		target_trigger = {
 			FROM = {
@@ -6415,57 +6398,6 @@ DEN_nordic_security_category = {
 
 #INTEGRATE PUPPET
 DEN_integration_puppets_category = { 
-	DEN_integrate_iceland = {
-		icon = GFX_decision_generic_nationalism
-		ai_will_do = {
-			base = 50
-		}
-		allowed = {
-			original_tag = DEN
-		}
-		
-		visible = {
-			ICE = {
-				is_subject_of = PREV
-			}
-			has_country_flag = DEN_can_integrate_iceland_flag
-		}
-
-		activation = {
-			always = no
-		}
-
-		is_good = yes
-
-		days_remove = DEN_short_reset_time
-
-		cost = DEN_decision_medium_cost
-
-		fire_only_once = yes
-
-		cancel_trigger = {  
-			OR = {
-				has_capitulated = yes 
-				ICE = {
-					NOT = { is_subject_of = PREV }
-				}
-			}
-		}
-
-		cancel_effect = {
-		}
-
-		complete_effect = {
-			ICE = { country_event = { id = denmark_expansion_event.100 days = 1 }}
-		}
-
-		remove_effect = {
-			annex_country = {
-				target = ICE
-				transfer_troops = yes
-			}
-		}	
-	}
 	DEN_integrate_sweden = {
 		icon = GFX_decision_generic_nationalism
 		ai_will_do = {
@@ -6625,95 +6557,6 @@ DEN_integration_puppets_category = {
 }
 
 DEN_demand_territory_category = {
-	DEN_demand_icelandic_territory = {
-		priority = 38
-
-		icon = GFX_decision_eng_trade_unions_demand
-
-		ai_will_do = {
-			base = 5
-			modifier = {
-				factor = 2
-				strength_ratio = {
-					tag = FROM 
-					ratio > 1
-				}
-			}
-			modifier = {
-				factor = 2
-				strength_ratio = {
-					tag = FROM 
-					ratio > 1.25
-				}
-			}
-			modifier = {
-				factor = 2
-				strength_ratio = {
-					tag = FROM 
-					ratio > 1.5
-				}
-			}
-			modifier = {
-				factor = 0.5
-				OR = {
-					FROM = {
-						any_allied_country = {
-							is_major = yes
-						}
-					}
-					FROM = {
-						is_major = yes
-					}
-				}
-			}
-		}
-
-		allowed = {
-			original_tag = DEN
-		}
-
-		target_trigger = {
-			FROM = {
-				NOT = {
-					has_country_flag = DEN_sent_icelandic_territory_demands
-				}
-				any_controlled_state = {
-					is_core_of = ICE
-					NOT = {
-						is_controlled_by = ICE
-					}
-				}
-			}
-		}
-
-		available = {
-			FROM = {
-				NOT = {
-					has_war_with = ROOT
-					is_in_faction_with = ROOT
-				}
-			}
-		}
-
-		visible = {
-			has_completed_focus = DEN_reintegrate_iceland
-		}
-
-		cost = 75
-
-		complete_effect = {
-			FROM = {
-				country_event = {
-				    id = denmark_expansion_event.200
-				    days = 2
-				    random = 3
-				}
-				hidden_effect = {
-					set_country_flag = DEN_sent_icelandic_territory_demands
-				}
-			}
-		}
-	}
 	DEN_demand_swedish_territory = {
 		priority = 38
 
@@ -6984,48 +6827,6 @@ DEN_demand_territory_category = {
 }
 
 DEN_pan_scandinavianism_decisions_category = {
-	DEN_rally_the_icelanders = {
-		priority = 1
-		icon = GFX_decision_generic_nationalism
-
-		ai_will_do = { 
-			base = 50
-		}
-
-		available = {
-			any_owned_state = { is_core_of = ICE }
-		}
-
-		visible = {	
-			has_completed_focus = DEN_pan_scandinavianism
-			ICE = {
-				any_core_state = {
-					is_fully_controlled_by = ROOT
-					NOT = {	has_dynamic_modifier = { modifier = DEN_pan_scandinavianism_modifier }}
-				}
-			}
-		}
-
-		fire_only_once = no
-
-		cost = DEN_decision_low_cost
-
-		days_remove = 30
-
-		remove_effect = {
-			every_state = {
-				limit = {
-					is_core_of = ICE
-					is_fully_controlled_by = ROOT
-					NOT = {	has_dynamic_modifier = { modifier = DEN_pan_scandinavianism_modifier }}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_dynamic_modifier = {
-					modifier = DEN_pan_scandinavianism_modifier
-				}
-			}	
-		}		
-	}
 	DEN_rally_the_swedes = {
 		priority = 1
 		icon = GFX_decision_generic_nationalism
@@ -7292,7 +7093,7 @@ DEN_danish_faction_category = {
 			}
 		}
 
-		targets = { SWE NOR FIN EST LAT LIT SMI POL HOL }
+		targets = { SWE NOR FIN EST LAT LIT POL HOL }
 
 		target_trigger = {
 			FROM = {
@@ -7380,7 +7181,7 @@ DEN_danish_faction_category = {
 			}
 		}
 
-		targets = { SWE NOR FIN EST LAT LIT SMI POL HOL }
+		targets = { SWE NOR FIN EST LAT LIT POL HOL }
 
 		target_trigger = {
 			FROM = {
@@ -7534,7 +7335,7 @@ DEN_influence_countries_category = {
 			}
 		}
 
-		targets = { SWE NOR FIN EST LAT LIT SMI }
+		targets = { SWE NOR FIN EST LAT LIT }
 
 		target_trigger = {
 			FROM = {
@@ -7659,7 +7460,7 @@ DEN_offer_protection_category = {
 			}
 		}
 
-		targets = { SWE NOR FIN EST LAT LIT SMI }
+		targets = { SWE NOR FIN EST LAT LIT }
 
 		target_trigger = {
 			FROM = {

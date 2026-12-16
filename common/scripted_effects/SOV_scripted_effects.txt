@@ -2877,180 +2877,19 @@ SOV_foreign_politics_decision_cost_reduction_effect = { #Add more diplomacy vars
 }
 
 SOV_approach_sinkiang_diplomacy_effect = {
-	add_ai_strategy = {
-		type = befriend
-		id = SIK			
-		value = 15
-	}
-	add_ai_strategy = {
-		type = alliance
-		id = SIK		
-		value = 15
-	}
-	SIK = {
-		add_ai_strategy = {
-			type = befriend
-			id = SOV			
-			value = 10
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = CHI		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = PRC		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = XSM		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = SHX		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = YUN		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = GXC		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = MEN		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = MAN		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = GDC		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = XIC		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = SND		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = KHM		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = NXM		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = GSM		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = HBC		
-			value = -5
-		}
-	}
 }
 
 SOV_set_appropriate_national_academy_of_sciences_flag_effect = {
 	#log = "ROOT is [ROOT.GetName]"
 	#log = "FROM is [FROM.GetName]"
 	if = {
-		limit = {
-			FROM = { tag = BLR }
-		}
-		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_BLR_flag }
+		limit = { always = no }
 	}
 	else_if = {
 		limit = {
 			FROM = { tag = UKR }
 		}
 		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_UKR_flag }
-	}
-	else_if = {
-		limit = {
-			FROM = { tag = KAZ }
-		}
-		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_KAZ_flag }
-	}
-	else_if = {
-		limit = {
-			FROM = { tag = GEO }
-		}
-		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_GEO_flag }
-	}
-	else_if = {
-		limit = {
-			FROM = { tag = ARM }
-		}
-		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_ARM_flag }
-	}
-	else_if = {
-		limit = {
-			FROM = { tag = AZR }
-		}
-		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_AZR_flag }
-	}
-	else_if = {
-		limit = {
-			FROM = { tag = UZB }
-		}
-		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_UZB_flag }
-	}
-	else_if = {
-		limit = {
-			FROM = { tag = TMS }
-		}
-		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_TMS_flag }
-	}
-	else_if = {
-		limit = {
-			FROM = { tag = KYR }
-		}
-		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_KYR_flag }
-	}
-	else_if = {
-		limit = {
-			FROM = { tag = TAJ }
-		}
-		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_TAJ_flag }
-	}
-	else_if = {
-		limit = {
-			FROM = { tag = TAN }
-		}
-		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_TAN_flag }
-	}
-	else_if = {
-		limit = {
-			FROM = { tag = DON }
-		}
-		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_DON_flag }
-	}
-	else_if = {
-		limit = {
-			FROM = { tag = KUB }
-		}
-		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_KUB_flag }
 	}
 	else_if = {
 		limit = {
@@ -3081,12 +2920,6 @@ SOV_set_appropriate_national_academy_of_sciences_flag_effect = {
 			FROM = { tag = FIN }
 		}
 		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_FIN_flag }
-	}
-	else_if = {
-		limit = {
-			FROM = { tag = MON }
-		}
-		ROOT = { set_country_flag = SOV_national_academy_of_sciences_built_MON_flag }
 	}
 
 	# Add any new cosmetics/releasables here! (and also decisions for them) ((and also scripted triggers)) (((please just do not add any more cosmetics/releasables...)))
@@ -8816,76 +8649,24 @@ SOV_exiles_civil_war_start = {
 	# Vladimir Sidorin
 	IF = {
 		limit = {
-			DON = {
-				exists = no
-			}
 		}
 
 		set_country_flag = DON_vladimir_sidorin_went_to_rejoin_the_russian_whites_flag
 
-		DON = {
-			DON_vladimir_sidorin = {
-				demote_leader = yes
-				remove_country_leader_role = {
-				    ideology = fascism_ideology
-				}
-				remove_country_leader_role = {
-				    ideology = despotism
-				}
-				set_nationality = SOV
-			}
-		}
 
 	}
 
 	# Ivanis Vasily Nikolaevich
 	IF = {
 		limit = {
-			KUB = {
-				exists = no
-			}
 		}
 
 		set_country_flag = KUB_ivanis_vasily_nikolaevich_went_to_rejoin_the_russian_whites_flag
 
-		KUB = {
-			KUB_ivanis_vasily_nikolaevich = {
-				demote_leader = yes
-				remove_country_leader_role = {
-				    ideology = fascism_ideology
-				}
-				remove_country_leader_role = {
-				    ideology = despotism
-				}
-				set_nationality = SOV
-			}
-		}
 
 	}
 
 	# Ivan Belyaev
-	IF = {
-		limit = {
-			PAR = {
-				OR = {
-					exists = no
-					has_capitulated = yes
-					NOT = {
-						has_idea = PAR_ivan_belyaev
-					}
-				}
-			}
-		}
-
-		set_country_flag = PAR_ivan_belyaev_went_to_rejoin_the_russian_whites_flag
-
-		PAR = {
-			PAR_ivan_belyaev = {
-				set_nationality = SOV
-			}
-		}
-
-	}
 	
 }
 
