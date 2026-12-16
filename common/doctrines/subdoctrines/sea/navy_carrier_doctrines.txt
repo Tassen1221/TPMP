@@ -23,12 +23,117 @@ carrier_doctrine_1 = {
                 max_organisation = 5
                 anti_air_attack = 0.03
             }
-            sortie_efficiency = 0.05
+	   }
+    }
+}
+
+escort_carrier_support = {
+    track = carriers
+    name = SUBDOCTRINE_ESCORT_CARRIER_SUPPORT
+    description = SUBDOCTRINE_ESCORT_CARRIER_SUPPORT_DESC
+    icon = GFX_doctrine_escort_carriers_medium
+
+    xp_cost = 0
+    xp_type = navy
+
+    available = {
+        is_special_project_completed = sp:sp_naval_escort_carrier
+    }
+    
+    convoy_escort_efficiency = 0.5
+
+    rewards = {
+    	evasive_convoy_maneuvers = {
+    		convoy_retreat_speed = 0.5
+    	}
+    	anti_submarine_escorts = {
+    		carrier = {
+    		 sub_detection = 0.2
+    		}
+    	}
+    	civilian_hull_shapes = {
+            equipment_bonus = {
+                ship_hull_escort_carrier = {
+                    surface_visibility = -0.2
+                    instant = yes
+                }
+            }
+    	}
+    	integrated_convoy_escorts = {
+            equipment_bonus = {
+                ship_hull_escort_carrier = {
+                    sub_detection = 0.15
+                    instant = yes
+                }
+                convoy = {
+                    naval_speed = 0.25
+                    instant = yes
+                }
+            }
+			carrier = {
+				max_organisation = 20
+			}
+
+    	}
+    	convoy_carrier_support_groups = {
+            equipment_bonus = {
+                ship_hull_escort_carrier = {
+                    build_cost_ic = -0.1
+                    instant = yes
+                }
+            }
+			repair_ship = {
+				reliability = 0.2
+			}
+
+			support_ship = {
+				reliability = 0.2
+			}
+
+    	}
+   	}
+}
+
+broad_naval_support = {
+    track = carriers
+    name = SUBDOCTRINE_BROAD_NAVAL_SUPPORT
+    description = SUBDOCTRINE_BROAD_NAVAL_SUPPORT_DESC
+    icon = GFX_doctrine_carrier_task_forces_medium
+
+    xp_cost = 0
+    xp_type = navy
+
+    available = {
+        OR = {
+            is_special_project_completed = sp:sp_naval_escort_carrier
+            is_special_project_completed = sp:sp_naval_support_ships
         }
-        b = {
-            carrier = {
-                max_organisation = 5
-                anti_air_attack = 0.03
+    }
+
+    critical_receive_chance = -0.1
+
+    rewards = {
+    	carrier_maneuvering = {
+    		carrier = {
+    			naval_speed = 0.1
+    		}
+    	}
+    	task_force_concentration = {
+    		ships_at_battle_start = 0.1
+    	}
+
+    	organized_support_protocols = {
+    		naval_repair_support_value_factor = 0.25
+    		naval_general_support_value_factor = 0.25 
+    	}
+    	escorts_in_battle = {
+            equipment_bonus = {
+                ship_hull_escort_carrier = {
+                    lg_attack = 0.15
+                    anti_air_attack = 0.1
+                    lg_armor_piercing = 0.15
+                    instant = yes
+                }
             }
             sortie_efficiency = 0.05
         }
@@ -53,5 +158,50 @@ carrier_doctrine_1 = {
             }
             sortie_efficiency = 0.05
         }
+        
     }
+    available = {
+        always = yes
+    }
+
+
+    naval_retreat_speed_after_initial_combat = 0.2
+
+    rewards = {
+    	direct_fire_avoidance = {
+    		carrier = {
+    			naval_speed = 0.1
+    			surface_visibility = -0.1
+    		}
+    	}
+    	surface_fleets = {
+    		carrier = {
+                surface_visibility = -0.10
+			}
+			destroyer = {
+                surface_visibility = -0.05
+			}
+    	}
+    	screen_raiders = {
+    		destroyer = {
+    			lg_attack = 0.05
+    			lg_armor_piercing = 0.05
+    			max_organisation = 20
+    		}
+    	}
+    	evasive_engagements_focus = {
+    		carrier = {
+    			max_organisation = 30
+    		}
+    		destroyer = {
+    			naval_speed = 0.2
+    			surface_detection = 0.2
+    		}
+    	}
+    	localized_sea_power = {
+    		strike_force_movement_org_loss = -0.3
+    		naval_enemy_fleet_size_ratio_penalty_factor = 0.2	
+    	}
+    }
+
 }
