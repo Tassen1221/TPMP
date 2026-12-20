@@ -7,6 +7,10 @@ TPMP_western_front_decision_category = {
 		}
 		activation = {
 			has_war_with = FRA
+			FRA = {
+				has_capitulated = no
+			}
+			NOT = { has_country_flag = TPMP_GER_gelb_done }
 		}
 		available = {
 			FRA = {
@@ -14,26 +18,91 @@ TPMP_western_front_decision_category = {
 			}
 		}
 		is_good = yes
-		days_mission_timeout = 180
-		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = TPMP_GER_gelb_done
+			}
+		}
+		days_mission_timeout = 30
 		timeout_effect = {
-			GER = {
-				add_ideas = TPMP_GER_gelb_idea
+			IF = {
+				limit = {
+					FRA = {
+						has_capitulated = no
+					}
+				}
+				IF = {
+					limit = {
+						check_variable = { TPMP_GER_gelb_var = 0 }
+					}
+					add_ideas = TPMP_GER_gelb_idea_0
+					hidden_effect = {
+						every_other_country = {
+							limit = {
+								OR = {
+									tag = ITA
+									tag = HUN
+									tag = ROM
+									tag = BUL
+									tag = SPR
+								}
+							}
+							add_ideas = TPMP_GER_gelb_idea_0
+						}
+					}
+				}
+				ELSE = {
+					effect_tooltip = {
+						swap_ideas = {
+							remove_idea = TPMP_GER_gelb_idea_0
+							add_idea = TPMP_GER_gelb_idea_1
+						}
+					}
+					hidden_effect = {
+						set_temp_variable = { gelb_new = TPMP_GER_gelb_var }
+						set_temp_variable = { gelb_old = TPMP_GER_gelb_var }
+						subtract_from_temp_variable = { gelb_old = 1 }
+						every_country = {
+							limit = {
+								OR = {
+									tag = GER
+									tag = ITA
+									tag = HUN
+									tag = ROM
+									tag = BUL
+									tag = SPR
+								}
+							}
+							meta_effect = {
+								text = {
+									swap_ideas = {
+										remove_idea = TPMP_GER_gelb_idea_[OLD]
+										add_idea = TPMP_GER_gelb_idea_[NEW]
+									}
+								}
+								OLD = "[?gelb_old]"
+								NEW = "[?gelb_new]"
+							}
+						}
+					}
+				}
 			}
-			ITA = {
-				add_ideas = TPMP_GER_gelb_idea
-			}
-			HUN = {
-				add_ideas = TPMP_GER_gelb_idea
-			}
-			ROM = {
-				add_ideas = TPMP_GER_gelb_idea
-			}
-			BUL = {
-				add_ideas = TPMP_GER_gelb_idea
-			}
-			SPR = {
-				add_ideas = TPMP_GER_gelb_idea
+			hidden_effect = {
+				add_to_variable = { TPMP_GER_gelb_var = 1 }
+				IF = {
+					limit = {
+						OR = {
+							FRA = {
+								has_capitulated = yes
+							}
+							check_variable = { TPMP_GER_gelb_var > 9 }
+						}
+					}
+					set_country_flag = TPMP_GER_gelb_done
+				}
+				ELSE = {
+					activate_mission = TPMP_fall_gelb_mission
+				}
 			}
 		}
 	}

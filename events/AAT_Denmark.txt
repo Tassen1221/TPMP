@@ -1230,61 +1230,7 @@ country_event = { #Denmark wants to become a puppet
 
 	option = { #Accept puppet
 		name = denmark_occupation_event.2.a
-		ai_chance = {
-			base = 5
-		}
-		add_political_power = 50
-
-		effect_tooltip = {
-			ROOT = { puppet = FROM }
-			custom_effect_tooltip = DEN_denmark_keeps_government_form_tt
-			FROM = {
-				DEN_limited_manpower = yes
-				set_rule = { can_join_factions = no }
-				set_rule = { can_decline_call_to_war = yes }
-				add_dynamic_modifier = { modifier = DEN_occupation_laws_dynamic_modifier }
-				add_to_variable = {
-					DEN_occupation_laws_cic_to_overlord = 0.15
-					tooltip = cic_to_overlord_factor_tt
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				add_to_variable = {
-					DEN_occupation_laws_mic_to_overlord = 0.15
-					tooltip = mic_to_overlord_factor_tt
-				}
-			}
-
-			every_state = {
-				limit = {
-					is_controlled_by = ROOT 
-					is_core_of = FROM 
-				}
-				transfer_state_to = FROM
-			}
-
-			ROOT = {
-				add_ideas = DEN_sahnefront_ns
-			}
-		}
-
-		set_variable = { DEN.DEN_overlord_nation = ROOT }
-
-		FROM = { country_event = { id = denmark_occupation_event.3 hours = 6 } }
-	}
-
-	option = { #Fight on
-		name = denmark_occupation_event.2.b
-		ai_chance = {
-			base = 1
-			modifier = {
-				factor = 0
-				is_historical_focus_on = yes
-			}
-		}
-		add_stability = -0.1
-		add_war_support = 0.05
-
-		FROM = { country_event = { id = denmark_occupation_event.5 hours = 6 } }
+		add_ideas = DEN_sahnefront_ns
 	}
 }
 
