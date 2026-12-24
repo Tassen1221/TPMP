@@ -459,13 +459,6 @@ AST_union_control_2_cat = {
 				tooltip = AST_raj_locked_tt
 				OR = {
 					NOT = { FROM = { tag = RAJ } }
-					AND = {
-						NZL = { has_government = communism }
-						MAL = { has_government = communism }
-						BRM = { has_government = communism }
-						PHI = { has_government = communism }
-						INS = { has_government = communism }
-					}
 				}
 			}
 		}
@@ -546,13 +539,6 @@ AST_union_control_2_cat = {
 				tooltip = AST_raj_locked_tt
 				OR = {
 					NOT = { FROM = { tag = RAJ } }
-					AND = {
-						NZL = { has_government = communism }
-						MAL = { has_government = communism }
-						BRM = { has_government = communism }
-						PHI = { has_government = communism }
-						INS = { has_government = communism }
-					}
 				}
 			}
 		}
@@ -649,10 +635,6 @@ AST_union_control_2_cat = {
 					usage_desc = volunteer_target_is_triggered_uprising_tt
 				}
 			}
-			if = {
-				limit = { FROM = { tag = MAL } }
-				country_event = { id = AST_union_control_events.3 days = 10 }
-			}
 		}
 
 		ai_will_do = {
@@ -740,13 +722,6 @@ AST_union_control_2_cat = {
 				tooltip = AST_raj_locked_tt
 				OR = {
 					NOT = { FROM = { tag = RAJ } }
-					AND = {
-						NZL = { has_government = communism }
-						MAL = { has_government = communism }
-						BRM = { has_government = communism }
-						PHI = { has_government = communism }
-						INS = { has_government = communism }
-					}
 				}
 			}
 		}
@@ -2641,142 +2616,7 @@ AST_australia_first_movement_cat = {
 
 AST_kingdom_expansions_cat = {
 
-	AST_new_zealand_and_clause_6 = {
-
-		icon = GFX_decision_eng_trade_unions_support
-
-		visible = {
-			NZL = {
-				is_ai = yes
-				exists = yes
-			}
-		}
-
-		highlight_states = {
-			highlight_states_trigger = {
-				is_owned_by = NZL
-			}
-		}
-
-		cost = 100
-
-		available = {
-			NZL = {
-				NOT = { has_war_with = ROOT }
-				OR = {
-					threat > 0.75
-					has_war = yes
-					has_capitulated = yes
-				}
-			}
-			NZL = {
-				naval_strength_ratio = {
-					tag = AST
-					ratio < 1
-				}
-			}
-		}
-
-		ai_will_do = {
-			base = 30
-		}
-
-		days_remove = 60
-
-		fire_only_once = yes
-
-		remove_effect = {
-			IF = {
-				limit = {
-					NZL = {
-						is_subject = yes
-					}
-				}
-				hidden_effect = {
-					NZL = {
-						OVERLORD = { country_event = { id = AST_diplomatic_events.83 hours = 1 } }
-					}
-				}
-			}
-
-			custom_override_tooltip = {
-				tooltip = AST_new_zealand_and_clause_6_tt
-				annex_country = { target = NZL transfer_troops = yes }
-			}
-		}
 	
-	}
-	
-	AST_protector_of_the_indies = {
-
-		icon = GFX_decision_INS_core_state
-
-		visible = {
-			INS = {
-				is_ai = yes
-				exists = yes
-			}
-		}
-
-		highlight_states = {
-			highlight_states_trigger = {
-				is_owned_by = INS
-			}
-		}
-
-		cost = 100
-
-		available = {
-			INS = {
-				is_puppet_of = HOL
-			}
-			HOL = {
-				NOT = { has_war_with = ROOT}
-				OR = {
-					has_war = yes
-					has_capitulated = yes
-				}
-			}
-			HOL = {
-				naval_strength_ratio = {
-					tag = AST
-					ratio < 1
-				}
-			}
-		}
-
-		ai_will_do = {
-			base = 30
-		}
-
-		days_remove = 60
-
-		fire_only_once = yes
-
-		remove_effect = {
-			IF = {
-				limit = {
-					HOL = {
-						is_ai = yes
-					}
-				}
-				custom_override_tooltip = {
-					tooltip = AST_protector_of_the_indies_tt
-					annex_country = { target = INS transfer_troops = yes }
-				}
-			}
-
-			ELSE = {
-				HOL = {
-					country_event = { id = AST_diplomatic_events.84 hours = 3 } 
-					set_country_flag = AST_indonesia_to_ast
-				}
-				custom_effect_tooltip = if_they_accept_tt
-				custom_effect_tooltip = AST_protector_of_the_indies_tt
-			}
-		}
-
-	}
 
 	AST_the_solomon_islands_protectorate = {
 
@@ -3393,30 +3233,35 @@ AST_naval_efforts_cat = {
 		remove_effect = {
 			IF = {
 				limit = {
-					NOT = { has_tech = improved_ship_hull_carrier }
+					NOT = { has_tech = shiphullcarrier3_tech }
 				}
-				set_technology = { improved_ship_hull_carrier = 1 }
+				set_technology = { shiphullcarrier3_tech = 1 }
 			}
 		
 			create_equipment_variant = {
 				name = "HMAS Melbourne"
-				type = ship_hull_carrier_2
+				type = ship_hull_carrier_1939
 				parent_version = 0
 				allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
 				modules = {
-					fixed_ship_deck_slot_1 = ship_deck_space
-					fixed_ship_deck_slot_2 = ship_deck_space
-					fixed_ship_anti_air_slot = ship_anti_air_1
-					fixed_ship_radar_slot = empty
-					fixed_ship_engine_slot = carrier_ship_engine_2
-					fixed_ship_secondaries_slot = dp_ship_secondaries_2
-					front_1_custom_slot = empty
+					ship_main_weapon_slot = ship_deck_space
+					ship_flight_control_slot = ship_flight_control_system
+					ship_special_slot_1 = empty
+					ship_armor_slot = empty
+					ship_engine_slot = ship_engine_2
+					ship_additional_weapon_slot_1 = ship_deck_space
+					ship_additional_weapon_slot_2 = ship_anti_air_1
+					ship_additional_weapon_slot_3 = dp_ship_secondaries_2
+					ship_utility_slot_1 = empty
+					ship_special_slot_2 = empty
+					ship_utility_slot_2 = empty
+					ship_utility_slot_3 = empty
 				}
 			}
 
 			add_equipment_production = {
 				equipment = {
-					type = ship_hull_carrier_2
+					type = ship_hull_carrier_1939
 					creator = "AST" 
 					version_name = "HMAS Melbourne"
 				}
@@ -3425,8 +3270,6 @@ AST_naval_efforts_cat = {
 				amount = 1  
 			}
 
-			custom_effect_tooltip = available_mio_tt
-			show_mio_tooltip = ENG_harland_wolff_organization
 			set_country_flag = AST_harland_wolff_mio_trigger
 		}
 
@@ -3981,191 +3824,6 @@ prospect_for_resources = {
 }
 
 AST_ireland_weapon_smuggling_cat = {
-	AST_northern_ireland_rises_up = {
 
-		icon = eng_blackshirt_march
 
-		available = {
-			always = no
-		}
-
-		days_mission_timeout = 120
-
-		is_good = yes
-
-		fire_only_once = yes
-
-		activation = {
-			always = no
-		}
-
-		cancel_trigger = {
-			has_war_with = IRE
-		}
-		
-		cancel_effect = {		
-		}
-
-		timeout_effect = {
-			ENG = {
-				release = NIR
-				hidden_effect = {
-					add_state_core = 119
-				}
-			}
-			if = {
-				limit = {
-					IRE = {
-						check_variable = {
-							var = AST_IRE_northern_ireland_support_var
-							value = 4
-							compare = greater_than_or_equals
-						}
-					}
-				}
-				IRE = {
-					annex_country = {
-						target = NIR
-    					transfer_troops = yes
-					}
-				}
-			}
-			else = {
-				hidden_effect = {
-					IRE = {
-						for_loop_effect = {
-							value = AST_IRE_northern_ireland_support_var
-							119 = {
-								create_unit = {
-									count = 2
-									division = "name = \"Infantry Division\" division_template = \"Infantry Division\" start_experience_factor = 0.3 start_equipment_factor = 0.75"
-									owner = NIR
-								}
-							}
-						}
-					}
-				}
-				ENG = {
-					declare_war_on = {
-						target = NIR
-						type = annex_everything
-					}
-				}
-			}
-			set_global_flag = AST_IRE_northern_ireland_rose_up
-		}
-
-		ai_will_do = {
-			factor = 10
-		}
-	}
-
-	AST_smuggle_arms_to_northern_ireland = {
-		icon = GFX_decision_ger_military_buildup
-
-		visible = {
-			IRE = {
-				has_country_flag = AST_IRE_joined_anti_britain_pact
-			}
-			NOT = { has_global_flag = AST_IRE_northern_ireland_rose_up }
-		}
-
-		cost = 50
-
-		available = {
-			NOT = {
-				has_country_flag = AST_smuggle_arms_to_ireland_ongoing_flag
-			}
-		}
-
-		ai_will_do = {
-			base = 1
-		}
-
-		fire_only_once = no
-
-		days_remove = 5
-
-		complete_effect = {
-			set_country_flag = AST_smuggle_arms_to_ireland_ongoing_flag
-			send_equipment = {
-				equipment = infantry_equipment
-				amount = 100
-				target = NIR
-			}
-			send_equipment = {
-				equipment = support_equipment
-				amount = 25
-				target = NIR
-			}
-			send_equipment = {
-				equipment = artillery_equipment
-				amount = 10
-				target = NIR
-			}
-		}
-
-		remove_effect = {
-			clr_country_flag = AST_smuggle_arms_to_ireland_ongoing_flag
-			hidden_effect = {
-				IRE = {
-					add_to_variable = { AST_IRE_northern_ireland_support_var = 1 }
-				}
-			}
-		}
-	}
-
-	AST_smuggle_arms_to_ireland = {
-		icon = GFX_decision_ger_military_buildup
-
-		visible = {
-			country_exists = IRE
-			IRE = {
-				has_country_flag = AST_IRE_joined_anti_britain_pact
-				has_idea = AST_IRE_stationed_troops_idea
-			}
-		}
-
-		cost = 50
-
-		available = {
-			NOT = {
-				has_country_flag = AST_smuggle_arms_to_ireland_ongoing_flag
-			}
-		}
-
-		ai_will_do = {
-			base = 1
-		}
-
-		fire_only_once = no
-
-		days_remove = 60
-
-		complete_effect = {
-			set_country_flag = AST_smuggle_arms_to_ireland_ongoing_flag
-			send_equipment = {
-				equipment = infantry_equipment
-				amount = 1000
-				target = IRE
-			}
-			send_equipment = {
-				equipment = support_equipment
-				amount = 250
-				target = IRE
-			}
-			send_equipment = {
-				equipment = artillery_equipment
-				amount = 100
-				target = IRE
-			}
-		}
-
-		remove_effect = {
-			clr_country_flag = AST_smuggle_arms_to_ireland_ongoing_flag
-			IRE = {
-				add_to_variable = { AST_IRE_stationed_troops_count_var = 1 }
-			}
-		}
-	}
 }

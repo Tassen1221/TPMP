@@ -55,30 +55,22 @@ on_actions = {
 					limit = {
 						OR = {
 							### Original Members
-							tag = ARG
 							tag = BEL
-							tag = BOL
 							tag = ENG
 							tag = AST
 							tag = CAN
 							tag = RAJ
-							tag = NZL
 							tag = SAF
 							tag = CHI
-							tag = COL
 							tag = CUB
 							tag = CZE
 							tag = DEN
 							tag = FRA
 							tag = GRE
-							tag = HAI
 							tag = ITA
-							tag = LIB
 							tag = HOL
 							tag = NOR
-							tag = PAN
 							tag = PER
-							tag = PRU
 							tag = POL
 							tag = POR
 							tag = ROM
@@ -92,7 +84,6 @@ on_actions = {
 							### 1920
 							tag = AUS
 							tag = BUL
-							tag = COS
 							tag = FIN
 							tag = LUX
 							tag = ALB
@@ -103,19 +94,14 @@ on_actions = {
 							### 1922
 							tag = HUN
 							### 1923
-							tag = IRE
 							tag = ETH
 							### 1924
-							tag = DOM
 							### 1931
 							tag = MEX
 							### 1932
 							tag = TUR
-							tag = IRQ
 							### 1934
 							tag = SOV
-							tag = AFG
-							tag = ECU
 						}
 					}
 					add_ideas = league_of_nations_member_idea
@@ -710,14 +696,6 @@ on_actions = {
 	#ROOT is subject FROM is previous overlord
 	on_subject_free = {
 		effect = {
-			IF = {
-				limit = {
-					original_tag = AOI
-				}
-				AOI = {
-					drop_cosmetic_tag = yes
-				}
-			}
 		}
 	}
 
@@ -1087,17 +1065,6 @@ on_actions = {
 		}
 		# Drop AOI cosmetic tag to set correct flag
 		effect = {
-			IF = {
-				limit = {
-					original_tag = AOI
-					NOT = {
-						is_subject_of = ITA
-					}
-				}
-				AOI = {
-					drop_cosmetic_tag = yes
-				}
-			}
 		}
 		effect = {
 			if = {
@@ -1617,68 +1584,6 @@ on_actions = {
 
 		# In case of historical split of N and S Korea try to locate the correct leaders
 		effect = {
-			IF = {
-				limit = {
-					original_tag = KOR
-					has_government = democratic
-					NOT = {
-						has_country_leader = {
-							character = KOR_syngman_rhee
-							ruling_only = no
-						}
-					}
-				}
-
-				random_other_country = {
-					limit = {
-						original_tag = KOR
-						has_country_leader = {
-							character = KOR_syngman_rhee
-							ruling_only = no
-						}
-						NOT = { has_government = democratic }
-					}
-					every_character = {
-						limit = {
-							has_ideology_group = democratic
-						}
-						set_nationality =  ROOT
-					}
-				}
-				retire_country_leader = yes
-
-			}
-			IF = {
-				limit = {
-					original_tag = KOR
-					has_government = communism
-					NOT = {
-						has_country_leader = {
-							character = KOR_kim_il_sung
-							ruling_only = no
-						}
-					}
-				}
-
-				random_other_country = {
-					limit = {
-						original_tag = KOR
-						has_country_leader = {
-							character = KOR_kim_il_sung
-							ruling_only = no
-						}
-						NOT = { has_government = communism }
-					}
-					every_character = {
-						limit = {
-							has_ideology_group = communism
-						}
-						set_nationality =  ROOT
-					}
-				}
-				retire_country_leader = yes
-
-			}
 		}
 
 		#Italian Confederation -> Add NS to new subjects

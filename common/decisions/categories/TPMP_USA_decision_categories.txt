@@ -43,11 +43,26 @@ TPMP_USA_foreign_aid_category = {
 	picture = GFX_decision_cat_foreign_aid
 	icon =  GFX_decision_category_generic_arms_trade
 	allowed = {
-		tag = USA
+		OR = {
+			tag = USA
+			tag = ENG
+			tag = FRA
+			tag = SOV
+		}
 	}
 	visible = {
-		has_completed_focus = TPMP_USA_lend_lease
+		OR = {
+			AND = {
+				NOT = { tag = SOV }
+				USA = { has_completed_focus = TPMP_USA_lend_lease }
+			}
+			AND = {
+				tag = SOV
+				USA = { has_completed_focus = TPMP_USA_the_moscow_protocols }
+			}
+		}
 	}
+	visible_when_empty = yes
 	scripted_gui = TPMP_USA_foreign_aid_ui	
 }
 TPMP_USA_sanctions_category = {

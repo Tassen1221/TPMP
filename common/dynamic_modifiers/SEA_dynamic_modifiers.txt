@@ -454,48 +454,6 @@ JAP_east_asia_co_prosperity_sphere_dm = {
 
 }
 
-JAP_first_strike_principle_dm = {
-	icon = GFX_idea_generic_japanese_conflict 
-	enable = { always = yes }
-
-	remove_trigger = {
-		ROOT = { 
-			NOT = {
-				has_idea = JAP_first_strike_principle_1
-			}
-			NOT = {
-				has_idea = JAP_first_strike_principle_2
-			}
-			NOT = {
-				has_idea = JAP_first_strike_principle_3
-			}
-		}
-	}
-
-	custom_modifier_tooltip = JAP_first_strike_principle_dm_tt
-}
-
-JAP_kantai_kessen_dm = {
-	icon = GFX_idea_generic_navy_cruiser_warfare 
-	enable = { always = yes }
-
-	remove_trigger = {
-		ROOT = { 
-			NOT = {
-				has_idea = JAP_kantai_kessen_1
-			}
-			NOT = {
-				has_idea = JAP_kantai_kessen_2
-			}
-			NOT = {
-				has_idea = JAP_kantai_kessen_3
-			}
-		}
-	}
-
-	custom_modifier_tooltip = JAP_kantai_kessen_dm_tt
-}
-
 JAP_advanced_weapon_projects_dm = {
 	icon = GFX_idea_JAP_advanced_weapons_programs 
 	enable = { always = yes }
@@ -588,10 +546,6 @@ KOR_resistance_against_colonial_rule_dm = { #STATE MODIFIER
 
 	remove_trigger = {
 		NOT = { 
-			OWNER = { 
-				original_tag = KOR 
-				is_subject_of = JAP
-			} 
 			OWNER = { original_tag = JAP } 
 		}
 	}
@@ -867,7 +821,7 @@ CHI_protracted_warfare_idea = {
 	dig_in_speed_factor = CHI_protracted_warfare_dig_in_speed_factor
 	equipment_capture_factor = CHI_protracted_warfare_equipment_capture_factor
 	cas_damage_reduction = CHI_protracted_warfare_cas_damage_reduction
-	cat_mass_mobilization_cost_factor = CHI_decisive_battle_cat_mass_mobilization_cost_factor
+	land_doctrine_cost_factor = CHI_decisive_battle_cat_mass_mobilization_cost_factor
 	army_defence_factor = CHI_protracted_warfare_army_defence_factor
 }
 
@@ -879,7 +833,7 @@ CHI_decisive_battle_idea = {
 	army_attack_factor = CHI_decisive_battle_army_attack_factor
 	breakthrough_factor = CHI_decisive_battle_breakthrough_factor
 	org_loss_when_moving = CHI_decisive_battle_org_loss_when_moving
-	cat_deep_battle_cost_factor = CHI_decisive_battle_cat_deep_battle_cost_factor
+	land_doctrine_cost_factor = CHI_decisive_battle_cat_deep_battle_cost_factor
 	unit_motorized_design_cost_factor = CHI_decisive_battle_unit_motorized_design_cost_factor
 	unit_mechanized_design_cost_factor = CHI_decisive_battle_unit_mechanized_design_cost_factor
 	modifier_army_sub_unit_armored_car_attack_factor = CHI_decisive_battle_modifier_army_sub_unit_armored_car_attack_factor
@@ -1317,7 +1271,6 @@ PRC_guerilla_cells_active_1 = {
 		OR = {
 			controller = {
 				NOT = { 
-					has_war_with = PRC 
 					has_war_with = CHI 
 				}
 			}
@@ -1345,7 +1298,6 @@ PRC_guerilla_cells_active_2 = {
 		OR = {
 			controller = {
 				NOT = { 
-					has_war_with = PRC 
 					has_war_with = CHI 
 				}
 			}
@@ -1371,20 +1323,6 @@ PRC_anti_japanese_base = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-			controller = {
-				NOT = { has_war_with = PRC }
-			}
-			AND = {
-				NOT = {
-					is_core_of = controller
-				}
-				compliance > 60
-			}
-			PRC = {
-				exists = no
-			}
-		}
 	}
 	repair_speed_rail_way_factor = -0.10
 	repair_speed_infrastructure_factor = -0.1
@@ -1399,18 +1337,6 @@ PRC_infiltrated_state_1 = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}
-				
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	out_of_supply_factor = -0.1
@@ -1423,18 +1349,6 @@ PRC_infiltrated_state_2 = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}
-				
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	custom_modifier_tooltip = PRC_infiltrated_state_2_tt
@@ -1450,18 +1364,6 @@ PRC_infiltrated_state_3 = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}
-				
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	breakthrough_factor = 0.05
@@ -1501,16 +1403,6 @@ PRC_probed_border_defenses = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}	
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	breakthrough_factor = 0.05
@@ -1523,16 +1415,6 @@ PRC_probed_border_defenses_victim = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}	
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	army_defence_factor = -0.15
@@ -1545,16 +1427,6 @@ PRC_probed_border_defenses_victim_massive = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}	
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	army_defence_factor = -0.25
@@ -1566,16 +1438,6 @@ PRC_infiltrated_border_defenses = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}	
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	breakthrough_factor = 0.1
@@ -1587,16 +1449,6 @@ PRC_sabotaged_border_defenses = {
 	enable = { always = yes }
 
 	remove_trigger = {
-		OR = {
-			ROOT = { 
-				controller = {
-					original_tag = PRC
-				}
-			}	
-			PRC = {
-				exists = no
-			}
-		}
 	}
 
 	breakthrough_factor = 0.1
@@ -1913,7 +1765,6 @@ PHI_strong_guerrilla_presence = { #STATE MODIFIER
 
 	remove_trigger = {
 		controller = {
-			NOT = { has_war_with = PHI }
 		}
 	}
 }
@@ -1958,7 +1809,6 @@ PRC_the_yulin_garrison = {
 	local_supplies = -0.2
 	local_resources_factor = -0.2
 	remove_trigger = {
-		NOT = { controller = { original_tag = PRC } }
 	}
 }
 

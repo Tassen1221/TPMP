@@ -58,7 +58,7 @@
 			x = -52
 			y = 0
 			trigger = {
-				has_focus_tree = congo_focus
+				always = no
 			}
 		}
 
@@ -147,22 +147,13 @@
 		text_icon = CONGO_COG_focus_style
 
 		available = { 
-			original_tag = COG
+			always = no
 			OR = {
 				is_in_faction_with = BEL
 				is_subject_of = BEL
 			}
 		} 
 
-		bypass = {
-			original_tag = COG
-			NOT = {
-				OR = {
-					is_in_faction_with = BEL
-					is_subject_of = BEL
-				}
-			}
-		}
 
 		available_if_capitulated = no
 
@@ -171,74 +162,10 @@
 		completion_reward = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-				}
+				limit = { always = no }
 
-				add_political_power = 50
 
-				custom_effect_tooltip = generic_skip_one_line_tt
 
-				random_owned_controlled_state = {
-					limit = {
-						is_core_of = ROOT
-						is_fully_controlled_by = ROOT
-						is_owned_by = ROOT
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}	
-					}
-					
-					prioritize = { 295 } 
-
-					add_extra_state_shared_building_slots = 1
-
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-			}
-			ELSE_IF = {
-				limit = {
-					original_tag = BEL
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-				effect_tooltip = {
-					COG = {
-						add_political_power = 50
-
-						custom_effect_tooltip = generic_skip_one_line_tt
-
-						random_owned_controlled_state = {
-							limit = {
-								is_core_of = COG
-								is_fully_controlled_by = COG
-								is_owned_by = COG
-								free_building_slots = {
-									building = industrial_complex
-									size > 1
-									include_locked = yes
-								}	
-							}
-							
-							prioritize = { 295 } 
-
-							add_extra_state_shared_building_slots = 1
-
-							add_building_construction = {
-								type = industrial_complex
-								level = 1
-								instant_build = yes
-							}	
-						}
-					}
-				}
 			}
 
 			hidden_effect = {
@@ -267,7 +194,7 @@
 		text_icon = CONGO_COG_focus_style
 
 		available = { 
-			original_tag = COG
+			always = no
 		} 
 
 		available_if_capitulated = yes
@@ -275,65 +202,11 @@
 		completion_reward = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-				}
+				limit = { always = no }
 
-				COG_vast_uncentralized_nation_modifier_level_down = yes
 
-				custom_effect_tooltip = generic_skip_one_line_tt
 
-				every_state = {
-					limit = {
-						is_owned_and_controlled_by = ROOT
-						OR = {
-							state = 295
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 768
-							state = 769
-							state = 796
-							state = 772
-							state = 540
-						}
-					}
-					add_extra_state_shared_building_slots = 1
-				}
 
-			}
-			ELSE_IF = {
-				limit = {
-					original_tag = BEL
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-				effect_tooltip = {
-					COG = {
-						every_state = {
-							limit = {
-								is_owned_and_controlled_by = PREV
-								OR = {
-									state = 295
-									state = 538
-									state = 718
-									state = 890
-									state = 888
-									state = 889
-									state = 768
-									state = 769
-									state = 796
-									state = 772
-									state = 540
-								}
-							}
-							add_extra_state_shared_building_slots = 1
-						}
-					}
-				}
 			}
 
 			hidden_effect = {
@@ -363,7 +236,7 @@
 		text_icon = CONGO_COG_focus_style
 
 		available = { 
-			original_tag = COG
+			always = no
 		} 
 
 		available_if_capitulated = yes
@@ -371,117 +244,11 @@
 		completion_reward = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-				}
+				limit = { always = no }
 
-				random_owned_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_fully_controlled_by = COG
-						is_owned_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}	
-					}
-					
-					prioritize = { 295 } 
 
-					add_extra_state_shared_building_slots = 1
 
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
 
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_owned_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_fully_controlled_by = COG
-						is_owned_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}	
-					}
-					
-					prioritize = { 889 } 
-
-					add_extra_state_shared_building_slots = 1
-
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-			}
-			ELSE_IF = {
-				limit = {
-					original_tag = BEL
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-				effect_tooltip = {
-					COG = {
-						random_owned_controlled_state = {
-							limit = {
-								is_core_of = COG
-								is_fully_controlled_by = COG
-								is_owned_by = COG
-								free_building_slots = {
-									building = industrial_complex
-									size > 0
-									include_locked = yes
-								}	
-							}
-							
-							prioritize = { 295 } 
-
-							add_extra_state_shared_building_slots = 1
-
-							add_building_construction = {
-								type = industrial_complex
-								level = 1
-								instant_build = yes
-							}	
-						}
-
-						custom_effect_tooltip = generic_skip_one_line_tt
-
-						random_owned_controlled_state = {
-							limit = {
-								is_core_of = COG
-								is_fully_controlled_by = COG
-								is_owned_by = COG
-								free_building_slots = {
-									building = industrial_complex
-									size > 0
-									include_locked = yes
-								}	
-							}
-							
-							prioritize = { 889 } 
-
-							add_extra_state_shared_building_slots = 1
-
-							add_building_construction = {
-								type = industrial_complex
-								level = 1
-								instant_build = yes
-							}	
-						}
-					}
-				}
 			}
 
 			hidden_effect = {
@@ -510,7 +277,7 @@
 		text_icon = CONGO_COG_focus_style
 
 		available = { 
-			original_tag = COG
+			always = no
 		} 
 
 		available_if_capitulated = yes
@@ -518,25 +285,9 @@
 		completion_reward = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-				}
+				limit = { always = no }
 
-				custom_effect_tooltip = CONGO_secure_international_funding_tt
 
-			}
-			ELSE_IF = {
-				limit = {
-					original_tag = BEL
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-				effect_tooltip = {
-					COG = {
-						custom_effect_tooltip = CONGO_secure_international_funding_tt
-					}
-				}
 			}
 
 			hidden_effect = {
@@ -566,7 +317,7 @@
 		text_icon = CONGO_COG_focus_style
 
 		available = { 
-			original_tag = COG
+			always = no
 		} 
 
 		available_if_capitulated = yes
@@ -574,67 +325,9 @@
 		completion_reward = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-				}
+				limit = { always = no }
 
-				random_owned_controlled_state = {
-					limit = {
-						is_core_of = ROOT
-						is_fully_controlled_by = ROOT
-						is_owned_by = ROOT
-						free_building_slots = {
-							building = arms_factory
-							size > 1
-							include_locked = yes
-						}	
-					}
-					
-					prioritize = { 295 889 } 
 
-					add_extra_state_shared_building_slots = 2
-
-					add_building_construction = {
-						type = arms_factory
-						level = 2
-						instant_build = yes
-					}	
-				}
-
-			}
-			ELSE_IF = {
-				limit = {
-					original_tag = BEL
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-				effect_tooltip = {
-					COG = {
-						random_owned_controlled_state = {
-							limit = {
-								is_core_of = COG
-								is_fully_controlled_by = COG
-								is_owned_by = COG
-								free_building_slots = {
-									building = arms_factory
-									size > 1
-									include_locked = yes
-								}	
-							}
-							
-							prioritize = { 295 889 } 
-
-							add_extra_state_shared_building_slots = 2
-
-							add_building_construction = {
-								type = arms_factory
-								level = 2
-								instant_build = yes
-							}	
-						}
-					}
-				}
 			}
 
 			hidden_effect = {
@@ -664,7 +357,7 @@
 		text_icon = CONGO_COG_focus_style
 
 		available = { 
-			original_tag = COG
+			always = no
 		} 
 
 		available_if_capitulated = yes
@@ -672,76 +365,10 @@
 		completion_reward = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-				}
+				limit = { always = no }
 
-				random_owned_controlled_state = {
-					limit = {
-						is_core_of = ROOT
-						is_fully_controlled_by = ROOT
-						is_owned_by = ROOT
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}	
-					}
-					
-					prioritize = { 890 } 
 
-					add_extra_state_shared_building_slots = 1
 
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_industrial_concern
-				show_ideas_tooltip = COG_rawji_group
-			}
-			ELSE_IF = {
-				limit = {
-					original_tag = BEL
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-				effect_tooltip = {
-					COG = {
-						random_owned_controlled_state = {
-							limit = {
-								is_core_of = COG
-								is_fully_controlled_by = COG
-								is_owned_by = COG
-								free_building_slots = {
-									building = industrial_complex
-									size > 1
-									include_locked = yes
-								}	
-							}
-							
-							prioritize = { 890 } 
-
-							add_extra_state_shared_building_slots = 1
-
-							add_building_construction = {
-								type = industrial_complex
-								level = 1
-								instant_build = yes
-							}	
-						}
-
-						custom_effect_tooltip = generic_skip_one_line_tt
-
-						custom_effect_tooltip = available_industrial_concern
-						show_ideas_tooltip = COG_rawji_group
-					}
-				}
 			}
 			
 			hidden_effect = {
@@ -775,26 +402,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -814,30 +425,9 @@
 				add_political_power = 75
 			}
 			
-			IF = {
-				limit = {
-					original_tag = COG
-					NOT = {
-						has_dynamic_modifier = {
-							modifier = COG_belgian_congo_colonial_dynamic_modifier
-						}		
-					}
-				}
-				add_dynamic_modifier = { 
-					modifier = COG_belgian_congo_colonial_dynamic_modifier
-				}
-				custom_effect_tooltip = warning_this_idea_can_be_removed_tt
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_research_speed_factor = 0.03 tooltip = research_speed_factor_tt }
-			}
 
 		}
 
@@ -850,30 +440,7 @@
 				add_political_power = 75
 			}
 
-			IF = {
-				limit = {
-					original_tag = COG
-					NOT = {
-						has_dynamic_modifier = {
-							modifier = COG_belgian_congo_colonial_dynamic_modifier
-						}		
-					}
-				}
-				add_dynamic_modifier = { 
-					modifier = COG_belgian_congo_colonial_dynamic_modifier
-				}
-				custom_effect_tooltip = warning_this_idea_can_be_removed_tt
 
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_research_speed_factor = 0.03 tooltip = research_speed_factor_tt }
-			}
 			
 		}
 
@@ -902,7 +469,7 @@
 		text_icon = CONGO_COG_focus_style
 
 		available = { 	
-			original_tag = COG
+			always = no
 			num_of_factories > 15
 		} 
 
@@ -911,25 +478,9 @@
 		completion_reward = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-				}
+				limit = { always = no }
 
-				add_research_slot = 1
 
-			}
-			ELSE_IF = {
-				limit = {
-					original_tag = BEL
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-				effect_tooltip = {
-					COG = {
-						add_research_slot = 1
-					}
-				}
 			}
 
 			hidden_effect = {
@@ -961,17 +512,15 @@
 		allow_branch = {
 			OR = {
 				original_tag = BEL
-				original_tag = COG
 			}
 		}
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -982,83 +531,12 @@
 		completion_reward = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-				}
+				limit = { always = no }
 
-				effect_tooltip = {
-					random_controlled_state = {
-						limit = {
-							is_core_of = COG
-							is_owned_by = COG
-							is_fully_controlled_by = COG
-							free_building_slots = {
-								building = industrial_complex
-								size > 1
-								include_locked = yes
-							}
-						}
-						prioritize = { 295 }
-						add_extra_state_shared_building_slots = 2
-						add_building_construction = {
-							type = industrial_complex
-							level = 2
-							instant_build = yes
-						}	
-					}	
-
-					custom_effect_tooltip = generic_skip_one_line_tt
-
-					ROOT = {
-						country_event = {
-							id = ww_congo.1
-							hours = 0
-						}	
-					}
-				}
-				
-			}
-			ELSE_IF = {
-				limit = {
-					original_tag = BEL
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-
-				random_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-					}
-					prioritize = { 295 }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = industrial_complex
-						level = 2
-						instant_build = yes
-					}	
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				COG = {
-					country_event = {
-						id = ww_congo.1
-						hours = 0
-					}	
-				}
 				
 			}
 
 			hidden_effect = {
-				COG = { unlock_national_focus = CONGO_congo_investments } #Completes focus for Congo
 			}
 		}
 
@@ -1085,11 +563,10 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -1099,24 +576,6 @@
 
 		completion_reward = {
 
-			IF = {
-				limit = {
-					COG = {
-						NOT = {
-							has_dynamic_modifier = {
-								modifier = COG_belgian_congo_colonial_dynamic_modifier
-							}	
-						}
-					}
-				}
-				COG = {
-					add_dynamic_modifier = { 
-						modifier = COG_belgian_congo_colonial_dynamic_modifier
-					}
-					custom_effect_tooltip = generic_skip_one_line_tt
-					custom_effect_tooltip = warning_this_idea_can_be_removed_tt
-				}
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 		
@@ -1144,10 +603,6 @@
 			}
 
 			hidden_effect = {
-				COG = { 
-					unlock_national_focus = CONGO_societe_generale_de_belgique  #Completes focus for Congo
-					force_update_dynamic_modifier = yes
-				}
 			}
 		}
 
@@ -1178,26 +633,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -1210,48 +649,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}
-					}
-					prioritize = { 889 }
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_ccci
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_political_advisor
-				show_ideas_tooltip = COG_armand_huyghe
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_industrial_concern
-				show_ideas_tooltip = COG_ccci
-			}
 
 			IF = {
 				limit = {
@@ -1286,47 +683,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}
-					}
-					prioritize = { 889 }
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_ccci
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_political_advisor
-				show_ideas_tooltip = COG_armand_huyghe
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_industrial_concern
-				show_ideas_tooltip = COG_ccci
-			}
 
 			IF = {
 				limit = {
@@ -1382,26 +738,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -1414,43 +754,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}
-					}
-					prioritize = { 295 }
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_forminiere
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_industrial_concern
-				show_ideas_tooltip = COG_forminiere
-			}
 
 			IF = {
 				limit = {
@@ -1472,43 +775,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}
-					}
-					prioritize = { 295 }
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_forminiere
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_industrial_concern
-				show_ideas_tooltip = COG_forminiere
-			}
 
 			IF = {
 				limit = {
@@ -1546,51 +812,25 @@
 		text_icon = CONGO_BEL_COG_focus_style
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			AND = {
 				OR = {
 					768 = {
 						is_owned_and_controlled_by = BEL
 					}
-					768 = {
-						is_owned_and_controlled_by = COG
-					}
 				}
 				OR = {
 					769 = {
 						is_owned_and_controlled_by = BEL
 					}
-					769 = {
-						is_owned_and_controlled_by = COG
-					}
 				}
 			}
 			OR = {
 				original_tag = BEL
-				AND = {
-					original_tag = COG
-					has_completed_focus = COG_closer_cooperation_with_eugene_jungers
-				}
 			}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -1605,57 +845,7 @@
 		completion_reward_joint_originator = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-					768 = {
-						is_owned_and_controlled_by = COG
-					}
-				}
-				768 = {
-					IF = {
-						limit = {
-							768 = {
-								NOT = {
-									is_core_of = ROOT
-								}
-							}
-						}
-						add_compliance = 10
-					}
-					IF = {
-						limit = {
-							768 = {
-								free_building_slots = {
-									building = industrial_complex
-									size > 0
-									include_locked = yes
-								}	
-							}
-						}
-						add_extra_state_shared_building_slots = 1
-						add_building_construction = {
-							type = industrial_complex
-							level = 1
-							instant_build = yes
-						}	
-					}	
-					IF = {
-						limit = {
-							768 = {
-								free_building_slots = {
-									building = infrastructure
-									size > 0
-								}	
-							}
-						}
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}	
-					}	
-					custom_effect_tooltip = generic_skip_one_line_tt
-				}
+				limit = { always = no }
 			}
 			ELSE_IF = {
 				limit = {
@@ -1712,56 +902,7 @@
 			}
 
 			IF = {
-				limit = {
-					original_tag = COG
-					769 = {
-						is_owned_and_controlled_by = COG
-					}
-				}
-				769 = {
-					IF = {
-						limit = {
-							769 = {
-								NOT = {
-									is_core_of = ROOT
-								}
-							}
-						}
-						add_compliance = 10
-					}
-					IF = {
-						limit = {
-							769 = {
-								free_building_slots = {
-									building = industrial_complex
-									size > 0
-									include_locked = yes
-								}	
-							}
-						}
-						add_extra_state_shared_building_slots = 1
-						add_building_construction = {
-							type = industrial_complex
-							level = 1
-							instant_build = yes
-						}	
-					}	
-					IF = {
-						limit = {
-							769 = {
-								free_building_slots = {
-									building = infrastructure
-									size > 0
-								}	
-							}
-						}
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}	
-					}	
-				}
+				limit = { always = no }
 			}
 			ELSE_IF = {
 				limit = {
@@ -1825,57 +966,7 @@
 		completion_reward_joint_member = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-					768 = {
-						is_owned_and_controlled_by = COG
-					}
-				}
-				768 = {
-					IF = {
-						limit = {
-							768 = {
-								NOT = {
-									is_core_of = ROOT
-								}
-							}
-						}
-						add_compliance = 10
-					}
-					IF = {
-						limit = {
-							768 = {
-								free_building_slots = {
-									building = industrial_complex
-									size > 0
-									include_locked = yes
-								}	
-							}
-						}
-						add_extra_state_shared_building_slots = 1
-						add_building_construction = {
-							type = industrial_complex
-							level = 1
-							instant_build = yes
-						}	
-					}	
-					IF = {
-						limit = {
-							768 = {
-								free_building_slots = {
-									building = infrastructure
-									size > 0
-								}	
-							}
-						}
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}	
-					}	
-					custom_effect_tooltip = generic_skip_one_line_tt
-				}
+				limit = { always = no }
 			}
 			ELSE_IF = {
 				limit = {
@@ -1932,56 +1023,7 @@
 			}
 
 			IF = {
-				limit = {
-					original_tag = COG
-					769 = {
-						is_owned_and_controlled_by = COG
-					}
-				}
-				769 = {
-					IF = {
-						limit = {
-							769 = {
-								NOT = {
-									is_core_of = ROOT
-								}
-							}
-						}
-						add_compliance = 10
-					}
-					IF = {
-						limit = {
-							769 = {
-								free_building_slots = {
-									building = industrial_complex
-									size > 0
-									include_locked = yes
-								}	
-							}
-						}
-						add_extra_state_shared_building_slots = 1
-						add_building_construction = {
-							type = industrial_complex
-							level = 1
-							instant_build = yes
-						}	
-					}	
-					IF = {
-						limit = {
-							769 = {
-								free_building_slots = {
-									building = infrastructure
-									size > 0
-								}	
-							}
-						}
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}	
-					}	
-				}
+				limit = { always = no }
 			}
 			ELSE_IF = {
 				limit = {
@@ -2064,22 +1106,7 @@
 		}
 
 		available = {
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			custom_trigger_tooltip = {
 				tooltip = CONGO_jungle_industry_available_tt
 				OR = {
@@ -2118,7 +1145,6 @@
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -2131,112 +1157,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-					}
-					prioritize = { 538 }
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						OR = {
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 295
-							state = 772
-							state = 539
-							state = 773
-							state = 297
-						}
-					}
-					prioritize = { 538 }
-					add_resource = {
-						type = rubber
-						amount = 60
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						OR = {
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 295
-							state = 772
-							state = 539
-							state = 773
-							state = 297
-						}
-					}
-					prioritize = { 718 }
-					add_resource = {
-						type = rubber
-						amount = 50
-					}	
-				}
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -2246,112 +1166,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-					}
-					prioritize = { 538 }
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						OR = {
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 295
-							state = 772
-							state = 539
-							state = 773
-							state = 297
-						}
-					}
-					prioritize = { 538 }
-					add_resource = {
-						type = rubber
-						amount = 60
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						OR = {
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 295
-							state = 772
-							state = 539
-							state = 773
-							state = 297
-						}
-					}
-					prioritize = { 718 }
-					add_resource = {
-						type = rubber
-						amount = 50
-					}	
-				}
-			}
 
 		}
 
@@ -2384,14 +1198,13 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			NOT = {
 				has_government = fascism
 			}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -2405,21 +1218,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				add_autonomy_score = { 
-					value = -250
-					localization = CONGO_belgian_devaluation
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_trade_laws_cost_factor = -0.5 tooltip = trade_laws_cost_factor_tt }
-			}
 
 			IF = {
 				limit = {
@@ -2436,21 +1234,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				add_autonomy_score = { 
-					value = -250
-					localization = CONGO_belgian_devaluation
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_trade_laws_cost_factor = -0.5 tooltip = trade_laws_cost_factor_tt }
-			}
 
 			IF = {
 				limit = {
@@ -2485,7 +1268,6 @@
 			modifier = {
 				factor = 0
 				FRA = { has_war = no }
-				RCG = { exists = no }
 			}			
 			modifier = {
 				factor = 3
@@ -2493,13 +1275,6 @@
 				strength_ratio = {
 					tag = FRA
 					ratio > 0.7
-				}
-			}
-			modifier = {
-				factor = 10
-				RCG = {
-					exists = yes
-					is_subject = no
 				}
 			}
 			modifier = {
@@ -2515,22 +1290,7 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			OR = {
 				AND = {
 					any_country_with_original_tag = {
@@ -2543,15 +1303,10 @@
 						}
 					}
 				}
-				RCG = {
-					exists = yes
-					is_subject = no
-				}
 			}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -2560,7 +1315,6 @@
 		bypass = {
 			772 = {
 				OR = {
-					is_owned_by = COG
 					is_owned_by = BEL
 				}
 			}
@@ -2574,64 +1328,9 @@
 		completion_reward_joint_originator = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-				}
+				limit = { always = no }
 
-				IF = {
-					limit = {
-						772 = {
-							NOT = {
-								OR = {
-									is_owned_by = COG
-									is_claimed_by = COG
-									is_core_of = COG
-								}
-							}
-						}
-					}
-					772 = {
-						add_claim_by = COG
-					}
-					custom_effect_tooltip = generic_skip_one_line_tt
-				}
 				
-				IF = {
-					limit = {
-						772 = {
-							OWNER = {
-								original_tag = FRA
-							}
-						}
-					}
-					772 = {
-						OWNER = {
-							country_event = {
-								id = ww_congo.10
-								days = 1
-								random_days = 2
-							}
-						}
-					}
-				}
-				ELSE_IF = {
-					limit = {
-						772 = {
-							OWNER = {
-								original_tag = RCG
-							}
-						}
-					}
-					772 = {
-						OWNER = {
-							country_event = {
-								id = ww_congo.13
-								days = 1
-								random_days = 2
-							}
-						}
-					}
-				}
 			}
 
 			hidden_effect = {
@@ -2643,64 +1342,9 @@
 		completion_reward_joint_member = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-				}
+				limit = { always = no }
 
-				IF = {
-					limit = {
-						772 = {
-							NOT = {
-								OR = {
-									is_owned_by = COG
-									is_claimed_by = COG
-									is_core_of = COG
-								}
-							}
-						}
-					}
-					772 = {
-						add_claim_by = COG
-					}
-					custom_effect_tooltip = generic_skip_one_line_tt
-				}
 				
-				IF = {
-					limit = {
-						772 = {
-							OWNER = {
-								original_tag = FRA
-							}
-						}
-					}
-					772 = {
-						OWNER = {
-							country_event = {
-								id = ww_congo.10
-								days = 1
-								random_days = 2
-							}
-						}
-					}
-				}
-				ELSE_IF = {
-					limit = {
-						772 = {
-							OWNER = {
-								original_tag = RCG
-							}
-						}
-					}
-					772 = {
-						OWNER = {
-							country_event = {
-								id = ww_congo.13
-								days = 1
-								random_days = 2
-							}
-						}
-					}
-				}
 			}
 
 		}
@@ -2726,7 +1370,6 @@
 		allow_branch = {
 			OR = {
 				original_tag = BEL
-				original_tag = COG
 			}
 		}
 
@@ -2736,33 +1379,13 @@
 
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			OR = {
 				original_tag = BEL
-				AND = {
-					original_tag = COG
-					has_completed_focus = COG_congo_and_the_war_in_europe
-				}
 			}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -2772,23 +1395,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				add_autonomy_score = {  
-					value = -100
-					localization = CONGO_force_publique
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_conscription_factor = 0.05 tooltip = conscription_factor_tt }
-				add_to_variable = { BEL.COG_force_publique_army_core_attack_factor = 0.05 tooltip = army_core_attack_factor_tt }
-				add_to_variable = { BEL.COG_force_publique_autonomy_gain = -0.1 tooltip = autonomy_gain_tt }
-			}
 
 			IF = {
 				limit = {
@@ -2808,23 +1414,6 @@
 
 		completion_reward_joint_member = {	
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				add_autonomy_score = {  
-					value = -100
-					localization = CONGO_force_publique
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_conscription_factor = 0.05 tooltip = conscription_factor_tt }
-				add_to_variable = { BEL.COG_force_publique_army_core_attack_factor = 0.05 tooltip = army_core_attack_factor_tt }
-				add_to_variable = { BEL.COG_force_publique_autonomy_gain = -0.1 tooltip = autonomy_gain_tt }
-			}
 
 			IF = {
 				limit = {
@@ -2864,17 +1453,15 @@
 		allow_branch = {
 			OR = {
 				original_tag = BEL
-				original_tag = COG
 			}
 		}
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -2887,112 +1474,12 @@
 		completion_reward = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-				}
+				limit = { always = no }
 
-				effect_tooltip = {
-
-					BEL = {
-						random_state = {
-							limit = {
-								is_core_of = BEL
-								is_owned_by = BEL
-								is_controlled_by = BEL
-								free_building_slots = {
-									building = industrial_complex
-									size > 1
-									include_locked = yes
-								}
-							}
-							prioritize = { 977 }
-							add_extra_state_shared_building_slots = 2
-							add_building_construction = {
-								type = industrial_complex
-								level = 2
-								instant_build = yes
-							}	
-						}
-					}
-
-					custom_effect_tooltip = generic_skip_one_line_tt
-
-					random_controlled_state = {
-						limit = {
-							is_core_of = COG
-							is_owned_by = COG
-							is_fully_controlled_by = COG
-							free_building_slots = {
-								building = industrial_complex
-								size > 1
-								include_locked = yes
-							}
-						}
-						prioritize = { 295 }
-						add_extra_state_shared_building_slots = 2
-						add_building_construction = {
-							type = industrial_complex
-							level = 2
-							instant_build = yes
-						}	
-					}
-				}
-				
-			}
-			ELSE_IF = {
-				limit = {
-					original_tag = BEL
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-
-				random_controlled_state = {
-					limit = {
-						is_core_of = BEL
-						is_owned_by = BEL
-						is_controlled_by = BEL
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-					}
-					prioritize = { 977 }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = industrial_complex
-						level = 2
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-					}
-					prioritize = { 295 }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = industrial_complex
-						level = 2
-						instant_build = yes
-					}	
-				}
 				
 			}
 
 			hidden_effect = {
-				COG = { unlock_national_focus = CONGO_symbiotic_industrialization } #Completes focus for Congo
 				CONGO_one_more_focus_done = yes
 			}
 		}
@@ -3027,30 +1514,11 @@
 				889 = {
 					is_owned_and_controlled_by = BEL
 				}
-				889 = {
-					is_owned_and_controlled_by = COG
-				}
 			}
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -3063,25 +1531,9 @@
 
 		completion_reward_joint_originator = {
 			IF = {
-				limit = {
-					original_tag = COG
-					889 = {
-						is_owned_and_controlled_by = COG
-					}
-				}
-				889 = {
-					add_resource = {
-						type = steel
-						amount = 200
-					}		
-				}
+				limit = { always = no }
 
-				custom_effect_tooltip = generic_skip_one_line_tt
 
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_prince_leopold_mine
-				}	
 			}
 			ELSE_IF = {
 				limit = {
@@ -3105,25 +1557,9 @@
 
 		completion_reward_joint_member = {
 			IF = {
-				limit = {
-					original_tag = COG
-					889 = {
-						is_owned_and_controlled_by = COG
-					}
-				}
-				889 = {
-					add_resource = {
-						type = steel
-						amount = 200
-					}		
-				}
+				limit = { always = no }
 
-				custom_effect_tooltip = generic_skip_one_line_tt
 
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_prince_leopold_mine
-				}
 			}
 			ELSE_IF = {
 				limit = {
@@ -3167,26 +1603,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -3199,42 +1619,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}	
-					}
-					prioritize = { 888 }
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_bakwanga_mine
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = CONGO_bakwanga_mine_tt
-			}
 
 			IF = {
 				limit = {
@@ -3252,42 +1636,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}	
-					}
-					prioritize = { 888 }
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = industrial_complex
-						level = 1 
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_bakwanga_mine
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = CONGO_bakwanga_mine_tt
-			}
 
 			IF = {
 				limit = {
@@ -3330,39 +1678,17 @@
 					768 = {
 						is_owned_and_controlled_by = BEL
 					}
-					768 = {
-						is_owned_and_controlled_by = COG
-					}
 				}
 				OR = {
 					769 = {
 						is_owned_and_controlled_by = BEL
 					}
-					769 = {
-						is_owned_and_controlled_by = COG
-					}
 				}
 			}
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -3376,26 +1702,10 @@
 		completion_reward_joint_originator = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-					768 = {
-						is_owned_and_controlled_by = COG
-					}
-				}
-				768 = {
-					add_resource = {
-						type = tungsten
-						amount = 120
-					}		
-				}
+				limit = { always = no }
 
 				#custom_effect_tooltip = generic_skip_one_line_tt
 
-				add_autonomy_score = { 
-					value = 50
-					localization = CONGO_expand_tungsten_mines
-				}	
-				custom_effect_tooltip = generic_skip_one_line_tt
 			}
 			ELSE_IF = {
 				limit = {
@@ -3414,25 +1724,10 @@
 			}
 
 			IF = {
-				limit = {
-					original_tag = COG
-					769 = {
-						is_owned_and_controlled_by = COG
-					}
-				}
-				769 = {
-					add_resource = {
-						type = tungsten
-						amount = 60
-					}		
-				}
+				limit = { always = no }
 
 				#custom_effect_tooltip = generic_skip_one_line_tt
 
-				add_autonomy_score = { 
-					value = 50
-					localization = CONGO_expand_tungsten_mines
-				}	
 			}
 			ELSE_IF = {
 				limit = {
@@ -3458,26 +1753,10 @@
 		completion_reward_joint_member = {
 
 			IF = {
-				limit = {
-					original_tag = COG
-					768 = {
-						is_owned_and_controlled_by = COG
-					}
-				}
-				768 = {
-					add_resource = {
-						type = tungsten
-						amount = 120
-					}		
-				}
+				limit = { always = no }
 
 				#custom_effect_tooltip = generic_skip_one_line_tt
 
-				add_autonomy_score = { 
-					value = 50
-					localization = CONGO_expand_tungsten_mines
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
 			}
 			ELSE_IF = {
 				limit = {
@@ -3498,25 +1777,10 @@
 			
 
 			IF = {
-				limit = {
-					original_tag = COG
-					769 = {
-						is_owned_and_controlled_by = COG
-					}
-				}
-				769 = {
-					add_resource = {
-						type = tungsten
-						amount = 60
-					}		
-				}
+				limit = { always = no }
 
 				#custom_effect_tooltip = generic_skip_one_line_tt
 
-				add_autonomy_score = { 
-					value = 50
-					localization = CONGO_expand_tungsten_mines
-				}	
 			}
 			ELSE_IF = {
 				limit = {
@@ -3561,22 +1825,7 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			custom_trigger_tooltip = {
 				tooltip = CONGO_jungle_industry_available_tt
 				OR = {
@@ -3615,7 +1864,6 @@
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -3628,94 +1876,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_autonomy_gain_global_factor = 0.02 tooltip = autonomy_gain_global_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_stability_factor = -0.05 tooltip = stability_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_rubber_plantations
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						OR = {
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 295
-							state = 772
-							state = 539
-							state = 773
-							state = 297
-						}
-					}
-					prioritize = { 890 }
-					add_resource = {
-						type = rubber
-						amount = 70
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						OR = {
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 295
-							state = 772
-							state = 539
-							state = 773
-							state = 297
-						}
-					}
-					prioritize = { 718 }
-					add_resource = {
-						type = rubber
-						amount = 80
-					}	
-				}
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -3725,94 +1885,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_autonomy_gain_global_factor = 0.02 tooltip = autonomy_gain_global_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_stability_factor = -0.05 tooltip = stability_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_rubber_plantations
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						OR = {
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 295
-							state = 772
-							state = 539
-							state = 773
-							state = 297
-						}
-					}
-					prioritize = { 890 }
-					add_resource = {
-						type = rubber
-						amount = 70
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						OR = {
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 295
-							state = 772
-							state = 539
-							state = 773
-							state = 297
-						}
-					}
-					prioritize = { 718 }
-					add_resource = {
-						type = rubber
-						amount = 80
-					}	
-				}
-			}
 
 		}
 
@@ -3839,11 +1911,10 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -3856,22 +1927,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				add_autonomy_score = { 
-					value = -250
-					localization = CONGO_interfaith_school_subsidies
-				}
-				
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_research_speed_factor = 0.1 tooltip = research_speed_factor_tt }
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -3881,22 +1936,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				add_autonomy_score = { 
-					value = -250
-					localization = CONGO_interfaith_school_subsidies
-				}
-				
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_research_speed_factor = 0.1 tooltip = research_speed_factor_tt }
-			}
 
 		}
 
@@ -3926,29 +1965,13 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			BEL = {
 				is_major = yes
 			}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -3982,8 +2005,6 @@
 								is_claimed_by = BEL
 								is_owned_by = BEL
 								is_core_of = BEL
-								is_owned_by = COG
-								is_core_of = COG
 							}
 						}
 					}
@@ -4021,7 +2042,6 @@
 									has_war_with = BEL
 									original_tag = BEL
 									is_subject_of = BEL
-									original_tag = COG
 								}
 							}
 						}
@@ -4036,32 +2056,6 @@
 				
 			}
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				every_state = {
-					limit = {
-						OR = {
-							region = 271
-							region = 272
-							region = 227
-							region = 184
-							region = 183
-							region = 224
-							state = 705
-						}
-						NOT = {
-							OR = {
-								is_claimed_by = COG
-								is_owned_by = COG
-								is_core_of = COG
-							}
-						}
-					}
-					add_claim_by = COG
-				}
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -4092,8 +2086,6 @@
 								is_claimed_by = BEL
 								is_owned_by = BEL
 								is_core_of = BEL
-								is_owned_by = COG
-								is_core_of = COG
 							}
 						}
 					}
@@ -4145,32 +2137,6 @@
 				
 			}
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				every_state = {
-					limit = {
-						OR = {
-							region = 271
-							region = 272
-							region = 227
-							region = 184
-							region = 183
-							region = 224
-							state = 705
-						}
-						NOT = {
-							OR = {
-								is_claimed_by = COG
-								is_owned_by = COG
-								is_core_of = COG
-							}
-						}
-					}
-					add_claim_by = COG
-				}
-			}
 
 		}
 
@@ -4198,29 +2164,13 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			#NOT = {
 			#	has_global_flag = COG_force_publique_reformed_flag
 			#}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -4235,21 +2185,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_conscription = 0.015 tooltip = conscription_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -250
-					localization = CONGO_congo_army
-				}	
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -4259,21 +2194,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_conscription = 0.015 tooltip = conscription_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -250
-					localization = CONGO_congo_army
-				}	
-			}
 
 		}
 
@@ -4304,14 +2224,13 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			#NOT = {
 			#	has_global_flag = COG_force_publique_reformed_flag
 			#}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -4324,24 +2243,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_army_core_attack_factor = -0.05 tooltip = army_core_attack_factor_tt }
-				add_to_variable = { BEL.COG_force_publique_army_core_defence_factor = -0.05 tooltip = army_core_defence_factor_tt }
-				add_to_variable = { BEL.COG_force_publique_army_attack_factor = 0.05 tooltip = army_attack_factor_tt }
-				add_to_variable = { BEL.COG_force_publique_army_defence_factor = 0.1 tooltip = army_defence_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_modernize_force_publique
-				}	
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -4351,24 +2252,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_army_core_attack_factor = -0.05 tooltip = army_core_attack_factor_tt }
-				add_to_variable = { BEL.COG_force_publique_army_core_defence_factor = -0.05 tooltip = army_core_defence_factor_tt }
-				add_to_variable = { BEL.COG_force_publique_army_attack_factor = 0.05 tooltip = army_attack_factor_tt }
-				add_to_variable = { BEL.COG_force_publique_army_defence_factor = 0.1 tooltip = army_defence_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_modernize_force_publique
-				}	
-			}
 
 		}
 
@@ -4398,29 +2281,13 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			#NOT = {
 			#	has_global_flag = COG_force_publique_reformed_flag
 			#}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -4433,20 +2300,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_air_training_xp_gain_factor = 0.15 tooltip = air_training_xp_gain_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_chief_of_airforce
-				show_ideas_tooltip = COG_gerard_greindl
-	
-			}
 
 			IF = {
 				limit = {
@@ -4464,20 +2317,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_air_training_xp_gain_factor = 0.15 tooltip = air_training_xp_gain_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_chief_of_airforce
-				show_ideas_tooltip = COG_gerard_greindl
-			
-			}
 
 			IF = {
 				limit = {
@@ -4513,29 +2352,13 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			#NOT = {
 			#	has_global_flag = COG_force_publique_reformed_flag
 			#}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -4548,75 +2371,7 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					AND = {
-						original_tag = COG
-						NOT = {
-							is_in_faction_with = USA
-						}
-					}
-				}
-				
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_production_speed_air_base_factor = 0.1 tooltip = production_speed_air_base_factor_tt }
 
-				custom_effect_tooltip = CONGO_expand_ndolo_and_elisabethville_airports_tt
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				IF = {
-					limit = {
-						295 = {
-							is_controlled_by = PREV
-							free_building_slots = {
-								building = air_base
-								size > 1
-							}	
-						}
-					}
-					295 = {
-						add_building_construction = {
-							type = air_base
-							level = 2
-							instant_build = yes
-						}	
-					}
-				}
-
-				IF = {
-					limit = {
-						889 = {
-							is_controlled_by = PREV
-							free_building_slots = {
-								building = air_base
-								size > 1
-							}	
-						}
-					}
-					889 = {
-						add_building_construction = {
-							type = air_base
-							level = 2
-							instant_build = yes
-						}	
-					}
-				}
-			
-			}
-
-			IF = {
-				limit = {
-					AND = {
-						original_tag = COG
-						is_in_faction_with = USA
-					}
-				}
-				
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_production_speed_air_base_factor = 0.25 tooltip = production_speed_air_base_factor_tt }
-		
-			}
 
 			IF = {
 				limit = {
@@ -4654,75 +2409,7 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					AND = {
-						original_tag = COG
-						NOT = {
-							is_in_faction_with = USA
-						}
-					}
-				}
-				
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_production_speed_air_base_factor = 0.1 tooltip = production_speed_air_base_factor_tt }
 
-				custom_effect_tooltip = CONGO_expand_ndolo_and_elisabethville_airports_tt
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				IF = {
-					limit = {
-						295 = {
-							is_controlled_by = PREV
-							free_building_slots = {
-								building = air_base
-								size > 1
-							}	
-						}
-					}
-					295 = {
-						add_building_construction = {
-							type = air_base
-							level = 2
-							instant_build = yes
-						}	
-					}
-				}
-
-				IF = {
-					limit = {
-						889 = {
-							is_controlled_by = PREV
-							free_building_slots = {
-								building = air_base
-								size > 1
-							}	
-						}
-					}
-					889 = {
-						add_building_construction = {
-							type = air_base
-							level = 2
-							instant_build = yes
-						}	
-					}
-				}
-			
-			}
-
-			IF = {
-				limit = {
-					AND = {
-						original_tag = COG
-						is_in_faction_with = USA
-					}
-				}
-				
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_production_speed_air_base_factor = 0.25 tooltip = production_speed_air_base_factor_tt }
-			
-			}
 
 			IF = {
 				limit = {
@@ -4777,11 +2464,10 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -4791,12 +2477,6 @@
 
 		completion_reward = {
 
-			COG = {
-				add_autonomy_score = { 
-					value = 250
-					localization = CONGO_cheap_labor
-				}
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -4805,10 +2485,6 @@
 			add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_stability_factor = -0.05 tooltip = stability_factor_tt }
 
 			hidden_effect = {
-				COG = { 
-					unlock_national_focus = CONGO_cheap_labor #Completes focus for Congo
-					force_update_dynamic_modifier = yes
-				} 
 				CONGO_one_more_focus_done = yes
 			}
 		}
@@ -4840,26 +2516,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -4872,21 +2532,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_production_speed_industrial_complex_factor = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_societe_miniere_de_bakwanga
-				}	
-			}
 
 			IF = {
 				limit = {
@@ -4906,21 +2551,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_production_speed_industrial_complex_factor = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_societe_miniere_de_bakwanga
-				}	
-			}
 
 			IF = {
 				limit = {
@@ -4956,7 +2586,7 @@
 		search_filters = { FOCUS_FILTER_TFV_AUTONOMY FOCUS_FILTER_HISTORICAL }
 
 		available = { 
-			original_tag = COG
+			always = no
 			OR = {
 				is_in_faction_with = BEL
 				is_subject_of = BEL
@@ -4964,7 +2594,6 @@
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -4977,32 +2606,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_autonomy_gain = 0.1 tooltip = autonomy_gain_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = CONGO_kasai_secessionist_state_tt
-				hidden_effect = {
-					set_global_flag = COG_secured_kasai_militias_flag
-					888 = {
-						add_dynamic_modifier = {
-							modifier = COG_kasai_separatism_modifier
-						}	
-					}
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_kasai_secessionist_state
-				}
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -5011,32 +2614,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_autonomy_gain = 0.1 tooltip = autonomy_gain_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = CONGO_kasai_secessionist_state_tt
-				hidden_effect = {
-					set_global_flag = COG_secured_kasai_militias_flag
-					888 = {
-						add_dynamic_modifier = {
-							modifier = COG_kasai_separatism_modifier
-						}	
-					}
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_kasai_secessionist_state
-				}
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -5070,27 +2647,11 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			CONGO_at_least_six_focuses_done = yes 
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -5103,23 +2664,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_political_power_factor = 0.05 tooltip = political_power_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_autonomy_gain_global_factor = 0.1 tooltip = autonomy_gain_global_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_regional_specialization
-				}	
-
-			}
 
 			IF = {
 				limit = {
@@ -5157,23 +2701,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_political_power_factor = 0.05 tooltip = political_power_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_autonomy_gain_global_factor = 0.1 tooltip = autonomy_gain_global_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_regional_specialization
-				}	
-
-			}
 
 			IF = {
 				limit = {
@@ -5231,22 +2758,7 @@
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL FOCUS_FILTER_TFV_AUTONOMY }
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			custom_trigger_tooltip = {
 				tooltip = CONGO_jungle_industry_available_tt
 				OR = {
@@ -5381,7 +2893,6 @@
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -5394,131 +2905,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_local_resources_factor = 0.05 tooltip = local_resources_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_stability_factor = -0.1 tooltip = stability_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_political_power_factor = -0.05 tooltip = political_power_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 250
-					localization = CONGO_expanded_rubber_plantations
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						OR = {
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 295
-							state = 772
-							state = 539
-							state = 773
-							state = 297
-						}
-					}
-					prioritize = { 890 }
-					add_resource = {
-						type = rubber
-						amount = 80
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						OR = {
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 295
-							state = 772
-							state = 539
-							state = 773
-							state = 297
-						}
-					}
-					prioritize = { 718 }
-					add_resource = {
-						type = rubber
-						amount = 100
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						OR = {
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 295
-							state = 772
-							state = 539
-							state = 773
-							state = 297
-						}
-					}
-					prioritize = { 538 }
-					add_resource = {
-						type = rubber
-						amount = 100
-					}	
-				}
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -5528,131 +2914,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_local_resources_factor = 0.05 tooltip = local_resources_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_stability_factor = -0.1 tooltip = stability_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_political_power_factor = -0.05 tooltip = political_power_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 250
-					localization = CONGO_expanded_rubber_plantations
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						OR = {
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 295
-							state = 772
-							state = 539
-							state = 773
-							state = 297
-						}
-					}
-					prioritize = { 890 }
-					add_resource = {
-						type = rubber
-						amount = 80
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						OR = {
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 295
-							state = 772
-							state = 539
-							state = 773
-							state = 297
-						}
-					}
-					prioritize = { 718 }
-					add_resource = {
-						type = rubber
-						amount = 100
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						OR = {
-							AND = {
-								is_core_of = COG
-								is_owned_by = COG
-								is_fully_controlled_by = COG
-							}
-							AND = {
-								is_core_of = KAT
-								is_owned_by = KAT
-								is_fully_controlled_by = KAT
-							}
-						}
-						OR = {
-							state = 538
-							state = 718
-							state = 890
-							state = 888
-							state = 889
-							state = 295
-							state = 772
-							state = 539
-							state = 773
-							state = 297
-						}
-					}
-					prioritize = { 538 }
-					add_resource = {
-						type = rubber
-						amount = 100
-					}	
-				}
-			}
 
 		}
 
@@ -5679,11 +2940,10 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -5696,21 +2956,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_separate_corporations_from_politics
-				}
-				
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_stability_factor = 0.1 tooltip = stability_factor_tt }
-			}
 
 			IF = {
 				limit = {
@@ -5730,21 +2975,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_separate_corporations_from_politics
-				}
-				
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_stability_factor = 0.1 tooltip = stability_factor_tt }
-			}
 
 			IF = {
 				limit = {
@@ -5784,29 +3014,13 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			#NOT = {
 			#	has_global_flag = COG_force_publique_reformed_flag
 			#}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -5819,26 +3033,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_max_command_power = 50 tooltip = max_command_power_tt }
-				add_to_variable = { BEL.COG_force_publique_command_power_gain_mult = 0.2 tooltip = command_power_gain_mult_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_belgian_officer_corps
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = CONGO_belgian_officer_corps_decisions_tt
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -5848,26 +3042,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_max_command_power = 50 tooltip = max_command_power_tt }
-				add_to_variable = { BEL.COG_force_publique_command_power_gain_mult = 0.2 tooltip = command_power_gain_mult_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_belgian_officer_corps
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = CONGO_belgian_officer_corps_decisions_tt
-			}
 
 		}
 
@@ -5897,29 +3071,13 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {
 				has_global_flag = COG_force_publique_reformed_flag
 			}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -5932,25 +3090,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				custom_effect_tooltip = CONGO_appoint_van_overstraeten_tt
-				hidden_effect = {
-					every_possible_country = {
-						limit = {
-							has_character = BEL_raoul_van_overstraeten
-						}
-						set_nationality = {
-						    target_country = COG
-						    character = BEL_raoul_van_overstraeten
-						}	
-					}
-				}
-
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -5960,25 +3099,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				custom_effect_tooltip = CONGO_appoint_van_overstraeten_tt
-				hidden_effect = {
-					every_possible_country = {
-						limit = {
-							has_character = BEL_raoul_van_overstraeten
-						}
-						set_nationality = {
-						    target_country = COG
-						    character = BEL_raoul_van_overstraeten
-						}	
-					}
-				}
-				
-			}
 
 		}
 
@@ -6002,7 +3122,6 @@
 		allow_branch = {
 			OR = {
 				original_tag = BEL
-				original_tag = COG
 			}
 		}
 
@@ -6013,11 +3132,10 @@
 			BEL = {
 				has_full_control_of_state = 977
 			}
-			has_subject = COG
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -6057,15 +3175,8 @@
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			COG = {
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_fuel_for_belgium
-				}
-			}
 
 			hidden_effect = {
-				COG = { unlock_national_focus = CONGO_fuel_for_belgium } #Completes focus for Congo
 				CONGO_one_more_focus_done = yes
 			}
 		}
@@ -6093,11 +3204,10 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -6191,26 +3301,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -6223,26 +3317,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				add_autonomy_score = { 
-					value = 250
-					localization = CONGO_shinkolobwe_mine
-				}	
-
-				add_ideas = COG_rich_in_uranium
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_breakthrough_progress = {
-					specialization = specialization_nuclear
-					value = 0.25
-				}
-
-			}
 
 			IF = {
 				limit = {
@@ -6268,26 +3342,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				add_autonomy_score = { 
-					value = 250
-					localization = CONGO_shinkolobwe_mine
-				}	
-
-				add_ideas = COG_rich_in_uranium
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_breakthrough_progress = {
-					specialization = specialization_nuclear
-					value = 0.25
-				}
-
-			}
 
 			IF = {
 				limit = {
@@ -6333,26 +3387,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -6365,32 +3403,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = { 
-				limit = {
-					original_tag = COG
-				}
-
-				add_stability = 0.1
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -250
-					localization = CONGO_chefs_coutumiers
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = CONGO_chefs_coutumiers_tt	
-				hidden_effect = {
-					country_event = {
-						id = ww_congo.8
-						days = 35
-						random_days = 70
-					}
-				}
-
-			}
 
 			IF = {
 				limit = {
@@ -6409,32 +3421,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				add_stability = 0.1
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -250
-					localization = CONGO_chefs_coutumiers
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = CONGO_chefs_coutumiers_tt	
-				hidden_effect = {
-					country_event = {
-						id = ww_congo.8
-						days = 35
-						random_days = 70
-					}
-				}
-
-			}
 
 			IF = {
 				limit = {
@@ -6470,11 +3456,10 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -6487,29 +3472,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				add_autonomy_score = { 
-					value = -250
-					localization = CONGO_humanitarian_aid
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_stability_factor = 0.1 tooltip = stability_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_political_power_factor = 0.1 tooltip = political_power_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				unlock_decision_tooltip = {
-					decision = COG_increased_food_production_scheme_decision
-					show_effect_tooltip = yes
-				}	
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -6518,29 +3480,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				add_autonomy_score = { 
-					value = -250
-					localization = CONGO_humanitarian_aid
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_stability_factor = 0.1 tooltip = stability_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_political_power_factor = 0.1 tooltip = political_power_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				unlock_decision_tooltip = {
-					decision = COG_increased_food_production_scheme_decision
-					show_effect_tooltip = yes
-				}	
-			}
 
 		}
 
@@ -6570,26 +3509,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -6602,57 +3525,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}
-					}
-					prioritize = { 295 }
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = arms_factory
-							size > 0
-							include_locked = yes
-						}
-					}
-					prioritize = { 295 }
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = arms_factory
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_purchasing_commission
-				}	
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -6662,57 +3534,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}
-					}
-					prioritize = { 295 }
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = arms_factory
-							size > 0
-							include_locked = yes
-						}
-					}
-					prioritize = { 295 }
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = arms_factory
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_purchasing_commission
-				}	
-			}
 
 		}
 
@@ -6739,14 +3560,13 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			#NOT = {
 			#	has_global_flag = COG_force_publique_reformed_flag
 			#}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -6759,22 +3579,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				add_autonomy_score = {  
-					value = 100
-					localization = CONGO_expand_force_publique_recruitment
-				}
-				
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_conscription_factor = 0.05 tooltip = conscription_factor_tt }
-			}
 
 			IF = {
 				limit = {
@@ -6794,22 +3598,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				add_autonomy_score = {  
-					value = 100
-					localization = CONGO_expand_force_publique_recruitment
-				}
-				
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_conscription_factor = 0.05 tooltip = conscription_factor_tt }
-			}
 
 			IF = {
 				limit = {
@@ -6847,29 +3635,13 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			#NOT = {
 			#	has_global_flag = COG_force_publique_reformed_flag
 			#}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -6882,31 +3654,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = CONGO_jungle_figthing_random_generals_tt
-				hidden_effect = {
-					random_army_leader = {		
-						limit = {
-							NOT = {
-								has_trait = jungle_rat
-							}
-						}	
-						add_trait = { trait = jungle_rat }
-					}
-					random_army_leader = {			
-						limit = {
-							NOT = {
-								has_trait = jungle_rat
-							}
-						}	
-						add_trait = { trait = jungle_rat }
-					} 
-				}
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -6916,31 +3663,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = CONGO_jungle_figthing_random_generals_tt
-				hidden_effect = {
-					random_army_leader = {		
-						limit = {
-							NOT = {
-								has_trait = jungle_rat
-							}
-						}	
-						add_trait = { trait = jungle_rat }
-					}
-					random_army_leader = {			
-						limit = {
-							NOT = {
-								has_trait = jungle_rat
-							}
-						}	
-						add_trait = { trait = jungle_rat }
-					} 
-				}
-			}
 
 		}
 
@@ -6965,11 +3687,10 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -6990,28 +3711,9 @@
 					level = 1
 				}	
 			}
-			ELSE_IF = {
-				limit = {
-					original_tag = COG
-				}
-				effect_tooltip = {
-					BEL = {
-						add_offsite_building = {
-							type = industrial_complex
-							level = 1
-						}	
-					}
-				}
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			COG = {
-				add_autonomy_score = { 
-					value = 250
-					localization = CONGO_requisition_funds
-				}
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -7029,7 +3731,6 @@
 			}
 
 			hidden_effect = {
-				COG = { unlock_national_focus = CONGO_requisition_funds } #Completes focus for Congo
 				CONGO_one_more_focus_done = yes
 			}
 		}
@@ -7060,26 +3761,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -7099,15 +3784,6 @@
 				custom_effect_tooltip = CONGO_gold_and_diamonds_tt
 			}
 			
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_political_power_factor = 0.15 tooltip = political_power_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_cic_to_overlord_factor = 0.10 tooltip = cic_to_overlord_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_mic_to_overlord_factor = 0.10 tooltip = mic_to_overlord_factor_tt }
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -7124,15 +3800,6 @@
 				custom_effect_tooltip = CONGO_gold_and_diamonds_tt
 			}
 			
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_political_power_factor = 0.15 tooltip = political_power_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_cic_to_overlord_factor = 0.10 tooltip = cic_to_overlord_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_mic_to_overlord_factor = 0.10 tooltip = mic_to_overlord_factor_tt }
-			}
 			
 		}
 
@@ -7159,11 +3826,10 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -7176,15 +3842,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_uranium_development_trust
-				}
-			}
 
 			IF = {
 				limit = {
@@ -7201,15 +3858,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				add_autonomy_score = { 
-					value = 100
-					localization = CONGO_uranium_development_trust
-				}
-			}
 
 			IF = {
 				limit = {
@@ -7243,7 +3891,7 @@
 		text_icon = CONGO_COG_focus_style
 
 		available = { 
-			original_tag = COG
+			always = no
 			OR = {
 				is_in_faction_with = BEL
 				is_subject_of = BEL
@@ -7251,7 +3899,6 @@
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -7264,19 +3911,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				add_autonomy_score = { 
-					value = 250
-					localization = CONGO_smuggle_uranium
-				}
-
-				custom_effect_tooltip = CONGO_smuggle_uranium_tt
-
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -7286,19 +3920,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				add_autonomy_score = { 
-					value = 250
-					localization = CONGO_smuggle_uranium
-				}
-
-				custom_effect_tooltip = CONGO_smuggle_uranium_tt
-
-			}
 
 		}
 
@@ -7328,26 +3949,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -7360,56 +3965,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = infrastructure
-							size > 0
-						}	
-					}
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = infrastructure
-							size > 0
-						}	
-					}
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_develop_infrastructure
-				}	
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -7419,56 +3974,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = infrastructure
-							size > 0
-						}	
-					}
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = infrastructure
-							size > 0
-						}	
-					}
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_develop_infrastructure
-				}	
-			}
 
 		}
 
@@ -7498,26 +4003,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -7530,58 +4019,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}	
-					}
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}	
-					}
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_new_vegetable_produce_markets
-				}	
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -7591,58 +4028,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}	
-					}
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				random_controlled_state = {
-					limit = {
-						is_core_of = COG
-						is_owned_by = COG
-						is_fully_controlled_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}	
-					}
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}	
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_new_vegetable_produce_markets
-				}
-			}
 
 		}
 
@@ -7668,7 +4053,7 @@
 		text_icon = CONGO_COG_focus_style
 
 		available = { 
-			original_tag = COG
+			always = no
 			OR = {
 				is_in_faction_with = BEL
 				is_subject_of = BEL
@@ -7679,7 +4064,6 @@
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -7692,30 +4076,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				add_autonomy_score = { 
-					value = 250
-					localization = CONGO_congolese_generals
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_army_leader_cost_factor = -1 tooltip = army_leader_cost_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_chief_of_army
-				show_ideas_tooltip = COG_justin_kokolo
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_military_high_command
-				show_ideas_tooltip = COG_louis_bobozo
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -7725,30 +4085,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				add_autonomy_score = { 
-					value = 250
-					localization = CONGO_congolese_generals
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_army_leader_cost_factor = -1 tooltip = army_leader_cost_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_chief_of_army
-				show_ideas_tooltip = COG_justin_kokolo
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_military_high_command
-				show_ideas_tooltip = COG_louis_bobozo
-			}
 
 		}
 
@@ -7778,29 +4114,13 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			#NOT = {
 			#	has_global_flag = COG_force_publique_reformed_flag
 			#}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -7813,22 +4133,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_experience_loss_factor = -0.1 tooltip = experience_loss_factor_tt }
-				add_to_variable = { BEL.COG_force_publique_army_morale_factor = 0.05 tooltip = army_morale_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_even_a_hospital_can_do_better
-				}	
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -7838,22 +4142,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				
-				custom_effect_tooltip = modify_COG_force_publique_tt
-				add_to_variable = { BEL.COG_force_publique_experience_loss_factor = -0.1 tooltip = experience_loss_factor_tt }
-				add_to_variable = { BEL.COG_force_publique_army_morale_factor = 0.05 tooltip = army_morale_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_even_a_hospital_can_do_better
-				}	
-			}
 
 		}
 
@@ -7878,29 +4166,22 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			AND = {
 				OR = {
 					888 = {
 						is_owned_and_controlled_by = BEL
 					}
-					888 = {
-						is_owned_and_controlled_by = COG
-					}
 				}
 				OR = {
 					977 = {
 						is_owned_and_controlled_by = BEL
-					}
-					977 = {
-						is_owned_and_controlled_by = COG
 					}
 				}
 			}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -7921,7 +4202,6 @@
 					limit = {
 						888 = {
 							OR = {
-								is_owned_and_controlled_by = COG
 								is_owned_and_controlled_by = BEL
 							}
 						}
@@ -7940,7 +4220,6 @@
 					limit = {
 						977 = {
 							OR = {
-								is_owned_and_controlled_by = COG
 								is_owned_and_controlled_by = BEL
 							}
 						}
@@ -7968,7 +4247,6 @@
 					limit = {
 						888 = {
 							OR = {
-								is_owned_and_controlled_by = COG
 								is_owned_and_controlled_by = BEL
 							}
 						}
@@ -7987,7 +4265,6 @@
 					limit = {
 						977 = {
 							OR = {
-								is_owned_and_controlled_by = COG
 								is_owned_and_controlled_by = BEL
 							}
 						}
@@ -8024,7 +4301,7 @@
 		search_filters = { FOCUS_FILTER_TFV_AUTONOMY }
 
 		available = { 
-			original_tag = COG
+			always = no
 			OR = {
 				is_in_faction_with = BEL
 				is_subject_of = BEL
@@ -8032,7 +4309,6 @@
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -8045,78 +4321,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				random_state = {
-					limit = {
-						is_core_of = COG
-						is_fully_controlled_by = COG
-						is_owned_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-					}
-					prioritize = { 538 }
-					add_extra_state_shared_building_slots = 1
-				}
-				random_state = {
-					limit = {
-						is_core_of = COG
-						is_fully_controlled_by = COG
-						is_owned_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-					}
-					prioritize = { 890 }
-					add_extra_state_shared_building_slots = 1
-				}
-				random_state = {
-					limit = {
-						is_core_of = COG
-						is_fully_controlled_by = COG
-						is_owned_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-					}
-					prioritize = { 888 }
-					add_extra_state_shared_building_slots = 1
-				}
-				random_state = {
-					limit = {
-						is_core_of = COG
-						is_fully_controlled_by = COG
-						is_owned_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-					}
-					prioritize = { 889 }
-					add_extra_state_shared_building_slots = 1
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 250
-					localization = CONGO_smuggle_diamonds
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = CONGO_smuggle_diamonds_tt
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -8125,78 +4329,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				random_state = {
-					limit = {
-						is_core_of = COG
-						is_fully_controlled_by = COG
-						is_owned_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-					}
-					prioritize = { 538 }
-					add_extra_state_shared_building_slots = 1
-				}
-				random_state = {
-					limit = {
-						is_core_of = COG
-						is_fully_controlled_by = COG
-						is_owned_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-					}
-					prioritize = { 890 }
-					add_extra_state_shared_building_slots = 1
-				}
-				random_state = {
-					limit = {
-						is_core_of = COG
-						is_fully_controlled_by = COG
-						is_owned_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-					}
-					prioritize = { 888 }
-					add_extra_state_shared_building_slots = 1
-				}
-				random_state = {
-					limit = {
-						is_core_of = COG
-						is_fully_controlled_by = COG
-						is_owned_by = COG
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-					}
-					prioritize = { 889 }
-					add_extra_state_shared_building_slots = 1
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = 250
-					localization = CONGO_smuggle_diamonds
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = CONGO_smuggle_diamonds_tt
-			}
 
 		}
 
@@ -8226,26 +4358,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -8258,27 +4374,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_production_speed_infrastructure_factor = 0.1 tooltip = production_speed_infrastructure_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_production_speed_supply_node_factor = 0.15 tooltip = production_speed_supply_node_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_office_des_transports_coloniaux
-				}	
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_industrial_concern
-				show_ideas_tooltip = COG_transports_et_ports
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -8288,20 +4383,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_production_speed_infrastructure_factor = 0.1 tooltip = production_speed_infrastructure_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_production_speed_supply_node_factor = 0.15 tooltip = production_speed_supply_node_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_industrial_concern
-				show_ideas_tooltip = COG_transports_et_ports
-			}
 			
 		}
 
@@ -8331,26 +4412,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -8363,22 +4428,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_local_resources_factor = 0.1 tooltip = local_resources_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_stability_factor = 0.1 tooltip = stability_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_improved_employment_contracts
-				}
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -8388,22 +4437,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_local_resources_factor = 0.1 tooltip = local_resources_factor_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_stability_factor = 0.1 tooltip = stability_factor_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -100
-					localization = CONGO_improved_employment_contracts
-				}
-			}
 			
 		}
 
@@ -8429,11 +4462,10 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -8446,18 +4478,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_industrial_capacity_dockyard = 0.1 tooltip = industrial_capacity_dockyard_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_industrial_concern
-				show_ideas_tooltip = COG_colonial_maritime_company
-			}
 
 			IF = {
 				limit = {
@@ -8480,18 +4500,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_industrial_capacity_dockyard = 0.1 tooltip = industrial_capacity_dockyard_tt }
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = available_industrial_concern
-				show_ideas_tooltip = COG_colonial_maritime_company
-			}
 
 			IF = {
 				limit = {
@@ -8532,26 +4540,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -8573,25 +4565,7 @@
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				add_ideas = COG_heat_resistant_cobalt_small_idea
-			}
 
-			IF = {
-				limit = {
-					original_tag = COG
-					COG = {
-						owns_state = 889
-						controls_state = 889
-					}
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = CONGO_cobalt_mine_tt
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -8610,25 +4584,7 @@
 
 			custom_effect_tooltip = generic_skip_one_line_tt 
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				add_ideas = COG_heat_resistant_cobalt_small_idea
-			}
 
-			IF = {
-				limit = {
-					original_tag = COG
-					COG = {
-						owns_state = 889
-						controls_state = 889
-					}
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				custom_effect_tooltip = CONGO_cobalt_mine_tt
-			}
 
 		}
 
@@ -8656,26 +4612,10 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -8697,12 +4637,6 @@
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				add_ideas = COG_copper_cartridges_small_idea
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -8721,12 +4655,6 @@
 
 			custom_effect_tooltip = generic_skip_one_line_tt 
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				add_ideas = COG_copper_cartridges_small_idea
-			}
 
 		}
 
@@ -8752,7 +4680,7 @@
 		text_icon = CONGO_COG_focus_style
 
 		available = { 
-			original_tag = COG
+			always = no
 			OR = {
 				is_in_faction_with = BEL
 				is_subject_of = BEL
@@ -8760,7 +4688,6 @@
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -8773,12 +4700,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				add_research_slot = 1
-			}
 
 			hidden_effect = {
 				CONGO_one_more_focus_done = yes
@@ -8787,12 +4708,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				add_research_slot = 1
-			}
 
 		}
 
@@ -8822,27 +4737,11 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			CONGO_at_least_fourteen_focuses_done = yes
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -8855,16 +4754,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_autonomy_gain = 0.2 tooltip = autonomy_gain_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_autonomy_gain_global_factor = 0.05 tooltip = autonomy_gain_global_factor_tt }	
-
-			}
 
 			IF = {
 				limit = {
@@ -8883,16 +4772,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = modify_COG_belgian_congo_colonial_dynamic_modifier_tt
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_autonomy_gain = 0.2 tooltip = autonomy_gain_tt }
-				add_to_variable = { BEL.COG_belgian_congo_colonial_dynamic_modifier_autonomy_gain_global_factor = 0.05 tooltip = autonomy_gain_global_factor_tt }	
-
-			}
 
 			IF = {
 				limit = {
@@ -8929,29 +4808,13 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			NOT = { 
 				has_global_flag = COG_force_publique_reformed_flag
 			}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -8994,32 +4857,15 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
+			always = no
 			295 = {
 				OR = {
-					is_owned_and_controlled_by = COG
 					is_owned_and_controlled_by = BEL
 				}
 			}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -9032,24 +4878,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					AND = {
-						original_tag = COG
-					}
-					owns_state = 295
-				}
-				
-				295 = {
-					add_extra_state_shared_building_slots = 3
-					add_building_construction = {
-						type = dockyard
-						level = 3
-						instant_build = yes
-					}	
-				}
-
-			}
 
 			IF = {
 				limit = {
@@ -9078,24 +4906,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					AND = {
-						original_tag = COG
-					}
-					owns_state = 295
-				}
-				
-				295 = {
-					add_extra_state_shared_building_slots = 3
-					add_building_construction = {
-						type = dockyard
-						level = 3
-						instant_build = yes
-					}	
-				}
-
-			}
 
 			IF = {
 				limit = {
@@ -9140,7 +4950,7 @@
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL FOCUS_FILTER_TFV_AUTONOMY }
 
 		available = { 
-			original_tag = COG
+			always = no
 			any_country_with_original_tag = {
 				original_tag_to_check = SOV
 				has_government = communism
@@ -9154,79 +4964,11 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				add_autonomy_score = { 
-					value = 250
-					localization = CONGO_soviet_interest
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment
-					amount = 1500
-					producer = SOV
-				}	
-				add_equipment_to_stockpile = { 
-					type = support_equipment
-					amount = 250
-					producer = SOV
-				}	
-				add_equipment_to_stockpile = { 
-					type = artillery_equipment
-					amount = 150
-					producer = SOV
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_popularity = {
-					ideology = communism
-					popularity = 0.15
-				}	
-			}
 
 		}
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				add_autonomy_score = { 
-					value = 250
-					localization = CONGO_soviet_interest
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment
-					amount = 1500
-					producer = SOV
-				}	
-				add_equipment_to_stockpile = { 
-					type = support_equipment
-					amount = 250
-					producer = SOV
-				}	
-				add_equipment_to_stockpile = { 
-					type = artillery_equipment
-					amount = 150
-					producer = SOV
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_popularity = {
-					ideology = communism
-					popularity = 0.15
-				}	
-			}
 
 		}
 
@@ -9253,35 +4995,17 @@
 		text_icon = CONGO_COG_focus_style
 
 		available = { 
-			original_tag = COG
+			always = no
 			is_subject_of = BEL
-			NOT = {
-				has_completed_focus = COG_national_committee_for_liberation
-			}
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
-			COG = {
-				OR = {
-					has_autonomy_state = autonomy_colony
-					has_autonomy_state = autonomy_dominion
-					has_autonomy_state = autonomy_satellite
-				}
-			}
+			always = no
 		} 
 
-		bypass = {
-			AND = {
-				original_tag = COG
-				NOT = {
-					is_subject_of = BEL
-				} 
-			}
-		} 
 
 		available_if_capitulated = yes
 
@@ -9290,24 +5014,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				add_autonomy_score = { 
-					value = 500 
-					localization = CONGO_whispers_of_independence
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-				custom_effect_tooltip = congo_more_options_to_threaten_tt
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				country_event = {
-					id = congo_independence_struggle.1
-					hours = 0
-				}
-			}
 
 			hidden_effect = {
 				set_global_flag = COG_BEL_negotiations_ongoing_flag
@@ -9316,24 +5022,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				add_autonomy_score = { 
-					value = 500 
-					localization = CONGO_whispers_of_independence
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-				custom_effect_tooltip = congo_more_options_to_threaten_tt
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				country_event = {
-					id = congo_independence_struggle.1
-					hours = 0
-				}
-			}
 
 		}
 
@@ -9362,13 +5050,8 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
-			COG = {
-				OR = {
-					has_autonomy_state = autonomy_integrated_puppet
-					has_autonomy_state = autonomy_reichskommissariat
-				}
-			}
+			always = no
+			always = no
 			NOT = {
 				OR = {
 					has_global_flag = CONGO_independence_war_ongoing
@@ -9390,23 +5073,6 @@
 
 				custom_effect_tooltip = generic_skip_one_line_tt
 
-				every_country = {
-					limit = {
-						OR = {
-							original_tag = COG
-							original_tag = KAT
-							original_tag = RWA
-							original_tag = BRD
-						}
-						is_subject_of = ROOT
-					}
-					ROOT = {
-						annex_country = {
-							target = PREV
-							transfer_troops = yes
-						}	
-					} 
-				}
 			}
 
 		}  
@@ -9422,23 +5088,6 @@
 
 				custom_effect_tooltip = generic_skip_one_line_tt
 
-				every_country = {
-					limit = {
-						OR = {
-							original_tag = COG
-							original_tag = KAT
-							original_tag = RWA
-							original_tag = BRD
-						}
-						is_subject_of = ROOT
-					}
-					ROOT = {
-						annex_country = {
-							target = PREV
-							transfer_troops = yes
-						}	
-					}
-				}
 			}
 
 		}
@@ -9472,15 +5121,8 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
-			COG = {
-				OR = {
-					has_autonomy_state = autonomy_integrated_puppet
-					has_autonomy_state = autonomy_puppet
-					has_autonomy_state = autonomy_reichsprotectorate
-					has_autonomy_state = autonomy_reichskommissariat
-				}
-			}
+			always = no
+			always = no
 			NOT = {
 				OR = {
 					has_global_flag = CONGO_independence_war_ongoing
@@ -9496,38 +5138,6 @@
 			IF = {
 				limit = {
 					original_tag = BEL
-				}
-				IF = {
-					limit = {
-						COG = {
-							has_autonomy_state = autonomy_puppet
-						}
-					}
-					BEL = {
-						set_autonomy = {
-							target = COG
-							autonomy_state = autonomy_integrated_puppet
-							freedom_level = 0.5 
-							end_wars  = no
-							end_civil_wars = no
-						}
-					}
-				}
-				IF = {
-					limit = {
-						COG = {
-							has_autonomy_state = autonomy_reichsprotectorate
-						}
-					}
-					BEL = {
-						set_autonomy = {
-							target = COG
-							autonomy_state = autonomy_reichskommissariat
-							freedom_level = 0.5 
-							end_wars  = no
-							end_civil_wars = no
-						}
-					}
 				}
 				#custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -9548,38 +5158,6 @@
 			IF = {
 				limit = {
 					original_tag = BEL
-				}
-				IF = {
-					limit = {
-						COG = {
-							has_autonomy_state = autonomy_puppet
-						}
-					}
-					BEL = {
-						set_autonomy = {
-							target = COG
-							autonomy_state = autonomy_integrated_puppet
-							freedom_level = 0.5 
-							end_wars  = no
-							end_civil_wars = no
-						}
-					}
-				}
-				IF = {
-					limit = {
-						COG = {
-							has_autonomy_state = autonomy_reichsprotectorate
-						}
-					}
-					BEL = {
-						set_autonomy = {
-							target = COG
-							autonomy_state = autonomy_reichskommissariat
-							freedom_level = 0.5 
-							end_wars  = no
-							end_civil_wars = no
-						}
-					}
 				}
 				#custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -9625,31 +5203,8 @@
 		}
 
 		available = { 
-			OR = {
-				AND = {
-					original_tag = BEL
-					BEL = {
-						any_subject_country = {
-							original_tag = COG
-						}
-					}
-				}
-				AND = {
-					original_tag = COG
-					COG = {
-						is_subject_of = BEL
-					}
-				}
-			}
-			NOT = {
-				has_completed_focus = COG_national_committee_for_liberation
-			}
-			COG = {
-				OR = {
-					has_autonomy_state = autonomy_dominion
-					has_autonomy_state = autonomy_satellite
-				}
-			}
+			always = no
+			always = no
 			has_completed_focus = CONGO_whispers_of_independence
 			NOT = {
 				OR = {
@@ -9666,27 +5221,11 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = CONGO_dominion_of_congo_tt
-
-			}
 
 		}
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-
-				custom_effect_tooltip = CONGO_dominion_of_congo_tt
-
-			}
 
 		}
 
@@ -9714,20 +5253,12 @@
 		text_icon = CONGO_COG_focus_style
 
 		available = { 
-			original_tag = COG
+			always = no
 			OR = {
 				is_in_faction_with = BEL
 				is_subject_of = BEL
 			}
-			NOT = {
-				has_completed_focus = COG_national_committee_for_liberation
-			}
-			COG = {
-				OR = {
-					has_autonomy_state = autonomy_dominion
-					has_autonomy_state = autonomy_satellite
-				}
-			}
+			always = no
 			NOT = {
 				OR = {
 					has_global_flag = CONGO_independence_war_ongoing
@@ -9736,176 +5267,16 @@
 			}
 		} 
 
-		bypass = {
-			COG = {
-				is_subject = no
-				NOT = {
-					any_country_with_original_tag = {
-						exists = yes
-						original_tag_to_check = COG
-						has_war_with = PREV
-					}
-				}
-			}
-		}
 
 		available_if_capitulated = yes
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				IF = {
-					limit = {
-						COG = {
-							is_subject_of = BEL
-						}
-					}
-					BEL = {
-						set_autonomy = {
-							target = COG
-							autonomy_state = autonomy_free
-							freedom_level = 1
-							end_wars  = no
-							end_civil_wars = no
-						}
-					}
-					IF = {
-						limit = {
-							NOT = {
-								has_global_flag = COG_stays_in_bel_faction_flag
-							}
-						}
-						COG = {
-							leave_faction = yes
-						}
-					}
-				}
-				IF = {
-					limit = {
-						COG = {
-							has_cosmetic_tag = COG_belgian_congo
-						}
-					}
-					COG = {
-						drop_cosmetic_tag = yes
-						set_politics = {
-							ruling_party = democratic
-							elections_allowed = yes
-						}	
-						add_popularity = {
-							ideology = democratic
-							popularity = 0.25
-						}	
-						add_popularity = {
-							ideology = communism
-							popularity = 0.1
-						}	 
-					}
-					
-				}
-
-				hidden_effect = {
-
-					IF = {
-						limit = {
-							COG = {
-								has_idea = BEL_albert_de_vleeschauwer
-							}
-						}
-						remove_ideas = BEL_albert_de_vleeschauwer
-					}
-
-					set_party_name = {
-						ideology = neutrality
-						long_name = house_of_agua_rosada_long
-						name = house_of_agua_rosada
-					}
-
-					add_country_leader_role = {
-						character =  COG_pedro_vii_alfonso
-						promote_leader = yes
-						country_leader = {
-							ideology = despotism
-							expire = "1969.1.1.1"
-							traits = { manikongo_of_kongo } 
-						}
-					}
-
-				}
-
-			}
 
 		}
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				IF = {
-					limit = {
-						COG = {
-							is_subject_of = BEL
-						}
-					}
-					BEL = {
-						set_autonomy = {
-							target = COG
-							autonomy_state = autonomy_free
-							freedom_level = 1
-							end_wars  = no
-							end_civil_wars = no
-						}
-					}
-					IF = {
-						limit = {
-							NOT = {
-								has_global_flag = COG_stays_in_bel_faction_flag
-							}
-						}
-						COG = {
-							leave_faction = yes
-						}
-					}
-				}
-				IF = {
-					limit = {
-						COG = {
-							has_cosmetic_tag = COG_belgian_congo
-						}
-					}
-					COG = {
-						drop_cosmetic_tag = yes
-						set_politics = {
-							ruling_party = democratic
-							elections_allowed = yes
-						}	
-						add_popularity = {
-							ideology = democratic
-							popularity = 0.25
-						}	
-						add_popularity = {
-							ideology = communism
-							popularity = 0.1
-						}	
-					}
-					
-				}
-				hidden_effect = {
-					IF = {
-						limit = {
-							COG = {
-								has_idea = BEL_albert_de_vleeschauwer
-							}
-						}
-						remove_ideas = BEL_albert_de_vleeschauwer
-					}
-				}
-			}
 
 		}
 
@@ -9937,11 +5308,10 @@
 
 		available = { 
 			original_tag = BEL
-			has_subject = COG
+			always = no
 			NOT = {	
 				OR = {
 					has_war_with = BEL
-					has_war_with = COG
 					has_global_flag = CONGO_independence_war_ongoing
 				}
 			}
@@ -9954,18 +5324,6 @@
 
 		completion_reward_joint_originator = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				custom_effect_tooltip = CONGO_establish_cometro_tt
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -250
-					localization = CONGO_establish_cometro
-				}
-			}
 
 			IF = {
 				limit = {
@@ -9992,18 +5350,6 @@
 
 		completion_reward_joint_member = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				custom_effect_tooltip = CONGO_establish_cometro_tt
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				add_autonomy_score = { 
-					value = -250
-					localization = CONGO_establish_cometro
-				}
-			}
 
 			IF = {
 				limit = {
@@ -10050,7 +5396,7 @@
 		text_icon = CONGO_COG_focus_style
 
 		available = { 
-			original_tag = COG
+			always = no
 			is_subject = no
 			has_civil_war = no
 			NOT = {
@@ -10064,74 +5410,12 @@
 
 		completion_reward = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				IF = {
-					limit = { NOT = { is_faction_leader = yes } }
-					IF = {
-						limit = {
-							has_dlc = "No Compromise, No Surrender"
-						}
-						set_rule = { can_create_factions = yes }
-						create_faction_from_template = faction_template_COG_african_union_faction
-						add_faction_initiative = 1
-					}
-					ELSE = {
-						set_rule = { can_create_factions = yes }
-						create_faction_from_template = faction_template_COG_african_union_faction
-					}
-					every_other_country = {
-						limit = { is_subject_of = ROOT }
-						ROOT = {
-							add_to_faction = PREV  
-						}
-					}
-					every_other_country = {
-						limit = {
-							capital_scope = {
-								is_on_continent = africa
-							}
-							is_subject = no 
-							is_in_faction = no
-						}
-						country_event = { id = generic.5 }
-					}
-				}
-			}
 
 			IF = {
 				limit = {
 					original_tag = BEL
 				}
 				effect_tooltip = {
-					COG = {
-						IF = {
-							limit = { 
-								NOT = { 
-									is_faction_leader = yes 
-								} 
-							}
-							create_faction = ETH_african_union_faction
-							every_country = {
-								limit = { is_subject_of = COG }
-								COG = {
-									add_to_faction = PREV  
-								}
-							}
-							every_country = {
-								limit = {
-									capital_scope = {
-										is_on_continent = africa
-									}
-									is_subject = no
-									is_in_faction = no
-								}
-								country_event = { id = generic.5 }
-							}
-						}
-					}
 				}
 			}
 
@@ -10162,7 +5446,7 @@
 		text_icon = CONGO_COG_focus_style 
 
 		available = { 
-			original_tag = COG
+			always = no
 			is_subject = no
 			has_civil_war = no
 			NOT = {
@@ -10174,75 +5458,6 @@
 
 		completion_reward = {
 
-			IF = {
-				limit = {
-					original_tag = COG
-				}
-				every_state = {
-					limit = {
-						OR = {
-							region = 271
-							region = 272
-							region = 227
-							region = 184
-							region = 183
-							region = 224
-							state = 705
-						}
-						NOT = {
-							OR = {
-								is_claimed_by = ROOT
-								is_owned_by = ROOT
-								is_core_of = ROOT
-							}
-						}
-					}
-					add_claim_by = ROOT
-				}
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-
-				every_other_country = {
-					limit = {
-						AND = { 
-							OR = {
-								owns_state = 891
-								owns_state = 892
-								owns_state = 540
-								owns_state = 796
-								owns_state = 295
-								owns_state = 888
-								owns_state = 889
-								owns_state = 890
-								owns_state = 538
-								owns_state = 718
-								owns_state = 769
-								owns_state = 768
-								owns_state = 772
-								owns_state = 539
-								owns_state = 297
-								owns_state = 705
-								owns_state = 773
-								owns_state = 660
-								owns_state = 774
-							}
-							NOT = {
-								OR = {
-									has_war_with = ROOT
-									original_tag = ROOT
-									is_subject_of = ROOT
-								}
-							}
-						}
-					}
-					ROOT = {
-						create_wargoal = {
-							type = take_claimed_state
-							target = PREV
-						}
-					}	
-				}
-			}
 
 			IF = {
 				limit = {
@@ -10260,15 +5475,7 @@
 								region = 224
 								state = 705
 							}
-							NOT = {
-								OR = {
-									is_claimed_by = COG
-									is_owned_by = COG
-									is_core_of = COG
-								}
-							}
 						}
-						add_claim_by = COG
 					}
 
 					custom_effect_tooltip = generic_skip_one_line_tt
@@ -10297,21 +5504,8 @@
 									owns_state = 660
 									owns_state = 774
 								}
-								NOT = {
-									OR = {
-										has_war_with = COG
-										original_tag = COG
-										is_subject_of = COG
-									}
-								}
 							}
 						}
-						COG = {
-							create_wargoal = {
-								type = take_claimed_state
-								target = PREV
-							}
-						}	
 					}
 				}
 			}

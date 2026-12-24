@@ -548,13 +548,11 @@ country_event = { #NZL: Choice to become Australian
 			}
 			hidden_effect = {
 				AST = { country_event = { id = AST_diplomatic_events.14 days = 7 } }
-				NZL = { country_event = { id = AST_diplomatic_events.14 days = 6 } }
 			}
 
 			ELSE = { #Referendum fail
 				hidden_effect = {
 					AST = { country_event = { id = AST_diplomatic_events.15 days = 7 } }
-					NZL = { country_event = { id = AST_diplomatic_events.15 days = 7 } }
 				}
 			}
 		}
@@ -589,25 +587,15 @@ country_event = { #NZL referendum success
 			}
 			custom_effect_tooltip = AST_reclaim_the_lost_territory_tt
 			hidden_effect = {
-				NZL = {
-					transfer_units_fraction = {
-						target = AST         # the recipient
-						size = 1             # [0,1] Default value for the ratio below if they are not specified
-						stockpile_ratio = 1  # [0,1] Overrides size modifier for the stockpiled equipment and fuel
-						army_ratio = 1       # [0,1] Overrides size modifier for army
-						navy_ratio = 1      # [0,1] Overrides size modifier for navy
-						air_ratio = 1        # [0,1] Overrides size modifier for air		
-					}
-				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			AST = { annex_country = { target = NZL } }
+			AST = { }
 		
 			ELSE = {
 				effect_tooltip = {
 					custom_effect_tooltip = AST_reclaim_the_lost_territory_tt
 					custom_effect_tooltip = generic_skip_one_line_tt
-					AST = { annex_country = { target = NZL } }
+					AST = { }
 				}
 			}
 		}
@@ -694,9 +682,6 @@ country_event = { #INS: Australian request to puppet/military access
 
 		trigger = {
 			AST = { 
-				NOT = {
-		  			has_military_access_to = INS
-		  		}
 			}
 		}
 
@@ -738,13 +723,8 @@ country_event = { #INS agree
 				has_country_flag = AST_INS_puppet
 			}
 			AST = {
-				puppet = INS
 			}
 			hidden_effect = {
-				INS = {
-					drop_cosmetic_tag = yes
-					set_cosmetic_tag = INS_subject
-				}
 			}
 
 			ELSE = {
@@ -752,11 +732,6 @@ country_event = { #INS agree
 					has_country_flag = AST_INS_military_access
 				}
 
-				diplomatic_relation = {
-  					country = INS
- 					relation = military_access
-  					active = yes
-  				}
 			}
 		}
 	}
@@ -1103,29 +1078,7 @@ country_event = { #ENG: Choice to create a pacific commonwealth under Australian
 				} 
 			}
 
-		IF = {	
-			limit = { 
-				MAL = {
-					is_puppet_of = ENG
-				}
-			}
-			AST = {
-				set_country_flag = AST_canberra_rule_mal
-				annex_country = { target = MAL }
-			}
-		}
 
-		IF = {	
-			limit = { 
-				BRM = { 
-					is_puppet_of = ENG	
-				}
-			}
-			AST = {
-				set_country_flag = AST_canberra_rule_brm
-				annex_country = { target = BRM }
-			}
-		}
 
 		hidden_effect = {
 			AST = { country_event = { id = AST_diplomatic_events.26 hours = 3 } }
@@ -1179,7 +1132,6 @@ country_event = { #UK agrees for Australia to create Pacific Commonwealth
 					has_country_flag = AST_canberra_rule_mal
 				}
 				AST = {
-					annex_country = { target = MAL }
 				}
 			}
 
@@ -1188,7 +1140,6 @@ country_event = { #UK agrees for Australia to create Pacific Commonwealth
 					has_country_flag = AST_canberra_rule_brm
 				}
 				AST = {
-					annex_country = { target = BRM }
 				}
 			}
 		}
@@ -1672,19 +1623,6 @@ country_event = { #JAP agreed to divide Pacific territories
 			IF = { #Only for tooltip
 			    limit = {
 			        OR = {
-			            BRM = { 
-			            	OR = {
-			            		is_subject_of = AST 
-			            		has_country_flag = AST_brm_puppet_to_jap
-			            	}
-			            }
-			            any_state = {
-			                is_core_of = BRM
-			                OR = {
-				                is_controlled_by = AST
-				                has_state_flag = AST_transfer_to_jap
-				            }
-			            }
 			            any_state = {
 			            	OR = {
 				                is_controlled_by = AST
@@ -1708,16 +1646,6 @@ country_event = { #JAP agreed to divide Pacific territories
 				custom_effect_tooltip = AST_dividing_the_pacific_tt3
 			}
 
-			IF = {
-				limit = {
-					BRM = { 
-						has_country_flag = AST_brm_puppet_to_jap
-					}
-				}
-				JAP = {
-					puppet = BRM
-				}	
-			}
 
 			every_state = {
 				limit = {
@@ -1755,7 +1683,6 @@ country_event = { #BRM: Overlordship is transferred to JAP
 
 		effect_tooltip = {
 			JAP = {
-				puppet = BRM
 			}
 		}
 	}
@@ -2405,16 +2332,6 @@ country_event = { #AST offers IRE an Anti-British Pact
 			active = no
 		}
 		AST = {
-			diplomatic_relation = {
-				country = IRE
-				relation = military_access
-				active = yes
-			}
-			diplomatic_relation = {
-				country = IRE
-				relation = docking_rights
-				active = yes
-			}
 		}
 		diplomatic_relation = {
 			country = AST
@@ -2427,7 +2344,6 @@ country_event = { #AST offers IRE an Anti-British Pact
 		set_country_flag = AST_IRE_joined_anti_britain_pact
 		custom_effect_tooltip = AST_ireland_anti_british_pact_offer_accept_later_tt
 		AST = {
-			activate_mission = AST_northern_ireland_rises_up
 			119 = {
 				set_demilitarized_zone = yes
 			}
@@ -2750,23 +2666,16 @@ country_event = { #USA: AST requests PHI
     option = { 
 		name = AST_diplomatic_events.74.a
 		 trigger = {
-	        PHI = {
-	        	is_subject_of = USA
-	        }
+	        always = no
 	    }
 		ai_chance = {
 	 		base = 1 
 		}
 
 		AST = {
-			puppet = PHI
 		}
 
 		hidden_effect = {
-			PHI = {
-				drop_cosmetic_tag = yes
-				set_cosmetic_tag = PHI_second_republic_tag_fascism
-			}
         	AST = { country_event = { id = AST_diplomatic_events.75 hours = 3 } }
         }
     }
@@ -2796,7 +2705,6 @@ country_event = { #USA gives PHI
     
 		effect_tooltip = {
 			AST = {
-				puppet = PHI
 			}
 		}
     }
@@ -3135,7 +3043,6 @@ country_event = { #INS/Solomons/Hebrides & Caledonia transfers to AST
 
 			custom_override_tooltip = {
 				tooltip = AST_protector_of_the_indies_tt
-				annex_country = { target = INS transfer_troops = yes }
 			}
 		}
 	}
@@ -3200,14 +3107,6 @@ country_event = { #INS/Solomons/Hebrides & Caledonia doesn't transfer to AST
 			}
 
 			effect_tooltip = {
-				INS = {
-					every_owned_state = {
-						limit = { 
-							is_fully_controlled_by = INS
-						}
-						transfer_state_to = AST
-					}
-				}
 			}
 		}
 	}
@@ -4231,14 +4130,6 @@ country_event = { # Revolution breaks out in Malaya, communist forces need a mai
 	option = {
 		name = AST_union_control_events.3.a
 		set_country_flag = AST_malaya_foothold_raid_unlocked
-		every_country = {
-			limit = {
-				has_country_flag = AST_instigated_communist_civil_war
-				has_government = communism
-				any_owned_state = { is_core_of = MAL }
-			}
-			save_global_event_target_as = AST_malaya_cw_communist_country
-		}
 		custom_effect_tooltip = AST_malaya_foothold_raid_unlock_tt
 	}
 }

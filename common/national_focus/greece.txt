@@ -2596,6 +2596,7 @@ focus_tree = {
 
 		available = {
 			is_subject = no
+			is_in_faction = no
 		}
 
 		bypass = {
@@ -2849,7 +2850,6 @@ focus_tree = {
 					}
 				}
 				AND = {
-					CYP = { exists = no }
 					ENG = { 
 						NOT = { 
 							owns_state = 183
@@ -2866,10 +2866,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
 			if = { 
-				limit = { 
-					CYP = { exists = yes }
-				}
-				CYP = { country_event = { id = bftb_greece.55 } }
+				limit = { always = no }
 			}
 			else = { 
 				ENG = { country_event = { id = bftb_greece.58 } }
@@ -4558,10 +4555,6 @@ focus_tree = {
 						183 = {
 							is_fully_controlled_by = ROOT
 						}
-						CYP = {
-							is_subject_of = ROOT
-							controls_state = 183
-						}
 					}
 				}		
 				183 = {
@@ -4637,19 +4630,6 @@ focus_tree = {
 						183 = { is_owned_by = GRE }
 						NOT = { 183 = { is_core_of = GRE } }
 					}
-					add_state_core = 183
-				}
-				if = {
-					limit = {
-						CYP = {
-							is_subject_of = ROOT
-							owns_state = 183
-						}
-					}
-					annex_country = {
-						target = CYP
-						transfer_troops = yes
-					}	
 					add_state_core = 183
 				}
 			}
@@ -5248,13 +5228,13 @@ focus_tree = {
 				name = GRE_a_modern_navy
 				bonus = 0.75
 				uses = 1
-				category = dd_tech
+				category = cat_destroyer_tech
 			}
 			add_tech_bonus = {
 				name = GRE_a_modern_navy
 				bonus = 0.75
 				uses = 1
-				category = ss_tech
+				category = cat_submarine_tech
 			}
 		}
 	}	
@@ -5304,8 +5284,7 @@ focus_tree = {
 				name = GRE_a_fleet_fit_for_the_aegean
 				bonus = 1.0
 				uses = 1
-				category = bb_tech
-				category = bc_tech
+				category = cat_battleship_tech
 			}
 			add_doctrine_cost_reduction = {
 				name = GRE_a_fleet_fit_for_the_aegean
@@ -5333,7 +5312,7 @@ focus_tree = {
 				name = GRE_disrupting_the_great_powers
 				bonus = 0.75
 				uses = 1
-				category = ss_tech
+				category = cat_submarine_tech
 			}
 			add_doctrine_cost_reduction = {
 				name = GRE_disrupting_the_great_powers
@@ -5363,13 +5342,13 @@ focus_tree = {
  					name = GRE_the_cannon
 					bonus = 1.00
 					uses = 1
-					category = bb_tech
+					category = cat_battleship_tech
 				}
 				add_tech_bonus = {
 					name = GRE_the_cannon
 					bonus = 0.5
 					uses = 3
-					category = naval_equipment
+					category = cat_naval_tech
 				}
  			}	
 			else = {
@@ -5397,13 +5376,13 @@ focus_tree = {
 					name = GRE_the_torpedo
 					bonus = 0.5
 					uses = 2
-					category = ss_tech
+					category = cat_submarine_tech
 				}
 				add_tech_bonus = {
 					name = GRE_the_torpedo
 					bonus = 1.00
 					uses = 1
-					category = naval_equipment
+					category = cat_naval_tech
 				}
  			}	
 			else = {
@@ -5672,7 +5651,7 @@ focus_tree = {
 				name = GRE_destroying_our_foes
 				cost_reduction = 0.5
 				uses = 2
-				category = air_doctrine
+				category = cat_air_doctrine
 			}
 			add_mastery_bonus = {
 				name = GRE_destroying_our_foes
@@ -5708,7 +5687,7 @@ focus_tree = {
 				name = GRE_protecting_our_skies
 				cost_reduction = 0.25
 				uses = 2
-				category = air_doctrine
+				category = cat_air_doctrine
 			}
 			add_mastery_bonus = {
 				name = GRE_protecting_our_skies
@@ -5910,7 +5889,7 @@ focus_tree = {
 				name = GRE_thema_nautikon
 				bonus = 1.0
 				uses = 2
-				category = bb_tech
+				category = cat_battleship_tech
 			}
 		}
 	}		

@@ -1,97 +1,166 @@
-#####################
+# TPMP MIOs of MAN. Each is a country copy of a generic archetype (include) with its own name and icon.
+# The trait trees live in the TPMP_generic_*_organizations.txt files.
 
- ## #  # ### ###   ## 
-#   #  #  #  #  # #   
- #  ####  #  ###   #  
-  # #  #  #  #      # 
-##  #  # ### #    ##  
- 
-#####################
+### Tanks ###
 
+MAN_production_tank_organization = {
+	include = TPMP_generic_production_tank_organization
 
-
-###########################
-
-###  #    ##  #  # ###  ## 
-#  # #   #  # ## # #   #   
-###  #   #### # ## ##   #  
-#    #   #  # #  # #     # 
-#    ### #  # #  # ### ##  
-
-###########################
-MAN_mamc_organization = {
-	include = generic_light_aircraft_organization
-	icon = GFX_idea_generic_air_manufacturer_1
-	
-	allowed = {	
+	allowed = {
 		original_tag = MAN
-		NOT = { has_dlc = "Waking the Tiger" }
+	}
+
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
 	}
 
 	available = {
-		owner = { controls_state = 714 }
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
 	}
 }
 
-MAN_mamc_light_organization = {
-	include = generic_light_aircraft_organization
-	icon = GFX_idea_generic_air_manufacturer_1
-	allowed = {	
+### Infantry ###
+
+MAN_mukden_arsenal_organization = {
+	include = TPMP_generic_standard_infantry_organization
+	icon = GFX_idea_CHI_mukden
+
+	allowed = {
 		original_tag = MAN
-		has_dlc = "Waking the Tiger"
+	}
+
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
 	}
 
 	available = {
-		owner = { 
-			custom_trigger_tooltip = {
-				tooltip = MAN_has_completed_mamc_focus_tt
-				OR = {
-					has_completed_focus = MAN_mamc 
-					has_completed_focus = MAN_tsr_mamc 
-				}
-			}
-		}
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
 	}
 }
 
-MAN_mamc_medium_organization = {
-	include = generic_medium_aircraft_organization
-	icon = GFX_idea_generic_air_manufacturer_1
-	allowed = {	
+MAN_nagoya_arsenal_organization = {
+	include = TPMP_generic_production_infantry_organization
+	icon = GFX_idea_JAP_nagoya_arsenal
+
+	allowed = {
 		original_tag = MAN
-		has_dlc = "Waking the Tiger"
+	}
+
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
 	}
 
 	available = {
-		owner = { 
-			custom_trigger_tooltip = {
-				tooltip = MAN_has_completed_mamc_focus_tt
-				OR = {
-					has_completed_focus = MAN_mamc 
-					has_completed_focus = MAN_tsr_mamc 
-				}
-			}
-		}
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
 	}
 }
 
-MAN_mamc_heavy_organization = {
-	include = generic_heavy_aircraft_organization
-	icon = GFX_idea_generic_air_manufacturer_1
-	allowed = {	
+MAN_jinling_arsenal_organization = {
+	include = TPMP_generic_advanced_infantry_organization
+	icon = GFX_idea_CHI_jinling
+
+	allowed = {
 		original_tag = MAN
-		has_dlc = "Waking the Tiger"
+	}
+
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
 	}
 
 	available = {
-		owner = { 
-			custom_trigger_tooltip = {
-				tooltip = MAN_has_completed_mamc_focus_tt
-				OR = {
-					has_completed_focus = MAN_mamc 
-					has_completed_focus = MAN_tsr_mamc 
-				}
-			}
-		}
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
+	}
+}
+
+### Artillery ###
+
+MAN_taiyuan_arsenal_organization = {
+	include = TPMP_generic_production_artillery_organization
+
+	allowed = {
+		original_tag = MAN
+	}
+
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
+	}
+}
+
+### Mechanized ###
+
+MAN_liaoning_arsenal_organization = {
+	include = TPMP_generic_light_mechanized_organization
+	icon = GFX_idea_CHI_liaoning
+
+	allowed = {
+		original_tag = MAN
+	}
+
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
+	}
+}
+
+### Aircraft ###
+
+MAN_manshu_organization = {
+	include = TPMP_generic_agility_aircraft_organization
+
+	allowed = {
+		original_tag = MAN
+	}
+
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
+	}
+}
+
+### Ships ###
+
+MAN_dagu_shipyard_organization = {
+	include = TPMP_generic_escort_ship_organization
+	icon = GFX_idea_CHI_dagu
+
+	allowed = {
+		original_tag = MAN
+	}
+
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
+	}
+}
+
+### Support ###
+
+MAN_south_manchuria_railway_company_organization = {
+	include = TPMP_generic_support_organization
+	icon = GFX_idea_MAN_south_manchuria_railway_company
+
+	allowed = {
+		original_tag = MAN
+	}
+
+	visible = {
+		NOT = { has_mio_flag = TPMP_MIO_selected_flag }
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_mio_flag = TPMP_MIO_selected_flag } }
 	}
 }

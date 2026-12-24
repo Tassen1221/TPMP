@@ -114,12 +114,6 @@ political_actions = {
 			}
 			modifier = {
 				factor = 0 
-				tag = ICE
-				has_completed_focus = ICE_not_our_king
-				NOT = { has_completed_focus = ICE_break_with_the_crown }
-			}
-			modifier = {
-				factor = 0 
 				tag = GER
 				has_completed_focus = GER_oppose_hitler_ww
 				NOT = { 
@@ -413,8 +407,9 @@ propaganda_efforts = {
 				has_war_support < 0.3
 			}
 			modifier = {
-				add = 201 #ie; consider prio idea
+				add = 40
 				has_war = yes
+				has_war_support < 0.5
 				has_casualties_war_support < -0.25
 			}
 			modifier = {
@@ -472,7 +467,7 @@ propaganda_efforts = {
 		ai_will_do = {
 			base = 0
 			modifier = {
-				add = 201 #ie; consider prio idea
+				add = 100
 				has_war = yes
 				has_convoys_war_support < -0.29
 			}
@@ -542,7 +537,7 @@ propaganda_efforts = {
 				has_war_support < 0.35
 			}
 			modifier = {
-				add = 201 #ie; consider prio idea
+				add = 40
 				has_war = yes
 				has_bombing_war_support < -0.20
 			}
@@ -572,14 +567,6 @@ propaganda_efforts = {
 				threat > 0.25
 				#has_tech = radio
 				has_completed_focus = BRA_radio_nacional
-			}
-			ELSE_IF = {
-				limit = {
-					tag = AFG
-				}
-				threat > 0.25
-				#has_tech = radio
-				has_completed_focus = AFG_establish_radio_networks
 			}
 			ELSE = {
 				threat > 0.25
@@ -617,8 +604,17 @@ propaganda_efforts = {
 		ai_will_do = {
 			base = 0
 			modifier = {
-				add = 201
-				has_war_support < 0.6
+				add = 100
+				OR = {
+					AND = {
+						has_war_support > 0.45
+						has_war_support < 0.5
+					}
+					AND = {
+						has_war_support > 0.55
+						has_war_support < 0.6
+					}
+				}
 			}
 		}
 	}
@@ -682,12 +678,12 @@ propaganda_efforts = {
 		ai_will_do = {
 			base = 0
 			modifier = {
-				add = 201
+				add = 100
 				has_war_support < 0.6
 			}
 		}
 	}
-	
+
 }
 
 operations = {
@@ -1698,15 +1694,6 @@ war_measures = {
 					}
 				}
         		has_idea = tot_economic_mobilisation
-        		if = {
-        			limit = {
-        				original_tag = PRC
-        			}
-        			NOT = { 
-        				has_completed_focus = PRC_holding_half_the_sky
-        				has_completed_focus = PRC_promote_womens_suffrage
-        			}
-        		}
 			}
 			else_if = {
 				limit = {
@@ -1941,11 +1928,7 @@ war_measures = {
 					has_dlc = "Trial of Allegiance"
 				}
 				NOT = {
-					tag = CHL #has a focus
 					tag = BRA #has a focus
-					tag = ARG #has a focus
-					tag = URG #has a focus
-					tag = PAR #has a focus
 				}
 			}
 			IF = {
@@ -1954,7 +1937,6 @@ war_measures = {
 				}
 				NOT = {
 					tag = PER #has a focus
-					tag = IRQ #has a focus
 					tag = RAJ #has a focus
 				}
 			}
@@ -1964,23 +1946,24 @@ war_measures = {
 				}
 				NOT = {
 					tag = BEL #has a focus
-					tag = COG #has a focus
 				}
 			}
 			IF = {
 				limit = {
 					has_dlc = "No Compromise, No Surrender"
 				}
-				NOT = {
-					tag = PHI #has a focus
-				}
 			}
 			IF = {
 				limit = {
 					has_dlc = "Thunder at Our Gates"
 				}
+			}
+			IF = {
+				limit = {
+					always = no #TPMP: To The Bitter End content off
+				}
 				NOT = {
-					tag = INS #has a focus
+					tag = ROM #has a focus
 				}
 			}
 		}
@@ -3466,6 +3449,7 @@ foreign_support = {
 
 generic_purchase_old_ships_category = {
 	purchase_ships_eng = {
+		priority = 2	#group the destroyer ones together
 		cost = 50
 		icon = GFX_decision_generic_naval
 		fire_only_once = no
@@ -3505,15 +3489,59 @@ generic_purchase_old_ships_category = {
 			}			
 		}
 	}
+	purchase_ships_ita = {
+		priority = 2	#group the destroyer ones together
+		cost = 50
+		icon = GFX_decision_generic_naval
+		fire_only_once = no
+		visible = {
+			has_country_flag = generic_purchase_old_ships_flag
+			ITA = { 
+				NOT = { 
+					has_country_flag = sold_ships_to_us@ROOT
+					has_country_flag = negotiating_ship_purchase_flag@ROOT 
+				}
+			}
+			NOT = { has_war_with = ITA }
+		}
+		available = {
+			NOT = {
+				ITA = {
+					OR = {
+						has_civil_war = yes
+						has_capitulated = yes
+						has_opinion = {
+							target = FROM
+							value < 30
+						}
+					}					
+				}
+			}
+			
+		}
+		days_remove = 14
+		remove_effect = {
+			ITA = {
+				country_event = {
+					id = generic_purchase_ships_events.01
+					hours = 1
+				}
+				set_country_flag = negotiating_ship_purchase_flag@ROOT
+			}			
+		}
+	}
 	purchase_ships_sov = {
+		priority = 3
 		cost = 50
 		icon = GFX_decision_generic_naval
 		fire_only_once = no
 		visible = {
 			has_country_flag = generic_purchase_old_ships_flag
 			SOV = { 
+				NOT = {
 					has_country_flag = sold_ships_to_us@ROOT
-					has_country_flag = negotiating_ship_purchase_flag@ROOT 
+					has_country_flag = negotiating_ship_purchase_flag@ROOT
+				}
 			}
 
 			NOT = { has_war_with = SOV}
@@ -3545,6 +3573,7 @@ generic_purchase_old_ships_category = {
 		}
 	}
 	purchase_ships_ger = {
+		priority = 1
 		cost = 50
 		icon = GFX_decision_generic_naval
 		fire_only_once = no
@@ -3586,6 +3615,7 @@ generic_purchase_old_ships_category = {
 		}
 	}
 	purchase_ships_usa = {
+		priority = 2	#group the destroyer ones together
 		cost = 50
 		icon = GFX_decision_generic_naval
 		fire_only_once = no
@@ -3643,7 +3673,7 @@ generic_refit_civilian_ships_category = {
 				limit = {
 					has_dlc = "Man the Guns"
 				}
-				has_tech = early_ship_hull_light
+				has_tech = shiphulllight1_tech
 			}
 			else = {
 				has_tech = early_destroyer
@@ -3671,24 +3701,25 @@ generic_refit_civilian_ships_category = {
 	
 					create_equipment_variant = {	
 						name = "Refitted Destroyer Class" 		
-						type = ship_hull_light_1
+						type = ship_hull_light_1930
 						name_group = "DEN_DD_HISTORICAL" #Note: Doesn't matter if ROOT is not DEN, the effect will grab the appropriate country-specific name list anyways
 						parent_version = 0
 						modules = {
-							fixed_ship_battery_slot = ship_light_battery_1
-							fixed_ship_anti_air_slot = ship_anti_air_1
-							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-							fixed_ship_radar_slot = empty
-							fixed_ship_engine_slot = light_ship_engine_1
-							fixed_ship_torpedo_slot = ship_torpedo_1
-							mid_1_custom_slot = empty
-							rear_1_custom_slot = empty
+							ship_main_weapon_slot = ship_light_battery_1
+							ship_fire_control_slot = ship_fire_control_system_1
+							ship_special_slot_1 = empty
+							ship_depth_charge_slot = empty
+							ship_engine_slot = ship_engine_1
+							ship_additional_weapon_slot_1 = ship_anti_air_1
+							ship_additional_weapon_slot_2 = ship_torpedo_1
+							ship_utility_slot_1 = empty
+							ship_utility_slot_2 = empty
 						}
 						obsolete = yes
 					}
 				}
 				create_ship = {
-					type = ship_hull_light_1
+					type = ship_hull_light_1930
 					equipment_variant = "Refitted Destroyer Class"
 					creator = ROOT
 					name = "Coastguard"
@@ -3738,10 +3769,10 @@ generic_refit_civilian_ships_category = {
 				limit = {
 					has_dlc = "Man the Guns"
 				}
-				has_tech = early_ship_hull_cruiser
+				has_tech = shiphullcruiser1_tech
 			}
 			else = {
-				has_tech = early_light_cruiser
+				has_tech = early_heavy_cruiser
 			}
 		}
 		days_remove = 100
@@ -3765,26 +3796,25 @@ generic_refit_civilian_ships_category = {
 	
 					create_equipment_variant = {
 						name = "Refitted Cruiser Class"				
-						type = ship_hull_cruiser_1
+						type = ship_hull_cruiser_1930
 						name_group = DEN_CL_HISTORICAL #Note: Doesn't matter if ROOT is not DEN, the effect will grab the appropriate country-specific name list anyways
 						parent_version = 0
 						modules = {
-							fixed_ship_battery_slot = ship_light_medium_battery_1
-							fixed_ship_anti_air_slot = ship_anti_air_1
-							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-							fixed_ship_radar_slot = empty
-							fixed_ship_engine_slot = cruiser_ship_engine_1
-							fixed_ship_armor_slot = ship_armor_cruiser_1
-							fixed_ship_secondaries_slot = dp_ship_secondaries_1
-							mid_1_custom_slot = empty
-							mid_2_custom_slot = empty
-							rear_1_custom_slot = empty
+							ship_main_weapon_slot = ship_small_medium_battery_1
+							ship_fire_control_slot = ship_fire_control_system_1
+							ship_special_slot_1 = empty
+							ship_armor_slot = ship_medium_armour_1
+							ship_engine_slot = ship_engine_1
+							ship_additional_weapon_slot_1 = ship_anti_air_1
+							ship_additional_weapon_slot_2 = dp_ship_secondaries_1
+							ship_utility_slot_1 = empty
+							ship_utility_slot_2 = empty
 						}
 						obsolete = yes
 					}
 				}
 				create_ship = {
-					type = ship_hull_cruiser_1
+					type = ship_hull_cruiser_1930
 					equipment_variant = "Refitted Cruiser Class"
 					creator = ROOT
 					name = "Protector"
@@ -3799,7 +3829,7 @@ generic_refit_civilian_ships_category = {
 
 					create_equipment_variant = {
 						name = "Refitted Cruiser Class"
-						type = light_cruiser_1
+						type = heavy_cruiser_1
 						upgrades = {
 							ship_reliability_upgrade = 0
 							ship_engine_upgrade = 0
@@ -3810,7 +3840,7 @@ generic_refit_civilian_ships_category = {
 					}
 				}
 				create_ship = {
-					type = light_cruiser_1
+					type = heavy_cruiser_1
 					equipment_variant = "Refitted Cruiser Class"
 					creator = ROOT
 					name = "Protector"

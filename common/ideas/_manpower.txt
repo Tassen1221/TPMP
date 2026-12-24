@@ -11,6 +11,10 @@ ideas = {
 			level = 7
 
 			available = {
+				hidden_trigger = {
+					set_temp_variable = { TPMP_conscription_law_var = 7 }
+					NOT = { has_higher_level_conscription = yes }
+				}
 				#has_manpower_for_recruit_change_to = { value = 0.005 group = mobilization_laws }
 			}
 
@@ -20,6 +24,8 @@ ideas = {
 
 			cancel_if_invalid = no
 			on_add = {
+				custom_effect_tooltip = TPMP_conscription_no_decrease_tt
+				custom_effect_tooltip = generic_skip_zero_line_tt
 				if = {
 					limit = { SIA_should_add_national_savings_bond = yes }
 					SIA_refresh_nsb_spirit = yes
@@ -53,6 +59,10 @@ ideas = {
 			level = 6
 
 			available = {
+				hidden_trigger = {
+					set_temp_variable = { TPMP_conscription_law_var = 6 }
+					NOT = { has_higher_level_conscription = yes }
+				}
 				#has_manpower_for_recruit_change_to =  { value = 0.015 group = mobilization_laws }
 				IF = {
 					limit = {
@@ -137,6 +147,8 @@ ideas = {
 			cancel_if_invalid = no
 
 			on_add = {
+				custom_effect_tooltip = TPMP_conscription_no_decrease_tt
+				custom_effect_tooltip = generic_skip_zero_line_tt
 				if = {
 					limit = { SIA_should_add_national_savings_bond = yes }
 					SIA_refresh_nsb_spirit = yes
@@ -170,6 +182,10 @@ ideas = {
 			level = 5
 
 			available = {
+				hidden_trigger = {
+					set_temp_variable = { TPMP_conscription_law_var = 5 }
+					NOT = { has_higher_level_conscription = yes }
+				}
 				#has_manpower_for_recruit_change_to =  { value = 0.025 group = mobilization_laws }
 				has_war_support > 0.1
 				NOT = { has_idea = undisturbed_isolation }
@@ -289,13 +305,6 @@ ideas = {
 						has_idea = AUS_treaty_of_saint_germain_en_laye
 					}
 				}
-				IF = {
-					limit = {
-						has_dlc	= "Graveyard of Empires"
-						original_tag = AFG
-					}
-					has_completed_focus = AFG_adopt_nufus
-				}
 			}
 
 			modifier = {
@@ -365,6 +374,8 @@ ideas = {
 			}
 
 			on_add = {
+				custom_effect_tooltip = TPMP_conscription_no_decrease_tt
+				custom_effect_tooltip = generic_skip_zero_line_tt
 				if = {
 					limit = { SIA_should_add_national_savings_bond = yes }
 					SIA_refresh_nsb_spirit = yes
@@ -395,6 +406,10 @@ ideas = {
 		extensive_conscription = {
 
 			available = {
+				hidden_trigger = {
+					set_temp_variable = { TPMP_conscription_law_var = 4 }
+					NOT = { has_higher_level_conscription = yes }
+				}
 				#has_manpower_for_recruit_change_to = { value = 0.05 group = mobilization_laws }
 				OR = {
 					has_government = fascism
@@ -423,6 +438,21 @@ ideas = {
 						hidden_trigger = { always = no } #NEED TO HAVE AN ALWAYS AS AN END STATEMENT IF URE USING AN IF ELSE IN AN OR STATEMENT OTHERWISE THE EVALUATION BREAKS!!
 					}
 					SWE_rapid_mob_manpower_law_trigger = yes 
+					if = {
+						limit = {
+							original_tag = ROM
+							always = no #TPMP: To The Bitter End content off
+							NOT = {
+								has_completed_focus = ROM_rile_up_the_farmers
+								has_completed_focus = ROM_the_general_election
+								has_completed_focus = ROM_agitate_the_masses
+							}
+						}
+						has_completed_focus = ROM_limited_intervention
+					}
+					else = {
+						hidden_trigger = { always = no } #NEED TO HAVE AN ALWAYS AS AN END STATEMENT IF URE USING AN IF ELSE IN AN OR STATEMENT OTHERWISE THE EVALUATION BREAKS!!
+					}
 					if = {
 						limit = {
 							original_tag = DEN
@@ -575,13 +605,6 @@ ideas = {
 						has_idea = AUS_treaty_of_saint_germain_en_laye
 					}
 				}
-				IF = {
-					limit = {
-						has_dlc	= "Graveyard of Empires"
-						original_tag = AFG
-					}
-					has_completed_focus = AFG_adopt_nufus
-				}				
 			}
 			ai_will_do = {
    				factor = 1
@@ -633,14 +656,6 @@ ideas = {
 					NOT = { has_idea = limited_conscription }
 				}
 
-				modifier = {
-					factor = 100
-					OR = {
-						original_tag = URG
-						original_tag = PAR
-					}
-					has_completed_focus = GUAY_coup_detat
-				}
 
 				modifier = {
 					original_tag = JAP
@@ -669,6 +684,8 @@ ideas = {
 			cancel_if_invalid = no
 
 			on_add = {
+				custom_effect_tooltip = TPMP_conscription_no_decrease_tt
+				custom_effect_tooltip = generic_skip_zero_line_tt
 				if = {
 					limit = { SIA_should_add_national_savings_bond = yes }
 					SIA_refresh_nsb_spirit = yes
@@ -699,6 +716,10 @@ ideas = {
 
 
 			available = {
+				hidden_trigger = {
+					set_temp_variable = { TPMP_conscription_law_var = 3 }
+					NOT = { has_higher_level_conscription = yes }
+				}
 				#has_manpower_for_recruit_change_to =  { value = 0.1 group = mobilization_laws }
 				OR = {
 					has_government = fascism
@@ -880,13 +901,6 @@ ideas = {
 						has_idea = AUS_treaty_of_saint_germain_en_laye
 					}
 				}
-				IF = {
-					limit = {
-						has_dlc	= "Graveyard of Empires"
-						original_tag = AFG
-					}
-					has_completed_focus = AFG_adopt_nufus
-				}
 			}
 
 			ai_will_do = {
@@ -942,14 +956,6 @@ ideas = {
 					NOT = { has_idea = extensive_conscription }
 				}
 
-				modifier = {
-					factor = 100
-					OR = {
-						original_tag = URG
-						original_tag = PAR
-					}
-					has_completed_focus = GUAY_coup_detat
-				}
 
 				modifier = {
 					original_tag = JAP
@@ -978,6 +984,8 @@ ideas = {
 			cancel_if_invalid = no
 
 			on_add = {
+				custom_effect_tooltip = TPMP_conscription_no_decrease_tt
+				custom_effect_tooltip = generic_skip_zero_line_tt
 				if = {
 					limit = { SIA_should_add_national_savings_bond = yes }
 					SIA_refresh_nsb_spirit = yes
@@ -1008,6 +1016,10 @@ ideas = {
 
 
 			available = {
+				hidden_trigger = {
+					set_temp_variable = { TPMP_conscription_law_var = 2 }
+					NOT = { has_higher_level_conscription = yes }
+				}
 				#has_manpower_for_recruit_change_to =  { value = 0.2 group = mobilization_laws }
 				has_war = yes
 				OR = {
@@ -1140,13 +1152,6 @@ ideas = {
 						has_idea = AUS_treaty_of_saint_germain_en_laye
 					}
 				}
-				IF = {
-					limit = {
-						has_dlc	= "Graveyard of Empires"
-						original_tag = AFG
-					}
-					has_completed_focus = AFG_adopt_nufus
-				}
 			}
 
 			ai_will_do = {
@@ -1199,6 +1204,8 @@ ideas = {
 			}
 
 			on_add = {
+				custom_effect_tooltip = TPMP_conscription_no_decrease_tt
+				custom_effect_tooltip = generic_skip_zero_line_tt
 				if = {
 					limit = {
 						has_dlc = "Arms Against Tyranny"
@@ -1252,6 +1259,10 @@ ideas = {
 		scraping_the_barrel = {
 
 			available = {
+				hidden_trigger = {
+					set_temp_variable = { TPMP_conscription_law_var = 1 }
+					NOT = { has_higher_level_conscription = yes }
+				}
 				#has_manpower_for_recruit_change_to =  { value = 0.25 group = mobilization_laws }
 				has_war = yes
 				OR = {
@@ -1384,13 +1395,6 @@ ideas = {
 						has_idea = AUS_treaty_of_saint_germain_en_laye
 					}
 				}
-				IF = {
-					limit = {
-						has_dlc	= "Graveyard of Empires"
-						original_tag = AFG
-					}
-					has_completed_focus = AFG_adopt_nufus
-				}	
 			}
 
 			ai_will_do = {
@@ -1429,6 +1433,8 @@ ideas = {
 			}
 
 			on_add = {
+				custom_effect_tooltip = TPMP_conscription_no_decrease_tt
+				custom_effect_tooltip = generic_skip_zero_line_tt
 				if = {
 					limit = {
 						has_dlc = "Arms Against Tyranny"
