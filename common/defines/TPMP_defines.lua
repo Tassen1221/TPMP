@@ -1,5 +1,5 @@
-NDefines.NGame.LAG_DAYS_FOR_LOWER_SPEED = 720			-- Days of client lag for decrease of gamespeed
-NDefines.NGame.LAG_DAYS_FOR_PAUSE = 30				-- Days of client lag for pause of gamespeed.
+NDefines.NGame.LAG_DAYS_FOR_LOWER_SPEED = 168			-- Days of client lag for decrease of gamespeed
+NDefines.NGame.LAG_DAYS_FOR_PAUSE = 7				-- Days of client lag for pause of gamespeed.
 NDefines.NGame.GAME_SPEED_SECONDS = { 0.3, 0.25, 0.2, 0.1, 0.0 }	-- game speeds for each level. Must be 5 entries with last one 0 for unbound
 NDefines.NGame.COMBAT_LOG_MAX_MONTHS = 36
 
